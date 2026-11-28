@@ -5,6 +5,7 @@
   padding: var(--espacio-8) var(--espacio-4);
   display: grid;
   gap: var(--espacio-8);
+  container-type: inline-size;
 }
 
 .indice,
@@ -147,7 +148,9 @@
   font-size: var(--texto-0);
 }
 
-@media (max-width: 30rem) {
+/* A 360 px con la letra normal caben los títulos grandes. Con la letra al 200 %,
+   17rem equivale a 544 px y reduce el texto antes de que la tarjeta se desborde. */
+@container (max-width: 17rem) {
   .indice h2,
   .grupo h2,
   .glosario h2 {
