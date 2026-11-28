@@ -2,6 +2,12 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-11-28 (estado de los PR de Ale y Cris)
+
+**Hecho**: los 7 PR de Cris (336 a 342) no tienen commits ni respuestas desde la revisión del 27-nov; los veredictos siguen vigentes. Lo que falta quedó en un solo comentario del [issue 331](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/331#issuecomment-7245467359): 341 y 339, Update branch; 336, 337 y 342, salir de borrador; 340 y 338, los cambios de texto en `preguntas.json` (y `fuentes.md` en el 338) y la casilla de la plantilla.
+**Callejón**: la cuenta de Ale (`JovenGit`) da 404 en la API, y con ella sus PR 348 (abierto) y 327 (fusionado, el código sigue en `main`). Una mención en GitHub no le llega: el líder le manda por otro medio un mensaje para revisar la cuenta y reabrir el 348 con sus tres arreglos (la `@media` en `rem`, los 44 px de `.enlace` y el choque con el 327).
+**Siguiente**: revisar 340 y 338 cuando Cris suba los arreglos; fusionar 341 y 339 cuando estén al día; el 348 cuando Ale lo reabra.
+
 ## 2026-11-27 (metro de la portada y convoy de la cabecera)
 
 **Hecho**: a pedido del líder, el dibujo grande de la primera lámina del carrusel es ahora un metro de dos carros visto de lado (nariz redondeada, puertas dobles, franja, vía con durmientes), y el tren de la cabecera de la portada suma un vagón por estación alcanzada (1 en Explorar, 4 en Fuentes). El tren compacto también cambió de forma, y se usa en las cabeceras interiores. Rama `feat/metro-y-convoy`.
