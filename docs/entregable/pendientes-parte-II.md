@@ -154,8 +154,6 @@ Marcas `[COMPLETAR]` de `Entregable_Parte_II.md`, por capítulo y línea. Docume
 | 11 | 1391 | COMPLETAR |
 | 11 | 1392 | COMPLETAR: gasto real y ventas; ver 11.4 |
 | 11 | 1392 | COMPLETAR |
-| 11 | 1393 | COMPLETAR: peso de la primera carga, medido con Lighthouse; fecha y versión del sitio |
-| 11 | 1393 | COMPLETAR |
 | 11 | 1398 | COMPLETAR: x |
 | 11 | 1408 | COMPLETAR: n final de participantes |
 | 11 | 1409 | COMPLETAR: resultados de H2, H3 y H4 del capítulo 10 |
@@ -163,8 +161,6 @@ Marcas `[COMPLETAR]` de `Entregable_Parte_II.md`, por capítulo y línea. Docume
 | 11 | 1420 | COMPLETAR: minutos ahorrados por persona, desde H2 |
 | 11 | 1421 | COMPLETAR |
 | 11 | 1423 | COMPLETAR: costo real |
-| 11 | 1434 | COMPLETAR: si el proveedor publica datos de energía renovable, citarlos con fuente y fecha |
-| 11 | 1437 | COMPLETAR: peso medido |
 | 11 | 1448 | COMPLETAR: desde H2 |
 | 11 | 1448 | COMPLETAR |
 | 11 | 1451 | COMPLETAR: minutos ahorrados por persona según H2, y el valor resultante |
@@ -214,8 +210,6 @@ Marcas `[COMPLETAR]` de `Entregable_Parte_II.md`, por capítulo y línea. Docume
 | 12 | 1689 | COMPLETAR: requerimientos nuevos o cambiados que surjan de las 5 entrevistas; los trae Alejandro Tapia el 4 de diciembre |
 | 12 | 1690 | COMPLETAR: tiempos, errores y observaciones por tarea; los trae Alejandro Tapia |
 | 12 | 1691 | COMPLETAR: número de respuestas y subescala de información ocupacional; los traen Alejandro Tapia y Cristóbal Rojas, si los autores dieron el permiso |
-| 12 | 1798 | COMPLETAR: peso medido de portada y ficha con Lighthouse; lo trae Rafael Jaque en el capítulo 13 |
-| 12 | 1799 | COMPLETAR: tiempo de carga de la ficha con 4G lenta; lo trae Rafael Jaque |
 | 12 | 1801 | COMPLETAR: disponibilidad medida entre el 30 nov. y el 4 dic.; la trae Rafael Jaque |
 | 12 | 1807 | COMPLETAR: prueba de restauración en 2027; la hace Rafael Jaque |
 | 12 | 1811 | COMPLETAR: resultado; lo trae Alejandro Tapia |
@@ -226,16 +220,12 @@ Marcas `[COMPLETAR]` de `Entregable_Parte_II.md`, por capítulo y línea. Docume
 | 12 | 1985 | COMPLETAR: captura del tablero con la fecha planificada de cada tarea; la trae Rafael Jaque |
 | 12 | 1986 | COMPLETAR: crear la etiqueta y definir qué cuenta como defecto; lo hace Rafael Jaque |
 | 12 | 1989 | COMPLETAR: confirmar el gasto real a la fecha; lo trae Rafael Jaque |
-| 12 | 2112 | COMPLETAR: comportamiento exacto verificado en el capítulo 13 junto con CP-01 |
 | 12 | 2165 | COMPLETAR: límite de trabajo en curso que se usó y captura del tablero con fechas; los trae Rafael Jaque |
 | 12 | 2183 | COMPLETAR: captura del tablero y registro de reuniones; los trae Rafael Jaque |
 | 12 | 2473 | COMPLETAR: confirmar con Cristóbal Rojas que la base y los archivos tienen el mismo contenido o decidir cuál es la fuente única |
-| 12 | 3033 | COMPLETAR: contrastar esta tabla con la sección de imagen corporativa del capítulo 8; si algún valor difiere, uno de los dos capítulos está desactualizado. Lo hace Rafael Jaque |
 | 12 | 3047 | COMPLETAR: duración configurada de la sesión y cierre manual visible; lo define Rafael Jaque al construir la cuenta |
-| 12 | 3050 | COMPLETAR: confirmar en las condiciones de Supabase; lo trae Rafael Jaque |
 | 12 | 3056 | COMPLETAR: procedimiento detallado; lo redacta Rafael Jaque |
 | 12 | 3078 | COMPLETAR: base de licitud; la define la asesoría legal |
-| 12 | 3078 | COMPLETAR: plazo del proveedor; lo trae Rafael Jaque al revisar las condiciones de Cloudflare y Supabase |
 | 12 | 3079 | COMPLETAR: plazo y qué datos contiene el formulario; lo trae Alejandro Tapia |
 | 12 | 3079 | COMPLETAR: procedimiento |
 | 12 | 3081 | COMPLETAR: asesoría legal |
@@ -243,7 +233,6 @@ Marcas `[COMPLETAR]` de `Entregable_Parte_II.md`, por capítulo y línea. Docume
 | 12 | 3082 | COMPLETAR: asesoría legal |
 | 12 | 3083 | COMPLETAR: validar con asesoría legal |
 | 12 | 3083 | COMPLETAR: plazo contable y legal |
-| 12 | 3113 | COMPLETAR: verificar que el capítulo 10 repita esta lista y esta precisión; lo revisa Rafael Jaque al integrar los capítulos |
 | 13 | 3121 | COMPLETAR |
 | 13 | 3232 | COMPLETAR: Rafael crea las etiquetas Git 0.1.0 a 0.6.0 sobre los commits indicados y actualiza package.json, para que la tabla deje de ser reconstrucción |
 | 13 | 3255 | COMPLETAR: Rafael o Alejandro crean las etiquetas y la plantilla de incidencia |
@@ -273,13 +262,11 @@ Marcas `[COMPLETAR]` de `Entregable_Parte_II.md`, por capítulo y línea. Docume
 | 13 | 3537 | COMPLETAR: Cristóbal completa las huellas y exige una por carga |
 | 13 | 3538 | COMPLETAR: Rafael crea la etiqueta y define qué cuenta como defecto |
 | 13 | 3539 | COMPLETAR: Alejandro, revisión manual con TalkBack y NVDA |
-| 13 | 3540 | COMPLETAR: Lighthouse sobre la portada y una ficha real |
 | 13 | 3541 | COMPLETAR: Rafael, panel de Cloudflare y 10 solicitudes a una ficha real, del 30 de noviembre al 4 de diciembre |
 | 13 | 3542 | COMPLETAR: plan de pago en 2027 y prueba de restauración |
 | 13 | 3543 | COMPLETAR: Alejandro, prueba manual en Firefox y Safari |
 | 13 | 3544 | COMPLETAR: Rafael y Cristóbal, según la Tabla 12.12 |
 | 13 | 3552 | COMPLETAR: teléfono físico |
-| 13 | 3556 | COMPLETAR: Alejandro, Lighthouse móvil, 4G lenta, 360 px sobre la portada y una ficha real; incluye imágenes |
 | 13 | 3557 | COMPLETAR: Rafael |
 | 13 | 3558 | COMPLETAR: Alejandro, pestaña Red del navegador en las tres páginas con aviso y en la ficha |
 | 13 | 3559 | COMPLETAR: Rafael, 30 nov a 4 dic |
