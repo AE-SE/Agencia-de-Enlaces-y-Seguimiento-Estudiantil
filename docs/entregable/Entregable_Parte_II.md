@@ -2487,7 +2487,7 @@ Toda clase de datos oficiales apunta a su `Fuente` (el diagrama muestra las flec
 | TramoIngresoSies | `tramo_ingreso_sies` | |
 | RequisitoAdmision | `requisito_admision` | `calcularPuntaje()` es la lógica de `lib/calculos/2027/` |
 | VacanteAdmision | `vacante_admision` | |
-| Beneficio y Plazo | `beneficio` y `plazo` en la base; el sitio lee los mismos datos de archivos versionados | Dos fuentes que deben coincidir. `[COMPLETAR: confirmar con Cristóbal Rojas que la base y los archivos tienen el mismo contenido o decidir cuál es la fuente única]` |
+| Beneficio y Plazo | `beneficio` y `plazo` en la base; el sitio lee los mismos datos de archivos versionados | Contrastado el 28 de noviembre de 2026: las tablas `beneficio` y `plazo` existen en la base con lectura pública, pero están vacías; el sitio lee solo los archivos versionados (16 beneficios, 10 plazos del FUAS y 12 hitos de admisión). La fuente única son los archivos; las tablas quedan para cuando los beneficios se carguen a la base |
 | ListaMeta y Preferencia | Almacenamiento local del navegador, clave `agencia:preferencias:v1` | No existe en el servidor (RF-30) |
 | CalculoAlternativas | Sin datos propios | Función pura de `lib/calculos/alternativas.ts` |
 | ComparacionEmpleabilidad | Archivo generado en la carga de datos | Elaboración propia; no es una tabla |
@@ -2727,11 +2727,11 @@ Las cinco columnas de trazabilidad se repiten en las tablas de datos oficiales y
 | `requisito_admision` | `pagina_pdf` | entero | Sí | — | Página del PDF oficial de donde sale la fila | Mayor que 0 | No |
 | `vacante_admision` | `variante_id`, `via` | uuid, enumeración | No | FK, UK con vía y período | Variante y vía de ingreso | `regular`, `regular_2do_semestre`, `mc`, `bea`, `pace` | No |
 | `vacante_admision` | `cupos` | entero | Sí | — | Cupos | Mayor o igual a 0 | No |
-| `beneficio` | `id` | uuid | No | PK | Beneficio estudiantil | Generado | No |
+| `beneficio` | `id` | uuid | No | PK | Beneficio estudiantil (tabla sin filas al 28 de noviembre de 2026: el sitio lee los archivos versionados) | Generado | No |
 | `beneficio` | `nombre`, `explicacion_simple` | texto | No | — | Nombre y explicación en lenguaje claro | Texto | No |
 | `beneficio` | `requisitos_simples`, `requisitos_oficiales` | texto | Sí | — | Requisitos en lenguaje claro y texto de la fuente sin reinterpretar | Texto | No |
 | `beneficio` | `vigente_desde`, `vigente_hasta` | fechas | No, Sí | — | Vigencia | `hasta` no menor que `desde` | No |
-| `plazo` | `id` | uuid | No | PK | Hito de un proceso | Generado | No |
+| `plazo` | `id` | uuid | No | PK | Hito de un proceso (tabla sin filas al 28 de noviembre de 2026: el sitio lee los archivos versionados) | Generado | No |
 | `plazo` | `beneficio_id` | uuid | Sí | FK | Beneficio al que pertenece; nulo si es un hito de admisión | Referencia a `beneficio.id` | No |
 | `plazo` | `proceso`, `descripcion` | texto | No | — | Proceso (por ejemplo, «Admisión 2027») y qué ocurre | Texto | No |
 | `plazo` | `inicio`, `termino` | fechas | No | — | Fechas del hito | `termino` no menor que `inicio` | No |

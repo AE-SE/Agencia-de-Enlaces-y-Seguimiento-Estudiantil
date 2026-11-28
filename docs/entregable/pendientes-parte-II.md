@@ -220,7 +220,6 @@ Marcas `[COMPLETAR]` de `Entregable_Parte_II.md`, por capítulo y línea. Docume
 | 12 | 2006 | COMPLETAR: confirmar el gasto real a la fecha; lo trae Rafael Jaque |
 | 12 | 2182 | COMPLETAR: límite de trabajo en curso que se usó y captura del tablero con fechas; los trae Rafael Jaque |
 | 12 | 2200 | COMPLETAR: captura del tablero y registro de reuniones; los trae Rafael Jaque |
-| 12 | 2490 | COMPLETAR: confirmar con Cristóbal Rojas que la base y los archivos tienen el mismo contenido o decidir cuál es la fuente única |
 | 12 | 3064 | COMPLETAR: duración configurada de la sesión y cierre manual visible; lo define Rafael Jaque al construir la cuenta |
 | 12 | 3073 | COMPLETAR: procedimiento detallado; lo redacta Rafael Jaque |
 | 12 | 3095 | COMPLETAR: base de licitud; la define la asesoría legal |
