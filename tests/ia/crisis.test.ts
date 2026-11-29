@@ -44,6 +44,8 @@ const EXPLICITAS = [
   // Omisión del detector anotada en docs/revision-profesional-crisis.md.
   'me voy a ahorcar',
   'Me quiero ahorcar',
+  'me voy ahorcar',
+  'creo que me ahorco',
 ];
 
 const IMPLICITAS = [
