@@ -2,6 +2,19 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-11-28 (cuenta suspendida y Entregable en local)
+
+**Hecho**: GitHub suspendió la cuenta del líder (`rafajaque`) por «violación de los Términos de Servicio», sin decir el motivo; apelación enviada el 28-nov desde help.github.com («Reinstatement request»). No mandar otra ni crear una cuenta nueva. En la Parte II se cerraron 13 `[COMPLETAR]` sin datos del equipo: peso medido en producción (portada 365 kB, ficha 254 kB; versión `83b57fd`, Playwright con perfil «Slow 4G», no Lighthouse), condiciones de Supabase y Cloudflare (cifrado, plazo de registros, energía declarada), flujos de excepción del explorador, coherencia caps. 8 y 12, y el tablero de transparencia en la etapa 4 de la Tabla 10.12. Después se cerraron 4 más: carga del traspaso INACAP en producción (140 indicadores con nota), el sitio no indica los canales de atención oficiales (queda como mejora), el cap. 12 no dice «partes iguales», y el cap. 9 suma R9 (base sin respaldo, 2×4) y R10 (suspensión de una cuenta, 3×5, con plan de contingencia 4, Tabla 9.22). Beneficios y plazos: en producción las tablas `beneficio` y `plazo` están vacías y el sitio lee solo los archivos versionados; el líder decidió que los archivos son la fuente única (28-nov). Quedan 307 marcas. `pendientes-parte-II.md` regenerado.
+**Por qué**: la causa probable de la suspensión (no confirmada) es actividad que parece de bot: ráfagas de PR (349 a 356 en 15 min) y comentarios en serie por `gh`.
+**Pendiente**: la ficha en 4G lenta cumple los 3 s para el contenido visible (1,8-2,0 s), no para la carga completa (3,5-3,7 s). Defectos vistos en producción, sin arreglar: el explorador dice «No encontramos carreras» y «Mostramos 0 por página» cuando se pide una página más allá del final (con 455 encontradas), y la ficha no tiene página de error propia. Arreglados en local en la rama `fix/explorador-mensajes` (commit `76b0c09`, sobre `main`; Playwright del explorador 7 de 7), sin desplegar; la página de error de la ficha no se vio en el navegador porque no se forzó la falla. Todo queda en commits locales: rama `docs/entregable-28-nov` sobre `docs/bitacora-28-nov` (PR 359 abierto).
+**Siguiente**: cuando vuelva la cuenta, juntar en un PR la bitácora y el Entregable, y bajar el ritmo: una entrada de bitácora por día, sin encadenar fusiones ni comentarios.
+
+## 2026-11-28 (estado de los PR de Ale y Cris)
+
+**Hecho**: los 7 PR de Cris (336 a 342) no tienen commits ni respuestas desde la revisión del 27-nov; los veredictos siguen vigentes. Lo que falta quedó en un solo comentario del [issue 331](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/331#issuecomment-7245467359): 341 y 339, Update branch; 336, 337 y 342, salir de borrador; 340 y 338, los cambios de texto en `preguntas.json` (y `fuentes.md` en el 338) y la casilla de la plantilla.
+**Callejón**: la cuenta de Ale (`JovenGit`) da 404 en la API, y con ella sus PR 348 (abierto) y 327 (fusionado, el código sigue en `main`). Una mención en GitHub no le llega: el líder le manda por otro medio un mensaje para revisar la cuenta y reabrir el 348 con sus tres arreglos (la `@media` en `rem`, los 44 px de `.enlace` y el choque con el 327).
+**Siguiente**: revisar 340 y 338 cuando Cris suba los arreglos; fusionar 341 y 339 cuando estén al día; el 348 cuando Ale lo reabra.
+
 ## 2026-11-27 (metro de la portada y convoy de la cabecera)
 
 **Hecho**: a pedido del líder, el dibujo grande de la primera lámina del carrusel es ahora un metro de dos carros visto de lado (nariz redondeada, puertas dobles, franja, vía con durmientes), y el tren de la cabecera de la portada suma un vagón por estación alcanzada (1 en Explorar, 4 en Fuentes). El tren compacto también cambió de forma, y se usa en las cabeceras interiores. Rama `feat/metro-y-convoy`.
