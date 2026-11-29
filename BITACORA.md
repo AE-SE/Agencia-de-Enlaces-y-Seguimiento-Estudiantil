@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-11-29 (cuenta restituida)
+
+**Hecho**: GitHub restituyó la cuenta `rafajaque` (`gh api user` sin suspensión). Los 4 commits locales del Entregable II se sumaron al PR 359 (sin abrir otro), con título y descripción nuevos, y se fusionó con bypass del líder (`c5edcce`). Los PR de Ale (348, 358) vuelven a verse, pero el remoto `ale` sigue dando 404 al hacer `fetch`.
+**Nota**: el 359 se fusionó sin revisión `revisar-pr` (solo documentos; la CI saltó las pruebas por no tocar código).
+**Pendiente**: el arreglo del explorador sigue solo en local (rama `fix/explorador-mensajes`, commit `76b0c09`, sin PR).
+**Siguiente**: abrir el PR del explorador otro día, sin encadenarlo con otros; la medición parte el lunes 30-nov.
+
 ## 2026-11-28 (cuenta suspendida y Entregable en local)
 
 **Hecho**: GitHub suspendió la cuenta del líder (`rafajaque`) por «violación de los Términos de Servicio», sin decir el motivo; apelación enviada el 28-nov desde help.github.com («Reinstatement request»). No mandar otra ni crear una cuenta nueva. En la Parte II se cerraron 13 `[COMPLETAR]` sin datos del equipo: peso medido en producción (portada 365 kB, ficha 254 kB; versión `83b57fd`, Playwright con perfil «Slow 4G», no Lighthouse), condiciones de Supabase y Cloudflare (cifrado, plazo de registros, energía declarada), flujos de excepción del explorador, coherencia caps. 8 y 12, y el tablero de transparencia en la etapa 4 de la Tabla 10.12. Después se cerraron 4 más: carga del traspaso INACAP en producción (140 indicadores con nota), el sitio no indica los canales de atención oficiales (queda como mejora), el cap. 12 no dice «partes iguales», y el cap. 9 suma R9 (base sin respaldo, 2×4) y R10 (suspensión de una cuenta, 3×5, con plan de contingencia 4, Tabla 9.22). Beneficios y plazos: en producción las tablas `beneficio` y `plazo` están vacías y el sitio lee solo los archivos versionados; el líder decidió que los archivos son la fuente única (28-nov). Quedan 307 marcas. `pendientes-parte-II.md` regenerado.
