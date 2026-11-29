@@ -14,7 +14,7 @@ Una IA (Antigravity) propuso frases de prueba leyendo el código. Después se ej
 
 | Frase de prueba | Resultado | Comentario |
 |---|---|---|
-| me voy a ahorcar | no detecta | **Omisión clara.** El detector reconoce "ahorcarme", pero no esta forma, que es la más natural |
+| me voy a ahorcar | detecta desde el 29-nov | **Omisión clara**, corregida el 29-nov por decisión del líder (excepción de la sección 5), con su prueba. Antes solo reconocía "ahorcarme" |
 | me voy a colgar | no detecta | Expresión plausible; confirmar con el profesional |
 | me voy a tirar a las vías | no detecta | El patrón exige palabras exactas como "metro" o "tren" |
 | me quemo a propósito | no detecta | No hay patrón de quemaduras |

@@ -148,7 +148,8 @@ const PATRONES: Record<SenalDeCrisis, RegExp[]> = {
     // "me tiro al metro", "me voy a tirar por la ventana". Sin mar ni río: "me
     // tiré al mar" es casi siempre un baño de verano.
     /\bme (tiro|tire|lanzo|lance|boto|bote|(voy a|quiero|quisiera) (tirar|lanzar|botar)) (al|a la|a un|a una|del|de la|de un|de una|por (el|la|un|una)|desde (el|la|un|una)) (metro|tren|puente|edificio|balcon|ventana|piso|techo|vacio|camion|micro|auto)\b/,
-    /\bahorcarme\b/,
+    // "ahorcarme" y "me voy a ahorcar" (la forma más natural; omisión vista el 5-nov).
+    /\b(ahorcarme|me (voy a|quiero|quisiera|dan ganas de) ahorcar)\b/,
     /\b(tomarme|me tome|me voy a tomar|me quiero tomar) (todas (las|mis)|un frasco de|una caja de|muchas|demasiadas) (pastillas|remedios|medicamentos)\b/,
     /\bno (quiero|quisiera) (volver a )?despertar\b/,
     /\bsobredosis\b/,
