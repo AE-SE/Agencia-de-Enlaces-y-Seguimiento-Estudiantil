@@ -4,10 +4,10 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
 ## 2026-11-29 (cuenta restituida)
 
-**Hecho**: GitHub restituyó la cuenta `rafajaque` (`gh api user` sin suspensión). Los 4 commits locales del Entregable II se sumaron al PR 359 (sin abrir otro), con título y descripción nuevos, y se fusionó con bypass del líder (`c5edcce`). Los PR de Ale (348, 358) vuelven a verse, pero el remoto `ale` sigue dando 404 al hacer `fetch`.
+**Hecho**: GitHub restituyó la cuenta `rafajaque` (`gh api user` sin suspensión). Los 4 commits locales del Entregable II se sumaron al PR 359 (sin abrir otro), con título y descripción nuevos, y se fusionó con bypass del líder (`c5edcce`). El remoto `ale` daba 404 porque Ale renombró su fork a `JovenGit/Agencia-fork` (no por la suspensión); corregido en local. Revisión con `revisar-pr` y fusión, con confirmación del líder: **358** (registro del ensayo N13; Claude agregó tildes y quitó la línea «Guarda las observaciones… fuera del repositorio», que contradecía el archivo; `e1e1140`) y **348** (container query en /preguntas, ya sin tocar `.enlace`; rama puesta al día, CI completa; `edff9ad`). Los 7 PR de Cris siguen sin cambios desde el 27-nov (encargo en el issue 331). Rama local `fix/crisis-ahorcar` (`279cca9`): el detector de crisis reconoce «me voy a ahorcar» y «me quiero ahorcar», por decisión del líder antes de la revisión profesional; el resto de las omisiones de `docs/revision-profesional-crisis.md` la sigue esperando.
 **Nota**: el 359 se fusionó sin revisión `revisar-pr` (solo documentos; la CI saltó las pruebas por no tocar código).
-**Pendiente**: el arreglo del explorador sigue solo en local (rama `fix/explorador-mensajes`, commit `76b0c09`, sin PR).
-**Siguiente**: abrir el PR del explorador otro día, sin encadenarlo con otros; la medición parte el lunes 30-nov.
+**Pendiente**: sin PR, solo en local: el explorador (`fix/explorador-mensajes`, `76b0c09`, sobre un `main` viejo), el detector de crisis (`fix/crisis-ahorcar`) y esta bitácora condensada (`docs/bitacora-29-nov`).
+**Siguiente**: el 30-nov abrir la bitácora y el explorador (este, rebasado sobre `main`) con minutos entre ellos; el de crisis, otro día. La medición parte el lunes 30-nov.
 
 ## 2026-11-28 (cuenta suspendida y Entregable en local)
 
