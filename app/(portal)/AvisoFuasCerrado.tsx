@@ -10,8 +10,10 @@ import estilos from "./Portada.module.css";
 
 // Aviso de la portada cuando el primer período del FUAS ya cerró. La fecha de hoy se toma en el navegador
 // (useHoyEnChile): la portada es estática.
-export function AvisoFuasCerrado({ plazos, fechaDeCompilacion }: { plazos: Plazo[]; fechaDeCompilacion: string }) {
-  const cerrado = primerPeriodoCerrado(plazos, useHoyEnChile(fechaDeCompilacion));
+export function AvisoFuasCerrado({ plazos }: { plazos: Plazo[] }) {
+  const hoy = useHoyEnChile();
+  // Sin fecha (HTML estático) no se afirma que el período cerró.
+  const cerrado = hoy ? primerPeriodoCerrado(plazos, hoy) : null;
   if (!cerrado) return null;
   return (
     <div className={estilos.avisoFuas}>

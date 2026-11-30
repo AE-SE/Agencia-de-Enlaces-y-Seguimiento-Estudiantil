@@ -6,7 +6,7 @@ import { CabeceraInterior } from "@/app/_componentes/CabeceraInterior";
 import plazos from "@/datos/beneficios/plazos_2027.json";
 import { fechaLarga } from "@/lib/datos/fechas";
 
-import { hoyEnChile, type Plazo } from "../beneficios/beneficios";
+import type { Plazo } from "../beneficios/beneficios";
 import { EstadoPostulacion, PasosSiguientes } from "./EstadoFuas";
 import estilos from "./fuas.module.css";
 
@@ -19,8 +19,6 @@ export const metadata: Metadata = {
 // está abierto) se decide en el navegador, en EstadoFuas.tsx (ADR 0003).
 
 export default function GuiaFuas() {
-  // Fecha de la compilación: el navegador la cambia por la de hoy (useHoyEnChile).
-  const hoy = hoyEnChile();
   const todos = plazos.plazos as Plazo[];
   const segundo = todos.find((plazo) => plazo.codigo === "fuas_segundo_periodo");
 
@@ -37,16 +35,16 @@ export default function GuiaFuas() {
         <section className={estilos.situacion} aria-labelledby="ya-envie">
           <h2 id="ya-envie">Ya envié el formulario</h2>
           <p>Estos son los pasos que siguen, con las fechas que informa el Ministerio de Educación (Mineduc).</p>
-          <PasosSiguientes plazos={todos} fechaDeCompilacion={hoy} />
+          <PasosSiguientes plazos={todos} />
           <p>Cumplir los requisitos no asegura un beneficio: podrías acceder si Mineduc confirma tus antecedentes.</p>
           <p><Enlace href={plazos.url_resultados}>Ver los resultados en el sitio oficial</Enlace></p>
         </section>
 
         <section className={estilos.situacion} aria-labelledby="no-alcance">
           <h2 id="no-alcance">No alcancé a postular</h2>
-          <EstadoPostulacion plazos={todos} fechaDeCompilacion={hoy} />
+          <EstadoPostulacion plazos={todos} />
           {segundo?.periodo_referencial ? (
-            <p>Mineduc informa un segundo período de {segundo.periodo_referencial}, pero todavía no publica las fechas exactas.</p>
+            <p>Mineduc informa un segundo período de {segundo.periodo_referencial}, pero todavía no publica las fechas exactas (consultado el <time dateTime={segundo.fecha_consulta}>{fechaLarga(segundo.fecha_consulta)}</time>).</p>
           ) : null}
           <p>Las fechas exactas se publican en el sitio oficial del FUAS. Vuelve a revisarlas cuando se acerque ese período.</p>
           <ul className={estilos.enlaces}>

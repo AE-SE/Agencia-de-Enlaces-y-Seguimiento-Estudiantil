@@ -5,7 +5,6 @@ import plazos from "@/datos/beneficios/plazos_2027.json";
 import { EspacioPublicitario } from "@/app/_componentes/aviso/EspacioPublicitario";
 import { fechaLarga } from "@/lib/datos/fechas";
 import { CabeceraViaje, Carrusel } from "./Viaje";
-import { hoyEnChile } from "./beneficios/beneficios";
 import { AvisoFuasCerrado } from "./AvisoFuasCerrado";
 
 import estilos from "./Portada.module.css";
@@ -31,7 +30,7 @@ export default function Inicio() {
             </div>
             <Carrusel />
             <p className={estilos.notaHero}>Datos del Ministerio de Educación (Mineduc), su Servicio de Información de Educación Superior (SIES) y el Departamento de Evaluación, Medición y Registro Educacional (DEMRE).<br />Beneficios consultados el <time dateTime={beneficios.fecha_consulta}>{fechaLarga(beneficios.fecha_consulta)}</time>.<br /><a href="#fuentes">Consulta las fuentes y sus fechas.</a></p>
-            <AvisoFuasCerrado plazos={plazos.plazos} fechaDeCompilacion={hoyEnChile()} />
+            <AvisoFuasCerrado plazos={plazos.plazos} />
           </div>
           <a className={estilos.bajar} href="#comparar">Sigue tu recorrido <span aria-hidden="true">↓</span></a>
         </section>
