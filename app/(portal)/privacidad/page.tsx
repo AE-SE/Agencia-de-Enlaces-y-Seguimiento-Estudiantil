@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 // Pendiente de revisión legal: la valida la asesoría legal antes de abrir cuentas.
 const VERSION = "1";
 const FECHA_VERSION = "2026-11-30";
-const URL_LEY = "https://camara.cl/transparencia/leydatospersonales.aspx";
+const URL_LEY = "https://www.bcn.cl/leychile/navegar?idNorma=1209272";
 
 export default function Privacidad() {
   return (
@@ -59,6 +59,10 @@ export default function Privacidad() {
               <strong>Alternativas cercanas.</strong> Para mostrarlas, el sitio pide al servidor las carreras del área y la región de tu meta, como en cualquier búsqueda. La carrera de tu meta, su puntaje y tus preferencias no se envían.
             </li>
             <li>
+              <strong>Las páginas que abres.</strong> Cuando abres una ficha, comparas carreras o armas tu hoja de decisión, la dirección de la página lleva los códigos de esas carreras, como en cualquier sitio. Lo que escribes en la hoja no viaja en la dirección: queda en tu navegador.
+            </li>
+            <li>
+              {/* TODO(cloudflare): confirmar en el panel si los registros del Worker guardan la IP y por cuántos días; según eso, decir aquí el plazo o apagar los registros. */}
               <strong>Tu dirección IP.</strong> Como en cualquier sitio web, tu navegador la envía al pedir una página. La recibe Cloudflare, la empresa que entrega el sitio, solo para hacerlo llegar a tu pantalla. No la guardamos en registros nuestros.
             </li>
           </ul>
@@ -71,12 +75,13 @@ export default function Privacidad() {
             <li><strong>Supabase</strong> guarda los datos oficiales de las carreras, en São Paulo, Brasil. No guarda datos tuyos.</li>
           </ul>
           <p>Los avisos de «Publicidad» los entrega este mismo sitio y no usan tus datos.</p>
+          <p>Tratamos estos datos porque son necesarios para mostrarte el sitio que pides: la ley lo llama interés legítimo. No te pedimos consentimiento porque no guardamos nada tuyo que lo requiera.</p>
         </section>
 
         <section className={estilos.seccion} aria-labelledby="derechos">
           <h2 id="derechos">Qué puedes hacer</h2>
           <ul>
-            <li>Borrar tu meta y tus preferencias cuando quieras, con el botón «<Enlace href="/meta">Borrar mis datos de este dispositivo</Enlace>». También se borran si limpias los datos de tu navegador.</li>
+            <li>Borrar tu meta y tus preferencias cuando quieras, con el botón <Enlace href="/meta">Borrar mis datos de este dispositivo</Enlace>. También se borran si limpias los datos de tu navegador.</li>
             <li>Como no guardamos datos tuyos, no tenemos nada que entregarte, corregir ni borrar de nuestro lado.</li>
           </ul>
         </section>
