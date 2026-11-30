@@ -1,7 +1,7 @@
 # Verificación de la carga DEMRE
 
 El 7 de noviembre de 2026, Cristóbal Rojas Perez verificó manualmente las 258 filas de
-`demre_muestra.csv`, equivalentes al 10 % de las 2.159 filas procesadas. Todas coinciden con el PDF oficial
+`demre_muestra.csv`, equivalentes al 12 % (11,95 %) de las 2.159 filas procesadas. Todas coinciden con el PDF oficial
 de la Admisión 2027. El archivo conserva, por fila, el resultado, la persona verificadora, la fecha y la
 página del PDF revisada.
 
