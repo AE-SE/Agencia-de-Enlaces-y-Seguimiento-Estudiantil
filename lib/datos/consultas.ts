@@ -1,7 +1,7 @@
 // Consultas al explorador y al comparador, sin acceso a la red. Son puras y tienen pruebas.
 // Los valores de región y jornada vienen de la carga oficial (datos/procesados/carga.csv).
 
-import { normalizar } from './buscar.ts';
+import { terminosDeBusqueda } from './buscar.ts';
 
 export const POR_PAGINA = 25;
 
@@ -35,15 +35,6 @@ export type FiltrosBusqueda = {
   jornadas: string[];
 };
 
-// Palabras para buscar: se quitan los caracteres que tienen sentido en PostgREST o en LIKE.
-export function palabrasSeguras(texto: string): string[] {
-  return texto
-    .split(/\s+/)
-    .map((palabra) => palabra.replace(/[^\p{L}\p{N}]/gu, ''))
-    .filter(Boolean)
-    .slice(0, 5);
-}
-
 // Lista para el operador in.(...) de PostgREST, con comillas para valores con espacios o tildes.
 export function listaPostgrest(valores: readonly string[]): string {
   return `in.(${valores.map((valor) => `"${valor.replace(/"/g, '')}"`).join(',')})`;
@@ -67,14 +58,16 @@ const SELECT_VARIANTE = [
 
 // Con una sola palabra (casi siempre la carrera) el largo del nombre de la institución no dice nada y
 // dejaría primero a una institución cualquiera; con dos o más, lo usual es que incluyan la institución.
+// Cuenta términos de terminosDeBusqueda: «universidad de chile» es uno solo y ya apunta a una institución.
 export function usaOrdenPorRelevancia(texto: string): boolean {
-  return palabrasSeguras(normalizar(texto)).length >= 2;
+  return terminosDeBusqueda(texto).length >= 2;
 }
 
 export function parametrosBusqueda(filtros: FiltrosBusqueda, pagina: number): URLSearchParams {
   const p = new URLSearchParams();
   p.set('select', SELECT_VARIANTE);
-  const palabras = palabrasSeguras(normalizar(filtros.texto));
+  // Ya vienen normalizadas (solo a-z, 0-9 y espacios): no tienen sentido en PostgREST ni en LIKE.
+  const palabras = terminosDeBusqueda(filtros.texto);
   // Orden neutro y explícito: carrera, luego institución (el código SIES solo desempata). Con dos o más
   // palabras, dentro de cada carrera va primero la institución de nombre más corto que las contiene:
   // «enfermería u chile» deja primero a la Universidad de Chile y no a la Austral de Chile.
@@ -104,10 +97,10 @@ export function parametrosBusqueda(filtros: FiltrosBusqueda, pagina: number): UR
 
 // Con texto, primero van las carreras cuyo nombre empieza con la primera palabra buscada (grupo A) y
 // luego el resto (grupo B); dentro de cada grupo rige el orden de parametrosBusqueda. PostgREST no ordena
-// por expresiones, así que son dos consultas. La palabra ya viene sin signos (palabrasSeguras), por eso
+// por expresiones, así que son dos consultas. La palabra ya viene sin signos (terminosDeBusqueda), por eso
 // no necesita más escape para like. Sin texto devuelve null: una sola consulta, como siempre.
 export function parametrosPorGrupos(filtros: FiltrosBusqueda, pagina: number): { a: URLSearchParams; b: URLSearchParams } | null {
-  const primera = palabrasSeguras(normalizar(filtros.texto))[0];
+  const primera = terminosDeBusqueda(filtros.texto)[0];
   if (!primera) return null;
   const a = parametrosBusqueda(filtros, pagina);
   a.set('orden_carrera', `like.${primera}*`);

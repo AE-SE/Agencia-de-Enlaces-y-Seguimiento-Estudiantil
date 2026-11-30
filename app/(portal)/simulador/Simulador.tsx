@@ -9,6 +9,7 @@ import type { Carrera, RequisitoAdmision } from '@/lib/datos/carreras';
 import { fechaLarga, periodoLegible } from '@/lib/datos/fechas';
 import { nombreDeFuente } from '@/lib/datos/fuentes';
 import { textoParaLectura } from '@/lib/datos/texto';
+import { codigosRepetidos, textoDeVersion } from '@/lib/datos/version-plan';
 
 import estilos from './simulador.module.css';
 
@@ -81,6 +82,8 @@ export function Simulador({ carreras, busqueda, errorAlCargar }: { carreras: Car
     const requisito = carrera.requisito_admision;
     return requisito && ponderacion(requisito, 'prueba_especial') === 0 && ponderacion(requisito, 'asignacion_especial_pedagogia') === 0;
   }), [carreras]);
+  // Ofertas con la misma carrera, institución, sede y jornada: solo las distingue la versión del plan.
+  const repetidos = useMemo(() => codigosRepetidos(disponibles), [disponibles]);
   const [codigo, setCodigo] = useState(disponibles[0]?.codigo_sies ?? '');
   const [puntajes, setPuntajes] = useState<Puntajes>(VACIO);
   const [estimacion, setEstimacion] = useState(false);
@@ -141,7 +144,7 @@ export function Simulador({ carreras, busqueda, errorAlCargar }: { carreras: Car
               <>
                 <label htmlFor="carrera">Carrera con ponderaciones oficiales</label>
                 <select id="carrera" value={codigo} onChange={(evento) => setCodigo(evento.target.value)}>
-                  {disponibles.map((item) => <option key={item.codigo_sies} value={item.codigo_sies}>{textoParaLectura(item.carrera)} · {textoParaLectura(item.institucion.nombre)} · {textoParaLectura(item.sede)}</option>)}
+                  {disponibles.map((item) => <option key={item.codigo_sies} value={item.codigo_sies}>{[item.carrera, item.institucion.nombre, item.sede, item.jornada, ...(repetidos.has(item.codigo_sies) ? [textoDeVersion(item.codigo_sies)] : [])].map(textoParaLectura).join(' · ')}</option>)}
                 </select>
               </>
             ) : <p>{busqueda ? 'No encontramos carreras con ponderaciones oficiales para esa búsqueda.' : 'Escribe el nombre de tu carrera.'}</p>}
@@ -174,7 +177,7 @@ export function Simulador({ carreras, busqueda, errorAlCargar }: { carreras: Car
             {estimacion ? <p>Usaste puntajes estimados. El resultado puede cambiar cuando tengas tus puntajes oficiales.</p> : null}
             {corte?.valor !== null && corte?.valor !== undefined ? (
               <>
-                <p>El año pasado el último matriculado tuvo {formato(corte.valor)}. Con tus puntajes simulados tendrías {formato(resultado.puntajePonderado)}.</p>
+                <p>El año pasado, la última persona seleccionada por la vía regular tuvo {formato(corte.valor)}. Con tus puntajes simulados tendrías {formato(resultado.puntajePonderado)}.</p>
                 <p>Fuente: <a href={corte.url}>{nombreDeFuente(corte.fuente)}</a> · {periodoLegible(corte.periodo)} · consultada el {fechaLarga(corte.fecha_consulta)}.</p>
                 <p>Las ponderaciones de ese año pudieron ser distintas.</p>
               </>

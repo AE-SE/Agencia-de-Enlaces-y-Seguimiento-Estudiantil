@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { filtrarCarreras, normalizar, ordenarAlfabetico } from '../../lib/datos/buscar.ts';
+import { filtrarCarreras, normalizar, ordenarAlfabetico, terminosDeBusqueda } from '../../lib/datos/buscar.ts';
 import { listarCarreras } from '../../lib/datos/carreras.ts';
 import { rutaDeCarrera } from '../../lib/datos/ruta.ts';
 
@@ -68,4 +68,42 @@ test('con una palabra, primero las carreras que empiezan con ella y luego las qu
   const con = (carrera: string, codigo: string) => ({ ...base, carrera, codigo_sies: codigo });
   const lista = [con('Auditoría e Ingeniería en Control de Gestión', 'X1'), con('Ingeniería Civil', 'X2'), con('Advance Ingeniería Comercial', 'X3')];
   assert.deepEqual(filtrarCarreras(lista, { texto: 'inge' }).map((c) => c.codigo_sies), ['X2', 'X3', 'X1']);
+});
+
+test('las siglas de las instituciones se buscan por su nombre oficial', () => {
+  assert.deepEqual(terminosDeBusqueda('USACH'), ['universidad de santiago de chile']);
+  assert.deepEqual(terminosDeBusqueda('derecho udec'), ['derecho', 'universidad de concepcion']);
+  assert.deepEqual(terminosDeBusqueda('enfermería UC'), ['enfermeria', 'pontificia universidad catolica de chile']);
+});
+
+test('una sigla que es parte del nombre de otra institución queda como palabra', () => {
+  assert.deepEqual(terminosDeBusqueda('duoc uc'), ['duoc', 'uc']);
+  assert.deepEqual(terminosDeBusqueda('cft pucv'), ['cft', 'pucv']);
+  assert.deepEqual(terminosDeBusqueda('ceduc ucn'), ['ceduc', 'ucn']);
+});
+
+test('«u de …» y «universidad de …» se buscan como frase', () => {
+  assert.deepEqual(terminosDeBusqueda('u de chile'), ['universidad de chile']);
+  assert.deepEqual(terminosDeBusqueda('Universidad de los Andes'), ['universidad de los andes']);
+  assert.deepEqual(terminosDeBusqueda('universidad de santiago de chile'), ['universidad de santiago', 'chile']);
+  assert.deepEqual(terminosDeBusqueda('psicología u. de la frontera'), ['psicologia', 'universidad de la frontera']);
+  assert.deepEqual(terminosDeBusqueda('universidad catolica'), ['universidad', 'catolica']);
+});
+
+test('las palabras de enlace se quitan, salvo que no haya otra', () => {
+  assert.deepEqual(terminosDeBusqueda('la serena'), ['serena']);
+  assert.deepEqual(terminosDeBusqueda('técnico en enfermería'), ['tecnico', 'enfermeria']);
+  assert.deepEqual(terminosDeBusqueda('de la'), ['de', 'la']);
+});
+
+test('la frase de la institución distingue a la Universidad de Chile de la Austral de Chile', () => {
+  const base = carreras.find((item) => item.codigo_sies === 'I70S1C41J1V1')!;
+  const austral = { ...base, codigo_sies: 'X1', institucion: { ...base.institucion, nombre: 'Universidad Austral de Chile' } };
+  const chile = { ...base, codigo_sies: 'X2', institucion: { ...base.institucion, nombre: 'Universidad de Chile' } };
+  assert.deepEqual(filtrarCarreras([austral, chile], { texto: 'enfermeria u de chile' }).map((c) => c.codigo_sies), ['X2']);
+  assert.deepEqual(filtrarCarreras([austral, chile], { texto: 'uchile' }).map((c) => c.codigo_sies), ['X2']);
+});
+
+test('una propiedad heredada de Object no es una sigla', () => {
+  assert.deepEqual(terminosDeBusqueda('constructor civil'), ['constructor', 'civil']);
 });

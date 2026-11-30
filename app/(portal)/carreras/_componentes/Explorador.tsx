@@ -10,6 +10,8 @@ import { rutaDelComparador } from '@/lib/datos/comparador';
 import { rutaDeCarrera } from '@/lib/datos/ruta';
 import { textoParaLectura } from '@/lib/datos/texto';
 import { codigosRepetidos, textoDeVersion } from '@/lib/datos/version-plan';
+import { pistaDeBusqueda, type Pista } from '@/lib/datos/sugerencias';
+import { terminosDeBusqueda } from '@/lib/datos/buscar';
 
 import estilos from './Explorador.module.css';
 import { CabeceraInterior } from '@/app/_componentes/CabeceraInterior';
@@ -73,6 +75,16 @@ function ubicacionVisible(carrera: Carrera): string {
   return sede === comuna ? comuna : `${sede} · ${comuna}`;
 }
 
+// Pista para una profesión («médico») o una jornada escrita como texto («vespertino»): el enlace propone la
+// búsqueda que sí encuentra, y la persona decide si la sigue.
+function TextoPista({ pista, filtros }: { pista: Pista; filtros: FiltrosBusqueda }) {
+  if (pista.tipo === 'profesion') {
+    return <p className={estilos.pista}>Para ser {pista.profesion} se estudia {pista.carrera}. <Link href={hrefConPagina({ ...filtros, texto: pista.texto }, 1)}>Buscar «{pista.texto}»</Link></p>;
+  }
+  const jornadas = [...new Set([...filtros.jornadas, pista.jornada])];
+  return <p className={estilos.pista}>La jornada se elige en Filtros, no en el texto. <Link href={hrefConPagina({ ...filtros, texto: pista.texto, jornadas }, 1)}>Ver {pista.texto ? `«${pista.texto}» ` : 'carreras '}con jornada {pista.jornada.toLocaleLowerCase('es-CL')}</Link></p>;
+}
+
 // Enlace a otra página de resultados, manteniendo los filtros.
 function hrefConPagina(filtros: FiltrosBusqueda, pagina: number): string {
   const p = new URLSearchParams();
@@ -86,11 +98,22 @@ function hrefConPagina(filtros: FiltrosBusqueda, pagina: number): string {
 }
 
 export function Explorador({ carreras, total, pagina, paginas, filtros, error }: Props) {
-  const sugerencia = filtros.regiones.length === 1 && !filtros.texto && !filtros.tipos.length && !filtros.jornadas.length
-    ? 'Prueba quitando la región.'
-    : 'Prueba quitando algunos filtros.';
+  const hayFiltros = filtros.regiones.length + filtros.tipos.length + filtros.jornadas.length > 0;
+  const sugerencia = filtros.texto
+    ? (hayFiltros ? 'Prueba con otra palabra o quitando algunos filtros.' : 'Prueba con otra palabra o revisa cómo está escrita.')
+    : filtros.regiones.length === 1 && !filtros.tipos.length && !filtros.jornadas.length
+      ? 'Prueba quitando la región.'
+      : 'Prueba quitando algunos filtros.';
+  // Una dirección con una página más allá de la última: hay resultados, pero no en esta página.
+  const fueraDeRango = total > 0 && pagina > paginas;
   // Ofertas que en esta página se verían iguales (misma carrera, institución, sede y jornada).
   const repetidos = codigosRepetidos(carreras);
+  // La pista solo aparece si no hubo resultados: con resultados, la palabra ya era parte de una carrera
+  // («tecnología médica» no debe proponer «medicina»).
+  const pista = total === 0 ? pistaDeBusqueda(filtros.texto) : null;
+  // El grupo A (carreras que empiezan con la primera palabra) no aplica si esa palabra es una institución.
+  const primerTermino = terminosDeBusqueda(filtros.texto)[0] ?? '';
+  const explicaGrupos = parametrosPorGrupos(filtros, 1) && !primerTermino.includes(' ') && primerTermino !== 'universidad';
 
   return (
     <div className={estilos.explorador} data-pagina-interior>
@@ -124,13 +147,15 @@ export function Explorador({ carreras, total, pagina, paginas, filtros, error }:
             <div className={estilos.resumen}>
               <h2 id="resultados">Resultados</h2>
               <p aria-live="polite">{total.toLocaleString('es-CL')} {total === 1 ? 'carrera encontrada' : 'carreras encontradas'}</p>
-              <p className={estilos.orden}>
+              {pista ? <TextoPista pista={pista} filtros={filtros} /> : null}
+              {/* Con cero resultados no hay orden que explicar. */}
+              {total > 0 ? <p className={estilos.orden}>
                 {usaOrdenPorRelevancia(filtros.texto)
                   ? 'Las carreras están ordenadas alfabéticamente por nombre. Dentro de cada carrera aparece primero la institución de nombre más corto que contiene tus palabras.'
                   : 'Las carreras están ordenadas alfabéticamente por nombre de carrera y, dentro de cada una, por nombre de institución.'}
-                {parametrosPorGrupos(filtros, 1) ? ' Primero aparecen las carreras cuyo nombre empieza con la primera palabra que buscaste.' : ''}
-                {' '}Mostramos {carreras.length} por página.
-              </p>
+                {explicaGrupos ? ' Primero aparecen las carreras cuyo nombre empieza con la primera palabra que buscaste.' : ''}
+                {carreras.length ? ` Mostramos ${carreras.length} por página.` : ''}
+              </p> : null}
               {repetidos.size ? <p className={estilos.orden}>Algunas carreras aparecen más de una vez con la misma sede y jornada: son versiones distintas de su plan de estudios, según el código de Mineduc. Pueden cambiar en duración, arancel o vacantes: revisa cada ficha.</p> : null}
             </div>
             {carreras.length ? <div className={estilos.listaResultados}>{carreras.map((carrera) => (
@@ -150,13 +175,20 @@ export function Explorador({ carreras, total, pagina, paginas, filtros, error }:
                   <Link className={estilos.enlace} href={rutaDelComparador([carrera])} aria-label={`Comparar ${textoParaLectura(carrera.carrera)}, ${textoParaLectura(carrera.institucion.nombre)}${carrera.sede ? `, sede ${textoParaLectura(carrera.sede)}` : ''}`}>Comparar<Columns2 aria-hidden="true" /></Link>
                 </div>
               </article>
-            ))}</div> : <div className={estilos.vacio}>
+            ))}</div> : fueraDeRango ? <div className={estilos.vacio}>
               <Search aria-hidden="true" />
-              <div><h3>No encontramos carreras con esos filtros</h3><p>{sugerencia}</p></div>
+              <div>
+                <h3>Esta página no tiene resultados</h3>
+                <p>Los resultados llegan hasta la página {paginas}.</p>
+                <p><Link className={estilos.enlace} href={hrefConPagina(filtros, paginas)}>Ir a la página {paginas}</Link></p>
+              </div>
+            </div> : <div className={estilos.vacio}>
+              <Search aria-hidden="true" />
+              <div><h3>No encontramos carreras con esa búsqueda</h3><p>{sugerencia}</p></div>
             </div>}
           </section> : null}
 
-          {paginas > 1 ? (
+          {paginas > 1 && !fueraDeRango ? (
             <nav className={estilos.paginacion} aria-label="Páginas de resultados">
               {pagina > 1 ? <Link href={hrefConPagina(filtros, pagina - 1)}>Página anterior</Link> : null}
               <p>Página {pagina} de {paginas}</p>
