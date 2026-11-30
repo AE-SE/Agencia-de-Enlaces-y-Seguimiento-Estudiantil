@@ -24,7 +24,7 @@ export default function Inicio() {
           <div className={estilos.heroInterior}>
             <div className={estilos.presentacion}>
               <h1 id="titulo-portada">Tu camino a la educación superior</h1>
-              <p className={estilos.entrada}>Información oficial y apoyo para elegir, postular y avanzar.</p>
+              <p className={estilos.entrada}>La Agencia reúne información oficial de carreras para quienes egresan de 4.º medio o están por egresar. Aquí comparas opciones y decides tu próximo paso. Es gratis y no necesitas una cuenta.</p>
               <Link className={estilos.accion} href="/carreras">Explorar carreras <ArrowUpRight aria-hidden="true" /></Link>
 
               <Link className={estilos.accionSecundaria} href="/fuas">Revisar mi próximo paso para becas y gratuidad (FUAS)</Link>
