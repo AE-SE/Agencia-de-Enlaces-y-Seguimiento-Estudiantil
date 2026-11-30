@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useHoyEnChile } from "@/app/_componentes/useHoyEnChile";
 import { ArrowDown, CircleCheck, Clock, Search, type LucideIcon } from "lucide-react";
 
 import { Aviso } from "@/app/_componentes/Aviso";
@@ -12,7 +13,7 @@ import { fechaLarga } from "@/lib/datos/fechas";
 import { filtrarBeneficios, plazosPorVigencia, type Beneficio, type EstadoDeHito, type HitoConEstado, type Plazo } from "./beneficios";
 import estilos from "./beneficios.module.css";
 
-type Props = { beneficios: Beneficio[]; plazos: Plazo[]; admision: Plazo[]; hoy: string };
+type Props = { beneficios: Beneficio[]; plazos: Plazo[]; admision: Plazo[]; fechaDeCompilacion: string };
 
 // Mismas palabras e íconos que /fuas. El estado va en texto, no solo en un color (AGENTS.md 2.5).
 // «Más adelante» no lleva etiqueta; «sin fecha» ya tiene su aviso de fecha pendiente.
@@ -84,7 +85,8 @@ function ListaDePlazos({ plazos }: { plazos: HitoConEstado[] }) {
   );
 }
 
-export function BeneficiosCalendario({ beneficios, plazos, admision, hoy }: Props) {
+export function BeneficiosCalendario({ beneficios, plazos, admision, fechaDeCompilacion }: Props) {
+  const hoy = useHoyEnChile(fechaDeCompilacion);
   const [consulta, setConsulta] = useState("");
   const resultados = useMemo(() => filtrarBeneficios(beneficios, consulta), [beneficios, consulta]);
   const plazosOrdenados = useMemo(() => plazosPorVigencia(plazos, hoy), [plazos, hoy]);
