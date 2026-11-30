@@ -10,3 +10,21 @@ const PALABRA = /[\p{L}]+/gu;
 export function textoParaLectura(texto: string): string {
   return texto.toLocaleLowerCase('es-CL').replace(PALABRA, (palabra) => TILDES.get(palabra) ?? palabra);
 }
+
+// Siglas que forman parte del nombre oficial de una institución (lista de Mineduc): van en mayúsculas.
+const SIGLAS_EN_NOMBRES = new Set(['ip', 'cft', 'uc', 'ucn', 'sek', 'aiep', 'duoc', 'inacap', 'iacc', 'ipg', 'icce', 'enac', 'pucv', 'uniacc', 'iplacex', 'insalco', 'iprosec', 'ceduc', 'eatri', 'dr']);
+const ENLACES_EN_NOMBRES = new Set(['de', 'del', 'la', 'las', 'los', 'y', 'e', 'en']);
+
+// Para textos que no pasan por el CSS en mayúsculas (título de la pestaña): «Universidad Austral de Chile».
+export function nombrePropio(texto: string): string {
+  // Se separa también por apóstrofe y guion: «O'Higgins», «Bío-Bío».
+  return textoParaLectura(texto)
+    .split(/([ '-])/)
+    .map((palabra, i) => {
+      if (/^[ '-]$/.test(palabra)) return palabra;
+      if (SIGLAS_EN_NOMBRES.has(palabra)) return palabra.toLocaleUpperCase('es-CL');
+      if (i > 0 && ENLACES_EN_NOMBRES.has(palabra)) return palabra;
+      return palabra.charAt(0).toLocaleUpperCase('es-CL') + palabra.slice(1);
+    })
+    .join('');
+}

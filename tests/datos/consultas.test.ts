@@ -8,7 +8,6 @@ import {
   totalDesdeRango,
   filtrosDesdeUrl,
   listaPostgrest,
-  palabrasSeguras,
   paginaDesdeUrl,
   parametrosBusqueda,
   POR_PAGINA,
@@ -16,8 +15,9 @@ import {
 } from '../../lib/datos/consultas.ts';
 import { codigoDeSegmento, rutaDeCarrera } from '../../lib/datos/ruta.ts';
 
-test('las palabras se limpian de caracteres que rompen la consulta', () => {
-  assert.deepEqual(palabrasSeguras('  Enfermería, (a)* %x_ '), ['Enfermería', 'a', 'x']);
+test('los signos no llegan a la consulta', () => {
+  const p = parametrosBusqueda({ texto: '  Enfermería, (a)* %x_ ', regiones: [], tipos: [], jornadas: [] }, 1);
+  assert.deepEqual(p.getAll('texto_busqueda'), ['ilike.*enfermeria*', 'ilike.*x*']);
 });
 
 test('cada palabra busca en el texto de carrera, institución, sede y comuna, todas a la vez', () => {
@@ -26,9 +26,14 @@ test('cada palabra busca en el texto de carrera, institución, sede y comuna, to
   assert.deepEqual(p.getAll('programa.nombre_normalizado'), []);
 });
 
-test('«enfermería u chile» genera tres filtros sobre texto_busqueda', () => {
+test('«enfermería u chile» busca «universidad» en vez de la letra u', () => {
   const p = parametrosBusqueda({ texto: 'enfermería u chile', regiones: [], tipos: [], jornadas: [] }, 1);
-  assert.deepEqual(p.getAll('texto_busqueda'), ['ilike.*enfermeria*', 'ilike.*u*', 'ilike.*chile*']);
+  assert.deepEqual(p.getAll('texto_busqueda'), ['ilike.*enfermeria*', 'ilike.*universidad*', 'ilike.*chile*']);
+});
+
+test('«u de chile» se busca como el nombre de la institución, no palabra por palabra', () => {
+  const p = parametrosBusqueda({ texto: 'Enfermería U. de Chile', regiones: [], tipos: [], jornadas: [] }, 1);
+  assert.deepEqual(p.getAll('texto_busqueda'), ['ilike.*enfermeria*', 'ilike.*universidad de chile*']);
 });
 
 test('los resultados se ordenan por carrera, luego institución y al final por código SIES', () => {
