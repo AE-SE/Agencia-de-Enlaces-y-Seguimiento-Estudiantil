@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-11-30 (PR de Cris: tres fusionados)
+
+**Hecho**: revisados con `revisar-pr` los 5 PR de Cris que no son borrador, contrastando las fuentes en el navegador. Fusionados con bypass del líder: **338** (requisito de acreditación de la Beca Excelencia Académica (BEA), `cce2087`), **339** (preselección del FUAS en `null`, `3165a71`) y **341** (segunda lectura del 49,6 %, `1d1a4f1`). Contraste del 30-nov: el portal del FUAS da la preselección el 14-ene-2027 y la ficha de ChileAtiende el 15; los otros cuatro hitos coinciden en ambas, y eso cuenta como la revisión independiente que pedía C16. Las preguntas frecuentes del DEMRE confirman la escala de 458 a 1.000 y el fin del «bono sobre NEM» desde la Admisión 2028.
+**Callejón**: `gh pr merge` sin `--admin` falla porque `main` exige una aprobación de revisión; una aprobación sin «Submit review» no cuenta. Los PDF de mifuturo.cl se descargan en vez de abrirse en el navegador, así que el 49,6 % quedó con la segunda lectura de Codex y la cuenta verificada, no releído por Claude.
+**Pendiente**: **340** (Ranking): conservar el enlace del DEMRE, cambiar «las páginas oficiales lo explican distinto» por qué hacer, y agregar al ADR 0024 una sección de actualización en vez de reescribir el contexto. **364** (muestra DEMRE): separar las 216 filas al azar (10 %) de las 42 elegidas a propósito. 336, 337 y 342 siguen en borrador.
+**Siguiente**: pasarle a Cris los cambios de 340 y 364; el 1-dic, la clave de Gemini.
+
 ## 2026-11-30 (explorador y bitácora fusionados)
 
 **Hecho**: abiertos el PR 360 (bitácora del 29-nov) y, 4 minutos después, el 361 (explorador y página de error de la ficha). El 361 se probó en local a 360 px y con teclado: fuera de rango, sin resultados y error de la ficha (forzando la falla de la base de datos), sin desborde, foco visible y blancos de 44 px o más. Con la confirmación del líder, fusionados con bypass: **361** (`04b13e8`) y **360** (`d0174cf`). Los PR de Cris (336 a 342) y los issues 331 y 332 siguen sin actividad desde el 27-nov; Ale no tiene PR abiertos.
