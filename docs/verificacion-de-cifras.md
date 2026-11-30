@@ -93,7 +93,7 @@ No se usan como precio de referencia. Otras dos adjudicaciones del mismo documen
 - [ ] Pedir a la Fundación por una Carrera su informe de línea base y la fuente de las cifras de 80.000 y 120.000.
 - [ ] Pedir a la Facultad de Economía y Negocios el estudio detrás de los US$ 2.660 millones.
 - [ ] Encontrar la repartición oficial de causas de deserción (SIES o Mineduc).
-- [ ] Confirmar la cifra de la OCDE (14% contra 13%, referencia 2024 contra 2025).
+- [x] Cifra de la OCDE: cerrada en la tabla de arriba (19,47 % y 14,13 %, referencia 2024 y 2025 según la API). Sigue sin leerse el capítulo impreso.
 - [ ] Archivar el PDF del informe SIES de matrícula 2026 antes de citar cifras de él.
 
 ### Cifras de esos documentos que esta verificación no auditó
@@ -104,3 +104,4 @@ Siguen en los documentos sin haberse rastreado hasta su origen; no deben circula
 - Cifras regionales de O'Higgins (matrícula de primer año: −2,62%, de 9.853 a 9.595; programa PACE; habilitados PAES): provienen de una columna de opinión y notas locales. Los enlaces a prensa se retiraron de las listas de fuentes y las cifras quedan marcadas «origen pendiente»; falta el informe SIES, CNED, DEMRE o de la Subsecretaría.
 - `cierre-de-pendientes.md` (líneas 167 y 169) sigue enlazando dos notas de prensa sobre la matrícula de O'Higgins; no se tocó porque es el registro histórico de ese pendiente.
 - Otras citas desde prensa y blogs en las listas de fuentes (por ejemplo, las de `series-y-proyeccion.md` sobre oferta regional y PACE).
+
