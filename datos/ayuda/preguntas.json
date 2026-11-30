@@ -46,11 +46,11 @@
           "respuesta": [
             "El puntaje NEM sale de tu promedio de notas de enseñanza media, transformado en un puntaje con tablas de conversión. Cada modalidad educativa tiene la suya.",
             "Para la Admisión 2027, el Ministerio de Educación indica que el Ranking considera tu rendimiento en el lugar donde estudiaste. Si cursaste toda la enseñanza media en un mismo colegio, compara tu promedio con los de tres generaciones anteriores.",
-            "Las páginas oficiales explican este cálculo de forma distinta. Para simular, usa el Puntaje Ranking que te entregue el DEMRE con tus resultados.",
+            "Tu Puntaje Ranking te lo entrega el DEMRE junto con tus resultados. Usa ese número en el simulador.",
             "Desde la Admisión 2028, la norma indica que se promedian los rankings de los cuatro cursos de enseñanza media. El Nuevo Ranking deja de ser un bono sobre el puntaje NEM y va de 458 a 1.000 puntos."
           ],
           "enlaces": [
-            { "texto": "Revisa la norma del Puntaje Ranking para cada admisión", "href": "https://www.diariooficial.interior.gob.cl/publicaciones/2025/10/24/44283/01/2713340.pdf" },
+            { "texto": "Puntaje Ranking, en el sitio del DEMRE", "href": "https://demre.cl/paes/factores-seleccion/puntaje-ranking" },
             { "texto": "Revisa el Nuevo Ranking desde la Admisión 2028", "href": "https://demre.cl/paes/factores-seleccion/nuevo-ranking" }
           ],
           "fuentes": [

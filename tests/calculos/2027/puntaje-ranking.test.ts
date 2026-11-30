@@ -6,8 +6,9 @@ import { validarPuntajeRanking } from '../../../lib/calculos/2027/puntaje-rankin
 // ADR 0024: el Puntaje Ranking lo ingresa la persona estudiante; no se calcula.
 // Fuente: Mineduc, Instrumentos de acceso, Admisión 2027, sección 1.2, apartado I.b.
 // https://acceso.mineduc.cl/wp-content/uploads/2026/03/INSTRUMENTOS-ACCESO-MARZO-2027.pdf
-// Consulta: 2026-11-26. PA 6,33; PH 6,00; PMH 6,86; PNHist 715. Resultado publicado: ≈824.
-test('acepta el resultado del ejemplo de Puntaje Ranking', () => {
+// Consulta: 2026-11-26. Resultado publicado: ≈824.
+// Solo se comprueba que el validador acepte ese resultado; no se verifica la fórmula.
+test('el validador acepta el resultado del ejemplo oficial de Puntaje Ranking', () => {
   assert.equal(validarPuntajeRanking(824), 824);
 });
 
