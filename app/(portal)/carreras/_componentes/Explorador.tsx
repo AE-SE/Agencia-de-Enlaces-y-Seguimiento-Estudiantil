@@ -4,7 +4,7 @@ import { ArrowUpRight, Columns2, Search, MapPin, CircleAlert } from 'lucide-reac
 import { fechaLarga, periodoLegible } from '@/lib/datos/fechas';
 import { nombreDeFuente } from '@/lib/datos/fuentes';
 import type { Carrera, Indicador } from '@/lib/datos/carreras';
-import { parametrosPorGrupos, usaOrdenPorRelevancia, type FiltrosBusqueda } from '@/lib/datos/consultas';
+import { parametrosPorGrupos, usaOrdenPorRelevancia, type FiltrosBusqueda, nombreDeRegion } from '@/lib/datos/consultas';
 import { FILAS_INDICADORES, motivoSinFila } from '@/lib/datos/indicadores-vista';
 import { rutaDelComparador } from '@/lib/datos/comparador';
 import { rutaDeCarrera } from '@/lib/datos/ruta';
@@ -163,7 +163,7 @@ export function Explorador({ carreras, total, pagina, paginas, filtros, error }:
                 <div className={estilos.identidad}>
                   <h3>{textoParaLectura(carrera.carrera)}</h3>
                   <p className={estilos.institucion}>{textoParaLectura(carrera.institucion.nombre)}</p>
-                  <p className={estilos.ubicacion}><MapPin aria-hidden="true" /><span>{ubicacionVisible(carrera)} · Región: {carrera.region}{carrera.jornada ? ` · Jornada: ${carrera.jornada}` : ''}</span></p>
+                  <p className={estilos.ubicacion}><MapPin aria-hidden="true" /><span>{ubicacionVisible(carrera)} · Región: {nombreDeRegion(carrera.region)}{carrera.jornada ? ` · Jornada: ${carrera.jornada}` : ''}</span></p>
                   {repetidos.has(carrera.codigo_sies) ? <p className={estilos.version}>{textoDeVersion(carrera.codigo_sies)}</p> : null}
                 </div>
                 <div className={estilos.datos}>

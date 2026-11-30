@@ -1,4 +1,4 @@
-import { periodoLegible } from '@/lib/datos/fechas';
+import { periodoLegible, fechaLarga } from '@/lib/datos/fechas';
 import type { TramoIngreso } from '@/lib/datos/carreras';
 import { nombreDeFuente } from '@/lib/datos/fuentes';
 
@@ -30,6 +30,7 @@ export function IngresoTramo({ ingreso }: { ingreso?: TramoIngreso }) {
         <a href={ingreso.url} aria-label={`Fuente de ${TITULO}: ${nombreDeFuente(ingreso.fuente)}`}>
           {nombreDeFuente(ingreso.fuente)}
         </a>
+        {' '}· Consultada el {fechaLarga(ingreso.fecha_consulta)}
       </p>
     </article>
   );

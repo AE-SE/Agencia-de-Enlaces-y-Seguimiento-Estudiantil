@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { SlidersHorizontal } from 'lucide-react';
 
-import { JORNADAS, REGIONES, TIPOS, type FiltrosBusqueda } from '@/lib/datos/consultas';
+import { JORNADAS, REGIONES, TIPOS, type FiltrosBusqueda, nombreDeRegion } from '@/lib/datos/consultas';
 import type { TipoInstitucion } from '@/lib/datos/tipos';
 
 import estilos from './FiltrosCarreras.module.css';
@@ -27,7 +27,7 @@ export function FiltrosCarreras({ filtros, quitarHref }: Props) {
   return (
     <details className={estilos.filtros}>
       <summary>
-        <SlidersHorizontal aria-hidden="true" /> Filtros{filtrosActivos ? ` (${filtrosActivos} activos)` : ''}
+        <SlidersHorizontal aria-hidden="true" /> Filtros{filtrosActivos ? ` (${filtrosActivos} ${filtrosActivos === 1 ? "activo" : "activos"})` : ''}
       </summary>
       <div className={estilos.cuerpoFiltros}>
         <fieldset>
@@ -36,7 +36,7 @@ export function FiltrosCarreras({ filtros, quitarHref }: Props) {
             {REGIONES.map((region) => (
               <label key={region}>
                 <input type="checkbox" name="region" value={region} defaultChecked={filtros.regiones.includes(region)} />
-                {region}
+                {nombreDeRegion(region)}
               </label>
             ))}
           </div>

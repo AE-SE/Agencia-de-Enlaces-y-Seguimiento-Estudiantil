@@ -1,3 +1,4 @@
+import { nombreDeRegion } from '@/lib/datos/consultas';
 import { Fragment, type ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -150,7 +151,7 @@ export default async function PaginaCarrera({ params }: { params: Promise<Params
         <p className={estilos.institucion}>{textoParaLectura(carrera.institucion.nombre)}</p>
         {/* Si la sede se llama como la comuna («Santiago · Santiago») se dice una vez. La jornada distingue
             ofertas que, si no, se ven iguales (misma carrera, sede y comuna). */}
-        <p className={estilos.ubicacion}><span className={estilos.mayusculas}>{sede === comuna ? comuna : `${sede} · ${comuna}`}</span> · Región: {carrera.region}{carrera.jornada ? ` · Jornada: ${carrera.jornada.toLocaleLowerCase('es-CL')}` : ''}</p>
+        <p className={estilos.ubicacion}><span className={estilos.mayusculas}>{sede === comuna ? comuna : `${sede} · ${comuna}`}</span> · Región: {nombreDeRegion(carrera.region)}{carrera.jornada ? ` · Jornada: ${carrera.jornada.toLocaleLowerCase('es-CL')}` : ''}</p>
         {/* Siempre en la ficha: dos versiones del mismo plan tienen fichas que, sin esto, se ven idénticas. */}
         {textoDeVersion(carrera.codigo_sies) ? <p className={estilos.ubicacion}>{textoDeVersion(carrera.codigo_sies)}</p> : null}
       </CabeceraInterior>

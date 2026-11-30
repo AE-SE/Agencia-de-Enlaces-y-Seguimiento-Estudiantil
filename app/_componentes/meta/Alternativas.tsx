@@ -1,5 +1,6 @@
 'use client';
 
+import { nombreDeRegion } from '@/lib/datos/consultas';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
@@ -31,7 +32,7 @@ function Tarjeta({ c, conCorte }: { c: Candidata; conCorte: boolean }) {
         <Link className={`${estilos.enlace} ${estilos.mayusculas}`} href={c.href} prefetch={false}>{textoParaLectura(c.carrera)}</Link>
       </p>
       <p className={estilos.mayusculas}>{textoParaLectura(c.institucion)}</p>
-      <p><span className={estilos.mayusculas}>{textoParaLectura(c.sede)}</span> · Región: {c.region}</p>
+      <p><span className={estilos.mayusculas}>{textoParaLectura(c.sede)}</span> · Región: {nombreDeRegion(c.region)}</p>
       {conCorte ? <p>Puntaje de corte del año anterior: <span className={estilos.cifra}>{puntos(c.puntaje_corte)}</span> puntos</p> : null}
     </li>
   );
@@ -77,7 +78,7 @@ export function Alternativas({ meta, codigos }: { meta: Preferencia; codigos: re
       ) : (
         <>
           <p>
-            Buscamos carreras de la misma área del Servicio de Información de Educación Superior (SIES), {area}, y de la misma región ({region}).{' '}
+            Buscamos carreras de la misma área del Servicio de Información de Educación Superior (SIES), {area}, y de la misma región ({nombreDeRegion(region)}).{' '}
             {hayCorte ? (
               // La cifra solo aparece cuando ya llegó su fuente, que va en el párrafo siguiente (AGENTS.md 2.1).
               <>El año anterior pidieron un puntaje igual o menor que el de tu meta{corte ? <> (<span className={estilos.cifra}>{puntos(meta.puntaje_corte)}</span> puntos)</> : null}. Eso no asegura que te alcance: el corte cambia cada año y cada carrera pondera las pruebas de forma distinta.</>

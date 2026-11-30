@@ -22,9 +22,9 @@ const CAMPOS = [
   { id: 'ranking', etiqueta: 'Puntaje Ranking', ayuda: 'Compara tus notas con las de generaciones anteriores de tu colegio. Ingresa tu puntaje oficial.' },
   { id: 'lectora', etiqueta: 'Competencia Lectora', ayuda: 'Escribe tu puntaje de la prueba.' },
   { id: 'm1', etiqueta: 'Matemática 1', ayuda: 'Escribe tu puntaje de la prueba.' },
-  { id: 'm2', etiqueta: 'Matemática 2', ayuda: 'Escribe tu puntaje si la carrera lo pide.' },
-  { id: 'historia', etiqueta: 'Historia y Ciencias Sociales', ayuda: 'Escribe tu puntaje si la carrera lo pide.' },
-  { id: 'ciencias', etiqueta: 'Ciencias', ayuda: 'Escribe tu puntaje si la carrera lo pide.' },
+  { id: 'm2', etiqueta: 'Matemática 2', ayuda: 'Esta carrera la pide. Escribe tu puntaje de la prueba.' },
+  { id: 'historia', etiqueta: 'Historia y Ciencias Sociales', ayuda: 'Esta carrera la pide. Escribe tu puntaje de la prueba.' },
+  { id: 'ciencias', etiqueta: 'Ciencias', ayuda: 'Esta carrera la pide. Escribe tu puntaje de la prueba.' },
 ] as const;
 
 const PONDERACION_POR_CAMPO: Record<keyof Puntajes, keyof RequisitoAdmision> = {
@@ -162,7 +162,7 @@ export function Simulador({ carreras, busqueda, errorAlCargar }: { carreras: Car
               <div key={id} className={estilos.campo}>
                 <label htmlFor={id}>{etiqueta}</label>
                 <input id={id} inputMode="numeric" pattern="[0-9]+" value={puntajes[id]} onChange={(evento) => { setPuntajes({ ...puntajes, [id]: evento.target.value }); if (campoConError === id) { setCampoConError(null); setMensaje(''); } }} aria-invalid={campoConError === id} aria-describedby={`${id}-ayuda${campoConError === id && mensaje ? ' error-puntaje' : ''}`} />
-                <p id={`${id}-ayuda`}>{ayuda}</p>
+                <p id={`${id}-ayuda`}>{carrera?.requisito_admision?.historia_o_ciencias && (id === 'historia' || id === 'ciencias') ? 'Esta carrera pide Historia y Ciencias Sociales o Ciencias: basta con una.' : ayuda}</p>
               </div>
             ))}
           </fieldset>

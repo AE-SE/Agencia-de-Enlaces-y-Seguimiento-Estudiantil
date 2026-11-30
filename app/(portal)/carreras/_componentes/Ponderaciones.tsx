@@ -1,4 +1,4 @@
-import { periodoLegible } from '@/lib/datos/fechas';
+import { periodoLegible, fechaLarga } from '@/lib/datos/fechas';
 import type { RequisitoAdmision } from '@/lib/datos/carreras';
 import { nombreDeFuente } from '@/lib/datos/fuentes';
 import { filasDePonderaciones, minimosDeAdmision } from '@/lib/datos/ponderaciones';
@@ -43,6 +43,7 @@ export function Ponderaciones({ requisito, sinSistema }: { requisito?: Requisito
         <a href={requisito.url} aria-label={`Fuente de ${TITULO}: ${nombreDeFuente(requisito.fuente)}`}>
           {nombreDeFuente(requisito.fuente)}
         </a>
+        {' '}· Consultada el {fechaLarga(requisito.fecha_consulta)}
       </p>
     </article>
   );
