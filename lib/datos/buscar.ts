@@ -18,6 +18,93 @@ export function normalizar(texto: string): string {
     .trim();
 }
 
+// Palabras de enlace: solas aparecen en casi cualquier nombre y no acotan nada («la serena» dejaba primero
+// «laboratorista»). Se quitan, salvo que la búsqueda tenga solo eso.
+const ENLACES = new Set(['de', 'del', 'la', 'las', 'los', 'el', 'en', 'y', 'e', 'a']);
+
+// Siglas con que se conoce a cada institución. Sin esto, «usach» o «udec» no encontraban nada y «puc» traía
+// el CFT PUCV. Cada valor es el nombre oficial normalizado, tal como está en la oferta de Mineduc.
+const SIGLAS: Record<string, string> = {
+  uchile: 'universidad de chile',
+  usach: 'universidad de santiago de chile',
+  udec: 'universidad de concepcion',
+  puc: 'pontificia universidad catolica de chile',
+  uc: 'pontificia universidad catolica de chile',
+  pucv: 'pontificia universidad catolica de valparaiso',
+  utfsm: 'universidad tecnica federico santa maria',
+  usm: 'universidad tecnica federico santa maria',
+  uach: 'universidad austral de chile',
+  unab: 'universidad andres bello',
+  udp: 'universidad diego portales',
+  uai: 'universidad adolfo ibanez',
+  udd: 'universidad del desarrollo',
+  uandes: 'universidad de los andes',
+  ufro: 'universidad de la frontera',
+  uv: 'universidad de valparaiso',
+  utem: 'universidad tecnologica metropolitana',
+  umce: 'universidad metropolitana de ciencias de la educacion',
+  ubb: 'universidad del bio bio',
+  uct: 'universidad catolica de temuco',
+  ucsc: 'universidad catolica de la santisima concepcion',
+  ucm: 'universidad catolica del maule',
+  ucn: 'universidad catolica del norte',
+  uss: 'universidad san sebastian',
+  ust: 'universidad santo tomas',
+  udla: 'universidad de las americas',
+  ucen: 'universidad central de chile',
+  unap: 'universidad arturo prat',
+  userena: 'universidad de la serena',
+  uls: 'universidad de la serena',
+  ulagos: 'universidad de los lagos',
+  umag: 'universidad de magallanes',
+  uda: 'universidad de atacama',
+  uta: 'universidad de tarapaca',
+  utalca: 'universidad de talca',
+  uoh: 'universidad de o higgins',
+  upla: 'universidad de playa ancha',
+  uvm: 'universidad de vina del mar',
+  uah: 'universidad alberto hurtado',
+  uahc: 'universidad academia de humanismo cristiano',
+  ucsh: 'universidad catolica cardenal raul silva henriquez',
+  ugm: 'universidad gabriela mistral',
+  ubo: 'universidad bernardo o higgins',
+  uft: 'universidad finis terrae',
+  umayor: 'universidad mayor',
+};
+// Siglas que también son parte del nombre de otra institución: «duoc uc», «cft pucv», «cft ceduc ucn».
+const ANTES_DE_SIGLA_AJENA = new Set(['duoc', 'cft', 'ip', 'ceduc']);
+const UNIVERSIDAD = new Set(['u', 'universidad', 'univ']);
+export const MAXIMO_TERMINOS = 5;
+
+// Lo que se busca, ya normalizado: palabras sueltas o frases. Todas deben aparecer (Y lógico).
+// «u de chile» se busca como la frase «universidad de chile»: palabra por palabra coincidía con la Austral,
+// la Católica y toda institución con «chile» en el nombre. Sin palabra de enlace («u chile») no se arma frase.
+export function terminosDeBusqueda(texto: string): string[] {
+  const palabras = normalizar(texto).split(' ').filter(Boolean);
+  const terminos: string[] = [];
+  for (let i = 0; i < palabras.length; i += 1) {
+    const palabra = palabras[i];
+    // Object.hasOwn: «constructor» u otra propiedad heredada no es una sigla.
+    if (Object.hasOwn(SIGLAS, palabra) && !ANTES_DE_SIGLA_AJENA.has(palabras[i - 1] ?? '')) {
+      terminos.push(SIGLAS[palabra]);
+      continue;
+    }
+    if (UNIVERSIDAD.has(palabra)) {
+      let j = i + 1;
+      while (j < palabras.length && ENLACES.has(palabras[j])) j += 1;
+      if (j > i + 1 && j < palabras.length) {
+        terminos.push(['universidad', ...palabras.slice(i + 1, j + 1)].join(' '));
+        i = j;
+      } else {
+        terminos.push('universidad');
+      }
+      continue;
+    }
+    if (!ENLACES.has(palabra)) terminos.push(palabra);
+  }
+  return (terminos.length ? terminos : palabras).slice(0, MAXIMO_TERMINOS);
+}
+
 export function ordenarAlfabetico(carreras: readonly Carrera[]): Carrera[] {
   return [...carreras].sort(
     (a, b) => a.carrera.localeCompare(b.carrera, 'es') || a.institucion.nombre.localeCompare(b.institucion.nombre, 'es'),
@@ -25,7 +112,7 @@ export function ordenarAlfabetico(carreras: readonly Carrera[]): Carrera[] {
 }
 
 export function filtrarCarreras(carreras: readonly Carrera[], filtros: FiltrosCarreras): Carrera[] {
-  const palabras = normalizar(filtros.texto ?? '').split(' ').filter(Boolean);
+  const palabras = terminosDeBusqueda(filtros.texto ?? '');
   const coincide = (seleccion: readonly string[] | undefined, valor: string) => !seleccion?.length || seleccion.includes(valor);
 
   const filtradas = carreras.filter((carrera) => {

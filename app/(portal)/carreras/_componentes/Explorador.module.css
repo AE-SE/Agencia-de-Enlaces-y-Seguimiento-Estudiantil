@@ -340,6 +340,18 @@
   font-size: var(--texto-m1);
 }
 
+.pista {
+  max-inline-size: var(--medida);
+  padding-inline-start: var(--espacio-3);
+  border-inline-start: var(--borde) solid var(--color-linea-texto);
+}
+
+.pista a {
+  color: var(--color-linea-texto);
+  font-weight: var(--peso-titulo);
+  text-decoration: underline;
+}
+
 .ubicacion svg {
   inline-size: var(--espacio-4);
   block-size: var(--espacio-4);
@@ -408,7 +420,8 @@
     display: block;
   }
 
-  .orden {
+  .orden,
+  .pista {
     grid-column: 1 / -1;
   }
 }

@@ -19,7 +19,7 @@ import { nombreDeFuente } from '@/lib/datos/fuentes';
 import { rutaDelComparador } from '@/lib/datos/comparador';
 import { hoyEnChile } from '../../../beneficios/beneficios';
 import { codigoDeSegmento, rutaDeCarrera } from '@/lib/datos/ruta';
-import { textoParaLectura } from '@/lib/datos/texto';
+import { nombrePropio, textoParaLectura } from '@/lib/datos/texto';
 import { textoDeVersion } from '@/lib/datos/version-plan';
 import { aPreferencia } from '@/lib/meta/preferencias';
 import { BotonesMeta } from '@/app/_componentes/meta/BotonesMeta';
@@ -87,10 +87,10 @@ function Fuentes({ carrera }: { carrera: Carrera }) {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const carrera = await encontrarCarrera(await params);
   if (!carrera) return {};
-  // Solo la primera letra en mayúscula: la pestaña y los resultados de búsqueda la muestran como un título.
-  const titulo = `${textoParaLectura(carrera.carrera)} en ${textoParaLectura(carrera.institucion.nombre)}`;
+  // La pestaña y los buscadores la muestran como título: carrera con mayúscula inicial e institución como nombre propio.
+  const carreraTitulo = textoParaLectura(carrera.carrera);
   return {
-    title: titulo.charAt(0).toLocaleUpperCase('es-CL') + titulo.slice(1),
+    title: `${carreraTitulo.charAt(0).toLocaleUpperCase('es-CL')}${carreraTitulo.slice(1)} en ${nombrePropio(carrera.institucion.nombre)}`,
     description: `Datos oficiales de ${textoParaLectura(carrera.carrera)} en ${textoParaLectura(carrera.institucion.nombre)}, sede ${textoParaLectura(carrera.sede)}.`,
   };
 }
