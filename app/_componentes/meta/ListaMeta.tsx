@@ -1,5 +1,6 @@
 'use client';
 
+import { nombreDeRegion } from '@/lib/datos/consultas';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 
@@ -68,7 +69,7 @@ export function ListaMeta() {
                   {/* Como en la ficha y la hoja: el HTML en minúsculas (el lector de pantalla no deletrea) y el CSS en mayúsculas. */}
                   <h3><Link className={`${estilos.enlace} ${estilos.mayusculas}`} href={item.href} prefetch={false}>{nombre}</Link></h3>
                   <p className={estilos.mayusculas}>{textoParaLectura(item.institucion)}</p>
-                  <p><span className={estilos.mayusculas}>{textoParaLectura(item.sede)}</span> · Región: {item.region}</p>
+                  <p><span className={estilos.mayusculas}>{textoParaLectura(item.sede)}</span> · Región: {nombreDeRegion(item.region)}</p>
                   <div className={estilos.acciones}>
                     {/* Sin «Subir» en la primera ni «Bajar» en la última: un botón «(No disponible)» en cada tarjeta solo agregaba ruido. */}
                     {i > 0 ? <Boton variante="secundario" aria-label={`Subir ${nombre}`} data-mover="Subir" onClick={() => alMover(subir(lista, item.codigo_sies), item.codigo_sies, nombre, 'Subir')}>Subir</Boton> : null}

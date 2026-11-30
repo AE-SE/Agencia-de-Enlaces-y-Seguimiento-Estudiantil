@@ -105,6 +105,13 @@ export function terminosDeBusqueda(texto: string): string[] {
   return (terminos.length ? terminos : palabras).slice(0, MAXIMO_TERMINOS);
 }
 
+// El largo del nombre de la institución solo ordena si la búsqueda nombra una universidad («enfermería u chile»
+// deja primero a la U. de Chile y no a la Austral). Si todas las palabras son de la carrera, ese criterio dejaba
+// primero a una institución cualquiera: «ingeniería comercial» ponía arriba a la Universidad SEK.
+export function ordenaPorLargoDeInstitucion(terminos: readonly string[]): boolean {
+  return terminos.length >= 2 && terminos.some((termino) => termino.includes('universidad'));
+}
+
 export function ordenarAlfabetico(carreras: readonly Carrera[]): Carrera[] {
   return [...carreras].sort(
     (a, b) => a.carrera.localeCompare(b.carrera, 'es') || a.institucion.nombre.localeCompare(b.institucion.nombre, 'es'),
@@ -125,9 +132,9 @@ export function filtrarCarreras(carreras: readonly Carrera[], filtros: FiltrosCa
   // Primero las carreras cuyo nombre empieza con la primera palabra (igual que la consulta en línea).
   const empieza = (c: Carrera) => (palabras[0] && normalizar(c.carrera).startsWith(palabras[0]) ? 0 : 1);
   const porPrefijo = (lista: Carrera[]) => [...lista].sort((a, b) => empieza(a) - empieza(b));
-  if (palabras.length < 2) return porPrefijo(ordenarAlfabetico(filtradas));
-  // Mismo orden que la consulta en línea (usaOrdenPorRelevancia en lib/datos/consultas.ts): con dos o
-  // más palabras, dentro de cada carrera va primero la institución de nombre más corto.
+  if (!ordenaPorLargoDeInstitucion(palabras)) return porPrefijo(ordenarAlfabetico(filtradas));
+  // Mismo orden que la consulta en línea (usaOrdenPorRelevancia en lib/datos/consultas.ts): si se nombra una
+  // universidad, dentro de cada carrera va primero la institución de nombre más corto.
   return porPrefijo([...filtradas].sort(
     (a, b) => a.carrera.localeCompare(b.carrera, 'es')
       || a.institucion.nombre.length - b.institucion.nombre.length

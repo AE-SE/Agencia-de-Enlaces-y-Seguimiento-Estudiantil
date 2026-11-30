@@ -10,11 +10,11 @@ test('una profesión propone buscar la carrera con su nombre, conservando lo dem
 });
 
 test('reconoce profesiones de dos palabras', () => {
-  assert.equal(pistaDeBusqueda('asistente social concepción')?.texto, 'trabajo social concepcion');
+  assert.equal(pistaDeBusqueda('asistente social concepción')?.texto, 'trabajo social concepción');
 });
 
 test('una jornada en el texto propone usar el filtro', () => {
-  assert.deepEqual(pistaDeBusqueda('psicología a distancia'), { tipo: 'jornada', jornada: 'A Distancia', texto: 'psicologia' });
+  assert.deepEqual(pistaDeBusqueda('psicología a distancia'), { tipo: 'jornada', jornada: 'A Distancia', texto: 'psicología' });
   assert.deepEqual(pistaDeBusqueda('derecho vespertino'), { tipo: 'jornada', jornada: 'Vespertina', texto: 'derecho' });
 });
 
@@ -31,4 +31,9 @@ test('las propiedades heredadas de Object no son profesiones ni jornadas', () =>
 
 test('médico veterinario propone Medicina veterinaria, no Medicina', () => {
   assert.equal(pistaDeBusqueda('médico veterinario')?.texto, 'medicina veterinaria');
+});
+
+test('los signos de lo escrito pasan a espacio, como en la búsqueda', () => {
+  assert.equal(pistaDeBusqueda("abogado O'Higgins")?.texto, 'derecho o higgins');
+  assert.equal(pistaDeBusqueda('medico u.de chile')?.texto, 'medicina u de chile');
 });

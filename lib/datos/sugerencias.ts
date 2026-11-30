@@ -73,20 +73,24 @@ export type Pista =
 
 // `texto` es la búsqueda que propone el enlace de la pista.
 export function pistaDeBusqueda(busqueda: string): Pista | null {
-  const palabras = normalizar(busqueda).split(' ').filter(Boolean);
+  // Cada palabra se compara normalizada, pero lo que se propone conserva cómo la escribió la persona
+  // («psicología», no «psicologia»).
+  // Los signos pasan a espacio, como en normalizar: «u.de» → «u de», «O'Higgins» → «o higgins».
+  const escritas = busqueda.replace(/[^\p{L}\p{N}\s]+/gu, ' ').split(/\s+/).map((palabra) => palabra.toLocaleLowerCase('es-CL')).filter((palabra) => normalizar(palabra));
+  const palabras = escritas.map((palabra) => normalizar(palabra));
   for (let i = 0; i < palabras.length; i += 1) {
     const dos = palabras.slice(i, i + 2).join(' ');
     const clave = tiene(CARRERA_DE_PROFESION, dos) ? dos : palabras[i];
     if (!tiene(CARRERA_DE_PROFESION, clave)) continue;
     const encontrada = CARRERA_DE_PROFESION[clave];
     const largo = clave.split(' ').length;
-    const resto = [...palabras.slice(0, i), ...palabras.slice(i + largo)];
+    const resto = [...escritas.slice(0, i), ...escritas.slice(i + largo)];
     return { tipo: 'profesion', ...encontrada, texto: [encontrada.carrera.toLocaleLowerCase('es-CL'), ...resto].join(' ') };
   }
   const indice = palabras.findIndex((palabra) => tiene(JORNADA_DE_PALABRA, palabra));
   if (indice === -1) return null;
   // «a distancia»: la «a» se va con la jornada.
   const desde = palabras[indice] === 'distancia' && palabras[indice - 1] === 'a' ? indice - 1 : indice;
-  const resto = [...palabras.slice(0, desde), ...palabras.slice(indice + 1)];
+  const resto = [...escritas.slice(0, desde), ...escritas.slice(indice + 1)];
   return { tipo: 'jornada', jornada: JORNADA_DE_PALABRA[palabras[indice]], texto: resto.join(' ') };
 }

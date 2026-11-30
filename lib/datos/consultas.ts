@@ -1,7 +1,7 @@
 // Consultas al explorador y al comparador, sin acceso a la red. Son puras y tienen pruebas.
 // Los valores de región y jornada vienen de la carga oficial (datos/procesados/carga.csv).
 
-import { terminosDeBusqueda } from './buscar.ts';
+import { ordenaPorLargoDeInstitucion, terminosDeBusqueda } from './buscar.ts';
 
 export const POR_PAGINA = 25;
 
@@ -23,6 +23,13 @@ export const REGIONES = [
   'Aysén',
   'Magallanes',
 ] as const;
+
+// El valor de la carga abrevia una región («Lib. Gral. B. O'Higgins»): se filtra por ese valor, pero se muestra
+// el nombre completo, sin abreviaturas (lenguaje claro).
+const REGION_VISIBLE: Record<string, string> = { "Lib. Gral. B. O'Higgins": "Libertador General Bernardo O'Higgins" };
+export function nombreDeRegion(region: string): string {
+  return Object.hasOwn(REGION_VISIBLE, region) ? REGION_VISIBLE[region] : region;
+}
 
 export const JORNADAS = ['Diurna', 'Vespertina', 'A Distancia', 'Semipresencial', 'Otra'] as const;
 
@@ -56,11 +63,9 @@ const SELECT_VARIANTE = [
   'programa:programa_id!inner(id,nombre,nombre_normalizado,institucion_id,institucion:institucion_id!inner(id,nombre,tipo))',
 ].join(',');
 
-// Con una sola palabra (casi siempre la carrera) el largo del nombre de la institución no dice nada y
-// dejaría primero a una institución cualquiera; con dos o más, lo usual es que incluyan la institución.
-// Cuenta términos de terminosDeBusqueda: «universidad de chile» es uno solo y ya apunta a una institución.
+// Criterio y motivo en ordenaPorLargoDeInstitucion (lib/datos/buscar.ts), compartido con la búsqueda local.
 export function usaOrdenPorRelevancia(texto: string): boolean {
-  return terminosDeBusqueda(texto).length >= 2;
+  return ordenaPorLargoDeInstitucion(terminosDeBusqueda(texto));
 }
 
 export function parametrosBusqueda(filtros: FiltrosBusqueda, pagina: number): URLSearchParams {
@@ -68,8 +73,8 @@ export function parametrosBusqueda(filtros: FiltrosBusqueda, pagina: number): UR
   p.set('select', SELECT_VARIANTE);
   // Ya vienen normalizadas (solo a-z, 0-9 y espacios): no tienen sentido en PostgREST ni en LIKE.
   const palabras = terminosDeBusqueda(filtros.texto);
-  // Orden neutro y explícito: carrera, luego institución (el código SIES solo desempata). Con dos o más
-  // palabras, dentro de cada carrera va primero la institución de nombre más corto que las contiene:
+  // Orden neutro y explícito: carrera, luego institución (el código SIES solo desempata). Si se nombra una
+  // universidad, dentro de cada carrera va primero la institución de nombre más corto que las contiene:
   // «enfermería u chile» deja primero a la Universidad de Chile y no a la Austral de Chile.
   p.set('order', usaOrdenPorRelevancia(filtros.texto)
     ? 'orden_carrera.asc,largo_institucion.asc,orden_institucion.asc,codigo_sies.asc'

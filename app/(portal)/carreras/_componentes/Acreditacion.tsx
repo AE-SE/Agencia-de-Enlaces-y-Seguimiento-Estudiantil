@@ -1,4 +1,4 @@
-import { periodoLegible } from '@/lib/datos/fechas';
+import { periodoLegible, fechaLarga } from '@/lib/datos/fechas';
 import { Enlace } from '@/app/_componentes/Enlace';
 import { describirAcreditacion } from '@/lib/datos/acreditacion';
 import type { AcreditacionInstitucion } from '@/lib/datos/carreras';
@@ -33,6 +33,7 @@ export function Acreditacion({ acreditacion, tipo, hoy }: { acreditacion?: Acred
         <a href={acreditacion.url} aria-label={`Fuente de ${TITULO}: ${nombreDeFuente(acreditacion.fuente)}`}>
           {nombreDeFuente(acreditacion.fuente)}
         </a>
+        {' '}· Consultada el {fechaLarga(acreditacion.fecha_consulta)}
       </p>
       {vista.enlaces.map((enlace) => <p key={enlace.href}><Enlace href={enlace.href}>{enlace.texto}</Enlace></p>)}
     </article>

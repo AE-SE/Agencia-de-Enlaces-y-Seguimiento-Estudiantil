@@ -8,6 +8,7 @@ import {
   totalDesdeRango,
   filtrosDesdeUrl,
   listaPostgrest,
+  nombreDeRegion,
   paginaDesdeUrl,
   parametrosBusqueda,
   POR_PAGINA,
@@ -41,9 +42,14 @@ test('los resultados se ordenan por carrera, luego institución y al final por c
   assert.equal(p.get('order'), 'orden_carrera.asc,orden_institucion.asc,codigo_sies.asc');
 });
 
-test('con dos o más palabras, dentro de cada carrera va primero la institución de nombre más corto', () => {
+test('si se nombra una universidad, dentro de cada carrera va primero la institución de nombre más corto', () => {
   const p = parametrosBusqueda({ texto: 'enfermería u chile', regiones: [], tipos: [], jornadas: [] }, 1);
   assert.equal(p.get('order'), 'orden_carrera.asc,largo_institucion.asc,orden_institucion.asc,codigo_sies.asc');
+});
+
+test('si todas las palabras son de la carrera, el orden sigue alfabético por institución', () => {
+  const p = parametrosBusqueda({ texto: 'ingeniería comercial', regiones: [], tipos: [], jornadas: [] }, 1);
+  assert.equal(p.get('order'), 'orden_carrera.asc,orden_institucion.asc,codigo_sies.asc');
 });
 
 test('con una sola palabra se mantiene el orden alfabético por institución', () => {
@@ -115,7 +121,7 @@ test('con texto, el grupo A pide las carreras que empiezan con la primera palabr
   assert.equal(grupos.b.get('orden_carrera'), 'not.like.inge*');
   for (const p of [grupos.a, grupos.b]) {
     assert.deepEqual(p.getAll('texto_busqueda'), ['ilike.*inge*', 'ilike.*civil*']);
-    assert.equal(p.get('order'), 'orden_carrera.asc,largo_institucion.asc,orden_institucion.asc,codigo_sies.asc');
+    assert.equal(p.get('order'), 'orden_carrera.asc,orden_institucion.asc,codigo_sies.asc');
   }
 });
 
@@ -150,4 +156,10 @@ test('el total se lee de content-range con o sin filas', () => {
   assert.equal(totalDesdeRango('*/100', 0), 100);
   assert.equal(totalDesdeRango('0-24/*', 25), 25);
   assert.equal(totalDesdeRango(null, 7), 7);
+});
+
+test("la región de O'Higgins se muestra sin abreviaturas y las demás igual", () => {
+  assert.equal(nombreDeRegion("Lib. Gral. B. O'Higgins"), "Libertador General Bernardo O'Higgins");
+  assert.equal(nombreDeRegion('Biobío'), 'Biobío');
+  assert.equal(nombreDeRegion('constructor'), 'constructor');
 });
