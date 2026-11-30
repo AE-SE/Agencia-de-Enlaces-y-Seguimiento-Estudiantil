@@ -86,9 +86,14 @@ function hrefConPagina(filtros: FiltrosBusqueda, pagina: number): string {
 }
 
 export function Explorador({ carreras, total, pagina, paginas, filtros, error }: Props) {
-  const sugerencia = filtros.regiones.length === 1 && !filtros.texto && !filtros.tipos.length && !filtros.jornadas.length
-    ? 'Prueba quitando la región.'
-    : 'Prueba quitando algunos filtros.';
+  const hayFiltros = filtros.regiones.length + filtros.tipos.length + filtros.jornadas.length > 0;
+  const sugerencia = filtros.texto
+    ? (hayFiltros ? 'Prueba con otra palabra o quitando algunos filtros.' : 'Prueba con otra palabra o revisa cómo está escrita.')
+    : filtros.regiones.length === 1 && !filtros.tipos.length && !filtros.jornadas.length
+      ? 'Prueba quitando la región.'
+      : 'Prueba quitando algunos filtros.';
+  // Una dirección con una página más allá de la última: hay resultados, pero no en esta página.
+  const fueraDeRango = total > 0 && pagina > paginas;
   // Ofertas que en esta página se verían iguales (misma carrera, institución, sede y jornada).
   const repetidos = codigosRepetidos(carreras);
 
@@ -129,7 +134,7 @@ export function Explorador({ carreras, total, pagina, paginas, filtros, error }:
                   ? 'Las carreras están ordenadas alfabéticamente por nombre. Dentro de cada carrera aparece primero la institución de nombre más corto que contiene tus palabras.'
                   : 'Las carreras están ordenadas alfabéticamente por nombre de carrera y, dentro de cada una, por nombre de institución.'}
                 {parametrosPorGrupos(filtros, 1) ? ' Primero aparecen las carreras cuyo nombre empieza con la primera palabra que buscaste.' : ''}
-                {' '}Mostramos {carreras.length} por página.
+                {carreras.length ? ` Mostramos ${carreras.length} por página.` : ''}
               </p>
               {repetidos.size ? <p className={estilos.orden}>Algunas carreras aparecen más de una vez con la misma sede y jornada: son versiones distintas de su plan de estudios, según el código de Mineduc. Pueden cambiar en duración, arancel o vacantes: revisa cada ficha.</p> : null}
             </div>
@@ -150,13 +155,20 @@ export function Explorador({ carreras, total, pagina, paginas, filtros, error }:
                   <Link className={estilos.enlace} href={rutaDelComparador([carrera])} aria-label={`Comparar ${textoParaLectura(carrera.carrera)}, ${textoParaLectura(carrera.institucion.nombre)}${carrera.sede ? `, sede ${textoParaLectura(carrera.sede)}` : ''}`}>Comparar<Columns2 aria-hidden="true" /></Link>
                 </div>
               </article>
-            ))}</div> : <div className={estilos.vacio}>
+            ))}</div> : fueraDeRango ? <div className={estilos.vacio}>
               <Search aria-hidden="true" />
-              <div><h3>No encontramos carreras con esos filtros</h3><p>{sugerencia}</p></div>
+              <div>
+                <h3>Esta página no tiene resultados</h3>
+                <p>Los resultados llegan hasta la página {paginas}.</p>
+                <p><Link className={estilos.enlace} href={hrefConPagina(filtros, paginas)}>Ir a la página {paginas}</Link></p>
+              </div>
+            </div> : <div className={estilos.vacio}>
+              <Search aria-hidden="true" />
+              <div><h3>No encontramos carreras con esa búsqueda</h3><p>{sugerencia}</p></div>
             </div>}
           </section> : null}
 
-          {paginas > 1 ? (
+          {paginas > 1 && !fueraDeRango ? (
             <nav className={estilos.paginacion} aria-label="Páginas de resultados">
               {pagina > 1 ? <Link href={hrefConPagina(filtros, pagina - 1)}>Página anterior</Link> : null}
               <p>Página {pagina} de {paginas}</p>
