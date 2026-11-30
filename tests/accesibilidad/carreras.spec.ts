@@ -99,9 +99,23 @@ for (const tema of ['light', 'dark'] as const) {
     expect(informe.violations).toEqual([]);
     if (await page.locator('main').getByRole('alert').count()) {
       await expect(page.getByRole('heading', { name: 'Resultados', exact: true })).toHaveCount(0);
-      await expect(page.getByText('No encontramos carreras con esos filtros', { exact: true })).toHaveCount(0);
+      await expect(page.getByText('No encontramos carreras con esa búsqueda', { exact: true })).toHaveCount(0);
     } else {
       await expect(page.getByRole('heading', { name: 'Resultados', exact: true })).toBeVisible();
     }
   });
 }
+
+test('sin resultados sugiere otra palabra y una página fuera de rango no se contradice', async ({ page }) => {
+  await page.goto('/carreras?q=zzqxwv');
+  await expect(page.getByRole('heading', { name: 'No encontramos carreras con esa búsqueda' })).toBeVisible();
+  await expect(page.getByText('Prueba con otra palabra o revisa cómo está escrita.')).toBeVisible();
+  await expect(page.getByText(/Mostramos 0 por página/)).toHaveCount(0);
+
+  await page.goto('/carreras?pagina=9999');
+  await expect(page.getByRole('heading', { name: 'Esta página no tiene resultados' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'No encontramos carreras con esa búsqueda' })).toHaveCount(0);
+  await expect(page.getByText(/Página 9999 de/)).toHaveCount(0);
+  await page.getByRole('link', { name: /^Ir a la página \d+$/ }).click();
+  await expect(page.locator('article').first()).toBeVisible();
+});
