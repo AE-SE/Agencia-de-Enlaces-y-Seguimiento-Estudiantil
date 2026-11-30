@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { textoParaLectura } from '../../lib/datos/texto.ts';
+import { nombrePropio, textoParaLectura } from '../../lib/datos/texto.ts';
 import { rutaDeCarrera } from '../../lib/datos/ruta.ts';
 
 test('normaliza nombres para que el lector anuncie palabras', () => {
@@ -32,4 +32,12 @@ test('es idempotente sobre texto que ya trae tilde', () => {
 test('no toca la ruta: el slug sale del dato sin tildes', () => {
   const carrera = { carrera: 'ENFERMERIA', sede: 'SANTIAGO', codigo_sies: 'X1', institucion: { nombre: 'DUOC UC' } };
   assert.equal(rutaDeCarrera(carrera as Parameters<typeof rutaDeCarrera>[0]), '/carreras/duoc-uc/enfermeria-santiago-x1');
+});
+
+test('el nombre de una institución se escribe como nombre propio, con sus siglas', () => {
+  assert.equal(nombrePropio('UNIVERSIDAD AUSTRAL DE CHILE'), 'Universidad Austral de Chile');
+  assert.equal(nombrePropio('IP DUOC UC'), 'IP DUOC UC');
+  assert.equal(nombrePropio('UNIVERSIDAD DE LA FRONTERA'), 'Universidad de la Frontera');
+  assert.equal(nombrePropio("UNIVERSIDAD BERNARDO O'HIGGINS"), "Universidad Bernardo O'Higgins");
+  assert.equal(nombrePropio('UNIVERSIDAD DEL BIO-BIO'), 'Universidad del Bío-Bío');
 });
