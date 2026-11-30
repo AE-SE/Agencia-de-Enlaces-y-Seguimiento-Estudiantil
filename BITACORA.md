@@ -2,6 +2,14 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-11-30 (explorador y bitácora fusionados)
+
+**Hecho**: abiertos el PR 360 (bitácora del 29-nov) y, 4 minutos después, el 361 (explorador y página de error de la ficha). El 361 se probó en local a 360 px y con teclado: fuera de rango, sin resultados y error de la ficha (forzando la falla de la base de datos), sin desborde, foco visible y blancos de 44 px o más. Con la confirmación del líder, fusionados con bypass: **361** (`04b13e8`) y **360** (`d0174cf`). Los PR de Cris (336 a 342) y los issues 331 y 332 siguen sin actividad desde el 27-nov; Ale no tiene PR abiertos.
+**Por qué**: se fusionó primero el 361 porque tenía la CI completa en verde y estaba al día; el 360, de solo documentos, se puso al día después y su CI se salta casi entera.
+**Callejón**: justo después de `gh pr update-branch`, `gh pr checks --watch` responde «no checks reported» y termina; hay que esperar a que GitHub registre la CI y volver a llamarlo.
+**Pendiente**: el borde de foco de «Ir a la página N» toca la línea de texto de arriba (estético, sin separación entre párrafo y enlace); los menores del explorador (axe en «sin resultados» y «fuera de rango», «Mostramos N por página» en la última página); el PR de `fix/crisis-ahorcar`; la clave de Gemini del 1-dic.
+**Siguiente**: el 1-dic confirmar la clave de Gemini en Cloudflare y anotarla en el ADR 0004; abrir el PR del detector de crisis otro día.
+
 ## 2026-11-29 (cuenta restituida)
 
 **Hecho**: GitHub restituyó la cuenta `rafajaque`. Fusionados con bypass del líder: **359** (bitácora del 28-nov y Entregable II, `c5edcce`, sin revisión `revisar-pr`), **358** (ensayo N13, con tildes de Claude, `e1e1140`) y **348** (/preguntas al 200 %, `edff9ad`; revisado en producción a 360 px, sin desborde). Ale renombró su fork a `JovenGit/Agencia-fork`: por eso el remoto `ale` daba 404. Los 7 PR de Cris, sin cambios desde el 27-nov.
