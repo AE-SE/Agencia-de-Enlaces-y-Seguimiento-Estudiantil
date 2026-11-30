@@ -45,7 +45,8 @@ ALIMENTA = {
     "Glosario_Oferta_Academica_2010_al_2026_SIES_WEB_EE-1.pdf": "Consulta de respaldo: define «Duración Estudios», «Duración Titulación» y «Duración Total» de la oferta del SIES.",
     "Matricula-Ed-Superior-2026.rar": "La oferta de carreras: institución, sede, jornada, duración formal y arancel de la ficha, el explorador y el comparador.",
     "2027-26-09-24-oferta-definitiva-carreras-p2027.pdf": "Las ponderaciones, los requisitos y las vacantes para postular de la ficha de carrera.",
-    "PROCESO-DE-ADMISIÓN-2026-POSTULACIÓN-19-01-2026T11-16-18.rar": "El puntaje de la última persona seleccionada de la ficha de carrera (elaboración propia). Se calcula con el «Archivo D» (postulación y selección) y con las «Estadísticas de Selección», ambos de Datos abiertos DEMRE 2026.",
+    "PROCESO-DE-ADMISIÓN-2026-POSTULACIÓN-19-01-2026T11-16-18.rar": "Las estadísticas de la selección de 2026. El puntaje de la última persona seleccionada se valida con las «Estadísticas de Selección» bajadas el 17 de noviembre de 2026, junto con el Archivo D.",
+    "ArchivoD_Adm2026REG.csv": "El puntaje de la última persona seleccionada de la ficha de carrera (elaboración propia), calculado con el «Archivo D» y validado con las «Estadísticas de Selección».",
 }
 
 # Fila de docs/fuentes.md (columna «Términos de uso») que corresponde a cada archivo. La metodología de
@@ -61,6 +62,7 @@ TERMINOS = {
     "Matricula-Ed-Superior-2026.rar": "Datos Abiertos Mineduc",
     "2027-26-09-24-oferta-definitiva-carreras-p2027.pdf": "DEMRE",
     "PROCESO-DE-ADMISIÓN-2026-POSTULACIÓN-19-01-2026T11-16-18.rar": "DEMRE, portal de bases de datos",
+    "ArchivoD_Adm2026REG.csv": "DEMRE, portal de bases de datos",
 }
 # Lo que el DEMRE exige al citar sus datos abiertos (fila «DEMRE» de docs/fuentes.md).
 CITA_DEMRE = "Forma de cita: «Datos abiertos DEMRE 2026»."
@@ -171,7 +173,7 @@ def exportar_registro() -> dict:
         terminos = TERMINOS_DE_USO.get(TERMINOS.get(elemento["archivo"], ""))
         if terminos and elemento["archivo"] == "db_31_0_text.zip":
             terminos = [{**t, "texto": t["texto"].replace("CC BY 4.0", "Creative Commons Atribución 4.0 (CC BY 4.0)", 1)} if i == 0 else t for i, t in enumerate(terminos)]
-        if terminos and elemento["archivo"].startswith("PROCESO-DE-ADMISIÓN"):
+        if terminos and elemento["archivo"].startswith(("PROCESO-DE-ADMISIÓN", "ArchivoD_")):
             terminos = [*terminos, {"texto": " " + CITA_DEMRE}]
         fuentes.append({**elemento, **({"terminos": terminos} if terminos else {}), **({"alimenta": ALIMENTA[elemento["archivo"]]} if elemento["archivo"] in ALIMENTA else {})})
     pendiente = parrafo(texto, "Pendiente de fuente")

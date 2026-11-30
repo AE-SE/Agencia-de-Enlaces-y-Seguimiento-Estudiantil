@@ -178,7 +178,27 @@
      "texto": " Forma de cita: «Datos abiertos DEMRE 2026»."
     }
    ],
-   "alimenta": "El puntaje de la última persona seleccionada de la ficha de carrera (elaboración propia). Se calcula con el «Archivo D» (postulación y selección) y con las «Estadísticas de Selección», ambos de Datos abiertos DEMRE 2026."
+   "alimenta": "Las estadísticas de la selección de 2026. El puntaje de la última persona seleccionada se valida con las «Estadísticas de Selección» bajadas el 17 de noviembre de 2026, junto con el Archivo D."
+  },
+  {
+   "archivo": "ArchivoD_Adm2026REG.csv",
+   "organismo": "Datos abiertos DEMRE",
+   "fecha_descarga": "2026-11-17",
+   "periodo": "Admisión 2026",
+   "url": "https://portal-transparencia.demre.cl/portal-base-datos",
+   "terminos": [
+    {
+     "texto": "Condiciones de uso",
+     "url": "https://demre.cl/portales/condiciones-uso-informacion-datos-abiertos"
+    },
+    {
+     "texto": ": citar «Datos abiertos DEMRE»; prohibido intentar identificar postulantes; los subgrupos de menos de 8 casos se eliminan; las cifras pueden no coincidir con las oficiales. Consultado el 2026-11-13"
+    },
+    {
+     "texto": " Forma de cita: «Datos abiertos DEMRE 2026»."
+    }
+   ],
+   "alimenta": "El puntaje de la última persona seleccionada de la ficha de carrera (elaboración propia), calculado con el «Archivo D» y validado con las «Estadísticas de Selección»."
   }
  ],
  "procesos": [
