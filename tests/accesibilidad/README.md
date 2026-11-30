@@ -44,3 +44,7 @@ Suma una línea a `RUTAS` en [`rutas.ts`](rutas.ts). Una página que no está en
 - Las herramientas automáticas detectan solo una parte de los problemas. Falta siempre la revisión con **lector de pantalla** y el recorrido con **teclado real**.
 - No evalúan si un texto es claro ni si una alternativa de texto describe bien la imagen. Eso lo revisa una persona (skill `lenguaje-claro`).
 - No comprueban a 200 % de zoom ni lo visual: el líder revisa lo subjetivo (AGENTS.md, sección 4).
+
+## Admisión directa (RF-18)
+
+`admision-directa.spec.ts` verifica los avisos de ponderaciones, vacantes y puntaje de corte en las fichas de la muestra que no se postulan por el sistema centralizado del DEMRE. Comprueba el motivo de ausencia, «Sin datos suficientes» y que no aparezca una cifra. Cubre un instituto profesional y un centro de formación técnica a 360 px, con y sin JavaScript. Un quinto caso comprueba que una carrera centralizada conserve sus ponderaciones sin el aviso de ingreso directo.
