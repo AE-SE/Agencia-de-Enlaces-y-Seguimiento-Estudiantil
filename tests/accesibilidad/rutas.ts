@@ -17,6 +17,7 @@ export const RUTAS: { ruta: string; nombre: string }[] = [
   { ruta: "/privacidad", nombre: "Privacidad" },
   { ruta: "/ocupaciones", nombre: "Explorador de ocupaciones" },
   { ruta: "/preguntas", nombre: "Preguntas frecuentes y glosario" },
+  { ruta: "/transparencia", nombre: "Transparencia" },
 ];
 
 // Etiquetas de reglas axe que cubren WCAG 2.2 nivel AA (AGENTS.md 2.6).

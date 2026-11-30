@@ -22,6 +22,7 @@ export default function LayoutPortal({ children }: { children: ReactNode }) {
             <li><Link className={estilos.enlace} href="/preguntas">Preguntas frecuentes</Link></li>
             <li><Link className={estilos.enlace} href="/meta">Mi meta</Link></li>
             <li><Link className={estilos.enlace} href="/quienes-somos">Quiénes somos</Link></li>
+            <li><Link className={estilos.enlace} href="/transparencia">Transparencia</Link></li>
             <li><Link className={estilos.enlace} href="/privacidad">Privacidad</Link></li>
           </ul>
         </nav>

@@ -1,0 +1,401 @@
+{
+ "generado": "2026-11-30",
+ "fuentes": [
+  {
+   "archivo": "db_31_0_text.zip",
+   "organismo": "O*NET (red de información ocupacional de EE. UU.), del Departamento de Trabajo de EE. UU. (USDOL/ETA)",
+   "fecha_descarga": "2026-11-14",
+   "periodo": "Versión 31.0, agosto de 2026",
+   "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+   "terminos": [
+    {
+     "texto": "Creative Commons Atribución 4.0 (CC BY 4.0) ("
+    },
+    {
+     "texto": "licencia",
+     "url": "https://www.onetcenter.org/license_db.html"
+    },
+    {
+     "texto": ", revisada 2026-11-14): atribuir «con datos de O*NET 31.0 del U.S. Department of Labor, Employment and Training Administration (USDOL/ETA)», enlazar la licencia e indicar los cambios. Las herramientas de exploración (Interest Profiler, Mini-IP) tienen otra licencia y no se usan"
+    }
+   ],
+   "alimenta": "El explorador de ocupaciones (/ocupaciones): el perfil de intereses de cada ocupación."
+  },
+  {
+   "archivo": "spanish_taxonomy.zip",
+   "organismo": "O*NET (USDOL/ETA), Spanish Language Resources",
+   "fecha_descarga": "2026-11-14",
+   "periodo": "Taxonomía O*NET-SOC 2019 (publicada en noviembre de 2020)",
+   "url": "https://www.onetcenter.org/dl_files/2019/spanish_taxonomy.zip",
+   "terminos": [
+    {
+     "texto": "CC BY 4.0 ("
+    },
+    {
+     "texto": "licencia",
+     "url": "https://www.onetcenter.org/license_db.html"
+    },
+    {
+     "texto": ", revisada 2026-11-14): atribuir «con datos de O*NET 31.0 del U.S. Department of Labor, Employment and Training Administration (USDOL/ETA)», enlazar la licencia e indicar los cambios. Las herramientas de exploración (Interest Profiler, Mini-IP) tienen otra licencia y no se usan"
+    }
+   ],
+   "alimenta": "El explorador de ocupaciones (/ocupaciones): los títulos en español de las ocupaciones."
+  },
+  {
+   "archivo": "Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx",
+   "organismo": "SIES / Mi Futuro",
+   "fecha_descarga": "2026-11-03",
+   "periodo": "2025-2026",
+   "url": "https://mifuturo.cl/wp-content/uploads/2025/12/Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx",
+   "terminos": [
+    {
+     "texto": "Exige citar www.mifuturo.cl, de Mineduc, y declarar las elaboraciones propias; no publica una licencia de reutilización. "
+    },
+    {
+     "texto": "Instrucciones de cita del SIES",
+     "url": "https://www.mifuturo.cl/mi-futuro-buscadores/"
+    },
+    {
+     "texto": " (revisado 2026-11-03)"
+    }
+   ],
+   "alimenta": "La ficha de carrera: empleabilidad, ingreso, retención y duración real, y las comparaciones de empleabilidad (elaboración propia)."
+  },
+  {
+   "archivo": "Metodologia-Buscador-Empleabilidad-e-Ingresos_2025-2026.pdf",
+   "organismo": "SIES / Mi Futuro",
+   "fecha_descarga": "2026-11-04",
+   "periodo": "2025-2026",
+   "url": "https://mifuturo.cl/wp-content/uploads/2025/12/Metodologia-Buscador-Empleabilidad-e-Ingresos_2025-2026.pdf",
+   "terminos": [
+    {
+     "texto": "La descarga masiva del buscador pide registro y no se encontraron condiciones de uso. Consultada el 2026-11-13"
+    }
+   ],
+   "alimenta": "Respaldo: define qué mide cada indicador de empleabilidad e ingresos de la ficha."
+  },
+  {
+   "archivo": "Metodologia-Estadisticas-por-Carrera_2025-2026.pdf",
+   "organismo": "SIES / Mi Futuro",
+   "fecha_descarga": "2026-11-04",
+   "periodo": "2025-2026",
+   "url": "https://mifuturo.cl/wp-content/uploads/2025/12/Metodologia-Estadisticas-por-Carrera_2025-2026.pdf",
+   "terminos": [
+    {
+     "texto": "Exige citar www.mifuturo.cl, de Mineduc, y declarar las elaboraciones propias; no publica una licencia de reutilización. "
+    },
+    {
+     "texto": "Instrucciones de cita del SIES",
+     "url": "https://www.mifuturo.cl/mi-futuro-buscadores/"
+    },
+    {
+     "texto": " (revisado 2026-11-03)"
+    }
+   ],
+   "alimenta": "Respaldo; ningún proceso lo usa directamente."
+  },
+  {
+   "archivo": "Oferta_Academica_2026_SIES_05_06_2026_WEB_E.xlsx",
+   "organismo": "SIES / Mi Futuro",
+   "fecha_descarga": "2026-11-20",
+   "periodo": "Oferta 2026",
+   "url": "https://www.mifuturo.cl/wp-content/uploads/2026/06/Oferta_Academica_2026_SIES_05_06_2026_WEB_E.xlsx",
+   "terminos": [
+    {
+     "texto": "Sin condiciones de uso encontradas. Consultada el 2026-11-13"
+    }
+   ],
+   "alimenta": "Consulta de respaldo: se usó para contrastar la duración formal de las carreras y para la muestra de verificación de la oferta."
+  },
+  {
+   "archivo": "Glosario_Oferta_Academica_2010_al_2026_SIES_WEB_EE-1.pdf",
+   "organismo": "SIES / Mi Futuro",
+   "fecha_descarga": "2026-11-20",
+   "periodo": "Oferta 2010–2026",
+   "url": "https://www.mifuturo.cl/wp-content/uploads/2026/06/Glosario_Oferta_Academica_2010_al_2026_SIES_WEB_EE-1.pdf",
+   "terminos": [
+    {
+     "texto": "Sin condiciones de uso encontradas. Consultado el 2026-11-13"
+    }
+   ],
+   "alimenta": "Consulta de respaldo: define «Duración Estudios», «Duración Titulación» y «Duración Total» de la oferta del SIES."
+  },
+  {
+   "archivo": "Matricula-Ed-Superior-2026.rar",
+   "organismo": "Datos Abiertos Mineduc",
+   "fecha_descarga": "2026-11-04",
+   "periodo": "2026",
+   "url": "https://datosabiertos.mineduc.cl/wp-content/uploads/2026/09/Matricula-Ed-Superior-2026.rar",
+   "terminos": [
+    {
+     "texto": "Sin términos ni licencia de reutilización publicados en el portal. "
+    },
+    {
+     "texto": "Portal revisado",
+     "url": "https://datosabiertos.mineduc.cl/"
+    },
+    {
+     "texto": " (revisado 2026-11-03)"
+    }
+   ],
+   "alimenta": "La oferta de carreras: institución, sede, jornada, duración formal y arancel de la ficha, el explorador y el comparador."
+  },
+  {
+   "archivo": "2027-26-09-24-oferta-definitiva-carreras-p2027.pdf",
+   "organismo": "DEMRE / Acceso Mineduc",
+   "fecha_descarga": "2026-11-03",
+   "periodo": "Admisión 2027",
+   "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf",
+   "terminos": [
+    {
+     "texto": "Permite acceso público sujeto a uso legal y ético; prohíbe intentar identificar postulantes, limita la interpretación de resultados y exige citar Datos abiertos DEMRE [año]. "
+    },
+    {
+     "texto": "Condiciones de datos abiertos",
+     "url": "https://demre.cl/portales/condiciones-uso-informacion-datos-abiertos"
+    },
+    {
+     "texto": " (revisado 2026-11-03)"
+    }
+   ],
+   "alimenta": "Las ponderaciones, los requisitos y las vacantes para postular de la ficha de carrera."
+  },
+  {
+   "archivo": "PROCESO-DE-ADMISIÓN-2026-POSTULACIÓN-19-01-2026T11-16-18.rar",
+   "organismo": "Datos abiertos DEMRE",
+   "fecha_descarga": "2026-11-03",
+   "periodo": "Admisión 2026",
+   "url": "https://portal-transparencia.demre.cl/portal-base-datos",
+   "terminos": [
+    {
+     "texto": "Condiciones de uso",
+     "url": "https://demre.cl/portales/condiciones-uso-informacion-datos-abiertos"
+    },
+    {
+     "texto": ": citar «Datos abiertos DEMRE»; prohibido intentar identificar postulantes; los subgrupos de menos de 8 casos se eliminan; las cifras pueden no coincidir con las oficiales. Consultado el 2026-11-13"
+    },
+    {
+     "texto": " Forma de cita: «Datos abiertos DEMRE 2026»."
+    }
+   ],
+   "alimenta": "El puntaje de la última persona seleccionada de la ficha de carrera (elaboración propia). Se calcula con el «Archivo D» (postulación y selección) y con las «Estadísticas de Selección», ambos de Datos abiertos DEMRE 2026."
+  }
+ ],
+ "procesos": [
+  {
+   "id": "oferta",
+   "corrida": "2026-11-05",
+   "uf": {
+    "fecha": "2026-11-05",
+    "valor": "41274.20"
+   },
+   "conteos": [
+    {
+     "etiqueta": "Filas leídas (una por estudiante)",
+     "valor": 1497508
+    },
+    {
+     "etiqueta": "Carreras distintas encontradas",
+     "valor": 15901
+    },
+    {
+     "etiqueta": "Descartadas por no ser de pregrado (postgrado o postítulo)",
+     "valor": 4537
+    },
+    {
+     "etiqueta": "Carreras cargadas",
+     "valor": 11364
+    },
+    {
+     "etiqueta": "Con arancel",
+     "valor": 11349
+    },
+    {
+     "etiqueta": "Con arancel pasado de UF a pesos",
+     "valor": 173
+    },
+    {
+     "etiqueta": "Sin arancel (queda vacío, con su motivo)",
+     "valor": 15
+    },
+    {
+     "etiqueta": "Sin matrícula de inscripción (queda vacío, con su motivo)",
+     "valor": 450
+    },
+    {
+     "etiqueta": "Con código DEMRE",
+     "valor": 2138
+    }
+   ]
+  },
+  {
+   "id": "empleabilidad",
+   "corrida": "2026-11-05",
+   "conteos": [
+    {
+     "etiqueta": "Filas leídas del SIES",
+     "valor": 1691
+    },
+    {
+     "etiqueta": "Descartadas por tener ilegible el código, la carrera genérica o el tipo de institución",
+     "valor": 1
+    },
+    {
+     "etiqueta": "Filas cargadas",
+     "valor": 1690
+    },
+    {
+     "etiqueta": "Con duración real de la carrera",
+     "valor": 1296
+    },
+    {
+     "etiqueta": "Con retención",
+     "valor": 1411
+    },
+    {
+     "etiqueta": "Con tramo de ingreso",
+     "valor": 1135
+    },
+    {
+     "etiqueta": "De Derecho (período desplazado según el SIES)",
+     "valor": 31
+    },
+    {
+     "etiqueta": "Carreras de la oferta",
+     "valor": 11364
+    },
+    {
+     "etiqueta": "Carreras de la oferta con indicadores del SIES",
+     "valor": 7299
+    },
+    {
+     "etiqueta": "Filas del SIES que cruzan con la oferta",
+     "valor": 1590
+    },
+    {
+     "etiqueta": "Filas del SIES que no cruzan con ninguna carrera de la oferta",
+     "valor": 100
+    }
+   ]
+  },
+  {
+   "id": "comparaciones",
+   "corrida": "2026-11-22",
+   "conteos": [
+    {
+     "etiqueta": "Carreras genéricas con comparación entre instituciones (al menos una mediana publicada)",
+     "valor": 152
+    },
+    {
+     "etiqueta": "Áreas del SIES con promedio de referencia",
+     "valor": 10
+    }
+   ]
+  },
+  {
+   "id": "demre",
+   "corrida": "2026-11-10",
+   "conteos": [
+    {
+     "etiqueta": "Páginas de tabla del PDF",
+     "valor": 171
+    },
+    {
+     "etiqueta": "Filas leídas",
+     "valor": 2174
+    },
+    {
+     "etiqueta": "Filas cargadas",
+     "valor": 2168
+    },
+    {
+     "etiqueta": "No cargadas por fila partida en el PDF (quedan para revisión manual)",
+     "valor": 6
+    },
+    {
+     "etiqueta": "Carreras de la oferta con código DEMRE",
+     "valor": 2138
+    },
+    {
+     "etiqueta": "Con ponderaciones y vacantes",
+     "valor": 2097
+    },
+    {
+     "etiqueta": "Códigos DEMRE de la oferta que no están en el PDF",
+     "valor": 41
+    },
+    {
+     "etiqueta": "Filas del PDF que ninguna carrera de la oferta usa",
+     "valor": 71
+    }
+   ]
+  },
+  {
+   "id": "cruce",
+   "corrida": "2026-11-05",
+   "conteos": [
+    {
+     "etiqueta": "Carreras de la oferta (una fila por carrera)",
+     "valor": 11364
+    },
+    {
+     "etiqueta": "Con indicadores del SIES",
+     "valor": 7299
+    },
+    {
+     "etiqueta": "Sin cruce con el SIES",
+     "valor": 4065
+    },
+    {
+     "etiqueta": "Con datos del DEMRE",
+     "valor": 2086
+    },
+    {
+     "etiqueta": "Sin cruce con el DEMRE",
+     "valor": 9278
+    }
+   ]
+  }
+ ],
+ "verificacion": {
+  "muestra_demre": {
+   "filas": 258,
+   "coinciden": 258,
+   "fechas": [
+    "2026-11-07"
+   ],
+   "filas_procesadas": 2159,
+   "porcentaje": 12
+  },
+  "revision_humana_demre": {
+   "filas": 15,
+   "coinciden": 15,
+   "fechas": [
+    "2026-11-07"
+   ]
+  },
+  "correcciones_con_respaldo": 2,
+  "correcciones_filas_partidas": 9,
+  "n2": {
+   "codigos": "diez",
+   "fecha_descarga": "2026-11-20"
+  }
+ },
+ "limites": {
+  "carreras_de_oferta": 11364,
+  "sin_cruce_sies": 4065,
+  "sin_cruce_demre": 9278,
+  "codigos_demre_fuera_del_pdf": 41,
+  "retiradas": [
+   {
+    "archivo": "01_BaseINDICES_Pregrado.xlsx",
+    "organismo": "INDICES Educación Superior, CNED",
+    "fecha_descarga": "2026-11-03",
+    "periodo": "2005-2026",
+    "url": "https://cned.cl/indices_New_~/bbdd/01_BaseINDICES_Pregrado.xlsx",
+    "fecha_retiro": "2026-11-04"
+   }
+  ],
+  "sin_fuente": "No se encontró una base oficial del DEMRE que publique literalmente el “puntaje de corte del último matriculado” para la Admisión 2026. La base descargada usa otra definición: promedio de pruebas obligatorias del último seleccionado."
+ }
+}

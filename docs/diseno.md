@@ -295,11 +295,11 @@ Su ruta se crea temporalmente, se retira junto con su tipo generado y queda fuer
 La ficha de carrera integra esta cabecera y conserva las fuentes de cada indicador.
 
 **Todas las páginas interiores la usan** (carreras, ficha, comparador, beneficios,
-simulador, FUAS, preguntas, Quiénes somos, hoja, meta, ocupaciones y mapa), para que la persona reconozca
+simulador, FUAS, preguntas, Quiénes somos, transparencia, hoja, meta, ocupaciones y mapa), para que la persona reconozca
 dónde está con el mismo recorrido en todo el portal. El recorrido no suma paradas:
 una página que no es parada se cuelga de su **parada madre**, que lleva el tren y
 `aria-current="true"` (no `"page"`, porque no es esa página): ocupaciones y mapa →
-Carreras; hoja y meta → Comparador; simulador y FUAS → Beneficios. Preguntas y Quiénes somos no son parte de
+Carreras; hoja y meta → Comparador; simulador y FUAS → Beneficios. Preguntas, Quiénes somos y Transparencia no son parte de
 la trayectoria: no marcan parada ni muestra el indicador de estación. La estación del
 indicador sale de un mapa explícito en `CabeceraInterior.tsx`, no de la ruta.
 
