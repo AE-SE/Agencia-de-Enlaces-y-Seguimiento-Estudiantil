@@ -98,6 +98,32 @@ El 1 de diciembre de 2026 se descargó y leyó el [archivo oficial del Buscador 
 
 La fuente identifica carrera e institución, no la sede o jornada. Este contraste cubre una ficha y cinco indicadores; no completa la muestra ni valida las comparaciones calculadas. Revisión efectuada con apoyo de Codex, pendiente de revisión independiente.
 
+
+### Contraste adicional del archivo SIES
+
+En el mismo archivo, hoja `Carreras e IES (2025-2026)`, se buscaron las filas por código institucional, carrera y valores observados. Se compararon empleabilidad al primer año, duración real, retención y continuidad con la tabla anterior, respetando el redondeo de la ficha y sin transformar `s/i` en cero. Las siguientes correspondencias coinciden en los cuatro campos disponibles, incluidas las ausencias:
+
+| Código de variante | Fila SIES |
+|---|---:|
+| I456S1C17J2V1 | 111 |
+| I143S12C15J2V2 | 239 |
+| I218S1C176J1V1 | 150 |
+| I116S39C22J2V1 | 476 |
+| I143S26C114J2V2 | 339 |
+| I39S6C180J4V1 | 521 |
+| I94S1C207J1V1 | 845 |
+| I10S7C31J1V1 | 1484 |
+| I143S15C42J1V2 e I143S6C42J2V2 | 396 |
+| I39S2C6J2V1 | 1680 |
+| I91S2C106J1V1 | 1161 |
+| I100S33C272J1V1 | 199 |
+| I171S1C26J1V1 | 237 |
+| I123S2C50J1V1 | 266 |
+
+Se trata de 15 variantes y 14 filas: las dos sedes de Técnico Deportivo comparten el dato de carrera e institución. Se suma la variante USACH contrastada arriba. No se halló coincidencia por código institucional y empleabilidad en el archivo consultado para `I100S9C366J1V1` (61,77 %) ni `I100S41C364J1V1` (77,55 %). Quedan como **discrepancias por investigar**, sin atribuirles causa ni darlas por verificadas. Es necesario revisar el cruce, otras versiones del archivo y la carga usada antes de corregir o publicar un dato.
+
+Este contraste no cubre los tramos de ingreso de estas 15 variantes, las comparaciones calculadas ni las fichas sin cifra; tampoco sustituye una revisión independiente. Valores de referencia tomados de la tabla observada en esta revisión, sin una nueva lectura visual individual para esta etapa.
+
 ## Pendientes para cerrar C12
 
 - Contrastar los restantes indicadores y comparaciones con los archivos oficiales originales y registrar ubicación, valor, período y revisor.
