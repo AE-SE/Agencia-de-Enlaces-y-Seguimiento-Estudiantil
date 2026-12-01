@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { filtrarBeneficios, hitosConEstado, hoyEnChile, ordenarPlazos, plazosPorVigencia, primerPeriodoCerrado } from "../../app/(portal)/beneficios/beneficios.ts";
+import { filtrarBeneficios, hitosConEstado, hoyEnChile, ordenarPlazos, PLAZOS_DEL_PRIMER_PERIODO, plazosPorVigencia, primerPeriodoCerrado, soloPlazos } from "../../app/(portal)/beneficios/beneficios.ts";
 
 test("busca beneficios sin distinguir tildes", () => {
   const beneficios = [
@@ -106,4 +106,14 @@ test("el calendario completo pone primero lo vigente y al final lo que ya pasó"
     ["fuas_primer_periodo", "paso"],
     ["fuas_extension_primer_periodo", "paso"],
   ]);
+});
+
+test("las páginas estáticas reciben solo los plazos que usan, y el aviso de cierre no cambia", async () => {
+  const { default: archivo } = await import("../../datos/beneficios/plazos_2027.json", { with: { type: "json" } });
+  const todos = archivo.plazos;
+  const elegidos = soloPlazos(todos, PLAZOS_DEL_PRIMER_PERIODO);
+  assert.deepEqual(elegidos.map((plazo) => plazo.codigo).sort(), [...PLAZOS_DEL_PRIMER_PERIODO].sort());
+  for (const hoy of ["2026-10-20", "2026-11-07", "2027-08-15"]) {
+    assert.deepEqual(primerPeriodoCerrado(elegidos, hoy), primerPeriodoCerrado(todos, hoy));
+  }
 });

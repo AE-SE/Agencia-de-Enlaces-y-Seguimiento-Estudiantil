@@ -6,7 +6,7 @@ import { CabeceraInterior } from "@/app/_componentes/CabeceraInterior";
 import plazos from "@/datos/beneficios/plazos_2027.json";
 import { fechaLarga } from "@/lib/datos/fechas";
 
-import type { Plazo } from "../beneficios/beneficios";
+import { HITOS_DESPUES_DE_POSTULAR, PLAZOS_DEL_PRIMER_PERIODO, soloPlazos, type Plazo } from "../beneficios/beneficios";
 import { EstadoPostulacion, PasosSiguientes } from "./EstadoFuas";
 import estilos from "./fuas.module.css";
 
@@ -35,14 +35,14 @@ export default function GuiaFuas() {
         <section className={estilos.situacion} aria-labelledby="ya-envie">
           <h2 id="ya-envie">Ya envié el formulario</h2>
           <p>Estos son los pasos que siguen, con las fechas que informa el Ministerio de Educación (Mineduc).</p>
-          <PasosSiguientes plazos={todos} />
+          <PasosSiguientes plazos={soloPlazos(todos, HITOS_DESPUES_DE_POSTULAR)} />
           <p>Cumplir los requisitos no asegura un beneficio: podrías acceder si Mineduc confirma tus antecedentes.</p>
           <p><Enlace href={plazos.url_resultados}>Ver los resultados en el sitio oficial</Enlace></p>
         </section>
 
         <section className={estilos.situacion} aria-labelledby="no-alcance">
           <h2 id="no-alcance">No alcancé a postular</h2>
-          <EstadoPostulacion plazos={todos} />
+          <EstadoPostulacion plazos={soloPlazos(todos, PLAZOS_DEL_PRIMER_PERIODO)} />
           {segundo?.periodo_referencial ? (
             <p>Mineduc informa un segundo período de {segundo.periodo_referencial}, pero todavía no publica las fechas exactas (consultado el <time dateTime={segundo.fecha_consulta}>{fechaLarga(segundo.fecha_consulta)}</time>).</p>
           ) : null}

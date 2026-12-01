@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { CircleCheck, CircleDashed, Clock, CalendarDays, type LucideIcon } from "lucide-react";
 
 import { Aviso } from "@/app/_componentes/Aviso";
@@ -61,7 +62,7 @@ export function EstadoPostulacion({ plazos }: Props) {
 
 function TextoDeEstado({ plazos }: Props) {
   const hoy = useHoyEnChile();
-  if (!hoy) return <p>Revisa en el calendario si el período de postulación está abierto.</p>;
+  if (!hoy) return <p>Revisa en el <Link href="/beneficios#calendario-plazos">calendario de plazos</Link> si el período de postulación está abierto.</p>;
   const abierto = hitosConEstado(plazos, ["fuas_primer_periodo", "fuas_extension_primer_periodo"], hoy).find((hito) => hito.estado === "en_curso");
   const cerrado = primerPeriodoCerrado(plazos, hoy);
   if (abierto) {
@@ -76,5 +77,5 @@ function TextoDeEstado({ plazos }: Props) {
   if (cerrado) {
     return <p>El primer período de postulación cerró el <time dateTime={cerrado.cierre}>{fechaLarga(cerrado.cierre)}</time>, con su extensión incluida.</p>;
   }
-  return <p>El primer período de postulación todavía no abre. Revisa sus fechas en el calendario.</p>;
+  return <p>El primer período de postulación todavía no abre. Revisa sus fechas en el <Link href="/beneficios#calendario-plazos">calendario de plazos</Link>.</p>;
 }
