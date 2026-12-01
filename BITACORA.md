@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-01 (madrugada: medición del 1102 en producción)
+
+**Hecho**: con los PR 367, 373 y 374 desplegados (`main` en `ec9c4e9`), 100 visitas a 12 páginas (portada, beneficios, FUAS, preguntas, ocupaciones, simulador, comparador, búsquedas «enfermeria» y «usach», y tres fichas): 60 espaciadas 2 s en 5 vueltas y 40 simultáneas. Las 100 respondieron 200; **ningún 1102**. Tiempos desde fuera (incluyen la red, no son CPU): simultáneas 0,88 s en promedio y 1,91 s de máximo; las más lentas en la ráfaga espaciada fueron la búsqueda «enfermeria» (1,58 s), el simulador (1,33 s) y la búsqueda «usach» (1,14 s).
+**Por qué**: es la medición que la decisión del 30-nov pedía antes de la primera sesión de la medición. Se cumple la condición para no pagar Workers Paid.
+**Callejón**: con 40 `curl` en paralelo, escribir todos en un solo archivo mezcla las líneas; y si cada uno escribe el suyo sin salto de línea final, `cat` los junta en una sola línea y el conteo da 1. Contar archivo por archivo.
+**Pendiente**: la CPU por visita y los errores de las últimas 24 h solo se ven en el panel de Cloudflare (lo revisa el líder); repetir esta medición antes de la primera sesión con personas.
+
 ## 2026-11-30 (decisión: explorador, ficha y comparador siguen dinámicos)
 
 **Decisión del líder**: no se vuelven estáticos el explorador, la ficha ni el comparador; quedan en vigilancia del 1102. Anotado en el ADR 0003 (nota del 30-nov).
