@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-11-30 (noche: menores, páginas estáticas)
+
+**Hecho**: fusionados con `revisar-pr` confirmada por el líder y `--admin` a su pedido: **371** (`96f11a2`, menores de la auditoría: orden solo con universidad, fechas de consulta en la ficha, región O'Higgins sin abreviar, ayudas del simulador), **373** (`684683a`, portada, `/beneficios` y `/fuas` estáticas: la fecha de hoy se toma en el navegador con `useHoyEnChile`; en un Worker local ~100 ms → ~11 ms) y **374** (`85199a2`, enlace al calendario de plazos en `/fuas`, solo los plazos necesarios al navegador y prueba `fuas-fecha.spec.ts`). En producción, tras el 373: 9 de 9 visitas a portada, beneficios y FUAS sin 1102.
+**Callejón**: (1) con la fecha de compilación en el HTML, sin JavaScript se habría visto un plazo pasado como «Próximo paso» si no hay despliegue; ahora el servidor no da fecha y sin ella no se afirma ningún estado. (2) Tailwind quita color y subrayado a los enlaces: un enlace dentro de una frase necesita clase propia (`enlaceEnTexto`, `.pista a`). (3) Otra sesión usó esta misma carpeta y cambió de rama con trabajo sin commit (hizo un commit «borrador sin revisar»): con sesiones en paralelo, usar worktree. (4) El 374 se fusionó con `--admin` estando atrás de `main` (#370, solo pruebas y docs); la CI de `main` pasó después.
+**No se hizo**: «años de ingreso» queda como lo escribe la carga (metodología del SIES sin leer: mifuturo.cl en mantención); tildes de datos fuera de DEMRE y SIES, decisión del líder.
+**Siguiente**: confirmar en Workers Builds que el despliegue usa `npm run cf:deploy`; vigilar el 1102 en explorador, ficha y comparador, que siguen dinámicos.
+
 ## 2026-11-30 (cierre: Cloudflare y revisión de privacidad)
 
 **Hecho**: con el PR 367 desplegado, 165 visitas a producción en 11 páginas (portada, beneficios, FUAS, preguntas, ocupaciones, simulador, comparador, dos fichas y dos búsquedas), 40 de ellas simultáneas: todas 200, ningún 1102. Revisión `revisar-pr` de `feat/pagina-privacidad` (Claude es autor): requería cambios; aplicados en `e58bd1b` tras rebase sobre `main` (sin push): la página dice que la dirección de ficha, comparador y hoja lleva los códigos de carrera, agrega el interés legítimo como base de licitud, enlaza la Ley 21.719 en LeyChile (`idNorma=1209272`, el de la Parte I) y quita las comillas sueltas del botón; RL-02 de la Parte II pasa a «cumple en parte» en sus cuatro menciones. Tipos, lint y 392 pruebas; a 360 px sin desborde y foco visible con Tab. En `main` entraron además 340, 364, 369 y 371 (fuera de esta sesión).
