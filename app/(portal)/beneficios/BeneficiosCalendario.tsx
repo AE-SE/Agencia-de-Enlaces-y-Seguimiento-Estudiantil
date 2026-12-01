@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useHoyEnChile } from "@/app/_componentes/useHoyEnChile";
 import { ArrowDown, CircleCheck, Clock, Search, type LucideIcon } from "lucide-react";
 
 import { Aviso } from "@/app/_componentes/Aviso";
@@ -9,10 +10,12 @@ import { CabeceraInterior } from "@/app/_componentes/CabeceraInterior";
 import { Enlace } from "@/app/_componentes/Enlace";
 import { fechaLarga } from "@/lib/datos/fechas";
 
-import { filtrarBeneficios, plazosPorVigencia, type Beneficio, type EstadoDeHito, type HitoConEstado, type Plazo } from "./beneficios";
+import { filtrarBeneficios, ordenarPlazos, plazosPorVigencia, type Beneficio, type EstadoDeHito, type Plazo } from "./beneficios";
 import estilos from "./beneficios.module.css";
 
-type Props = { beneficios: Beneficio[]; plazos: Plazo[]; admision: Plazo[]; hoy: string };
+type Props = { beneficios: Beneficio[]; plazos: Plazo[]; admision: Plazo[] };
+// Sin fecha de hoy (HTML estático, antes de hidratar) los plazos van en orden cronológico y sin estado.
+type PlazoMostrado = { plazo: Plazo; estado: EstadoDeHito | null };
 
 // Mismas palabras e íconos que /fuas. El estado va en texto, no solo en un color (AGENTS.md 2.5).
 // «Más adelante» no lleva etiqueta; «sin fecha» ya tiene su aviso de fecha pendiente.
@@ -22,8 +25,8 @@ const ETIQUETA: Partial<Record<EstadoDeHito, { texto: string; Icono: LucideIcon 
   paso: { texto: "Ya pasó", Icono: CircleCheck },
 };
 
-function EstadoDelPlazo({ estado }: { estado: EstadoDeHito }) {
-  const etiqueta = ETIQUETA[estado];
+function EstadoDelPlazo({ estado }: { estado: EstadoDeHito | null }) {
+  const etiqueta = estado ? ETIQUETA[estado] : undefined;
   if (!etiqueta) return null;
   return <p className={estilos.estadoPlazo}><etiqueta.Icono aria-hidden="true" /><strong>{etiqueta.texto}</strong></p>;
 }
@@ -66,11 +69,15 @@ function RangoDeFechas({ plazo }: { plazo: Plazo }) {
   return <p><strong>Fecha:</strong> <time dateTime={plazo.inicio}>{fechaLarga(plazo.inicio)}</time> al <time dateTime={plazo.termino}>{fechaLarga(plazo.termino)}</time>.</p>;
 }
 
-function ListaDePlazos({ plazos }: { plazos: HitoConEstado[] }) {
+function mostrar(plazos: Plazo[], hoy: string | null): PlazoMostrado[] {
+  return hoy ? plazosPorVigencia(plazos, hoy) : ordenarPlazos(plazos).map((plazo) => ({ plazo, estado: null }));
+}
+
+function ListaDePlazos({ plazos }: { plazos: PlazoMostrado[] }) {
   return (
     <ol className={estilos.listaPlazos}>
       {plazos.map(({ plazo, estado }) => (
-        <li key={plazo.codigo} className={estilos.plazo} data-reveal="plazo" data-estado={estado}>
+        <li key={plazo.codigo} className={estilos.plazo} data-reveal="plazo" data-estado={estado ?? undefined}>
           <div className={estilos.resumenPlazo}>
             <h3>{plazo.proceso}</h3>
             <EstadoDelPlazo estado={estado} />
@@ -84,11 +91,12 @@ function ListaDePlazos({ plazos }: { plazos: HitoConEstado[] }) {
   );
 }
 
-export function BeneficiosCalendario({ beneficios, plazos, admision, hoy }: Props) {
+export function BeneficiosCalendario({ beneficios, plazos, admision }: Props) {
+  const hoy = useHoyEnChile();
   const [consulta, setConsulta] = useState("");
   const resultados = useMemo(() => filtrarBeneficios(beneficios, consulta), [beneficios, consulta]);
-  const plazosOrdenados = useMemo(() => plazosPorVigencia(plazos, hoy), [plazos, hoy]);
-  const admisionOrdenada = useMemo(() => plazosPorVigencia(admision, hoy), [admision, hoy]);
+  const plazosOrdenados = useMemo(() => mostrar(plazos, hoy), [plazos, hoy]);
+  const admisionOrdenada = useMemo(() => mostrar(admision, hoy), [admision, hoy]);
 
   return (
     <div className={estilos.pagina} data-pagina-interior>

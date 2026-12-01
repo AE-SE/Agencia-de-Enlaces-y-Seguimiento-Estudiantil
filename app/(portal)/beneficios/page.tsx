@@ -4,12 +4,10 @@ import beneficios from "@/datos/beneficios/beneficios_2027.json";
 import plazos from "@/datos/beneficios/plazos_2027.json";
 import admision from "@/datos/calendario/plazos_2027.json";
 
-import { hoyEnChile } from "./beneficios";
 import { BeneficiosCalendario } from "./BeneficiosCalendario";
 
-// En vivo, como la portada: el calendario separa lo que ya pasó según la fecha de hoy en Chile.
-// Solo lee archivos de datos del repositorio, sin consultas a la base.
-export const dynamic = "force-dynamic";
+// Estática: se genera al compilar con archivos de datos del repositorio. El calendario separa lo que ya
+// pasó con la fecha de hoy en Chile, que se calcula en el navegador (useHoyEnChile).
 
 export const metadata: Metadata = {
   title: "Beneficios y plazos 2027",
@@ -17,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function PaginaBeneficios() {
-  return <BeneficiosCalendario beneficios={beneficios.beneficios} plazos={plazos.plazos} admision={admision.plazos} hoy={hoyEnChile()} />;
+  return <BeneficiosCalendario beneficios={beneficios.beneficios} plazos={plazos.plazos} admision={admision.plazos} />;
 }
