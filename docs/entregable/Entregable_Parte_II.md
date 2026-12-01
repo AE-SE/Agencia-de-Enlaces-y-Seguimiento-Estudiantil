@@ -3450,6 +3450,8 @@ Cada caso del capítulo 12 se ejecuta con uno o más subcasos. Aquí se aplican 
 
 ---
 
+**Actualización de cobertura propuesta:** el [PR #388](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/pull/388) incorpora pruebas para los casos pendientes de frontera de CP-25 y CP-26. La nueva batería pasó cuatro pruebas locales sobre las funciones de `main`; el PR está en borrador y la revisión y ejecución independiente siguen pendientes. Hasta su fusión, la cobertura descrita arriba refleja `main`.
+
 ### 13.9 Casos de prueba y su ejecución
 
 **Ficha de un caso completo** (la plantilla se aplica a todos los casos de la Tabla 13.13).
