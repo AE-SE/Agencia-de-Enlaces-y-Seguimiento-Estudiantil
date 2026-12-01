@@ -37,6 +37,7 @@ export function Duracion({ formal, real }: { formal?: Indicador; real?: Indicado
         <>
           <p className={`${estilosDato.valor} ${estilos.segundo}`}>{semestres(realValor)}</p>
           <p>Duración real: lo que tardaron en titularse quienes terminaron la carrera. Período: {periodoLegible(real.periodo)}.</p>
+          {real.nivel === 'programa' ? <p>La duración real corresponde a la carrera genérica en la institución. No distingue sede ni jornada.</p> : null}
           {real.nota ? <p>{real.nota}</p> : null}
         </>
       ) : <p>{SIN_REAL}</p>}

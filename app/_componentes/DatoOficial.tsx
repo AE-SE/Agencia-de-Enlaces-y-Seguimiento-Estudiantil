@@ -33,6 +33,7 @@ export function DatoOficial({ titulo, queMide, indicador, valor, periodo, motivo
         <>
           <p className={estilos.valor} data-cifra={/\d/.test(valor) || undefined}>{valor}</p>
           <p>{queMide}</p>
+          {indicador?.nivel === 'programa' ? <p>Dato por carrera genérica en la institución. No distingue sede ni jornada.</p> : null}
           {periodoMostrado ? <p>Período: {periodoLegible(periodoMostrado)}</p> : null}
           {indicador?.nota ? <p>{indicador.nota}</p> : null}
           {indicador ? (
