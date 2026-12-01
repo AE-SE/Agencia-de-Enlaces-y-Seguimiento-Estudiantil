@@ -67,10 +67,16 @@ Duración real en semestres. «Traza» confirma definición, período, enlace of
 | Hallazgo | Gravedad | Tratamiento |
 |---|---|---|
 | Los bloques SIES de la ficha no aclaran junto a cada dato que su nivel es carrera genérica–institución y no sede–jornada | Moderada | Corrección de texto en `DatoOficial`, `Duracion` e `IngresoTramo`; comprobar después de la fusión y publicación |
-| La ausencia de código DEMRE en la carga se presenta como certeza de ingreso directo; observado en USACH, `I71S1C20J1V1` | Moderada | Corregir la explicación en ficha, comparador y hoja: solo se conoce la falta de datos cargados. El cruce de la variante con la fuente sigue pendiente |
+| La ausencia de código DEMRE en la carga se presenta como certeza de ingreso directo; observado en USACH, `I71S1C20J1V1` | Moderada | Corregir la explicación en ficha, comparador y hoja: solo se conoce la falta de datos cargados. El código de la carrera fue contrastado con la USACH; el cruce exacto de la variante y la carga DEMRE 2027 sigue pendiente |
 | La muestra original dejó fuera 14 fichas de la última página | Limitación del muestreo | Conservarla como primera pasada; el sorteo del 11 de diciembre debe incluir todo el listado |
 
 El nivel de origen se documenta en [el diccionario](diccionario.md#indicador), [las fuentes](../fuentes.md#n1--empleabilidad-y-duracion-2026-11-20) y el [ADR 0011](../decisiones/0011-comparacion-de-programas.md). La corrección agrega texto con los estilos existentes para evitar atribuir a una sede una cifra de toda la carrera; no cambia indicadores, períodos, fuentes ni cálculos. Además, `oferta-mapeo.ts` arma `admision_centralizada: false` cuando `codigo_demre` es nulo: ese estado no demuestra que la variante esté fuera del sistema. Los textos se corrigen para expresar solo la falta de datos cargados.
+
+### Contraste de la carrera de la USACH
+
+El 1 de diciembre de 2026 se consultó la [ficha oficial de admisión de Ingeniería Civil en Mecánica de la USACH](https://admision.usach.cl/carreras/ingenieria-civil-en-mecanica). La página identifica el código DEMRE **16005** y publica vacantes y ponderaciones para Admisión 2027. La [ficha institucional en PDF](https://admision.usach.cl/sites/default/files/2025-10/16005_ING%20CIVIL%20EN%20MECANICA.pdf) identifica la misma carrera, código y régimen diurno. Esto demuestra que la ausencia de código en la carga no permite concluir que la carrera carece de postulación centralizada.
+
+La coincidencia de nombre, institución y régimen respalda investigar la variante `I71S1C20J1V1`, pero no demuestra por sí sola la correspondencia exacta entre la variante SIES y la fila DEMRE vigente ni autoriza a incorporar automáticamente sus cifras. Falta contrastar sede, jornada y proceso en los archivos originales de ambas fuentes, revisar el emparejamiento y registrar la corrección correspondiente. El PDF describe 11 semestres en su plan; la ficha auditada informa 12 desde Oferta Académica 2026. Son fuentes de posible vigencia distinta: no se sustituye un valor sin confirmar programa, año y definición.
 
 ## Pendientes para cerrar C12
 
