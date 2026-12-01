@@ -120,9 +120,18 @@ En el mismo archivo, hoja `Carreras e IES (2025-2026)`, se buscaron las filas po
 | I171S1C26J1V1 | 237 |
 | I123S2C50J1V1 | 266 |
 
-Se trata de 15 variantes y 14 filas: las dos sedes de Técnico Deportivo comparten el dato de carrera e institución. Se suma la variante USACH contrastada arriba. No se halló coincidencia por código institucional y empleabilidad en el archivo consultado para `I100S9C366J1V1` (61,77 %) ni `I100S41C364J1V1` (77,55 %). Quedan como **discrepancias por investigar**, sin atribuirles causa ni darlas por verificadas. Es necesario revisar el cruce, otras versiones del archivo y la carga usada antes de corregir o publicar un dato.
+Se trata de 15 variantes y 14 filas: las dos sedes de Técnico Deportivo comparten el dato de carrera e institución. Se suma la variante USACH contrastada arriba. Inicialmente no se encontraron las filas con el código 100 de IP INACAP. Tras revisar el [ADR 0038](../decisiones/0038-cifras-sies-de-la-institucion-anterior.md) y la regla de traspaso, se contrastaron las filas 66 y 112 del CFT INACAP (código 430). Los cuatro indicadores y los tramos de ingreso coinciden con las fichas `I100S9C366J1V1` e `I100S41C364J1V1`, respectivamente. Ambas fichas publicadas muestran la nota que identifica el dato del CFT y la asociación del equipo al IP. Se corrige así la clasificación previa como discrepancias; la comprobación de la correspondencia exacta de las variantes de oferta queda sujeta al cruce documentado del ADR.
 
 Este contraste no cubre los tramos de ingreso de estas 15 variantes, las comparaciones calculadas ni las fichas sin cifra; tampoco sustituye una revisión independiente. Valores de referencia tomados de la tabla observada en esta revisión, sin una nueva lectura visual individual para esta etapa.
+
+
+### Ingresos y comparaciones revisados el 1 de diciembre
+
+Se consultaron las 30 fichas publicadas y se compararon los tramos visibles con la columna M del archivo SIES. Las 18 variantes con empleabilidad se vincularon con las filas 111, 239, 150, 895, 476, 339, 521, 845, 1484, 396 (dos variantes), 1680, 1161, 66, 199, 237, 266 y 112, en el orden de la tabla principal. Los 18 tramos o ausencias coinciden con dichas filas: 13 tramos visibles y 5 valores `s/i`, presentados sin cifra. Las dos filas de CFT INACAP se asocian al IP según ADR 0038 y llevan su nota visible. Esta comprobación del ingreso no sustituye el contraste de la oferta y el cruce por variante.
+
+Para las 15 filas de carrera e institución del apartado anterior, se recalcularon mínimo, mediana y máximo de la empleabilidad al primer año de las demás instituciones que aparecen con la misma carrera genérica en el archivo original. Coincidieron el número de instituciones y los extremos de los 14 bloques con comparación. Para la fila 150 existe solo otra institución y el sitio no muestra el rango, de acuerdo con el mínimo de dos. Trece medianas coinciden al redondear; en la fila 339 la mediana calculada desde las tasas originales es 58,49 %, mientras el portal muestra 58,5 %. Esa diferencia de 0,01 puntos porcentuales requiere verificar el orden de redondeo aplicado a las tasas de entrada; no se presenta como dato correcto sin ese contraste. Las dos variantes de la fila 396 comparten comparación.
+
+Los promedios por área y las 12 fichas sin empleabilidad aún requieren contraste de origen y cruce; que el portal muestre «Sin datos suficientes» no prueba por sí solo que la fuente no tenga una fila asociable. La segunda pasada del 11 de diciembre y la revisión independiente siguen pendientes.
 
 ## Pendientes para cerrar C12
 
