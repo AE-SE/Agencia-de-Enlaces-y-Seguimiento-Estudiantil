@@ -78,6 +78,8 @@ El 1 de diciembre de 2026 se consultó la [ficha oficial de admisión de Ingenie
 
 La coincidencia de nombre, institución y régimen respalda investigar la variante `I71S1C20J1V1`, pero no demuestra por sí sola la correspondencia exacta entre la variante SIES y la fila DEMRE vigente ni autoriza a incorporar automáticamente sus cifras. Falta contrastar sede, jornada y proceso en los archivos originales de ambas fuentes, revisar el emparejamiento y registrar la corrección correspondiente. El PDF describe 11 semestres en su plan; la ficha auditada informa 12 desde Oferta Académica 2026. Son fuentes de posible vigencia distinta: no se sustituye un valor sin confirmar programa, año y definición.
 
+El [catálogo de resoluciones de la USACH para Admisión 2027](https://registro.usach.cl/index.php?car=1465&ct=catalogo&mt=carrera), consultado el 1 de diciembre de 2026, vincula la carrera y el código 16005 con jornada diurna y un plan de 11 semestres vigente desde enero de 2020. La [nómina preliminar oficial de Admisión 2027](https://acceso.mineduc.cl/wp-content/uploads/2026/06/Nomina_Preliminar2026_FINAL.pdf), p. 84, también identifica el código 16005 en la Región Metropolitana. Estas dos fuentes fortalecen la identificación de la carrera y la discrepancia de duración, pero no sustituyen el cruce por código de variante con la base SIES ni la revisión de la oferta definitiva DEMRE. La nómina es preliminar; no se trata como oferta definitiva.
+
 ## Pendientes para cerrar C12
 
 - Contrastar los restantes indicadores y comparaciones con los archivos oficiales originales y registrar ubicación, valor, período y revisor.
