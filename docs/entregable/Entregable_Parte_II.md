@@ -764,7 +764,7 @@ El Capítulo 8 pidió revisar que cada KPI tuviera su dato. El resultado de la r
 
 - **K3 y K1 (parcial)** sí tienen su dato en el sistema: la plataforma guarda las fechas de apertura y fusión de cada pull request.
 - **K2 no tuvo sistema de registro.** El repositorio tiene dos incidencias abiertas (dos), ambas son encargos de trabajo, ninguna es un defecto etiquetado como defecto. Los defectos se corrigieron por pull request, sin incidencia previa. Esto significa que, para K2, el dato primario no existe.
-- **K4 no tuvo cuadro de cargas con la lectura de vigencia.** Existe el registro de cargas, pero la huella SHA-256 figura solo en 1 de sus 12 entradas, y nadie comparó cada conjunto con la publicación oficial vigente en una fecha fija.
+- **Comprobación parcial de huella (1 de diciembre):** el archivo local de trabajo del Buscador SIES 2025–2026 tiene SHA-256 `d55d54ebf7c2cc471ec9d3bd370b4219d0dfa0558771058746cef20ec4a5b474`, igual a la huella registrada en la [auditoría complementaria del PR 379](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/pull/379). Esto identifica esa copia; no demuestra que sea el archivo utilizado en la carga ni que la publicación siga vigente. La auditoría está en un PR abierto y no se considera fusionada.\n- **K4 no tuvo cuadro de cargas con la lectura de vigencia.** Existe el registro de cargas, pero la huella SHA-256 figura solo en 1 de sus 12 entradas, y nadie comparó cada conjunto con la publicación oficial vigente en una fecha fija.
 - **K5 no se midió.** Faltan las facturas. Además, el presupuesto pecuniario de este período fue cero (ver 9.5).
 
 Esto es un hallazgo de este capítulo y se corrige en el Capítulo 12 (que asegura que el sistema guarde el dato) y en el plan de la semana 6.
