@@ -2,6 +2,12 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-11-30 (decisión: explorador, ficha y comparador siguen dinámicos)
+
+**Decisión del líder**: no se vuelven estáticos el explorador, la ficha ni el comparador; quedan en vigilancia del 1102. Anotado en el ADR 0003 (nota del 30-nov).
+**Por qué**: la ficha cabría en el límite de 20.000 archivos de assets del plan gratuito (un archivo por página: unas 11.400), pero cada despliegue tendría que consultar a Supabase las 11.364 fichas (cuota excedida), subir del orden de 2,8 GB (estimado, no medido) y sus datos cambiarían solo al desplegar. El explorador y el comparador dependen de la búsqueda: solo serían estáticos buscando desde el navegador, lo que rompe la búsqueda sin JavaScript, sube el tráfico a Supabase (cuota excedida en noviembre) y exige ADR y cambios de privacidad. Tras el PR 367, 165 visitas no dieron 1102.
+**Siguiente**: el 1-dic, antes de la primera sesión de la medición, repetir las ráfagas en producción; con un solo 1102 en esas páginas, el líder paga Workers Paid (US$5 al mes) en el panel y se cierra la reserva 2 del ADR 0003.
+
 ## 2026-11-30 (noche: menores, páginas estáticas)
 
 **Hecho**: fusionados con `revisar-pr` confirmada por el líder y `--admin` a su pedido: **371** (`96f11a2`, menores de la auditoría: orden solo con universidad, fechas de consulta en la ficha, región O'Higgins sin abreviar, ayudas del simulador), **373** (`684683a`, portada, `/beneficios` y `/fuas` estáticas: la fecha de hoy se toma en el navegador con `useHoyEnChile`; en un Worker local ~100 ms → ~11 ms) y **374** (`85199a2`, enlace al calendario de plazos en `/fuas`, solo los plazos necesarios al navegador y prueba `fuas-fecha.spec.ts`). En producción, tras el 373: 9 de 9 visitas a portada, beneficios y FUAS sin 1102.
