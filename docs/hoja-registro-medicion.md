@@ -1,6 +1,6 @@
 # Hoja de registro de la medición
 
-Estado: lista para el ensayo. Usa una copia fuera del repositorio por sesión. No escribas nombres, contactos ni datos personales.
+Usa esta plantilla para el ensayo y la medición. Completa una copia por sesión y guárdala fuera del repositorio. Los consentimientos quedan separados de los códigos. Publica solo resultados agregados.
 
 ## Antes de empezar
 
@@ -12,7 +12,7 @@ Estado: lista para el ensayo. Usa una copia fuera del repositorio por sesión. N
 - Fecha, dispositivo y navegador: ____________________
 - Cronómetro listo; sin sesiones abiertas ni datos de otra persona: sí / no.
 
-### Texto de consentimiento para aprobación de la persona responsable
+### Texto aprobado de consentimiento
 
 > Gracias por participar. Estamos probando un sitio, no tus conocimientos. Te voy a pedir que busques y compares datos de una carrera, en sitios oficiales y en nuestro sitio, y que hagas cuatro tareas más. Voy a medir cuánto demoras con un cronómetro y a anotar qué te resulta claro o confuso. Es voluntario: puedes parar cuando quieras, sin dar explicación, y si paras no usamos tus datos. No te voy a pedir tu nombre, RUT, correo ni ningún dato personal, y no voy a grabar audio, video ni pantalla. Los resultados se publican solo agregados. Si usas datos de ejemplo, que sean inventados. ¿Aceptas participar y que anote estas observaciones?
 
@@ -22,11 +22,9 @@ Aprobado por la persona responsable el 24 de noviembre de 2026, en la versión d
 
 La persona del ensayo no puede participar después en la medición. Sus tiempos no cuentan. Lee el guion de `pruebas-usuarios.md`, inicia el cronómetro cuando termines cada instrucción y deténlo cuando diga «terminé» o al límite indicado. Anota ajustes al final.
 
-- [ ] Tarea cronometrada en sitios oficiales (máximo 20 minutos).
-- [ ] Tarea cronometrada en el sitio de la agencia (máximo 20 minutos).
-- [ ] T1 a T4 (máximo 5 minutos cada una, sin ayuda).
-- [ ] Pregunta 7 del cierre (recuadro del espacio publicitario), sin decir «publicidad» antes de la respuesta.
-- [ ] Se revisó que el cronómetro, la hoja y el cierre se entienden.
+- [ ] Probar las dos búsquedas cronometradas, cada una con un máximo de 20 minutos.
+- [ ] Probar T1 a T4 por separado con el sitio de la agencia. Cada tarea tiene un máximo de cinco minutos y se hace sin ayuda.
+- [ ] Probar el cierre del guion, incluida la pregunta 7 sobre el recuadro, y comprobar que se entienden la hoja y el uso del cronómetro.
 - Ajustes después del ensayo: ________________________________________________
 
 ## Tabla A. Tarea cronometrada
@@ -58,7 +56,7 @@ Una fila por condición. Usa la [clave de los pares A y B](pares-medicion.md) y 
 
 ## Tabla B. Tareas centrales
 
-Una fila por tarea. «Sin ayuda» significa que no hubo intervención y terminó en cinco minutos o menos.
+Una fila por tarea, después de las dos búsquedas cronometradas. Marca «Sí» en «¿Sin ayuda?» solo si la persona cumple el criterio de la tarea en cinco minutos o menos y sin intervención. Para T2, anota si identificó los cuatro datos y explicó la empleabilidad al primer año. Para T4, registra por separado si identificó el próximo plazo y una alternativa. Si explica correctamente que no hay una alternativa compatible, puede completar T4, pero esa respuesta no cuenta como alternativa identificada.
 
 | Código | Tarea | ¿Sin ayuda? | Tiempo (min:s) | Punto de duda u observación |
 |---|---|---|---|---|
@@ -102,6 +100,25 @@ Una fila por tarea. «Sin ayuda» significa que no hubo intervención y terminó
 | P10 | T2 | | | |
 | P10 | T3 | | | |
 | P10 | T4 | | | |
+
+## Tabla C. Entrada y cierre
+
+Una fila por persona. Anota solo lo que faltaba averiguar y las observaciones que ayuden a entender los resultados. Usa «sin registro» si falta una respuesta.
+
+| Código | ¿Qué le faltaba averiguar? | ¿Identificó una alternativa compatible? | ¿Mostró la fuente de un dato? | ¿Dijo un próximo paso concreto? | Observación sin datos personales |
+|---|---|---|---|---|---|
+| P1 | | | | | |
+| P2 | | | | | |
+| P3 | | | | | |
+| P4 | | | | | |
+| P5 | | | | | |
+| P6 | | | | | |
+| P7 | | | | | |
+| P8 | | | | | |
+| P9 | | | | | |
+| P10 | | | | | |
+
+Al terminar, agradece, recuerda que la persona puede retirar su participación, cierra el navegador y borra los datos que quedaron en el dispositivo. Si la persona se retira, excluye su registro.
 
 ## Tabla D. Espacio publicitario
 
