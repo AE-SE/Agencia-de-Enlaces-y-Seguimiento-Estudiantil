@@ -1336,7 +1336,7 @@ El Elevator Pitch defiende la propuesta de valor de la Parte I (5.8) en un máxi
 
 | Bloque | Tiempo objetivo | Texto | Número del bloque | Tiempo real en ensayo |
 |---|---|---|---|---|
-| 1. Gancho | 15 s | «El 49,6 % de las personas que terminaron 4.º medio en 2025 no entró a la educación superior al año siguiente. Una de cada dos. Y después de egresar, nadie las acompaña: quien decide, decide sola.» | 49,6 % (SIES, 2026a) | `[COMPLETAR]` |
+| 1. Gancho | 15 s | «El 49,6 % de las personas que terminaron 4.º medio en 2025 no entró a la educación superior al año siguiente. Una de cada dos. Para decidir qué estudiar y dónde, necesitan encontrar y comparar información de distintas fuentes.» | 49,6 % (SIES, 2026a) | `[COMPLETAR]` |
 | 2. Problema | 20 s | «No sabemos cuántas se quedan fuera por falta de información: ninguna encuesta oficial lo pregunta. Sí sabemos que los datos de cada carrera están repartidos en tres portales del Estado, cada uno con su propio formato. Reunirlos y compararlos exige saber dónde buscar y qué mide cada cifra.» | Tres portales | `[COMPLETAR]` |
 | 3. Solución | 25 s | «Construimos un sitio gratuito, sin cuenta. Eliges una carrera y ves sus cuatro datos clave: empleabilidad, duración, arancel y requisitos de ingreso. Cada dato trae su fuente, su fecha y qué mide. La comparas con otra institución. Y fijas una meta, con su próximo plazo y alternativas.» | Cuatro datos | `[COMPLETAR]` |
 | 4. Propuesta de valor | 20 s | «A diferencia de recorrer los portales uno por uno, lo resuelves en un solo recorrido y sin entregar datos personales. Y es independiente: nadie compra un resultado. Ni una institución ni un anunciante paga por salir mejor posicionado, y cada cifra dice de dónde viene.» | Un solo recorrido | `[COMPLETAR]` |
@@ -1346,7 +1346,7 @@ El Elevator Pitch defiende la propuesta de valor de la Parte I (5.8) en un máxi
 
 **Guion continuo (para leer y cronometrar).**
 
-> El 49,6 % de las personas que terminaron 4.º medio en 2025 no entró a la educación superior al año siguiente. Una de cada dos. Y después de egresar, nadie las acompaña: quien decide, decide sola.
+> El 49,6 % de las personas que terminaron 4.º medio en 2025 no entró a la educación superior al año siguiente. Una de cada dos. Para decidir qué estudiar y dónde, necesitan encontrar y comparar información de distintas fuentes.
 >
 > No sabemos cuántas se quedan fuera por falta de información: ninguna encuesta oficial lo pregunta. Sí sabemos que los datos de cada carrera están repartidos en tres portales del Estado, cada uno con su propio formato. Reunirlos y compararlos exige saber dónde buscar y qué mide cada cifra.
 >
