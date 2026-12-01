@@ -95,6 +95,11 @@
   list-style: none;
 }
 
+.enlaceEnTexto {
+  color: var(--color-linea-texto);
+  text-decoration: underline;
+}
+
 .enlace {
   display: inline-flex;
   align-items: center;

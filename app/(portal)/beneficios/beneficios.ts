@@ -38,6 +38,19 @@ export function hoyEnChile(ahora: Date = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(ahora);
 }
 
+// Plazos que usan el aviso de cierre (portada) y el estado de la postulación (/fuas). Esas páginas son
+// estáticas y pasan los plazos al navegador: se envían solo estos, no el archivo completo.
+export const PLAZOS_DEL_PRIMER_PERIODO = [
+  "fuas_primer_periodo",
+  "fuas_extension_primer_periodo",
+  "nivel_socioeconomico_primer_periodo",
+  "fuas_segundo_periodo",
+] as const;
+
+export function soloPlazos(plazos: Plazo[], codigos: readonly string[]): Plazo[] {
+  return plazos.filter((plazo) => codigos.includes(plazo.codigo));
+}
+
 // El primer período termina el último día de su extensión. Devuelve null mientras siga abierto
 // o si los datos no traen una fecha de término publicada (nunca se supone una fecha).
 export function primerPeriodoCerrado(plazos: Plazo[], hoy: string): PrimerPeriodoCerrado | null {
