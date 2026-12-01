@@ -1,4 +1,4 @@
-# Registro de descargas oficiales
+﻿# Registro de descargas oficiales
 
 Los archivos originales se guardan en `datos/crudos/` y no se suben al repositorio.
 
@@ -29,6 +29,21 @@ Control parcial del 1 de diciembre de 2026. Las huellas identifican las copias c
 | Buscador de Empleabilidad e Ingresos, SIES | 2025–2026 | `d55d54ebf7c2cc471ec9d3bd370b4219d0dfa0558771058746cef20ec4a5b474` | El contraste de la muestra con el archivo está registrado en el [PR #379](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/pull/379). |
 | Oferta Académica, SIES | 2026 | `6fd87f38d53747752d46ebb1f1bfda532c157297b1f1bc23b267887e46e87d56` | [Mi Futuro](https://www.mifuturo.cl/bases-de-datos-de-oferta-academica/) lista la edición 2026. Esta base sirve de contraste y su publicación no acredita la versión de Matrícula 2026 cargada en el sitio. |
 | Oferta Definitiva de Carreras, Vacantes y Ponderaciones, DEMRE | Admisión 2027 | `cb272c0bdad3b352278a89e107f3f8eec712e7740cd0cbf7d005830f42d4b355` | PDF descargado del enlace de la [publicación oficial](https://demre.cl/publicaciones/2027/2027-26-09-24-oferta-carreras-vacantes-ponderaciones-p2027). La huella coincide con el prefijo y el sufijo anotados el 24 de noviembre. Falta contrastar con la carga activa. |
+
+### Conjuntos que requieren contraste para K4
+
+El [diccionario de datos](../docs/datos/diccionario.md) y la tabla de cobertura de este registro identifican las siguientes familias para iniciar el inventario. La lista es una base de revisión, no acredita por sí sola qué conjuntos están activos en producción.
+
+| Familia | Fuente documentada | Comprobación pendiente en producción |
+|---|---|---|
+| Oferta, arancel y matrícula | Matrícula en Educación Superior 2026, Mineduc | Identificar la carga activa, su fecha y huella, y compararlas con la publicación oficial vigente. |
+| Empleabilidad, ingresos, duración real y comparaciones | Buscador SIES 2025–2026 | Relacionar la carga activa con su archivo original y comprobar la edición oficial vigente. Las comparaciones se calculan a partir de este conjunto. |
+| Vacantes y ponderaciones | Oferta Definitiva DEMRE, Admisión 2027 | Identificar lote aplicado y proceso publicado, y contrastarlos con la oferta oficial vigente. |
+| Estadísticas de selección | Datos abiertos DEMRE, Admisión 2026 | Identificar la carga activa y contrastar el período y la definición del indicador con la fuente. |
+| Ocupaciones | O*NET 31.0 y taxonomía en español | Confirmar qué versiones están publicadas y contrastar cada archivo con la edición que corresponda. |
+| Beneficios y plazos | Fuentes oficiales registradas en [fuentes](../docs/fuentes.md) | Identificar los datos y procesos publicados y comprobar sus fuentes y vigencias. |
+
+La jefatura aplica los lotes en producción y debe aportar el identificador o registro de cada carga; la persona responsable de datos realiza el contraste con la fuente. No se cuenta ningún conjunto como vigente sin ambas evidencias.
 
 La lectura global de K4 queda sin dato hasta contar con un inventario de conjuntos publicados y comprobar, para cada uno, la versión de la carga activa frente a la publicación oficial vigente. Una descarga de referencia o una muestra de fichas no basta para calcular ese porcentaje.
 
