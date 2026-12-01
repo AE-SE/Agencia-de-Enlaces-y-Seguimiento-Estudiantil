@@ -998,9 +998,9 @@ Pendiente, con responsable: lecturas de K1 desde la captura del tablero, K4 y K5
 
 Este capítulo responde una pregunta distinta de la del capítulo 13. Las pruebas del capítulo 13 verifican que el sitio esté bien construido: que cumpla lo que se especificó. Aquí se valida que sea el sitio correcto: que las suposiciones sobre las que se armó el proyecto resistan el contraste con personas reales. Un sistema puede pasar todas sus pruebas y fallar la validación. Si eso ocurre, se reporta como hallazgo.
 
-**Estado de los resultados.** El diseño de la validación (hipótesis, criterios, método e instrumentos) quedó escrito en noviembre de 2026, antes de medir. La medición con personas se aplica del 30 de noviembre al 4 de diciembre de 2026. Todo lo que depende de ella aparece como `[COMPLETAR]` y se llena con el registro de la medición. Este capítulo no informa ningún resultado que aún no exista.
+**Estado de los resultados (1 de diciembre de 2026).** Existen registros preliminares de cinco sesiones realizadas el 25 y el 27 de noviembre, antes de la ventana prevista del 30 de noviembre al 4 de diciembre. No alcanzan el mínimo de seis del plan B y presentan diferencias con el procedimiento; no permiten dar por validadas H1 a H4. Las hojas individuales y los consentimientos se conservan fuera del repositorio. Los resultados pendientes permanecen como `[COMPLETAR]`; el avance disponible se distingue a continuación.
 
-### 10.1 Hipótesis validadas
+### 10.1 Hipótesis por validar
 
 Una hipótesis es una afirmación de la que depende el proyecto y que todavía no se ha comprobado. Se formularon con la estructura «Creemos que… Lo sabremos cuando…» y su criterio de éxito se fijó en la Parte I (puntos 3.2, 3.3 y Anexo 3.A), antes de aplicar cualquier instrumento. Si el criterio se hubiera fijado después de ver los datos, habría justificación y no validación.
 
@@ -1134,7 +1134,30 @@ Para H5, el instrumento es la tabla de evidencia secundaria de la sección 10.5.
 
 Los datos se presentan sin interpretar. Las celdas `[COMPLETAR]` se llenan con el registro de la medición, que trae **Alejandro Tapia**, y las revisa **Cristóbal Rojas**, antes del 7 de diciembre de 2026.
 
-**Tabla 10.6.** Resultados por hipótesis (plantilla lista para llenar).
+**Avance descriptivo de cinco sesiones, no validación final.** Fuente: registro parcial de medición del equipo, actualizado el 30 de noviembre de 2026, y checklist individual P1–P5, conservados fuera del repositorio. Se informan solo datos agregados. El ensayo del 26 de noviembre, identificado como `ENSAYO` en [su registro](../ensayo-registro-medicion.md), no se incluye.
+
+| Medida preliminar | Sitios consultados | Sitio de la agencia |
+|---|---:|---:|
+| Mediana de los cinco tiempos registrados | 7:06 | 3:30 |
+| Mínimo–máximo | 4:20–8:10 | 2:22–6:11 |
+| Sesiones registradas como terminadas en menos de 20 minutos | 5 de 5 | 5 de 5 |
+
+La diferencia entre medianas registradas es **50,7 %**: (426 − 210) / 426 × 100. Es una descripción preliminar de estos registros, no una conclusión de H2. Se usaron carreras distintas de los pares A y B, las tareas se hicieron en secuencia y algunas búsquedas emplearon respuestas de IA de Google. Falta revisar la exactitud contra una clave de las carreras efectivamente consultadas y por una segunda persona. Para la quinta sesión se confirmó un total de 2:59 en la agencia, pero los tiempos parciales suman 5:41: se debe aclarar si son acumulados o individuales. Tampoco están confirmadas las horas de las sesiones del 25 ni la versión servida en cada sesión; la publicación del commit indicado se registró a las 19:52 de ese día ([ejecución de despliegue](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/runs/139564806273)).
+
+El resumen parcial informa 5 de 5 alternativas identificadas, 5 de 5 fuentes mostradas y 3 de 5 próximos pasos; las hojas individuales disponibles dejan varios campos de cierre vacíos. Se conserva esta discrepancia para revisión y no se considera un conteo validado de H4. Las marcas de T1–T4 no acreditan por sí solas que las tareas centrales se ejecutaran por separado, ni que T2 y T4 cumplieran todos sus criterios.
+
+**Datos necesarios para cerrar las tablas 10.5–10.8.**
+
+- **Muestra y condiciones:** confirmar elegibilidad y consentimiento, fechas y horas, dispositivo, navegador, dirección y versión efectivamente servida por sesión; registrar los totales de perfil y canal sin identificar a las personas.
+- **Tabla 10.7 / H2:** recuperar tiempos originales por condición y orden, aclarar las marcas parciales de la quinta sesión, registrar terminación y sitios visitados, y reconstruir una clave con fuentes y período para las carreras y sedes usadas. Una segunda persona contrasta los datos encontrados y correctos, incluidas ambas condiciones por participante. Solo entonces calcular las dos medianas y el subconjunto con los cuatro datos correctos en ambas.
+- **Tabla 10.8 / H1:** registrar T1–T4 por separado con duración, criterio logrado e intervención; para contar «sin ayuda» deben cumplirse los criterios y el máximo de cinco minutos. Precisar qué observaciones previas son recuperables sin reconstruir respuestas.
+- **H3 y H4:** registrar si cada persona identifica los cuatro datos y explica la empleabilidad al primer año; por separado, si fija la meta e identifica el plazo y una alternativa, o explica correctamente que no hay una compatible. Resolver la diferencia con los totales de cierre y registrar lo observado, no lo supuesto.
+- **Entrevistas:** incorporar únicamente número, fechas, consentimiento y hallazgos anonimizados de las cinco entrevistas separadas cuando existan registros. Las preguntas de cierre de una prueba no acreditan por sí solas que se hicieron entrevistas independientes.
+- **EAEC:** no consta permiso ni aplicación en el repositorio. La [solicitud](../encuestas/solicitud-permiso-eaec.md) sigue en borrador y el [issue 331](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/331#issuecomment-7294274618) registra el 30 de noviembre que no consta el envío y que la encuesta permanece cerrada. Se requiere permiso escrito antes de aplicarla; no se informan respuestas ni puntajes como resultados.
+
+La meta continúa siendo 10 personas; el plan B exige al menos 6. Cualquier cambio de procedimiento y de versión debe declararse, y la elegibilidad de las sesiones ya realizadas para contrastar cada hipótesis debe resolverse con el equipo antes de agregar resultados.
+
+**Tabla 10.6.** Resultados por hipótesis (pendiente de validación).
 
 | N.º | Criterio de éxito | Resultado obtenido | Conclusión | Decisión tomada |
 |---|---|---|---|---|
@@ -1219,7 +1242,7 @@ Se leen los datos hipótesis por hipótesis, con estas reglas fijadas antes de m
 
 ### 10.7 Conclusión por hipótesis
 
-**H1 a H4:** `[COMPLETAR: confirmada, refutada o parcial, sin rodeos. Una hipótesis parcial se escribe como tal: por ejemplo, «H1 parcial: 28 de 40; las tareas T3 y T4 concentran las dudas», con los números reales].`
+**H1 a H4: pendientes de conclusión.** Hay cinco registros preliminares, por debajo del mínimo de seis, con diferencias de procedimiento y exactitud todavía no contrastada. La diferencia descriptiva de H2 no acredita el cumplimiento de la meta. La conclusión se completará con los registros elegibles revisados y sin cambiar los criterios después de medir.
 
 **H5, con la evidencia disponible.** La conclusión que admite la evidencia es **parcial**. Hay gasto comprobable de organizaciones públicas en estudios y de personas en preparación para la PAES. Pero ninguna organización ha encargado un informe ni ningún anunciante ha comprado un espacio, y el método más fuerte para esta hipótesis (el pitch con compromisos medidos) no se aplicó. La hipótesis no se declara confirmada.
 
@@ -1397,6 +1420,8 @@ Este capítulo responde la última pregunta del proyecto: qué cambió porque ex
 **Estado de la evidencia.** El proyecto es un prototipo. La prueba de usabilidad con 10 personas está planificada entre el 30 de noviembre y el 4 de diciembre de 2026 y, al 26 de noviembre, aún no se aplica. No hay piloto en operación real, ni clientes, ni ingresos. El sitio ya tiene construidos el explorador de ocupaciones, el mapa de carreras y la página del FUAS, que no forman parte de las cuatro tareas centrales de la prueba y por eso no se evalúan aquí; el espacio publicitario sin anunciante está en el sitio desde el 26 de noviembre de 2026 (pull request 344). Por eso el impacto «observado» se limitará a lo que esa prueba, cuando se aplique, y el registro del equipo puedan mostrar, y el resto se escribe como esperado o como proyección. Lo que depende de la medición queda como `[COMPLETAR]`. Este capítulo no afirma ningún impacto que los datos no sostengan.
 
 ### 11.1 Impacto esperado contra impacto observado
+
+El avance preliminar de cinco sesiones y sus limitaciones se describen en 10.5; no acredita todavía el cumplimiento de los indicadores ni un impacto atribuible al sitio.
 
 En la Parte I (puntos 3.3 y 3.5) se declaró el impacto esperado: una proyección fundamentada en datos secundarios y supuestos. Aquí se compara con lo observado. El tiempo verbal cambia de «se espera que» a «se observó que».
 
@@ -1691,6 +1716,8 @@ flowchart LR
 ```
 
 ### 12.1 Levantamiento de requerimientos
+
+Las cinco sesiones preliminares descritas en 10.5 aportan observaciones para revisar la búsqueda y el botón de comparación; aún no acreditan requisitos validados. No consta permiso ni aplicación de la encuesta EAEC, ni se dispone de resultados de las cinco entrevistas independientes.
 
 Levantar requerimientos es averiguar qué necesita realmente quien usará el sistema (Sommerville, 2016). Aquí el levantamiento busca especificar el sistema; el diagnóstico de la Parte I (punto 2) buscaba entender el problema, y se reutiliza como material.
 
@@ -3608,6 +3635,8 @@ El HTML de `/carreras` y de `/comparador` crece con los datos reales (el explora
 ---
 
 ### 13.14 Pruebas de aceptación con el usuario
+
+Al 1 de diciembre existen cinco registros preliminares con diferencias frente al protocolo; véase 10.5. No equivalen todavía a una aceptación completada ni a una ejecución íntegra de T1–T4 bajo los criterios de esta sección.
 
 La aceptación es la medición con 10 personas de 18 años o más que egresaron de 4.º medio en los últimos cinco años, entre el 30 de noviembre y el 4 de diciembre de 2026. El método, el consentimiento informado y la protección de la identidad están en el capítulo 10 (prueba de usabilidad con tareas y cronómetro, diseño intra-sujeto contrabalanceado). Este capítulo fija los **criterios de aceptación por tarea**, acordados antes de la sesión y antes de ver resultados:
 
