@@ -68,7 +68,7 @@ const TIPOS_DE_ADMISION: TipoDeFila[] = ['vacantes', 'puntaje_corte'];
 // Qué decir cuando la carrera no tiene fila para este dato: una razón en palabras, nunca un hueco.
 export function motivoSinFila(carrera: Carrera, fila: FilaIndicador): string {
   if (TIPOS_DE_ADMISION.includes(fila.tipo) && carrera.admision_centralizada === false) {
-    return 'Esta carrera no entra por el sistema de admisión centralizado (el de la Prueba de Acceso a la Educación Superior, PAES): se ingresa directamente en la institución.';
+    return 'No tenemos datos de admisión centralizada para esta variante en el sitio. Confirma los requisitos y cupos directamente con la institución.';
   }
   if (TIPOS_DEL_SIES.includes(fila.tipo)) {
     return 'Mi Futuro no publica este dato para esta carrera, o no pudimos asociarla con seguridad a sus cifras.';

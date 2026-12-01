@@ -67,10 +67,10 @@ Duración real en semestres. «Traza» confirma definición, período, enlace of
 | Hallazgo | Gravedad | Tratamiento |
 |---|---|---|
 | Los bloques SIES de la ficha no aclaran junto a cada dato que su nivel es carrera genérica–institución y no sede–jornada | Moderada | Corrección de texto en `DatoOficial`, `Duracion` e `IngresoTramo`; comprobar después de la fusión y publicación |
-| Ingeniería Civil en Mecánica de USACH, `I71S1C20J1V1`, muestra ausencia de admisión centralizada | Por determinar | Contrastar código y variante con la Oferta Definitiva DEMRE antes de aceptar esa clasificación; no inventar un cruce por nombre |
+| La ausencia de código DEMRE en la carga se presenta como certeza de ingreso directo; observado en USACH, `I71S1C20J1V1` | Moderada | Corregir la explicación en ficha, comparador y hoja: solo se conoce la falta de datos cargados. El cruce de la variante con la fuente sigue pendiente |
 | La muestra original dejó fuera 14 fichas de la última página | Limitación del muestreo | Conservarla como primera pasada; el sorteo del 11 de diciembre debe incluir todo el listado |
 
-El nivel de origen se documenta en [el diccionario](diccionario.md#indicador), [las fuentes](../fuentes.md#n1--empleabilidad-y-duracion-2026-11-20) y el [ADR 0011](../decisiones/0011-comparacion-de-programas.md). La corrección agrega texto con los estilos existentes para evitar atribuir a una sede una cifra de toda la carrera; no cambia indicadores, períodos, fuentes ni cálculos.
+El nivel de origen se documenta en [el diccionario](diccionario.md#indicador), [las fuentes](../fuentes.md#n1--empleabilidad-y-duracion-2026-11-20) y el [ADR 0011](../decisiones/0011-comparacion-de-programas.md). La corrección agrega texto con los estilos existentes para evitar atribuir a una sede una cifra de toda la carrera; no cambia indicadores, períodos, fuentes ni cálculos. Además, `oferta-mapeo.ts` arma `admision_centralizada: false` cuando `codigo_demre` es nulo: ese estado no demuestra que la variante esté fuera del sistema. Los textos se corrigen para expresar solo la falta de datos cargados.
 
 ## Pendientes para cerrar C12
 
