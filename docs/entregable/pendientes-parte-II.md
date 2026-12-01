@@ -1,10 +1,10 @@
 # Pendientes del Entregable Parte II
 
-Regenerado el 30 de noviembre de 2026 sobre la rama `claude/completar-parte-ii-7fbdc3`. Documento interno del equipo: no se entrega.
+Actualizado el 30 de noviembre de 2026 sobre la rama `test/rf18-aviso-admision-directa`, a partir del registro de `claude/completar-parte-ii-7fbdc3`. Documento interno del equipo: no se entrega.
 
-Quedan **212 líneas** con marca `[COMPLETAR]` en `Entregable_Parte_II.md` (304 marcas; en `main` eran 215 líneas y 307 marcas). Ninguna se puede cerrar sin un dato o una decisión que no está en el repositorio ni en una fuente pública:
+Quedan **211 líneas** con marca `[COMPLETAR]` en `Entregable_Parte_II.md` (303 marcas; antes de esta corrección eran 212 líneas y 304 marcas). Ninguna se puede cerrar sin un dato o una decisión que no está en el repositorio ni en una fuente pública:
 
-- **(c) Datos del equipo** (182 líneas): resultados de la medición del 30-nov al 4-dic, capturas del tablero, facturas, horas, pruebas manuales, firmas.
+- **(c) Datos del equipo** (181 líneas): resultados de la medición del 30-nov al 4-dic, capturas del tablero, facturas, horas, pruebas manuales, firmas.
 - **(d) Decisión del líder o de la asesoría legal** (23 líneas).
 - **Leyenda** (7 líneas): frases que explican qué significa la marca; se retiran al final.
 
@@ -14,6 +14,7 @@ Las celdas sin detalle de los capítulos 10, 11 y 13 se llenan todas con el regi
 
 | Línea (en `main`) | Qué se hizo | Base |
 |---|---|---|
+| 3522 | Cobertura añadida: cinco casos en pantalla para el aviso de admisión directa (RF-18); la ejecución queda en la integración continua del pull request | `tests/accesibilidad/admision-directa.spec.ts` |
 | 345 | Cerrada: el umbral de 4 GB se calcula sobre el límite de 5 GB que mostró el panel de Supabase el 24-nov | Registro del 24-nov |
 | 3550 | Cerrada: era una marca puesta por error en el encabezado de una tabla | Texto |
 | 3623 | Acotada: el ensayo ya se hizo el 26-nov (código ENSAYO); falta lo demás | `docs/ensayo-registro-medicion.md` |
@@ -160,7 +161,6 @@ Las celdas sin detalle de los capítulos 10, 11 y 13 se llenan todas con el regi
 | 13 | 3519 | 1 | T2 | Rafael Jaque |
 | 13 | 3520 | 1 | T2, H3 | Rafael Jaque |
 | 13 | 3521 | 1 | H3 | Rafael Jaque |
-| 13 | 3522 | 1 | Cristóbal escribe la prueba que verifica el aviso en pantalla | Cristóbal Rojas |
 | 13 | 3523 | 1 | T3, H2 | Rafael Jaque |
 | 13 | 3525 | 1 | T2, si lo incluye | Rafael Jaque |
 | 13 | 3527 | 1 | T4, H4 | Rafael Jaque |
