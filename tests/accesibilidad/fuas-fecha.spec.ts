@@ -26,7 +26,10 @@ test.describe('sin JavaScript', () => {
   test('no afirma estados de plazos y enlaza al calendario', async ({ page }) => {
     await page.goto('/fuas');
     await expect(page.getByRole('status')).toContainText('Revisa en el calendario de plazos');
-    await expect(page.getByRole('status').getByRole('link', { name: 'calendario de plazos' })).toHaveAttribute('href', '/beneficios#calendario-plazos');
+    const enlace = page.getByRole('status').getByRole('link', { name: 'calendario de plazos' });
+    await expect(enlace).toHaveAttribute('href', '/beneficios#calendario-plazos');
+    // Dentro de una frase, el enlace se distingue del texto por el subrayado, no solo por el color (WCAG 1.4.1).
+    await expect(enlace).toHaveCSS('text-decoration-line', 'underline');
     await expect(page.locator('ol li strong')).toHaveCount(0);
     await page.goto('/beneficios');
     await expect(page.getByText(/^(Ya pasó|Próximo plazo|Está en curso)$/)).toHaveCount(0);
