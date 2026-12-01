@@ -83,6 +83,21 @@ El [catálogo de resoluciones de la USACH para Admisión 2027](https://registro.
 
 **Contraste de oferta definitiva y sitio publicado (1 de diciembre):** la [Oferta Definitiva DEMRE de Admisión 2027, p. 383](https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf#page=383) muestra el código 16005, Ingeniería Civil en Mecánica, Región Metropolitana, con 110 vacantes regulares y ponderaciones NEM 25 %, Ranking 25 %, Lectora 10 %, Matemática 1 15 %, Ciencias 10 % y Matemática 2 15 %. Se consultó también la [ficha publicada de la variante](https://agencia-de-enlace.rafajaqued.workers.dev/carreras/universidad-de-santiago-de-chile/ingenieria-civil-en-mecanica-casa-central-santiago-i71s1c20j1v1): todavía indica que la carrera no entra por admisión centralizada y muestra las tres tarjetas sin datos. La evidencia respalda corregir el aviso; el enlace exacto entre el código SIES de la variante y la fila DEMRE sigue requiriendo comprobar la carga original antes de agregar cifras. El PR propone una explicación prudente, pero aún no estaba fusionado ni desplegado al hacer esta consulta.
 
+
+### Contraste directo de indicadores SIES: USACH
+
+El 1 de diciembre de 2026 se descargó y leyó el [archivo oficial del Buscador de Empleabilidad e Ingresos 2025–2026](https://mifuturo.cl/wp-content/uploads/2025/12/Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx). SHA-256: `d55d54ebf7c2cc471ec9d3bd370b4219d0dfa0558771058746cef20ec4a5b474`. En la hoja `Carreras e IES (2025-2026)`, fila 895, código de institución 71 y carrera Ingeniería Civil Mecánica, se contrastaron los valores de la ficha `I71S1C20J1V1`:
+
+| Indicador | Archivo original | Ficha | Resultado |
+|---|---:|---:|---|
+| Empleabilidad al primer año | 93,203883 % | 93,2 % | Coincide al redondear |
+| Duración real | 15,301887 semestres | 15,3 semestres | Coincide al redondear |
+| Retención al primer año | 79,545455 % | 79,55 % | Coincide al redondear |
+| Continuidad de estudios | 3,6 % | 3,6 % | Coincide |
+| Ingreso al cuarto año | Desde $2 millones 500 mil a $3 millones | Mismo tramo | Coincide |
+
+La fuente identifica carrera e institución, no la sede o jornada. Este contraste cubre una ficha y cinco indicadores; no completa la muestra ni valida las comparaciones calculadas. Revisión efectuada con apoyo de Codex, pendiente de revisión independiente.
+
 ## Pendientes para cerrar C12
 
 - Contrastar los restantes indicadores y comparaciones con los archivos oficiales originales y registrar ubicación, valor, período y revisor.
