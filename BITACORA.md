@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-01 (cierre del 30-nov: estado y pendientes)
+
+**Estado**: entre el 30-nov y la madrugada del 1-dic entraron a `main` 25 PR (336 a 342, de Cris, y 360 a 377). En el sitio: buscador por sigla y nombre de institución (365), caché de assets de OpenNext (367), portada, beneficios y FUAS estáticas (373 y 374), menores de la auditoría (371) y la decisión de dejar dinámicos explorador, ficha y comparador (376, ADR 0003). Producción a la 01:30 del 1-dic: 100 visitas sin 1102 (377). No quedan PR abiertos.
+**Aprendido**: (1) con sesiones en paralelo, cada una en su worktree: otra sesión cambió de rama en esta carpeta con trabajo sin commit. (2) Tailwind quita color y subrayado a los enlaces: un enlace dentro de una frase necesita clase propia. (3) Una cifra que respalda una decisión se verifica antes del PR: «tres archivos por ficha» era falso y se corrigió en la revisión del 376. (4) `--admin` también salta «rama al día»: comprobar `mergeStateStatus` justo antes de fusionar.
+**Pendiente del líder**: en el panel de Cloudflare, la CPU por visita, los errores de 24 h, si los registros guardan la IP y que Workers Builds despliegue con `npm run cf:deploy`; la clave de Gemini de nivel pagado (ADR 0004).
+**Pendiente de código y documentos**: repetir la medición del 1102 antes de la primera sesión con personas; privacidad (`feat/pagina-privacidad`, `e58bd1b`, local): cerrar el `TODO(cloudflare)` y abrir su PR; `fix/crisis-ahorcar` (local), otro día; `feat/tablero-transparencia` después del 4-dic, y `datos/verificacion/README.md` debe decir 12 % (Cristóbal); «años de ingreso» cuando vuelva mifuturo.cl; tildes de datos fuera de DEMRE y SIES, si el líder lo decide.
+
 ## 2026-12-01 (madrugada: medición del 1102 en producción)
 
 **Hecho**: con los PR 367, 373 y 374 desplegados (`main` en `ec9c4e9`), 100 visitas a 12 páginas (portada, beneficios, FUAS, preguntas, ocupaciones, simulador, comparador, búsquedas «enfermeria» y «usach», y tres fichas): 60 espaciadas 2 s en 5 vueltas y 40 simultáneas. Las 100 respondieron 200; **ningún 1102**. Tiempos desde fuera (incluyen la red, no son CPU): simultáneas 0,88 s en promedio y 1,91 s de máximo; las más lentas en la ráfaga espaciada fueron la búsqueda «enfermeria» (1,58 s), el simulador (1,33 s) y la búsqueda «usach» (1,14 s).
