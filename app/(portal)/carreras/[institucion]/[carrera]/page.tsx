@@ -107,7 +107,7 @@ export default async function PaginaCarrera({ params }: { params: Promise<Params
   // La falta de código DEMRE en nuestra carga no confirma la vía de ingreso de la variante.
   const sinCodigoDemre = carrera.admision_centralizada === false;
   const sinSistema = (dato: string) => sinCodigoDemre
-    ? `No tenemos cargados ${dato} para esta variante. Confirma los requisitos y cupos directamente con la institución.`
+    ? `El sitio no tiene ${dato} para esta variante. Confirma los requisitos y cupos directamente con la institución.`
     : undefined;
   const sinSies = 'Mi Futuro no publica este dato para esta carrera, o no pudimos asociarla con seguridad a sus cifras.';
   const arancel = indicador(carrera, 'arancel_anual');
