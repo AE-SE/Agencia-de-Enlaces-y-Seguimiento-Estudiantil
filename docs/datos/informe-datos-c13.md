@@ -28,15 +28,27 @@ El [registro C12](verificacion-de-fichas.md) describe la primera revisión del 2
 
 Estos resultados se refieren solo a los campos, fechas y muestra indicados; no demuestran que el resto de los indicadores o todas las fichas coincidan con sus fuentes. El detalle y los enlaces a las variantes están en [verificación de fichas](verificacion-de-fichas.md).
 
+## Revisión complementaria del 1 de diciembre
+
+La siguiente evidencia procede del [registro de C12 propuesto en el PR #379](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/blob/bc9f0222ea199ae5754908926ebab1583811ea2a/docs/datos/revision-trazabilidad-2026-12-01.md). Se consultó el [Buscador SIES 2025–2026](https://mifuturo.cl/wp-content/uploads/2025/12/Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx) y las 30 fichas de la primera muestra. La revisión independiente y las correcciones propuestas siguen pendientes.
+
+| Control | Resultado registrado | Alcance |
+|---|---|---|
+| Tramos de ingreso | En las 18 variantes con empleabilidad, coinciden 13 tramos visibles y 5 ausencias con las filas SIES asociadas | Dos variantes de INACAP usan cifras de la institución anterior según el ADR 0038; falta completar el cruce de oferta por variante. |
+| Comparaciones de empleabilidad | Coinciden extremos, número de instituciones y medianas para los 14 grupos con comparación, presentados en 15 bloques. Otro grupo no alcanza el mínimo de dos instituciones comparables | Recalculado según el procedimiento de redondeo del proyecto, sobre las filas indicadas en el registro C12. |
+| Promedios por área | Coinciden los promedios simples registrados para Tecnología, Administración y Comercio, Ciencias Sociales, Educación y Salud | No están ponderados por número de personas. |
+| 12 fichas sin empleabilidad | No se encontró una fila con las claves exactas de institución y carrera genérica en el archivo consultado | La ausencia de coincidencia exacta no descarta otra denominación o una fuente posterior. |
+| Admisión USACH | La fuente oficial identifica código DEMRE 16005 para Ingeniería Civil en Mecánica | La correspondencia exacta con la variante SIES y su carga aún debe verificarse antes de incorporar cifras. |
+
 ## Datos no disponibles y limitaciones
 
 Una ausencia o supresión se presenta sin convertirla en cero y con el motivo correspondiente. La interpretación de las cifras debe respetar su nivel de origen, período y definición. Las comparaciones calculadas por el equipo requieren rótulo de elaboración propia y método.
 
-La primera muestra no incluyó las 14 fichas de la última página y no cubrió todos los indicadores ni sus comparaciones. También falta completar la comprobación de la relación entre cada cifra, fuente y fecha. El [PR #379](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/pull/379) contiene una revisión complementaria y correcciones propuestas; mientras no se fusione y publique, no se consideran incorporadas al sitio.
+La primera muestra no incluyó las 14 fichas de la última página y no cubrió todos los indicadores ni sus comparaciones. La revisión complementaria comprobó el contexto y la trazabilidad visible, pero no acredita por sí sola la coincidencia de todos los indicadores con sus fuentes. El [PR #379](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/pull/379) contiene una revisión complementaria y correcciones propuestas; mientras no se fusione y publique, no se consideran incorporadas al sitio.
 
 ## Pendientes para el cierre
 
-1. Contrastar con sus archivos oficiales los indicadores y comparaciones que faltan en C12; registrar valores, ubicación, períodos, discrepancias y su tratamiento.
+1. Completar el contraste de los indicadores y cruces que aún faltan en C12, incluida la variante de admisión USACH, y registrar valores, ubicación, períodos y tratamiento.
 2. Completar la segunda pasada prevista para el 11 de diciembre con una selección que incluya todo el listado y documentar el procedimiento.
 3. Verificar en el sitio publicado las correcciones aprobadas y dejar evidencia de los hallazgos y su estado.
 4. Incorporar al informe final los resultados reales de la segunda pasada y la revisión independiente. No atribuir un resultado global de 100 % antes de contar con las comprobaciones.
