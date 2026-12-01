@@ -36,8 +36,9 @@ test('la duración formal y la real son filas separadas, cada una con su fuente'
 });
 
 test('sin dato, la razón depende de por qué falta', () => {
-  assert.match(motivoSinFila(duoc, fila('puntaje_corte')), /sistema de admisión centralizado/);
-  assert.match(motivoSinFila(duoc, fila('vacantes')), /PAES/);
+  assert.match(motivoSinFila(duoc, fila('puntaje_corte')), /No tenemos datos de admisión centralizada/);
+  assert.match(motivoSinFila(duoc, fila('vacantes')), /No tenemos datos de admisión centralizada/);
+  assert.doesNotMatch(motivoSinFila(duoc, fila('vacantes')), /no entra|se ingresa directamente/);
   assert.match(motivoSinFila(sinSies, fila('retencion_1er_anio')), /Mi Futuro no publica/);
   assert.match(motivoSinFila(sinSies, fila('ingreso_tramo')), /Mi Futuro no publica/);
   assert.equal(motivoSinFila(enfermeria, fila('arancel_anual')), 'Este dato aún no está cargado.');
