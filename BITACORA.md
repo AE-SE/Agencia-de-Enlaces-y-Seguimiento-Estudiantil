@@ -2,6 +2,14 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-02 (noche: carreras sin estudiantes nuevos, ADR 0041)
+
+**Hallazgo**: la variante de la USACH sin código DEMRE no es un dato faltante. Es la V1 de Ingeniería Civil en Mecánica (`I71S1C20J1V1`), que Mineduc marca «VIGENTE SIN ALUMNOS NUEVOS»; la V2 tiene el 16005. En la oferta hay 2.722 de 11.364 variantes así (1.267 de universidades, 1.211 de institutos profesionales y 244 de centros de formación técnica), ninguna con código DEMRE. La carga no guardaba la vigencia: el sitio las mostraba como postulables y, en universidades, como de ingreso directo. Además, 877 variantes abiertas de las 47 universidades con oferta DEMRE no tienen código: 654 son vespertinas, a distancia o semipresenciales, y 24 diurnas tienen una gemela con código (sin verificar una por una).
+**Decisión del líder**: ocultarlas y rotularlas (ADR 0041). Columna `programa_variante.recibe_estudiantes_nuevos`, lote 16 (8.642 `true`, 2.722 `false`), filtro `not.is.false` en búsquedas y alternativas, y aviso «Atención» en la ficha con la fuente de la matrícula del lote 15. Probado en local con datos de ejemplo: la búsqueda la oculta y la ficha muestra el aviso a 360 px sin desborde. Revisado por Codex (revisor): se corrigieron la vigencia vacía (vuelve a nula), el aviso sin fuente y la justificación del color; el mapa y ocupaciones quedan declarados como no cubiertos.
+**Por qué en dos PR**: el README de `supabase/` prohíbe aplicar una migración no fusionada, y fusionar en `main` despliega. Si el filtro del sitio llega antes que la columna, todas las búsquedas fallan. PR A: ADR, migración, lote 16 y documentos. PR B (apilado): sitio.
+**Callejón**: la definición oficial de la vigencia está en el diccionario del RAR de Matrícula 2026, que no está en local; el aviso cita la etiqueta tal cual (`TODO(fuente)` en el ADR).
+**Siguiente**: PR A → `revisar-pr` → fusión → el líder aplica la migración `20261202120000` y el lote 16 y comprueba los conteos → PR B. Avisar a Cris que el texto «sin código DEMRE» del PR 379 queda en parte cubierto por esto.
+
 ## 2026-12-02 (revisión de los PR 379 a 388 de Cris)
 
 **Hecho**: revisión `revisar-pr` de los 10 borradores de Cris, confirmada por el líder. Encargo publicado en el issue 389 con plazo al 4-dic. Aprobables al salir de borrador: 381, 384 y 388. Con cambios: 379, 380, 382 y 387; el 383 se cierra porque repite al 387. En la rama del 379, con la prueba del 388, pasan las 400 pruebas unitarias, el lint y los tipos; la prueba de navegador del 379 no se corrió.

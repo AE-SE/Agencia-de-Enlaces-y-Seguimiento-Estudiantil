@@ -75,10 +75,11 @@ El diccionario oficial `ER_Matricula_Educacion_Superior_2007_2026_PUBL_MRUN.pdf`
 | `jornada` | Mineduc | `jornada` | Texto o nulo | No aplica | Se conserva la categoría oficial | `A Distancia` |
 | `direccion` | Sin fuente disponible | No existe en Matrícula 2026 | Texto o nulo | No aplica | Queda nulo; no se infiere desde el nombre de la sede | `null` |
 | `duracion_semestres` | Mineduc | `dur_estudio_carr` → `duracion_formal_semestres` | Entero pequeño | Semestres | Debe estar entre 1 y 24; la fuente excluye el proceso de titulación | `8` |
+| `recibe_estudiantes_nuevos` | Mineduc | `vigencia` → `oferta_vigencia` | Booleano o nulo | No aplica | «VIGENTE CON ALUMNOS NUEVOS» → `true`; «VIGENTE SIN ALUMNOS NUEVOS» → `false`; otro valor detiene el generador. Nulo si no se conoce. Lote 16 (ADR 0041) | `false` |
 | `fuente_id` | Mineduc | `fuente` | UUID | No aplica | Referencia a Matrícula 2026 | UUID de Mineduc |
 | `actualizada_el` | Mineduc | `fecha_descarga` | Fecha y hora | No aplica | Fecha de la carga basada en el archivo descargado | `2026-11-04` |
 
-`modalidad`, `vigencia`, `carrera_codigo`, `codigo_demre` y los datos originales de conversión de UF existen en `oferta.csv`, pero el esquema todavía no tiene campos para conservarlos.
+`modalidad` y los datos originales de conversión de UF existen en `oferta.csv`, pero el esquema todavía no tiene campos para conservarlos. `carrera_codigo` y `codigo_demre` se guardan desde el lote 1, y la vigencia desde el lote 16 (`recibe_estudiantes_nuevos`, ADR 0041).
 
 ## `indicador`
 
@@ -167,7 +168,7 @@ No se deduplican estas filas. El esquema conserva cada `codigo_sies` como `progr
 
 - Agregar trazabilidad de fuente para los datos base de `institucion` y para campos de `programa` que vengan de otra fuente.
 - ~~Decidir cómo representar versiones de plan con igual institución, nombre, sede y jornada.~~ Resuelto el 24-nov-2026 (ver `programa_variante`).
-- Decidir si se guardan modalidad, vigencia y código DEMRE.
+- Decidir si se guarda la modalidad. ~~Vigencia y código DEMRE~~: resuelto (código DEMRE desde el lote 1; vigencia el 2-dic-2026, ADR 0041).
 - Modelar ponderaciones, requisitos mínimos y los distintos tipos de vacantes del DEMRE.
 - ~~Mantener `puntaje_corte` sin datos hasta encontrar una fuente oficial que publique esa definición exacta.~~ Resuelto el 17-nov-2026: el DEMRE no publica el dato agregado, pero sí los datos desde los que se calcula, y el cálculo se valida (ver abajo).
 

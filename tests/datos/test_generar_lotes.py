@@ -219,6 +219,10 @@ class GenerarLotesTest(unittest.TestCase):
         lotes, _ = self.construir([fila()])
         for nombre, sentencias in lotes.items():
             for s in sin_freno(sentencias):
+                # El lote 16 solo actualiza con valores fijos: repetirlo deja lo mismo, sin «on conflict».
+                if nombre == "16_vigencia":
+                    self.assertTrue(s.startswith("update programa_variante set recibe_estudiantes_nuevos = "), s)
+                    continue
                 self.assertIn("on conflict", s, nombre)
 
     # --- Acreditación institucional fechada (lote 12, tabla acreditacion_institucion) ---
@@ -266,6 +270,25 @@ class GenerarLotesTest(unittest.TestCase):
         lotes, informe = self.construir(filas)
         self.assertEqual(len(lotes["12_acreditaciones"]), 1)
         self.assertEqual(informe["acreditaciones"], 1)
+
+    def test_la_vigencia_se_mapea_a_recibe_estudiantes_nuevos(self):
+        filas = [
+            fila(oferta_codigo_sies="A1", oferta_vigencia="VIGENTE CON ALUMNOS NUEVOS"),
+            fila(oferta_codigo_sies="A2", oferta_vigencia="VIGENTE SIN ALUMNOS NUEVOS"),
+            fila(oferta_codigo_sies="A3", oferta_vigencia="VIGENTE SIN ALUMNOS NUEVOS"),
+            fila(oferta_codigo_sies="A4", oferta_vigencia=""),
+        ]
+        lotes, informe = self.construir(filas)
+        self.assertEqual(lotes["16_vigencia"], [
+            "update programa_variante set recibe_estudiantes_nuevos = true where codigo_sies in ('A1');",
+            "update programa_variante set recibe_estudiantes_nuevos = false where codigo_sies in ('A2', 'A3');",
+            "update programa_variante set recibe_estudiantes_nuevos = null where codigo_sies in ('A4');",
+        ])
+        self.assertEqual((informe["variantes_con_estudiantes_nuevos"], informe["variantes_sin_estudiantes_nuevos"]), (1, 2))
+
+    def test_una_vigencia_desconocida_detiene_el_lote(self):
+        with self.assertRaises(generar.ErrorDeLote):
+            self.construir([fila(oferta_vigencia="NO VIGENTE")])
 
     def test_cli_escribe_archivos_y_no_cambia_el_csv(self):
         with tempfile.TemporaryDirectory() as tmp:

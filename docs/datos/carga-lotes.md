@@ -302,6 +302,17 @@ python datos/generar_lotes_corte.py [carga.csv] [ArchivoD.csv] [Estadisticas.csv
 - **Repetible:** `on conflict on constraint indicador_unico do nothing`.
 
 
+## 16 bis. Lote 16: carreras sin estudiantes nuevos (archivo `16_vigencia.sql`)
+
+`generar_lotes.py` también escribe `16_vigencia.sql`: llena `programa_variante.recibe_estudiantes_nuevos` por código SIES desde la vigencia de Matrícula 2026 (ADR 0041). No inserta filas: solo actualiza variantes que ya existen.
+
+- **Antes**: la migración `20261202120000_vigencia_variante.sql` (agrega la columna y vuelve a crear la vista `variante_busqueda`).
+- **Se carga después de los lotes 1 a 6**: `psql "$CADENA" -v ON_ERROR_STOP=1 -f datos/procesados/lotes/16_vigencia.sql`.
+- **Con la carga real del 5-nov-2026:** 8.642 variantes `true` y 2.722 `false`. Un valor de vigencia distinto de los dos conocidos detiene el generador.
+- **Efecto en el sitio**: las variantes `false` salen del explorador, el comparador, el simulador, la hoja y las alternativas; su ficha sigue abriendo, con un aviso. Mientras el lote no se cargue la columna queda nula y no se oculta nada.
+- **Comprobar después** (solo lectura): `select recibe_estudiantes_nuevos, count(*) from programa_variante group by 1;` debe dar 8.642, 2.722 y ningún nulo.
+- **Repetible**: volver a cargarlo deja los mismos valores.
+
 ## 17. Freno de período (un solo período por dato)
 
 Cada lote que guarda un período va **en una transacción** (`begin;` … `commit;`) y, justo antes del `commit`, revisa que **ninguna carrera haya quedado con dos períodos del mismo dato**. Si alguna quedó así, la transacción se deshace entera y la carga se detiene con «Una carrera quedaría con dos períodos del mismo dato en …; no se cargó nada». Lo llevan los aranceles (06), los indicadores del SIES (07), los tramos de ingreso (08), las vacantes (09), los requisitos (10), el puntaje de corte (13) y las matrículas (14 y 15). La acreditación (12) no: guarda su historia por fecha a propósito y el sitio ya elige la más reciente.

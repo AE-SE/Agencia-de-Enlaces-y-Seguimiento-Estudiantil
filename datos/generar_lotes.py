@@ -41,6 +41,8 @@ UNIDADES_ARANCEL = {"pesos", "uf"}
 # Períodos de esta carga (Mineduc, matrícula 2026). Los usan las filas y el freno de período.
 PERIODO_ANUAL = "año 2026"
 PERIODO_MATRICULA_TOTAL = "matrícula total 2026, todos los años de la carrera"
+# Vigencia que Mineduc marca en cada variante (ADR 0041). Cualquier otro valor detiene el lote.
+VIGENCIAS = {"VIGENTE CON ALUMNOS NUEVOS": True, "VIGENTE SIN ALUMNOS NUEVOS": False}
 
 
 class ErrorDeLote(Exception):
@@ -128,6 +130,7 @@ def construir(filas: list[dict[str, str]]) -> tuple[dict[str, list[str]], dict]:
         "12_acreditaciones": [],
         "14_matricula_inscripcion": [],
         "15_matricula_total": [],
+        "16_vigencia": [],
     }
     informe: dict = {"filas_leidas": len(filas), "errores": [], "acreditaciones_sin_dato": []}
 
@@ -240,6 +243,7 @@ def construir(filas: list[dict[str, str]]) -> tuple[dict[str, list[str]], dict]:
 
     # Variantes: una por código SIES (sede y jornada).
     vistos: set[str] = set()
+    por_vigencia: dict[bool | None, list[str]] = {True: [], False: [], None: []}
     for r in filas:
         codigo_sies = r["oferta_codigo_sies"]
         if codigo_sies in vistos:
@@ -263,6 +267,13 @@ def construir(filas: list[dict[str, str]]) -> tuple[dict[str, list[str]], dict]:
             f"(select id from fuente where organismo = 'Mineduc' and nombre = {sql_texto(nombre_fuente)})) "
             "on conflict (codigo_sies) do nothing;"
         )
+
+        # Vigencia: sin valor queda nula (no se sabe), también si una carga anterior la había marcado;
+        # un valor desconocido detiene el lote.
+        vigencia = r["oferta_vigencia"].strip()
+        if vigencia and vigencia not in VIGENCIAS:
+            raise ErrorDeLote(f"vigencia desconocida en {codigo_sies}: {vigencia!r}")
+        por_vigencia[VIGENCIAS.get(vigencia)].append(codigo_sies)
 
         # Arancel: en pesos, o en UF con su valor y fecha de conversión. Si no hay monto, motivo oficial.
         unidad = r["oferta_arancel_unidad_original"]
@@ -328,6 +339,14 @@ def construir(filas: list[dict[str, str]]) -> tuple[dict[str, list[str]], dict]:
             "on conflict on constraint indicador_unico do nothing;"
         )
 
+    for valor, codigos in por_vigencia.items():
+        if codigos:
+            lista = ", ".join(sql_texto(c) for c in codigos)
+            lotes["16_vigencia"].append(
+                f"update programa_variante set recibe_estudiantes_nuevos = {'null' if valor is None else str(valor).lower()} "
+                f"where codigo_sies in ({lista});"
+            )
+
     # Freno de período. La acreditación no lo lleva: guarda su historia por fecha a propósito y el sitio ya elige
     # la más reciente.
     lotes["06_aranceles"] = con_freno_de_periodo(lotes["06_aranceles"], "arancel_variante")
@@ -345,6 +364,8 @@ def construir(filas: list[dict[str, str]]) -> tuple[dict[str, list[str]], dict]:
     informe["aranceles_sin_monto"] = len(filas) - informe["aranceles_con_monto"]
     informe["matriculas_inscripcion_con_monto"] = sum(1 for r in filas if r["oferta_matricula_inscripcion_pesos"].strip())
     informe["matriculas_inscripcion_sin_monto"] = len(filas) - informe["matriculas_inscripcion_con_monto"]
+    informe["variantes_con_estudiantes_nuevos"] = len(por_vigencia[True])
+    informe["variantes_sin_estudiantes_nuevos"] = len(por_vigencia[False])
     informe["fecha_descarga"] = fecha_fuente
     return lotes, informe
 
