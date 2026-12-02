@@ -312,6 +312,7 @@ python datos/generar_lotes_corte.py [carga.csv] [ArchivoD.csv] [Estadisticas.csv
 - **Efecto en el sitio**: las variantes `false` salen del explorador, el comparador, el simulador, la hoja y las alternativas; su ficha sigue abriendo, con un aviso. Mientras el lote no se cargue la columna queda nula y no se oculta nada.
 - **Comprobar después** (solo lectura): `select recibe_estudiantes_nuevos, count(*) from programa_variante group by 1;` debe dar 8.642 `true`, 2.702 `false` y 20 nulos.
 - **Repetible**: volver a cargarlo deja los mismos valores.
+- **Cargado en producción el 2-dic-2026** desde el editor SQL, en una versión compacta equivalente (las mismas 2.702 `false` y 20 nulas; el resto `true`), con la huella SHA-256 del texto pegado comprobada contra el archivo. Resultado: 8.642 / 2.702 / 20. Por la API pública: 8.662 variantes pasan el filtro `not.is.false`.
 
 ## 17. Freno de período (un solo período por dato)
 

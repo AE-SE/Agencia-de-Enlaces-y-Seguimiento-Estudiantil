@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-02 (noche: migración y lote 16 en producción)
+
+**Hecho**: la migración `20261202120000` no estaba aplicada (la API respondía 42703); Claude la aplicó en el editor SQL a pedido del líder y cargó el lote 16. Conteos: 8.642 `true`, 2.702 `false`, 20 nulas; la API pública devuelve 8.662 con `not.is.false`. Registro en `supabase/README.md` y `carga-lotes.md`.
+**Callejón**: sin `SUPABASE_SERVICE_ROLE_KEY` en `.env.local` no se puede escribir por la API; pegar 45 KB en el editor no funcionó con portapapeles ni `fetch` local. Funcionó pasar el SQL en 4 tramos verificados con SHA-256.
+**Aviso de Supabase**: «Organization exceeded its quota in the previous billing cycle»; los proyectos quedan restringidos desde el 21-dic-2026 si sigue sobre la cuota. Revisar el uso.
+**Siguiente**: PR B (sitio) → `revisar-pr` → fusión. Aparte: código DEMRE de las 13 carreras; avisar a Cris (PR 379).
+
 ## 2026-12-02 (noche: carreras sin estudiantes nuevos, ADR 0041)
 
 **Hallazgo**: la variante de la USACH sin código DEMRE no es un dato faltante. Es la V1 de Ingeniería Civil en Mecánica (`I71S1C20J1V1`), que Mineduc marca «VIGENTE SIN ALUMNOS NUEVOS»; la V2 tiene el 16005. En la oferta hay 2.722 de 11.364 variantes así (1.267 de universidades, 1.211 de institutos profesionales y 244 de centros de formación técnica), ninguna con código DEMRE. La carga no guardaba la vigencia: el sitio las mostraba como postulables y, en universidades, como de ingreso directo. Además, 877 variantes abiertas de las 47 universidades con oferta DEMRE no tienen código: 654 son vespertinas, a distancia o semipresenciales, y 24 diurnas tienen una gemela con código (sin verificar una por una).
