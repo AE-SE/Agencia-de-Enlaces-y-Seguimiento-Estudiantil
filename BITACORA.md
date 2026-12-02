@@ -2,6 +2,14 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-02 (revisión de los PR 379 a 388 de Cris)
+
+**Hecho**: revisión `revisar-pr` de los 10 borradores de Cris, confirmada por el líder. Encargo publicado en el issue 389 con plazo al 4-dic. Aprobables al salir de borrador: 381, 384 y 388. Con cambios: 379, 380, 382 y 387; el 383 se cierra porque repite al 387. En la rama del 379, con la prueba del 388, pasan las 400 pruebas unitarias, el lint y los tipos; la prueba de navegador del 379 no se corrió.
+**Por qué no se fusionó nada**: los 10 dicen «revisión humana pendiente» y ninguno declara que Cris leyó el código (AGENTS.md, sección 4).
+**Hallazgo de fondo**: la variante de la USACH (código DEMRE 16005) trae `codigo_demre` nulo en la oferta de Mineduc, y el sitio la presenta como de ingreso directo. El 379 corrige la ficha, el comparador y la hoja, pero no la meta (`ProximoPlazo.tsx` y `Alternativas.tsx`), donde se ocultan los plazos de la PAES. Falta contar cuántas variantes de universidades vienen sin código.
+**Callejón**: el 385 (gratuidad) y el 386 (becas) no se pudieron contrastar: el portal de Beneficios Estudiantiles estaba en mantenimiento el 2-dic. Las huellas SHA-256 del 380 y el 382 no se comprobaron: los archivos originales no están en local.
+**Siguiente**: revisar qué PR salieron de borrador y fusionar en este orden: 381, 384 y 388 → 379 → 380 y 382 → 387 → 385 y 386.
+
 ## 2026-12-01 (cierre del 30-nov: estado y pendientes)
 
 **Estado**: entre el 30-nov y la madrugada del 1-dic entraron a `main` 25 PR (336 a 342, de Cris, y 360 a 377). En el sitio: buscador por sigla y nombre de institución (365), caché de assets de OpenNext (367), portada, beneficios y FUAS estáticas (373 y 374), menores de la auditoría (371) y la decisión de dejar dinámicos explorador, ficha y comparador (376, ADR 0003). Producción a la 01:30 del 1-dic: 100 visitas sin 1102 (377). No quedan PR abiertos.
