@@ -308,9 +308,9 @@ python datos/generar_lotes_corte.py [carga.csv] [ArchivoD.csv] [Estadisticas.csv
 
 - **Antes**: la migración `20261202120000_vigencia_variante.sql` (agrega la columna y vuelve a crear la vista `variante_busqueda`).
 - **Se carga después de los lotes 1 a 6**: `psql "$CADENA" -v ON_ERROR_STOP=1 -f datos/procesados/lotes/16_vigencia.sql`.
-- **Con la carga real del 5-nov-2026:** 8.642 variantes `true` y 2.722 `false`. Un valor de vigencia distinto de los dos conocidos detiene el generador.
+- **Con la carga real del 5-nov-2026:** 8.642 variantes `true`, 2.702 `false` y 20 nulas. Las 20 nulas son las de `datos/correcciones/vigencia_2026.csv`: otra fuente oficial contradice «sin alumnos nuevos» (ADR 0041). Un valor de vigencia distinto de los dos conocidos, o una corrección que ya no aplica, detiene el generador. Para probar con otra carga: `python datos/generar_lotes.py <carga.csv> <salida> <correcciones.csv>`.
 - **Efecto en el sitio**: las variantes `false` salen del explorador, el comparador, el simulador, la hoja y las alternativas; su ficha sigue abriendo, con un aviso. Mientras el lote no se cargue la columna queda nula y no se oculta nada.
-- **Comprobar después** (solo lectura): `select recibe_estudiantes_nuevos, count(*) from programa_variante group by 1;` debe dar 8.642, 2.722 y ningún nulo.
+- **Comprobar después** (solo lectura): `select recibe_estudiantes_nuevos, count(*) from programa_variante group by 1;` debe dar 8.642 `true`, 2.702 `false` y 20 nulos.
 - **Repetible**: volver a cargarlo deja los mismos valores.
 
 ## 17. Freno de período (un solo período por dato)

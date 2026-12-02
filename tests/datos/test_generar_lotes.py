@@ -286,6 +286,25 @@ class GenerarLotesTest(unittest.TestCase):
         ])
         self.assertEqual((informe["variantes_con_estudiantes_nuevos"], informe["variantes_sin_estudiantes_nuevos"]), (1, 2))
 
+    def test_la_correccion_deja_nula_la_vigencia(self):
+        filas = [fila(oferta_codigo_sies="A1", oferta_vigencia="VIGENTE SIN ALUMNOS NUEVOS")]
+        lotes, informe = generar.construir(filas, frozenset({"A1"}))
+        self.assertEqual(lotes["16_vigencia"], ["update programa_variante set recibe_estudiantes_nuevos = null where codigo_sies in ('A1');"])
+        self.assertEqual(informe["variantes_vigencia_desconocida"], 1)
+
+    def test_una_correccion_vieja_o_de_otro_codigo_detiene_el_lote(self):
+        con = [fila(oferta_codigo_sies="A1", oferta_vigencia="VIGENTE CON ALUMNOS NUEVOS")]
+        with self.assertRaises(generar.ErrorDeLote):
+            generar.construir(con, frozenset({"A1"}))
+        with self.assertRaises(generar.ErrorDeLote):
+            generar.construir(con, frozenset({"OTRO"}))
+
+    def test_el_archivo_de_correcciones_de_vigencia_esta_completo(self):
+        filas = list(csv.DictReader(open(generar.VIGENCIA_DESCONOCIDA, encoding="utf-8")))
+        self.assertTrue(filas)
+        for f in filas:
+            self.assertTrue(all(f[k].strip() for k in ("codigo_sies", "motivo", "fuente", "url", "referencia", "fecha_consulta")), f)
+
     def test_una_vigencia_desconocida_detiene_el_lote(self):
         with self.assertRaises(generar.ErrorDeLote):
             self.construir([fila(oferta_vigencia="NO VIGENTE")])
@@ -299,7 +318,10 @@ class GenerarLotesTest(unittest.TestCase):
                 w.writerow(fila())
             antes = carga.read_bytes()
             salida = Path(tmp) / "lotes"
-            codigo = generar.main(["x", str(carga), str(salida)])
+            # Sin correcciones: las del repositorio son de códigos reales que esta carga de prueba no tiene.
+            correcciones = Path(tmp) / "vigencia.csv"
+            correcciones.write_text("codigo_sies\n", encoding="utf-8")
+            codigo = generar.main(["x", str(carga), str(salida), str(correcciones)])
             self.assertEqual(codigo, 0)
             self.assertEqual(carga.read_bytes(), antes)
             informe = json.loads((salida / "informe.json").read_text(encoding="utf-8"))

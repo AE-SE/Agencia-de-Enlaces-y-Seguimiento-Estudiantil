@@ -75,7 +75,7 @@ El diccionario oficial `ER_Matricula_Educacion_Superior_2007_2026_PUBL_MRUN.pdf`
 | `jornada` | Mineduc | `jornada` | Texto o nulo | No aplica | Se conserva la categoría oficial | `A Distancia` |
 | `direccion` | Sin fuente disponible | No existe en Matrícula 2026 | Texto o nulo | No aplica | Queda nulo; no se infiere desde el nombre de la sede | `null` |
 | `duracion_semestres` | Mineduc | `dur_estudio_carr` → `duracion_formal_semestres` | Entero pequeño | Semestres | Debe estar entre 1 y 24; la fuente excluye el proceso de titulación | `8` |
-| `recibe_estudiantes_nuevos` | Mineduc | `vigencia` → `oferta_vigencia` | Booleano o nulo | No aplica | «VIGENTE CON ALUMNOS NUEVOS» → `true`; «VIGENTE SIN ALUMNOS NUEVOS» → `false`; otro valor detiene el generador. Nulo si no se conoce. Lote 16 (ADR 0041) | `false` |
+| `recibe_estudiantes_nuevos` | Mineduc | `vigencia` → `oferta_vigencia` | Booleano o nulo | No aplica | «VIGENTE CON ALUMNOS NUEVOS» → `true`; «VIGENTE SIN ALUMNOS NUEVOS» → `false`; otro valor detiene el generador. Nulo si no se conoce o si otra fuente oficial lo contradice (`datos/correcciones/vigencia_2026.csv`). Lote 16 (ADR 0041) | `false` |
 | `fuente_id` | Mineduc | `fuente` | UUID | No aplica | Referencia a Matrícula 2026 | UUID de Mineduc |
 | `actualizada_el` | Mineduc | `fecha_descarga` | Fecha y hora | No aplica | Fecha de la carga basada en el archivo descargado | `2026-11-04` |
 

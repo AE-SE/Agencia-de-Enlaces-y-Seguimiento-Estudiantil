@@ -5,7 +5,7 @@ No escribe en ninguna base de datos. Solo genera archivos SQL y un informe.
 Cómo se usa, paso a paso: docs/datos/carga-lotes.md.
 
 Uso:
-    python datos/generar_lotes.py [ruta_carga.csv] [carpeta_salida]
+    python datos/generar_lotes.py [ruta_carga.csv] [carpeta_salida] [correcciones_vigencia.csv]
 
 Decisiones (ver docs/datos/carga-lotes.md, sección 2):
 - Un programa es una carrera en una institución, única por (institución,
@@ -34,6 +34,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 CARGA_POR_DEFECTO = RAIZ / "datos" / "procesados" / "carga.csv"
 SALIDA_POR_DEFECTO = RAIZ / "datos" / "procesados" / "lotes"
+VIGENCIA_DESCONOCIDA = RAIZ / "datos" / "correcciones" / "vigencia_2026.csv"
 
 TIPOS_INSTITUCION = {"universidad", "instituto_profesional", "centro_formacion_tecnica"}
 ESTADOS_ACREDITACION = {"acreditada", "no_acreditada", "bajo_tutela"}
@@ -119,7 +120,7 @@ def leer(carga: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
-def construir(filas: list[dict[str, str]]) -> tuple[dict[str, list[str]], dict]:
+def construir(filas: list[dict[str, str]], vigencia_desconocida: frozenset[str] = frozenset()) -> tuple[dict[str, list[str]], dict]:
     lotes: dict[str, list[str]] = {
         "01_fuentes": [],
         "02_instituciones": [],
@@ -273,6 +274,12 @@ def construir(filas: list[dict[str, str]]) -> tuple[dict[str, list[str]], dict]:
         vigencia = r["oferta_vigencia"].strip()
         if vigencia and vigencia not in VIGENCIAS:
             raise ErrorDeLote(f"vigencia desconocida en {codigo_sies}: {vigencia!r}")
+        # Corrección documentada (datos/correcciones/vigencia_2026.csv): otra fuente oficial contradice
+        # «sin alumnos nuevos», así que no se afirma. Si la carga ya no la marca así, la corrección quedó vieja.
+        if codigo_sies in vigencia_desconocida:
+            if VIGENCIAS.get(vigencia) is not False:
+                raise ErrorDeLote(f"la corrección de vigencia de {codigo_sies} ya no aplica: la carga dice {vigencia!r}")
+            vigencia = ""
         por_vigencia[VIGENCIAS.get(vigencia)].append(codigo_sies)
 
         # Arancel: en pesos, o en UF con su valor y fecha de conversión. Si no hay monto, motivo oficial.
@@ -366,6 +373,10 @@ def construir(filas: list[dict[str, str]]) -> tuple[dict[str, list[str]], dict]:
     informe["matriculas_inscripcion_sin_monto"] = len(filas) - informe["matriculas_inscripcion_con_monto"]
     informe["variantes_con_estudiantes_nuevos"] = len(por_vigencia[True])
     informe["variantes_sin_estudiantes_nuevos"] = len(por_vigencia[False])
+    informe["variantes_vigencia_desconocida"] = len(por_vigencia[None])
+    faltan = vigencia_desconocida - vistos
+    if faltan:
+        raise ErrorDeLote(f"corrección de vigencia para códigos que no están en la carga: {sorted(faltan)}")
     informe["fecha_descarga"] = fecha_fuente
     return lotes, informe
 
@@ -382,8 +393,10 @@ def main(argv: list[str]) -> int:
     carga = Path(argv[1]) if len(argv) > 1 else CARGA_POR_DEFECTO
     salida = Path(argv[2]) if len(argv) > 2 else SALIDA_POR_DEFECTO
     filas = leer(carga)
+    correcciones = Path(argv[3]) if len(argv) > 3 else VIGENCIA_DESCONOCIDA
+    vigencia_desconocida = frozenset(r["codigo_sies"] for r in leer(correcciones))
     try:
-        lotes, informe = construir(filas)
+        lotes, informe = construir(filas, vigencia_desconocida)
     except ErrorDeLote as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1
