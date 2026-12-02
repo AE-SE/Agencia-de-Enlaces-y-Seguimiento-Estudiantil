@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { CircleCheck, CircleAlert, TriangleAlert } from "lucide-react";
+import { CircleCheck, CircleAlert, Info, TriangleAlert } from "lucide-react";
 import estilos from "./componentes.module.css";
 
-type Props = { tipo: "exito" | "error" | "plazo"; titulo: string; children: ReactNode; anunciar?: boolean };
-const ICONOS = { exito: CircleCheck, error: CircleAlert, plazo: TriangleAlert };
-const PALABRAS = { exito: "Éxito", error: "Error", plazo: "Atención al plazo" };
+type Props = { tipo: "exito" | "error" | "plazo" | "informacion"; titulo: string; children: ReactNode; anunciar?: boolean };
+const ICONOS = { exito: CircleCheck, error: CircleAlert, plazo: TriangleAlert, informacion: Info };
+const PALABRAS = { exito: "Éxito", error: "Error", plazo: "Atención al plazo", informacion: "Atención" };
 
 export function Aviso({ tipo, titulo, children, anunciar = false }: Props) {
   const Icono = ICONOS[tipo];

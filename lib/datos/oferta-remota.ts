@@ -155,6 +155,7 @@ async function cargarCarreras(variantes: Fila[], conRequisitos: boolean): Promis
       generica_normalizada: ((v.programa_generico as Fila | null)?.nombre_normalizado as string | undefined) ?? null,
       codigo_sies: String(v.codigo_sies),
       codigo_demre: (v.codigo_demre as string | null) ?? null,
+      recibe_estudiantes_nuevos: v.recibe_estudiantes_nuevos as boolean | null | undefined,
       sede: (v.sede as string | null) ?? null,
       comuna: (v.comuna as string | null) ?? null,
       region: (v.region as string | null) ?? null,
@@ -247,7 +248,7 @@ const NOMBRES_POR_TANDA = 20;
 const POR_INSTITUCION_SIN_CORTE = 2;
 export async function candidatasAlternativas(area: string, region: string): Promise<RespuestaAlternativas> {
   if (modoLocal()) {
-    const carreras = (await carrerasLocales()).filter((c) => c.area === area && c.region === region);
+    const carreras = (await carrerasLocales()).filter((c) => c.area === area && c.region === region && c.recibe_estudiantes_nuevos !== false);
     const candidatas: Candidata[] = carreras.map((c) => ({
       ...aComparable(c),
       carrera: c.carrera,
@@ -278,6 +279,8 @@ export async function candidatasAlternativas(area: string, region: string): Prom
     select: `${select},programa_generico:programa_generico_id!inner(nombre_normalizado)`,
     'programa_generico.nombre_normalizado': listaPostgrest(tanda),
     region: `eq.${region}`,
+    // Sin estudiantes nuevos en 2026 no se puede postular; nulo se muestra (ADR 0041).
+    recibe_estudiantes_nuevos: 'not.is.false',
   });
   const consultaA = (tanda: string[]) => {
     const a = base(`${SELECT_CANDIDATAS},indicador!inner(valor,periodo,fuente_id,url,fecha_consulta)`, tanda);

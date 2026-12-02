@@ -124,7 +124,8 @@ export function filtrarCarreras(carreras: readonly Carrera[], filtros: FiltrosCa
 
   const filtradas = carreras.filter((carrera) => {
     const texto = normalizar(`${carrera.carrera} ${carrera.institucion.nombre} ${carrera.sede} ${carrera.comuna}`);
-    return palabras.every((palabra) => texto.includes(palabra))
+    return carrera.recibe_estudiantes_nuevos !== false
+      && palabras.every((palabra) => texto.includes(palabra))
       && coincide(filtros.regiones, carrera.region)
       && coincide(filtros.tipos, carrera.institucion.tipo)
       && coincide(filtros.jornadas, carrera.jornada);

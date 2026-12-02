@@ -15,6 +15,13 @@ test('normaliza tildes, mayusculas y signos', () => {
   assert.equal(filtrarCarreras(carreras, { texto: 'ENFERMERIA' })[0]?.carrera, 'Enfermería');
 });
 
+test('la búsqueda local excluye las carreras sin estudiantes nuevos; sin dato se muestran', () => {
+  const sinNuevos = { ...carreras[0], recibe_estudiantes_nuevos: false };
+  const conNuevos = { ...carreras[1], recibe_estudiantes_nuevos: true };
+  const sinDato = carreras[2];
+  assert.deepEqual(filtrarCarreras([sinNuevos, conNuevos, sinDato], {}).map((c) => c.codigo_sies).sort(), [conNuevos.codigo_sies, sinDato.codigo_sies].sort());
+});
+
 test('encuentra todas las palabras en carrera, institucion, sede o comuna', () => {
   const resultados = filtrarCarreras(carreras, { texto: 'enfermeria concepcion' });
   assert.equal(resultados.length, 1);

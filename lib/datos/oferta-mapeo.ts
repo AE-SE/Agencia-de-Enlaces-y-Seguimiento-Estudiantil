@@ -21,6 +21,8 @@ export type DatosBase = {
     generica_normalizada?: string | null;
     codigo_sies: string;
     codigo_demre?: string | null;
+    // Nula o ausente si no se sabe (ADR 0041).
+    recibe_estudiantes_nuevos?: boolean | null;
     sede: string | null;
     comuna: string | null;
     region: string | null;
@@ -295,6 +297,7 @@ export function construirOferta(datos: DatosBase): Carrera[] {
       indicadores,
       ...(requisito_admision ? { requisito_admision } : {}),
       ...(ingreso_tramo ? { ingreso_tramo } : {}),
+      ...(typeof v.recibe_estudiantes_nuevos === 'boolean' ? { recibe_estudiantes_nuevos: v.recibe_estudiantes_nuevos } : {}),
       ...(v.codigo_demre === undefined ? {} : { admision_centralizada: v.codigo_demre !== null }),
       ...(area ? { area } : {}),
       ...(v.generica_normalizada ? { generica: v.generica_normalizada } : {}),

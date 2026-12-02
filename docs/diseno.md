@@ -64,7 +64,7 @@ Para lo que el logo no define, partimos de la paleta de Diseño Universal del Co
 |---|---|---|---|
 | `exito` | `#009E73` | Verde azulado Okabe-Ito | Confirmaciones, requisito cumplido |
 | `estacion-avanzar` | `#CC79A7` | Púrpura rojizo Okabe-Ito | Estación 4 |
-| `alerta` | `#B42318` | Rojo oscuro (propio) | Errores, plazos que vencen |
+| `alerta` | `#B42318` | Rojo oscuro (propio) | Errores, plazos que vencen, avisos de que no se puede postular (ADR 0041) |
 
 **Por qué el error es rojo oscuro y no coral ni bermellón:** el coral ya es la acción principal. Un error del mismo tono confundiría "haz esto" con "algo salió mal". El rojo oscuro (L\* 40) se separa del coral (L\* 62) por luminosidad, que resiste el daltonismo (ΔE 23 a 25 en las tres simulaciones), y además todo error lleva ícono y palabra (regla 2.7).
 

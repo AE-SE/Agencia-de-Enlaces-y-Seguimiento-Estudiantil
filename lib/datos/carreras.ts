@@ -89,6 +89,8 @@ export type Carrera = {
   ingreso_tramo?: TramoIngreso;
   // Verdadero si la carrera tiene código DEMRE (se postula por el sistema de admisión centralizado). Ausente si no se sabe.
   admision_centralizada?: boolean;
+  // Falso si Mineduc la marca «vigente sin alumnos nuevos» en su matrícula 2026 (ADR 0041). Ausente si no se sabe.
+  recibe_estudiantes_nuevos?: boolean;
   // Área de conocimiento del SIES de su carrera genérica (fuente en lib/datos/areas-sies.ts). Ausente si el SIES no la publica.
   area?: string;
   // Carrera genérica normalizada (programa_generico.nombre_normalizado): la clave de las comparaciones de empleabilidad.
