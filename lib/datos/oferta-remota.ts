@@ -248,7 +248,7 @@ const NOMBRES_POR_TANDA = 20;
 const POR_INSTITUCION_SIN_CORTE = 2;
 export async function candidatasAlternativas(area: string, region: string): Promise<RespuestaAlternativas> {
   if (modoLocal()) {
-    const carreras = (await carrerasLocales()).filter((c) => c.area === area && c.region === region && c.recibe_estudiantes_nuevos !== false);
+    const carreras = (await carrerasLocales()).filter((c) => c.area === area && c.region === region && c.recibe_estudiantes_nuevos !== false && !c.admision_por_confirmar);
     const candidatas: Candidata[] = carreras.map((c) => ({
       ...aComparable(c),
       carrera: c.carrera,

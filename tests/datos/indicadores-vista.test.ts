@@ -80,3 +80,9 @@ test('por confirmar no se dice que se ingresa directamente ni que el dato falta 
     assert.doesNotMatch(motivo, /directamente/);
   }
 });
+
+test('sin estudiantes nuevos manda sobre «por confirmar», igual que en la ficha', () => {
+  const pista = { codigo_demre: '24041', pagina: 250, fuente: 'DEMRE', url: 'https://demre.cl/x.pdf', fecha_consulta: '2026-12-02' };
+  const ambas = { ...duoc, admision_centralizada: undefined, recibe_estudiantes_nuevos: false, admision_por_confirmar: pista };
+  assert.match(motivoSinFila(ambas, fila('vacantes')), /no tuvo admisión de estudiantes nuevos/);
+});

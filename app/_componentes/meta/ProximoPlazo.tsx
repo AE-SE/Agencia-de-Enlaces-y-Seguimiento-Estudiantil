@@ -20,6 +20,10 @@ export function ProximoPlazo({ meta }: { meta: Preferencia }) {
   return (
     <section className={estilos.bloque} aria-labelledby="titulo-proximo-plazo">
       <h2 id="titulo-proximo-plazo">Tus próximos plazos</h2>
+      {meta.admision_por_confirmar ? (
+        // ADR 0041: no hay dato oficial de la vía; los plazos se muestran, pero condicionados.
+        <p>No tenemos un dato oficial de si tu meta se postula por el sistema centralizado o directamente en la institución: pregúntalo en la institución. Si es por el sistema centralizado, estos son sus próximos plazos.</p>
+      ) : null}
       {!centralizada ? (
         <p>Tu meta se postula directo en la institución, no por el sistema centralizado. Los plazos los publica la institución: revísalos en su sitio.</p>
       ) : !siguiente ? (
