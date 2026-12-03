@@ -2,12 +2,19 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-02 (noche: las 13 carreras DEMRE 2027 quedan «por confirmar»)
+
+**Pedido**: asignar código DEMRE a las 13 carreras. **No se hizo**: ninguna fuente oficial une su código SIES con el DEMRE 2027 (el PDF no trae código SIES; la oferta 2026 de Mineduc no las tiene), y emparejar por nombre rompe la regla 8; en dos hay dos versiones del plan. **Decisión del líder**: dejar de decir «ingreso directo».
+**Hecho**: `lib/datos/admision-por-confirmar.json` (15 variantes, generado desde `vigencia_2026.csv`); la ficha muestra un aviso con el código y la página DEMRE como pista; comparador y hoja dicen que no hay dato de la vía; las alternativas no las cuentan como de ingreso directo. Probado en local a 360 px.
+**Siguiente**: asignar el código cuando el SIES publique la oferta académica 2027 con ambos códigos.
+
 ## 2026-12-02 (noche: migración y lote 16 en producción)
 
 **Hecho**: la migración `20261202120000` no estaba aplicada (la API respondía 42703); Claude la aplicó en el editor SQL a pedido del líder y cargó el lote 16. Conteos: 8.642 `true`, 2.702 `false`, 20 nulas; la API pública devuelve 8.662 con `not.is.false`. Registro en `supabase/README.md` y `carga-lotes.md`.
 **Callejón**: sin `SUPABASE_SERVICE_ROLE_KEY` en `.env.local` no se puede escribir por la API; pegar 45 KB en el editor no funcionó con portapapeles ni `fetch` local. Funcionó pasar el SQL en 4 tramos verificados con SHA-256.
 **Aviso de Supabase**: «Organization exceeded its quota in the previous billing cycle»; los proyectos quedan restringidos desde el 21-dic-2026 si sigue sobre la cuota. Revisar el uso.
-**Siguiente**: PR B (sitio) → `revisar-pr` → fusión. Aparte: código DEMRE de las 13 carreras; avisar a Cris (PR 379).
+**PR B = PR 392**, revisado con `revisar-pr` (un hallazgo medio: el comparador y la hoja decían «se ingresa directamente» en estas carreras; corregido en `motivoSinFila` con prueba), confirmado por el líder y fusionado (`328cd00`). Comprobado en producción: la búsqueda de la USACH muestra solo la V2 de Mecánica; la ficha de la V1 trae el aviso y el comparador dice «no tuvo admisión de estudiantes nuevos en 2026».
+**Siguiente**: código DEMRE de las 13 carreras (corrección aparte); avisar a Cris (PR 379); revisar la cuota de Supabase antes del 21-dic.
 
 ## 2026-12-02 (noche: carreras sin estudiantes nuevos, ADR 0041)
 

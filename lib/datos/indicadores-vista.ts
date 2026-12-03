@@ -71,6 +71,10 @@ export function motivoSinFila(carrera: Carrera, fila: FilaIndicador): string {
   if (TIPOS_DE_ADMISION.includes(fila.tipo) && carrera.recibe_estudiantes_nuevos === false) {
     return 'Esta carrera no tuvo admisión de estudiantes nuevos en 2026, según el Ministerio de Educación (Mineduc).';
   }
+  // Mismo orden que la ficha: «sin estudiantes nuevos» primero, luego la vía por confirmar.
+  if (TIPOS_DE_ADMISION.includes(fila.tipo) && carrera.admision_por_confirmar) {
+    return 'No tenemos un dato oficial de si esta carrera se postula por el sistema de admisión centralizado (el de la Prueba de Acceso a la Educación Superior, PAES) en 2027. Su ficha explica cómo confirmarlo.';
+  }
   if (TIPOS_DE_ADMISION.includes(fila.tipo) && carrera.admision_centralizada === false) {
     return 'Esta carrera no entra por el sistema de admisión centralizado (el de la Prueba de Acceso a la Educación Superior, PAES): se ingresa directamente en la institución.';
   }

@@ -75,6 +75,9 @@ export type TramoIngreso = {
   nota?: string;
 };
 
+// Pista del DEMRE para confirmar la vía de admisión: el código y la página de su oferta, con su fuente.
+export type AdmisionPorConfirmar = { codigo_demre: string; pagina: number; fuente: string; url: string; fecha_consulta: string };
+
 export type Carrera = {
   codigo_sies: string;
   carrera: string;
@@ -91,6 +94,9 @@ export type Carrera = {
   admision_centralizada?: boolean;
   // Falso si Mineduc la marca «vigente sin alumnos nuevos» en su matrícula 2026 (ADR 0041). Ausente si no se sabe.
   recibe_estudiantes_nuevos?: boolean;
+  // Sin código DEMRE en 2026, pero el DEMRE ofrece en 2027 una carrera de igual nombre, institución y ciudad
+  // (lib/datos/admision-por-confirmar.json). No se sabe si es esta: admision_centralizada queda ausente.
+  admision_por_confirmar?: AdmisionPorConfirmar;
   // Área de conocimiento del SIES de su carrera genérica (fuente en lib/datos/areas-sies.ts). Ausente si el SIES no la publica.
   area?: string;
   // Carrera genérica normalizada (programa_generico.nombre_normalizado): la clave de las comparaciones de empleabilidad.
