@@ -43,6 +43,17 @@ test('sin dato, la razón depende de por qué falta', () => {
   assert.equal(motivoSinFila(enfermeria, fila('arancel_anual')), 'Este dato aún no está cargado.');
 });
 
+test('sin estudiantes nuevos no se dice que se ingresa directamente (ADR 0041)', () => {
+  const cerrada = { ...duoc, recibe_estudiantes_nuevos: false };
+  for (const tipo of ['vacantes', 'puntaje_corte']) {
+    const motivo = motivoSinFila(cerrada, fila(tipo));
+    assert.match(motivo, /no tuvo admisión de estudiantes nuevos en 2026/);
+    assert.doesNotMatch(motivo, /directamente/);
+  }
+  assert.match(motivoSinFila({ ...duoc, recibe_estudiantes_nuevos: true }, fila('vacantes')), /directamente/);
+  assert.match(motivoSinFila(cerrada, fila('retencion_1er_anio')), /Mi Futuro no publica|aún no está cargado/);
+});
+
 test('una carrera sin fila del SIES no inventa un tramo', () => {
   const dato = datoDeFila(sinSies, fila('ingreso_tramo'), false);
   assert.equal(dato.texto, null);

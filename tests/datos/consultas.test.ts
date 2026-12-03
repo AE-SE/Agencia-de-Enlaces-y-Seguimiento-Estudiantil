@@ -11,10 +11,18 @@ import {
   nombreDeRegion,
   paginaDesdeUrl,
   parametrosBusqueda,
+  parametrosPorCodigos,
   POR_PAGINA,
   totalPaginas,
 } from '../../lib/datos/consultas.ts';
 import { codigoDeSegmento, rutaDeCarrera } from '../../lib/datos/ruta.ts';
+
+test('la búsqueda oculta las variantes sin estudiantes nuevos y deja pasar las de valor nulo; los códigos no filtran', () => {
+  const filtros = { texto: '', regiones: [], tipos: [], jornadas: [] };
+  assert.equal(parametrosBusqueda(filtros, 1).get('recibe_estudiantes_nuevos'), 'not.is.false');
+  assert.equal(parametrosPorCodigos(['A1']).has('recibe_estudiantes_nuevos'), false);
+  assert.ok(parametrosPorCodigos(['A1']).get('select')?.includes('recibe_estudiantes_nuevos'));
+});
 
 test('los signos no llegan a la consulta', () => {
   const p = parametrosBusqueda({ texto: '  Enfermería, (a)* %x_ ', regiones: [], tipos: [], jornadas: [] }, 1);

@@ -302,6 +302,18 @@ test('sin arancel no hay fuente que citar y la duración formal no se publica', 
   assert.equal(construirOferta(datos)[0].indicadores.some((i) => i.tipo === 'duracion_formal_semestres'), false);
 });
 
+test('recibe_estudiantes_nuevos pasa a la carrera solo si es verdadero o falso', () => {
+  for (const valor of [true, false]) {
+    const datos = base();
+    datos.variantes[0] = { ...datos.variantes[0], recibe_estudiantes_nuevos: valor };
+    assert.equal(construirOferta(datos)[0].recibe_estudiantes_nuevos, valor);
+  }
+  const nula = base();
+  nula.variantes[0] = { ...nula.variantes[0], recibe_estudiantes_nuevos: null };
+  assert.equal('recibe_estudiantes_nuevos' in construirOferta(nula)[0], false);
+  assert.equal('recibe_estudiantes_nuevos' in construirOferta(base())[0], false);
+});
+
 test('una carrera sin código DEMRE se marca fuera del sistema de admisión; sin dato del código, no se afirma nada', () => {
   const conCodigo = base();
   conCodigo.variantes[0] = { ...conCodigo.variantes[0], codigo_demre: '11080' };
