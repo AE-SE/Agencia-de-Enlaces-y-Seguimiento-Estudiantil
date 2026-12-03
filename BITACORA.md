@@ -7,7 +7,8 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 **Hecho**: la migración `20261202120000` no estaba aplicada (la API respondía 42703); Claude la aplicó en el editor SQL a pedido del líder y cargó el lote 16. Conteos: 8.642 `true`, 2.702 `false`, 20 nulas; la API pública devuelve 8.662 con `not.is.false`. Registro en `supabase/README.md` y `carga-lotes.md`.
 **Callejón**: sin `SUPABASE_SERVICE_ROLE_KEY` en `.env.local` no se puede escribir por la API; pegar 45 KB en el editor no funcionó con portapapeles ni `fetch` local. Funcionó pasar el SQL en 4 tramos verificados con SHA-256.
 **Aviso de Supabase**: «Organization exceeded its quota in the previous billing cycle»; los proyectos quedan restringidos desde el 21-dic-2026 si sigue sobre la cuota. Revisar el uso.
-**Siguiente**: PR B (sitio) → `revisar-pr` → fusión. Aparte: código DEMRE de las 13 carreras; avisar a Cris (PR 379).
+**PR B = PR 392**, revisado con `revisar-pr` (un hallazgo medio: el comparador y la hoja decían «se ingresa directamente» en estas carreras; corregido en `motivoSinFila` con prueba), confirmado por el líder y fusionado (`328cd00`). Comprobado en producción: la búsqueda de la USACH muestra solo la V2 de Mecánica; la ficha de la V1 trae el aviso y el comparador dice «no tuvo admisión de estudiantes nuevos en 2026».
+**Siguiente**: código DEMRE de las 13 carreras (corrección aparte); avisar a Cris (PR 379); revisar la cuota de Supabase antes del 21-dic.
 
 ## 2026-12-02 (noche: carreras sin estudiantes nuevos, ADR 0041)
 
