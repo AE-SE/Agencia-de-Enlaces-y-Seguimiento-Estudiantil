@@ -5,7 +5,7 @@ import { getCloudflareContext } from '@opennextjs/cloudflare';
 import type { Carrera } from './carreras.ts';
 import { conCache } from './cache-consultas.ts';
 import { paginar } from './paginar.ts';
-import { construirOferta, SIGLA_POR_ORGANISMO, type DatosBase } from './oferta-mapeo.ts';
+import { construirOferta, esAdmisionPorConfirmar, SIGLA_POR_ORGANISMO, type DatosBase } from './oferta-mapeo.ts';
 import { AREA_POR_GENERICA } from './areas-sies.ts';
 import { rutaDeCarrera } from './ruta.ts';
 import { aComparable } from '../calculos/alternativas.ts';
@@ -307,6 +307,8 @@ export async function candidatasAlternativas(area: string, region: string): Prom
   const filasB = {
     filas: respuestasB
       .flatMap((r) => r.filas)
+      // El grupo B es «no usa el sistema centralizado»: de las por confirmar no se sabe, así que no entran (ADR 0041).
+      .filter((f) => !esAdmisionPorConfirmar(String(f.codigo_sies)))
       .sort((x, y) => String(x.codigo_sies).localeCompare(String(y.codigo_sies)))
       .filter((f) => {
         const nombre = String(((f.programa as Fila).institucion as Fila).nombre);

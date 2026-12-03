@@ -67,6 +67,9 @@ const TIPOS_DE_ADMISION: TipoDeFila[] = ['vacantes', 'puntaje_corte'];
 
 // Qué decir cuando la carrera no tiene fila para este dato: una razón en palabras, nunca un hueco.
 export function motivoSinFila(carrera: Carrera, fila: FilaIndicador): string {
+  if (TIPOS_DE_ADMISION.includes(fila.tipo) && carrera.admision_por_confirmar) {
+    return 'No tenemos un dato oficial de si esta carrera se postula por el sistema de admisión centralizado (el de la Prueba de Acceso a la Educación Superior, PAES) en 2027. Su ficha explica cómo confirmarlo.';
+  }
   // Va antes que el ingreso directo: sin estudiantes nuevos en 2026 tampoco hay admisión directa (ADR 0041).
   if (TIPOS_DE_ADMISION.includes(fila.tipo) && carrera.recibe_estudiantes_nuevos === false) {
     return 'Esta carrera no tuvo admisión de estudiantes nuevos en 2026, según el Ministerio de Educación (Mineduc).';

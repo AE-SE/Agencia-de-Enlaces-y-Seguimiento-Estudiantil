@@ -2,6 +2,12 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-02 (noche: las 13 carreras DEMRE 2027 quedan «por confirmar»)
+
+**Pedido**: asignar código DEMRE a las 13 carreras. **No se hizo**: ninguna fuente oficial une su código SIES con el DEMRE 2027 (el PDF no trae código SIES; la oferta 2026 de Mineduc no las tiene), y emparejar por nombre rompe la regla 8; en dos hay dos versiones del plan. **Decisión del líder**: dejar de decir «ingreso directo».
+**Hecho**: `lib/datos/admision-por-confirmar.json` (15 variantes, generado desde `vigencia_2026.csv`); la ficha muestra un aviso con el código y la página DEMRE como pista; comparador y hoja dicen que no hay dato de la vía; las alternativas no las cuentan como de ingreso directo. Probado en local a 360 px.
+**Siguiente**: asignar el código cuando el SIES publique la oferta académica 2027 con ambos códigos.
+
 ## 2026-12-02 (noche: migración y lote 16 en producción)
 
 **Hecho**: la migración `20261202120000` no estaba aplicada (la API respondía 42703); Claude la aplicó en el editor SQL a pedido del líder y cargó el lote 16. Conteos: 8.642 `true`, 2.702 `false`, 20 nulas; la API pública devuelve 8.662 con `not.is.false`. Registro en `supabase/README.md` y `carga-lotes.md`.

@@ -70,3 +70,13 @@ test('cada fila del comparador está en un solo grupo y ningún grupo apunta a u
 test('los grupos responden preguntas de la persona: costo, entrada, estudio y después de titularse', () => {
   assert.deepEqual(GRUPOS_DE_FILAS.map((g) => g.titulo), ['Cuánto cuesta', 'Cómo entrar', 'Cómo es estudiarla', 'Después de titularte']);
 });
+
+test('por confirmar no se dice que se ingresa directamente ni que el dato falta (ADR 0041)', () => {
+  const pista = { codigo_demre: '24041', pagina: 250, fuente: 'DEMRE', url: 'https://demre.cl/x.pdf', fecha_consulta: '2026-12-02' };
+  const porConfirmar = { ...duoc, admision_centralizada: undefined, admision_por_confirmar: pista };
+  for (const tipo of ['vacantes', 'puntaje_corte']) {
+    const motivo = motivoSinFila(porConfirmar, fila(tipo));
+    assert.match(motivo, /No tenemos un dato oficial/);
+    assert.doesNotMatch(motivo, /directamente/);
+  }
+});

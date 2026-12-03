@@ -110,8 +110,12 @@ export default async function PaginaCarrera({ params }: { params: Promise<Params
   const fueraDelSistema = carrera.admision_centralizada === false;
   // Sin estudiantes nuevos en 2026 (ADR 0041): tampoco hay admisión directa, y decirlo sería falso.
   const sinAdmision = carrera.recibe_estudiantes_nuevos === false;
+  // Sin código DEMRE en 2026, pero con una de igual nombre en la oferta DEMRE 2027 (ADR 0041): no se afirma ninguna vía.
+  const porConfirmar = carrera.admision_por_confirmar;
   const sinSistema = (dato: string, datoSinAdmision = dato) => sinAdmision
     ? `Esta carrera no tuvo admisión de estudiantes nuevos en 2026, según el Mineduc. Por eso no tiene ${datoSinAdmision}.`
+    : porConfirmar
+    ? 'No tenemos un dato oficial de cómo se postula a esta carrera en 2027: lee el aviso al comienzo de esta página.'
     : fueraDelSistema
     ? `Esta carrera no entra por el sistema de admisión centralizado, el de la Prueba de Acceso a la Educación Superior (PAES): se ingresa directamente en la institución. Por eso no tiene ${dato}.`
     : undefined;
@@ -171,6 +175,15 @@ export default async function PaginaCarrera({ params }: { params: Promise<Params
               {/* La fuente es la de la matrícula: la vigencia viene de la misma base y la misma consulta (lote 16). */}
               <p>
                 Fuente: <Enlace href={matricula.url}>{nombreDeFuente(matricula.fuente)}</Enlace> · Consultada el <time dateTime={matricula.fecha_consulta}>{fechaLarga(matricula.fecha_consulta)}</time>
+              </p>
+            </Aviso>
+          ) : null}
+
+          {porConfirmar ? (
+            <Aviso tipo="informacion" titulo="Confirma cómo se postula a esta carrera">
+              <p>No tenemos un dato oficial que diga si para 2027 se postula con la Prueba de Acceso a la Educación Superior (PAES) o directamente en la institución. El Departamento de Evaluación, Medición y Registro Educacional (DEMRE) ofrece para 2027 una carrera con el mismo nombre en esta institución y ciudad (código {porConfirmar.codigo_demre}, página {porConfirmar.pagina} de su oferta), pero no sabemos si es esta misma. Pregúntalo en la institución antes de postular.</p>
+              <p>
+                Fuente: <Enlace href={porConfirmar.url}>{porConfirmar.fuente}</Enlace> · Consultada el <time dateTime={porConfirmar.fecha_consulta}>{fechaLarga(porConfirmar.fecha_consulta)}</time>
               </p>
             </Aviso>
           ) : null}

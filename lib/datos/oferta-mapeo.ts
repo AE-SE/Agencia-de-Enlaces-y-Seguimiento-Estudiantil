@@ -4,6 +4,7 @@
 
 import type { AcreditacionInstitucion, Carrera, Indicador, RequisitoAdmision, TramoIngreso } from './carreras.ts';
 import { AREA_POR_GENERICA } from './areas-sies.ts';
+import porConfirmar from './admision-por-confirmar.json' with { type: 'json' };
 import type { TipoInstitucion, TipoIndicador, UnidadIndicador } from './tipos.ts';
 
 // ---------------------------------------------------------------------------
@@ -136,6 +137,21 @@ const TIPOS_SIES: TipoIndicador[] = [
   'continuidad_estudios',
   'duracion_real_semestres',
 ];
+
+// Sin código DEMRE la variante se lee como de ingreso directo, salvo las de la lista por confirmar (ADR 0041):
+// para ellas no se afirma ninguna vía, porque ninguna fuente oficial une su código SIES con el del DEMRE 2027.
+const VARIANTES_POR_CONFIRMAR: Record<string, { codigo_demre: string; pagina: number }> = porConfirmar.variantes;
+export function esAdmisionPorConfirmar(codigoSies: string): boolean {
+  return Object.hasOwn(VARIANTES_POR_CONFIRMAR, codigoSies);
+}
+function admision(codigoSies: string, codigoDemre: string | null | undefined): Pick<Carrera, 'admision_centralizada' | 'admision_por_confirmar'> {
+  if (codigoDemre === undefined) return {};
+  if (codigoDemre === null && esAdmisionPorConfirmar(codigoSies)) {
+    const { fuente, url, fecha_consulta } = porConfirmar;
+    return { admision_por_confirmar: { ...VARIANTES_POR_CONFIRMAR[codigoSies], fuente, url, fecha_consulta } };
+  }
+  return { admision_centralizada: codigoDemre !== null };
+}
 
 export function construirOferta(datos: DatosBase): Carrera[] {
   const instPorId = new Map(datos.instituciones.map((i) => [i.id, i]));
@@ -298,7 +314,7 @@ export function construirOferta(datos: DatosBase): Carrera[] {
       ...(requisito_admision ? { requisito_admision } : {}),
       ...(ingreso_tramo ? { ingreso_tramo } : {}),
       ...(typeof v.recibe_estudiantes_nuevos === 'boolean' ? { recibe_estudiantes_nuevos: v.recibe_estudiantes_nuevos } : {}),
-      ...(v.codigo_demre === undefined ? {} : { admision_centralizada: v.codigo_demre !== null }),
+      ...admision(v.codigo_sies, v.codigo_demre),
       ...(area ? { area } : {}),
       ...(v.generica_normalizada ? { generica: v.generica_normalizada } : {}),
     });
