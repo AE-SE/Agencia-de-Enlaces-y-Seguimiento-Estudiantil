@@ -13,13 +13,13 @@ test("el menú cierra con Escape, clic fuera y salida del foco", async ({ page }
   const resumen = page.getByText("Menú", { exact: true });
   await resumen.click();
   const enlaces = page.getByRole("navigation", { name: "Navegación móvil" }).getByRole("link");
-  await expect(enlaces).toHaveText(["Mi meta", "Carreras", "Comparador", "Beneficios y plazos"]);
+  await expect(enlaces).toHaveText(["Simulador de puntaje", "Mi meta", "Carreras", "Comparador", "Beneficios y plazos"]);
   await enlaces.first().focus();
   await enlaces.first().press("Escape");
   await expect(menu).not.toHaveAttribute("open");
   await expect(resumen).toBeFocused();
   await resumen.click();
-  await page.getByRole("button", { name: "Ir a diapositiva 2", exact: true }).click();
+  await page.getByRole("button", { name: "Diapositiva siguiente", exact: true }).click();
   await expect(menu).not.toHaveAttribute("open");
   await resumen.click();
   await enlaces.last().focus();
@@ -30,23 +30,23 @@ test("el menú cierra con Escape, clic fuera y salida del foco", async ({ page }
 test("el carrusel responde al teclado y al desplazamiento nativo", async ({ page }) => {
   const carrusel = page.getByRole("region", { name: "Encuentra tu próximo paso" });
   const pista = carrusel.getByLabel("Diapositivas. Usa las flechas para avanzar o retroceder.", { exact: true });
-  const indicador = (numero: number) => carrusel.getByRole("button", { name: `Ir a diapositiva ${numero}` });
+  const estado = carrusel.getByRole("status");
   await pista.focus();
   await pista.press("ArrowRight");
-  await expect(indicador(2)).toHaveAttribute("aria-pressed", "true");
+  await expect(estado).toContainText("Diapositiva 2 de 10");
   await pista.press("End");
-  await expect(indicador(4)).toHaveAttribute("aria-pressed", "true");
+  await expect(estado).toContainText("Diapositiva 10 de 10");
   await pista.press("ArrowLeft");
-  await expect(indicador(3)).toHaveAttribute("aria-pressed", "true");
+  await expect(estado).toContainText("Diapositiva 9 de 10");
   await pista.press("Home");
-  await expect(indicador(1)).toHaveAttribute("aria-pressed", "true");
+  await expect(estado).toContainText("Diapositiva 1 de 10");
   await pista.evaluate(elemento => {
     elemento.scrollLeft = elemento.clientWidth * 2;
     for (let i = 0; i < 10; i++) elemento.dispatchEvent(new Event("scroll"));
   });
-  await expect(indicador(3)).toHaveAttribute("aria-pressed", "true");
-  await expect(carrusel.getByRole("group", { name: "3 de 4" })).toBeVisible();
-  await expect(carrusel.getByRole("status")).toContainText("Diapositiva 3 de 4");
+  await expect(estado).toContainText("Diapositiva 3 de 10");
+  await expect(carrusel.getByRole("group", { name: "3 de 10" })).toBeVisible();
+  await expect(carrusel.getByRole("status")).toContainText("Diapositiva 3 de 10");
 });
 
 test("el tren sigue las anclas con la altura real del encabezado y texto ampliado", async ({ page }) => {
@@ -110,7 +110,7 @@ test("el contenido y las anclas siguen disponibles sin JavaScript", async ({ bro
   const contexto = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 900 } });
   const pagina = await contexto.newPage();
   await pagina.goto(test.info().project.use.baseURL! + "/componentes/navegacion");
-  await expect(pagina.locator('[aria-roledescription="diapositiva"]')).toHaveCount(4);
+  await expect(pagina.locator('[aria-roledescription="diapositiva"]')).toHaveCount(10);
   expect(await pagina.locator("header").evaluate(elemento => getComputedStyle(elemento).position)).toBe("static");
   await pagina.getByRole("navigation", { name: "Estaciones de esta página" }).getByRole("link", { name: "Beneficios", exact: true }).click();
   expect((await pagina.locator("#beneficios").boundingBox())!.y).toBeGreaterThanOrEqual(0);
