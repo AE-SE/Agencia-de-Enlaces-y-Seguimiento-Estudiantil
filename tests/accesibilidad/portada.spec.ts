@@ -112,7 +112,7 @@ test("todo el contenido está disponible sin JavaScript", async ({ browser }) =>
   await pagina.goto(test.info().project.use.baseURL!);
   await expect(pagina.locator("main section[data-estacion]")).toHaveCount(4);
   await expect(pagina.locator("[data-pendiente]")).toHaveCount(0);
-  await expect(pagina.locator("[aria-roledescription=diapositiva]")).toHaveCount(4);
+  await expect(pagina.locator("[aria-roledescription=diapositiva]")).toHaveCount(10);
   await expect(pagina.getByRole("heading", { name: "Tu camino a la educación superior" })).toBeVisible();
   expect(await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await contexto.close();
@@ -133,7 +133,7 @@ test.describe("carrusel táctil", () => {
       await page.waitForTimeout(30);
     }
     await sesion.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-    await expect(page.getByRole("button", { name: "Ir a diapositiva 2" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("region", { name: "Encuentra tu próximo paso" }).getByRole("status")).toContainText("Diapositiva 2 de 10");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 });
