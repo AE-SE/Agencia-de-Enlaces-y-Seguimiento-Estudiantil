@@ -362,6 +362,10 @@ El encabezado incluye un enlace «Mi meta», también en el menú móvil de la p
 
 ### Beneficios
 
+El carrusel reúne accesos a carreras, comparación, puntaje, meta, beneficios, FUAS, admisión, ocupaciones, preguntas y fuentes. Conserva flechas y contador, sin avance automático. Las escenas nuevas usan rieles, colores existentes e iconos de calculadora, meta y orientación. Al cambiar de diapositiva, una llegada de `--mov-entrada` explica la transición y termina; en el metro se mueve solo el convoy sobre los rieles. Los tokens anulan el movimiento si la persona pide movimiento reducido.
+
+La cabecera de portada ofrece «Simulador de puntaje» en su navegación de escritorio y menú móvil, junto a «Mi meta». Reutiliza los enlaces y su foco para dar acceso directo a la herramienta existente.
+
 La página de beneficios usa la misma cabecera compartida que el explorador, la ficha y el comparador (`CabeceraInterior`), con dos accesos a sus secciones: «Ver calendario» y «Buscar beneficios». Justificación: la persona reconoce dónde está con el mismo recorrido en todo el portal, y los accesos evitan recorrer el catálogo completo para llegar a los plazos.
 
 La búsqueda de beneficios filtra el catálogo en el dispositivo y requiere JavaScript; no es un formulario GET como el explorador de carreras. Sin JavaScript se conserva el catálogo completo, sus fuentes y el calendario, con un aviso junto al buscador. Una prueba de accesibilidad comprueba que cada beneficio y cada plazo muestren su fuente y su fecha sin JavaScript.

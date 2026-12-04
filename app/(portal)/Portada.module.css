@@ -67,6 +67,7 @@
 .indicadores span { inline-size: var(--espacio-2); block-size: var(--espacio-2); border: var(--borde) solid var(--color-marca-texto); border-radius: 50%; }
 .indicadores [aria-pressed="true"] span { background: var(--color-marca-linea); border-color: var(--color-marca-linea); inline-size: var(--espacio-3); block-size: var(--espacio-3); }
 .cuentaCarrusel { font-family: var(--fuente-cifras); font-size: var(--texto-m1); white-space: nowrap; }
+.controlesCarrusel { flex-wrap: wrap; }
 .estacion, .hero { scroll-margin-block-start: calc(var(--alto-cabecera-portal, 0px) + var(--espacio-4)); }
 .estacion { position: relative; padding-block: var(--espacio-16); }
 .estacion::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: max(var(--espacio-4),calc((100% - var(--ancho-sitio)) / 2 + var(--espacio-4))); inline-size: var(--borde-linea); background: var(--color-marca-fondo); pointer-events: none; }
@@ -200,3 +201,13 @@
   outline: var(--anillo-foco) solid var(--color-foco);
   outline-offset: var(--espacio-1);
 }
+
+/* Una llegada breve por cambio; los tokens anulan la animación con movimiento reducido. */
+.arteEntrando > svg { animation: llegadaCarrusel var(--mov-entrada) var(--mov-curva) both; }
+@keyframes llegadaCarrusel {
+  from { transform: translateX(calc(-1 * var(--espacio-12))); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.arteEntrando > svg:has([data-convoy]) { animation: none; }
+.arteEntrando [data-convoy] { animation: llegadaCarrusel var(--mov-entrada) var(--mov-curva) both; }
