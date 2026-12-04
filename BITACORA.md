@@ -2,6 +2,11 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-04 («revisa el PR» es el ciclo completo)
+
+**Decisión del líder**: cuando pide «revisa el PR», Claude revisa, comenta en el PR (un solo comentario), arregla lo que puede, aprueba y fusiona sin volver a preguntar. Se detiene si queda un Crítico o Alto que no puede arreglar o que pide decisión, si el PR está en borrador o si Claude es autor de la rama.
+**Hecho**: regla escrita en AGENTS.md (sección 4.6), la skill `revisar-pr` y los documentos del equipo (`docs/equipo/README.md`, `primeros-pasos-github.md`, `reparto.md`, `protocolo-revision-prs-equipo.md`). El ADR 0008 queda igual: es histórico.
+
 ## 2026-12-02 (noche: las 13 carreras DEMRE 2027 quedan «por confirmar»)
 
 **Pedido**: asignar código DEMRE a las 13 carreras. **No se hizo**: ninguna fuente oficial une su código SIES con el DEMRE 2027 (el PDF no trae código SIES; la oferta 2026 de Mineduc no las tiene), y emparejar por nombre rompe la regla 8; en dos hay dos versiones del plan. **Decisión del líder**: dejar de decir «ingreso directo».
