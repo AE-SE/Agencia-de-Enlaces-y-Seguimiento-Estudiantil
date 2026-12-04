@@ -64,25 +64,25 @@ test("las estaciones desplazan suavemente y el contenido vuelve a aparecer al re
   await expect(page.locator("[data-pendiente]")).toHaveCount(0);
 });
 
-test("la portada ofrece cuatro diapositivas con destinos reales y controles de teclado", async ({ page }) => {
+test("la portada ofrece diez diapositivas con destinos reales y controles de teclado", async ({ page }) => {
   await page.goto("/");
   const carrusel = page.getByRole("region", { name: "Encuentra tu próximo paso" });
   await expect(carrusel).toBeVisible();
-  await expect(carrusel.getByRole("group", { name: "1 de 4" })).toBeVisible();
+  await expect(carrusel.getByRole("group", { name: "1 de 10" })).toBeVisible();
   await expect(carrusel.getByRole("link", { name: "Encontrar una carrera" })).toHaveAttribute("href", "/carreras");
   await carrusel.getByRole("button", { name: "Diapositiva siguiente" }).click();
-  await expect(carrusel.getByRole("button", { name: "Ir a diapositiva 2" })).toHaveAttribute("aria-pressed", "true");
+  await expect(carrusel.getByRole("status")).toContainText("Diapositiva 2 de 10");
   await expect(carrusel.getByRole("link", { name: "Comparar carreras" })).toHaveAttribute("href", "/comparador");
   await carrusel.getByRole("button", { name: "Diapositiva siguiente" }).press("End");
-  await expect(carrusel.getByRole("button", { name: "Ir a diapositiva 4" })).toHaveAttribute("aria-pressed", "true");
+  await expect(carrusel.getByRole("status")).toContainText("Diapositiva 10 de 10");
   await expect(carrusel.getByRole("link", { name: "Consultar las fuentes" })).toHaveAttribute("href", "#fuentes");
   await carrusel.getByRole("button", { name: "Diapositiva anterior" }).press("Home");
-  await expect(carrusel.getByRole("button", { name: "Ir a diapositiva 1" })).toHaveAttribute("aria-pressed", "true");
+  await expect(carrusel.getByRole("status")).toContainText("Diapositiva 1 de 10");
   const enlace = carrusel.getByRole("link", { name: "Encontrar una carrera" });
   await enlace.focus();
   await enlace.press("ArrowRight");
   await expect(enlace).toBeFocused();
-  await expect(carrusel.getByRole("button", { name: "Ir a diapositiva 1" })).toHaveAttribute("aria-pressed", "true");
+  await expect(carrusel.getByRole("status")).toContainText("Diapositiva 1 de 10");
   const pista = carrusel.getByLabel("Diapositivas. Usa las flechas para avanzar o retroceder.", { exact: true });
   await pista.focus();
   const foco = await pista.evaluate(elemento => ({ estilo: getComputedStyle(elemento).outlineStyle, desplazamiento: parseFloat(getComputedStyle(elemento).outlineOffset) }));
