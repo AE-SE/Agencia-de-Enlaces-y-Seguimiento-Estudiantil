@@ -103,20 +103,20 @@ Una fila por tarea, después de las dos búsquedas cronometradas. Marca «Sí» 
 
 ## Tabla C. Entrada y cierre
 
-Una fila por persona. Anota solo lo que faltaba averiguar y las observaciones que ayuden a entender los resultados. Usa «sin registro» si falta una respuesta.
+Una fila por persona. Anota lo que faltaba averiguar y las búsquedas sin resultado. Para cada búsqueda, indica si ocurrió en sitios oficiales o en el sitio de la agencia. Anota observaciones que ayuden a entender los resultados, sin datos personales. Usa «sin registro» si falta una respuesta.
 
-| Código | ¿Qué le faltaba averiguar? | ¿Identificó una alternativa compatible? | ¿Mostró la fuente de un dato? | ¿Dijo un próximo paso concreto? | Observación sin datos personales |
-|---|---|---|---|---|---|
-| P1 | | | | | |
-| P2 | | | | | |
-| P3 | | | | | |
-| P4 | | | | | |
-| P5 | | | | | |
-| P6 | | | | | |
-| P7 | | | | | |
-| P8 | | | | | |
-| P9 | | | | | |
-| P10 | | | | | |
+| Código | ¿Qué le faltaba averiguar? | ¿Identificó una alternativa compatible? | ¿Mostró la fuente de un dato? | ¿Dijo un próximo paso concreto? | Búsquedas sin resultado | Observación sin datos personales |
+|---|---|---|---|---|---|---|
+| P1 | | | | | | |
+| P2 | | | | | | |
+| P3 | | | | | | |
+| P4 | | | | | | |
+| P5 | | | | | | |
+| P6 | | | | | | |
+| P7 | | | | | | |
+| P8 | | | | | | |
+| P9 | | | | | | |
+| P10 | | | | | | |
 
 Al terminar, agradece, recuerda que la persona puede retirar su participación, cierra el navegador y borra los datos que quedaron en el dispositivo. Si la persona se retira, excluye su registro.
 
