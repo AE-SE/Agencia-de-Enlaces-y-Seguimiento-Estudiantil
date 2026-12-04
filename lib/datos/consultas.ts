@@ -51,6 +51,7 @@ const SELECT_VARIANTE = [
   'id',
   'codigo_sies',
   'codigo_demre',
+  'recibe_estudiantes_nuevos',
   'sede',
   'comuna',
   'region',
@@ -71,6 +72,9 @@ export function usaOrdenPorRelevancia(texto: string): boolean {
 export function parametrosBusqueda(filtros: FiltrosBusqueda, pagina: number): URLSearchParams {
   const p = new URLSearchParams();
   p.set('select', SELECT_VARIANTE);
+  // Se ocultan las variantes que Mineduc marca «vigente sin alumnos nuevos» (ADR 0041). `not.is.false` deja
+  // pasar las de valor nulo: no se oculta lo que no se sabe (y sirve antes de cargar el lote 16).
+  p.set('recibe_estudiantes_nuevos', 'not.is.false');
   // Ya vienen normalizadas (solo a-z, 0-9 y espacios): no tienen sentido en PostgREST ni en LIKE.
   const palabras = terminosDeBusqueda(filtros.texto);
   // Orden neutro y explícito: carrera, luego institución (el código SIES solo desempata). Si se nombra una

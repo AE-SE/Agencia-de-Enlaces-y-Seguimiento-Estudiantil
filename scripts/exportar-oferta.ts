@@ -52,7 +52,7 @@ async function leerBase(url: string, clave: string): Promise<DatosBase> {
     url,
     clave,
     'programa_variante',
-    'id,programa_id,programa_generico_id,codigo_sies,codigo_demre,sede,comuna,region,jornada,duracion_semestres,fuente_id',
+    'id,programa_id,programa_generico_id,codigo_sies,codigo_demre,recibe_estudiantes_nuevos,sede,comuna,region,jornada,duracion_semestres,fuente_id',
   );
   return {
     instituciones: await leerTabla(url, clave, 'institucion', 'id,nombre,tipo'),

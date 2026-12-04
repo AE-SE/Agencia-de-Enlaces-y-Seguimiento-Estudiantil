@@ -30,7 +30,7 @@ for (const javaScriptEnabled of [true, false]) {
           });
           await expect(tarjeta).toHaveAttribute('data-sin-dato', 'true');
           await expect(tarjeta.getByText('Sin datos suficientes', { exact: true })).toBeVisible();
-          await expect(tarjeta.getByText(`${explicacion}${motivo} para esta variante. Confirma los requisitos y cupos directamente con la institución.`, { exact: true })).toBeVisible();
+          await expect(tarjeta.getByText(`${explicacion}${motivo} para esta carrera. Confirma los requisitos y cupos directamente con la institución.`, { exact: true })).toBeVisible();
           await expect(tarjeta.locator('[data-cifra]')).toHaveCount(0);
           await expect(tarjeta.getByText(/se ingresa directamente en la institución/)).toHaveCount(0);
         }

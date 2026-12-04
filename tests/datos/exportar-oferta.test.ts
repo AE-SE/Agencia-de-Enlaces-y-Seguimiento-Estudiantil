@@ -302,6 +302,18 @@ test('sin arancel no hay fuente que citar y la duración formal no se publica', 
   assert.equal(construirOferta(datos)[0].indicadores.some((i) => i.tipo === 'duracion_formal_semestres'), false);
 });
 
+test('recibe_estudiantes_nuevos pasa a la carrera solo si es verdadero o falso', () => {
+  for (const valor of [true, false]) {
+    const datos = base();
+    datos.variantes[0] = { ...datos.variantes[0], recibe_estudiantes_nuevos: valor };
+    assert.equal(construirOferta(datos)[0].recibe_estudiantes_nuevos, valor);
+  }
+  const nula = base();
+  nula.variantes[0] = { ...nula.variantes[0], recibe_estudiantes_nuevos: null };
+  assert.equal('recibe_estudiantes_nuevos' in construirOferta(nula)[0], false);
+  assert.equal('recibe_estudiantes_nuevos' in construirOferta(base())[0], false);
+});
+
 test('una carrera sin código DEMRE se marca fuera del sistema de admisión; sin dato del código, no se afirma nada', () => {
   const conCodigo = base();
   conCodigo.variantes[0] = { ...conCodigo.variantes[0], codigo_demre: '11080' };
@@ -339,4 +351,24 @@ test('la nota de traspaso llega a los indicadores del SIES y al tramo, y no apar
 
   const [sinNota] = construirOferta(base());
   assert.ok(sinNota.indicadores.every((i) => !('nota' in i)));
+});
+
+test('una variante de la lista por confirmar no se marca de ingreso directo y lleva la pista del DEMRE (ADR 0041)', () => {
+  const porConfirmar = base();
+  porConfirmar.variantes[0] = { ...porConfirmar.variantes[0], codigo_sies: 'I73S2C31J1V1', codigo_demre: null };
+  const carrera = construirOferta(porConfirmar)[0];
+  assert.equal('admision_centralizada' in carrera, false);
+  assert.deepEqual(carrera.admision_por_confirmar, {
+    codigo_demre: '24041',
+    pagina: 250,
+    fuente: 'DEMRE, Oferta definitiva de carreras, Admisión 2027',
+    url: 'https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf',
+    fecha_consulta: '2026-12-02',
+  });
+
+  // Si algún día la oferta oficial le da código DEMRE, manda el código y la pista desaparece.
+  const conCodigo = base();
+  conCodigo.variantes[0] = { ...conCodigo.variantes[0], codigo_sies: 'I73S2C31J1V1', codigo_demre: '24041' };
+  assert.equal(construirOferta(conCodigo)[0].admision_centralizada, true);
+  assert.equal('admision_por_confirmar' in construirOferta(conCodigo)[0], false);
 });

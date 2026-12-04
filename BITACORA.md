@@ -2,6 +2,37 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-02 (noche: las 13 carreras DEMRE 2027 quedan «por confirmar»)
+
+**Pedido**: asignar código DEMRE a las 13 carreras. **No se hizo**: ninguna fuente oficial une su código SIES con el DEMRE 2027 (el PDF no trae código SIES; la oferta 2026 de Mineduc no las tiene), y emparejar por nombre rompe la regla 8; en dos hay dos versiones del plan. **Decisión del líder**: dejar de decir «ingreso directo».
+**Hecho**: `lib/datos/admision-por-confirmar.json` (15 variantes, generado desde `vigencia_2026.csv`); la ficha muestra un aviso con el código y la página DEMRE como pista; comparador y hoja dicen que no hay dato de la vía; las alternativas no las cuentan como de ingreso directo. Probado en local a 360 px.
+**Siguiente**: asignar el código cuando el SIES publique la oferta académica 2027 con ambos códigos.
+
+## 2026-12-02 (noche: migración y lote 16 en producción)
+
+**Hecho**: la migración `20261202120000` no estaba aplicada (la API respondía 42703); Claude la aplicó en el editor SQL a pedido del líder y cargó el lote 16. Conteos: 8.642 `true`, 2.702 `false`, 20 nulas; la API pública devuelve 8.662 con `not.is.false`. Registro en `supabase/README.md` y `carga-lotes.md`.
+**Callejón**: sin `SUPABASE_SERVICE_ROLE_KEY` en `.env.local` no se puede escribir por la API; pegar 45 KB en el editor no funcionó con portapapeles ni `fetch` local. Funcionó pasar el SQL en 4 tramos verificados con SHA-256.
+**Aviso de Supabase**: «Organization exceeded its quota in the previous billing cycle»; los proyectos quedan restringidos desde el 21-dic-2026 si sigue sobre la cuota. Revisar el uso.
+**PR B = PR 392**, revisado con `revisar-pr` (un hallazgo medio: el comparador y la hoja decían «se ingresa directamente» en estas carreras; corregido en `motivoSinFila` con prueba), confirmado por el líder y fusionado (`328cd00`). Comprobado en producción: la búsqueda de la USACH muestra solo la V2 de Mecánica; la ficha de la V1 trae el aviso y el comparador dice «no tuvo admisión de estudiantes nuevos en 2026».
+**Siguiente**: código DEMRE de las 13 carreras (corrección aparte); avisar a Cris (PR 379); revisar la cuota de Supabase antes del 21-dic.
+
+## 2026-12-02 (noche: carreras sin estudiantes nuevos, ADR 0041)
+
+**Hallazgo**: la variante de la USACH sin código DEMRE no es un dato faltante. Es la V1 de Ingeniería Civil en Mecánica (`I71S1C20J1V1`), que Mineduc marca «VIGENTE SIN ALUMNOS NUEVOS»; la V2 tiene el 16005. En la oferta hay 2.722 de 11.364 variantes así (1.267 de universidades, 1.211 de institutos profesionales y 244 de centros de formación técnica), ninguna con código DEMRE. La carga no guardaba la vigencia: el sitio las mostraba como postulables y, en universidades, como de ingreso directo. Además, 877 variantes abiertas de las 47 universidades con oferta DEMRE no tienen código: 654 son vespertinas, a distancia o semipresenciales, y 24 diurnas tienen una gemela con código (sin verificar una por una).
+**Decisión del líder**: ocultarlas y rotularlas (ADR 0041). Columna `programa_variante.recibe_estudiantes_nuevos`, lote 16, filtro `not.is.false` en búsquedas y alternativas, y aviso «Atención» en la ficha con la fuente de la matrícula del lote 15. Probado en local con datos de ejemplo: la búsqueda la oculta y la ficha muestra el aviso a 360 px sin desborde. Revisado por Codex (revisor): se corrigieron la vigencia vacía (vuelve a nula), el aviso sin fuente y la justificación del color; el mapa y ocupaciones quedan declarados como no cubiertos.
+**Por qué en dos PR**: el README de `supabase/` prohíbe aplicar una migración no fusionada, y fusionar en `main` despliega. Si el filtro del sitio llega antes que la columna, todas las búsquedas fallan. PR A: ADR, migración, lote 16 y documentos. PR B (apilado): sitio.
+**Callejón**: la definición oficial de la vigencia está en el diccionario del RAR de Matrícula 2026, que no está en local; el aviso cita la etiqueta tal cual (`TODO(fuente)` en el ADR).
+**Revisión del PR 391** (`revisar-pr`, Claude autor): el ADR afirmaba que la oferta DEMRE 2027 confirmaba que ninguna de estas variantes entra por la PAES, y era falso. Verificados uno a uno en el PDF: 13 carreras de la oferta 2027 (15 variantes) cuya única variante de igual nombre, institución y ciudad está «sin alumnos nuevos». También hay 5 variantes «sin» con primer año 2026 en la base del SIES; en total, 3.601 de 3.606 variantes con primer año 2026 están «con», lo que confirma qué significa la etiqueta. Las 20 quedan nulas por `datos/correcciones/vigencia_2026.csv`: lote 16 = 8.642 / 2.702 / 20.
+**Siguiente**: el líder confirma la revisión → fusión del 391 → aplica la migración `20261202120000` y el lote 16 y comprueba los conteos → PR B. Aparte: asignar código DEMRE a las 13 carreras (siguen como de ingreso directo). Avisar a Cris que el texto «sin código DEMRE» del PR 379 queda en parte cubierto por esto.
+
+## 2026-12-02 (revisión de los PR 379 a 388 de Cris)
+
+**Hecho**: revisión `revisar-pr` de los 10 borradores de Cris, confirmada por el líder. Encargo publicado en el issue 389 con plazo al 4-dic. Aprobables al salir de borrador: 381, 384 y 388. Con cambios: 379, 380, 382 y 387; el 383 se cierra porque repite al 387. En la rama del 379, con la prueba del 388, pasan las 400 pruebas unitarias, el lint y los tipos; la prueba de navegador del 379 no se corrió.
+**Por qué no se fusionó nada**: los 10 dicen «revisión humana pendiente» y ninguno declara que Cris leyó el código (AGENTS.md, sección 4).
+**Hallazgo de fondo**: la variante de la USACH (código DEMRE 16005) trae `codigo_demre` nulo en la oferta de Mineduc, y el sitio la presenta como de ingreso directo. El 379 corrige la ficha, el comparador y la hoja, pero no la meta (`ProximoPlazo.tsx` y `Alternativas.tsx`), donde se ocultan los plazos de la PAES. Falta contar cuántas variantes de universidades vienen sin código.
+**Callejón**: el 385 (gratuidad) y el 386 (becas) no se pudieron contrastar: el portal de Beneficios Estudiantiles estaba en mantenimiento el 2-dic. Las huellas SHA-256 del 380 y el 382 no se comprobaron: los archivos originales no están en local.
+**Siguiente**: revisar qué PR salieron de borrador y fusionar en este orden: 381, 384 y 388 → 379 → 380 y 382 → 387 → 385 y 386.
+
 ## 2026-12-01 (cierre del 30-nov: estado y pendientes)
 
 **Estado**: entre el 30-nov y la madrugada del 1-dic entraron a `main` 25 PR (336 a 342, de Cris, y 360 a 377). En el sitio: buscador por sigla y nombre de institución (365), caché de assets de OpenNext (367), portada, beneficios y FUAS estáticas (373 y 374), menores de la auditoría (371) y la decisión de dejar dinámicos explorador, ficha y comparador (376, ADR 0003). Producción a la 01:30 del 1-dic: 100 visitas sin 1102 (377). No quedan PR abiertos.

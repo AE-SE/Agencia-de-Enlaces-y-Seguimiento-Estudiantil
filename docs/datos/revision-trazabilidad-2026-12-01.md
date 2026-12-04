@@ -2,6 +2,8 @@
 
 Estado: revisión complementaria de las 30 variantes de [la primera pasada](verificacion-de-fichas.md). No sustituye el contraste de cada cifra con su archivo oficial ni la segunda pasada del 11 de diciembre.
 
+**Actualización posterior:** el [ADR 0041](../decisiones/0041-carreras-sin-estudiantes-nuevos.md) identifica la variante USACH `I71S1C20J1V1` como vigente sin estudiantes nuevos en 2026; la variante V2 es la que tiene el código DEMRE 16005. El contraste del 1 de diciembre que sigue es histórico y no asigna ese código a V1. El ADR documenta el tratamiento de la vigencia y de los casos de admisión por confirmar.
+
 ## Método y alcance
 
 - Se consultaron las 30 URL de la muestra publicada el 26 de noviembre, sin seleccionar nuevas variantes; todas respondieron HTTP 200.

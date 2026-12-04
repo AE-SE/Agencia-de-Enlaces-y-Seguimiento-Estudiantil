@@ -5,7 +5,7 @@ No escribe en ninguna base de datos. Solo genera archivos SQL y un informe.
 Cómo se usa, paso a paso: docs/datos/carga-lotes.md.
 
 Uso:
-    python datos/generar_lotes.py [ruta_carga.csv] [carpeta_salida]
+    python datos/generar_lotes.py [ruta_carga.csv] [carpeta_salida] [correcciones_vigencia.csv]
 
 Decisiones (ver docs/datos/carga-lotes.md, sección 2):
 - Un programa es una carrera en una institución, única por (institución,
@@ -34,6 +34,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 CARGA_POR_DEFECTO = RAIZ / "datos" / "procesados" / "carga.csv"
 SALIDA_POR_DEFECTO = RAIZ / "datos" / "procesados" / "lotes"
+VIGENCIA_DESCONOCIDA = RAIZ / "datos" / "correcciones" / "vigencia_2026.csv"
 
 TIPOS_INSTITUCION = {"universidad", "instituto_profesional", "centro_formacion_tecnica"}
 ESTADOS_ACREDITACION = {"acreditada", "no_acreditada", "bajo_tutela"}
@@ -41,6 +42,8 @@ UNIDADES_ARANCEL = {"pesos", "uf"}
 # Períodos de esta carga (Mineduc, matrícula 2026). Los usan las filas y el freno de período.
 PERIODO_ANUAL = "año 2026"
 PERIODO_MATRICULA_TOTAL = "matrícula total 2026, todos los años de la carrera"
+# Vigencia que Mineduc marca en cada variante (ADR 0041). Cualquier otro valor detiene el lote.
+VIGENCIAS = {"VIGENTE CON ALUMNOS NUEVOS": True, "VIGENTE SIN ALUMNOS NUEVOS": False}
 
 
 class ErrorDeLote(Exception):
@@ -117,7 +120,7 @@ def leer(carga: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
-def construir(filas: list[dict[str, str]]) -> tuple[dict[str, list[str]], dict]:
+def construir(filas: list[dict[str, str]], vigencia_desconocida: frozenset[str] = frozenset()) -> tuple[dict[str, list[str]], dict]:
     lotes: dict[str, list[str]] = {
         "01_fuentes": [],
         "02_instituciones": [],
@@ -128,6 +131,7 @@ def construir(filas: list[dict[str, str]]) -> tuple[dict[str, list[str]], dict]:
         "12_acreditaciones": [],
         "14_matricula_inscripcion": [],
         "15_matricula_total": [],
+        "16_vigencia": [],
     }
     informe: dict = {"filas_leidas": len(filas), "errores": [], "acreditaciones_sin_dato": []}
 
@@ -240,6 +244,7 @@ def construir(filas: list[dict[str, str]]) -> tuple[dict[str, list[str]], dict]:
 
     # Variantes: una por código SIES (sede y jornada).
     vistos: set[str] = set()
+    por_vigencia: dict[bool | None, list[str]] = {True: [], False: [], None: []}
     for r in filas:
         codigo_sies = r["oferta_codigo_sies"]
         if codigo_sies in vistos:
@@ -263,6 +268,19 @@ def construir(filas: list[dict[str, str]]) -> tuple[dict[str, list[str]], dict]:
             f"(select id from fuente where organismo = 'Mineduc' and nombre = {sql_texto(nombre_fuente)})) "
             "on conflict (codigo_sies) do nothing;"
         )
+
+        # Vigencia: sin valor queda nula (no se sabe), también si una carga anterior la había marcado;
+        # un valor desconocido detiene el lote.
+        vigencia = r["oferta_vigencia"].strip()
+        if vigencia and vigencia not in VIGENCIAS:
+            raise ErrorDeLote(f"vigencia desconocida en {codigo_sies}: {vigencia!r}")
+        # Corrección documentada (datos/correcciones/vigencia_2026.csv): otra fuente oficial contradice
+        # «sin alumnos nuevos», así que no se afirma. Si la carga ya no la marca así, la corrección quedó vieja.
+        if codigo_sies in vigencia_desconocida:
+            if VIGENCIAS.get(vigencia) is not False:
+                raise ErrorDeLote(f"la corrección de vigencia de {codigo_sies} ya no aplica: la carga dice {vigencia!r}")
+            vigencia = ""
+        por_vigencia[VIGENCIAS.get(vigencia)].append(codigo_sies)
 
         # Arancel: en pesos, o en UF con su valor y fecha de conversión. Si no hay monto, motivo oficial.
         unidad = r["oferta_arancel_unidad_original"]
@@ -328,6 +346,14 @@ def construir(filas: list[dict[str, str]]) -> tuple[dict[str, list[str]], dict]:
             "on conflict on constraint indicador_unico do nothing;"
         )
 
+    for valor, codigos in por_vigencia.items():
+        if codigos:
+            lista = ", ".join(sql_texto(c) for c in codigos)
+            lotes["16_vigencia"].append(
+                f"update programa_variante set recibe_estudiantes_nuevos = {'null' if valor is None else str(valor).lower()} "
+                f"where codigo_sies in ({lista});"
+            )
+
     # Freno de período. La acreditación no lo lleva: guarda su historia por fecha a propósito y el sitio ya elige
     # la más reciente.
     lotes["06_aranceles"] = con_freno_de_periodo(lotes["06_aranceles"], "arancel_variante")
@@ -345,6 +371,12 @@ def construir(filas: list[dict[str, str]]) -> tuple[dict[str, list[str]], dict]:
     informe["aranceles_sin_monto"] = len(filas) - informe["aranceles_con_monto"]
     informe["matriculas_inscripcion_con_monto"] = sum(1 for r in filas if r["oferta_matricula_inscripcion_pesos"].strip())
     informe["matriculas_inscripcion_sin_monto"] = len(filas) - informe["matriculas_inscripcion_con_monto"]
+    informe["variantes_con_estudiantes_nuevos"] = len(por_vigencia[True])
+    informe["variantes_sin_estudiantes_nuevos"] = len(por_vigencia[False])
+    informe["variantes_vigencia_desconocida"] = len(por_vigencia[None])
+    faltan = vigencia_desconocida - vistos
+    if faltan:
+        raise ErrorDeLote(f"corrección de vigencia para códigos que no están en la carga: {sorted(faltan)}")
     informe["fecha_descarga"] = fecha_fuente
     return lotes, informe
 
@@ -361,8 +393,10 @@ def main(argv: list[str]) -> int:
     carga = Path(argv[1]) if len(argv) > 1 else CARGA_POR_DEFECTO
     salida = Path(argv[2]) if len(argv) > 2 else SALIDA_POR_DEFECTO
     filas = leer(carga)
+    correcciones = Path(argv[3]) if len(argv) > 3 else VIGENCIA_DESCONOCIDA
+    vigencia_desconocida = frozenset(r["codigo_sies"] for r in leer(correcciones))
     try:
-        lotes, informe = construir(filas)
+        lotes, informe = construir(filas, vigencia_desconocida)
     except ErrorDeLote as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1

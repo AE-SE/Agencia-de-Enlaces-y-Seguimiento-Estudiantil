@@ -44,6 +44,17 @@ test('sin dato, la razón depende de por qué falta', () => {
   assert.equal(motivoSinFila(enfermeria, fila('arancel_anual')), 'Este dato aún no está cargado.');
 });
 
+test('sin estudiantes nuevos no se dice que se ingresa directamente (ADR 0041)', () => {
+  const cerrada = { ...duoc, recibe_estudiantes_nuevos: false };
+  for (const tipo of ['vacantes', 'puntaje_corte']) {
+    const motivo = motivoSinFila(cerrada, fila(tipo));
+    assert.match(motivo, /no tuvo admisión de estudiantes nuevos en 2026/);
+    assert.doesNotMatch(motivo, /directamente/);
+  }
+  assert.match(motivoSinFila({ ...duoc, recibe_estudiantes_nuevos: true }, fila('vacantes')), /No tenemos datos de admisión centralizada/);
+  assert.match(motivoSinFila(cerrada, fila('retencion_1er_anio')), /Mi Futuro no publica|aún no está cargado/);
+});
+
 test('una carrera sin fila del SIES no inventa un tramo', () => {
   const dato = datoDeFila(sinSies, fila('ingreso_tramo'), false);
   assert.equal(dato.texto, null);
@@ -59,4 +70,20 @@ test('cada fila del comparador está en un solo grupo y ningún grupo apunta a u
 
 test('los grupos responden preguntas de la persona: costo, entrada, estudio y después de titularse', () => {
   assert.deepEqual(GRUPOS_DE_FILAS.map((g) => g.titulo), ['Cuánto cuesta', 'Cómo entrar', 'Cómo es estudiarla', 'Después de titularte']);
+});
+
+test('por confirmar no se dice que se ingresa directamente ni que el dato falta (ADR 0041)', () => {
+  const pista = { codigo_demre: '24041', pagina: 250, fuente: 'DEMRE', url: 'https://demre.cl/x.pdf', fecha_consulta: '2026-12-02' };
+  const porConfirmar = { ...duoc, admision_centralizada: undefined, admision_por_confirmar: pista };
+  for (const tipo of ['vacantes', 'puntaje_corte']) {
+    const motivo = motivoSinFila(porConfirmar, fila(tipo));
+    assert.match(motivo, /No tenemos un dato oficial/);
+    assert.doesNotMatch(motivo, /directamente/);
+  }
+});
+
+test('sin estudiantes nuevos manda sobre «por confirmar», igual que en la ficha', () => {
+  const pista = { codigo_demre: '24041', pagina: 250, fuente: 'DEMRE', url: 'https://demre.cl/x.pdf', fecha_consulta: '2026-12-02' };
+  const ambas = { ...duoc, admision_centralizada: undefined, recibe_estudiantes_nuevos: false, admision_por_confirmar: pista };
+  assert.match(motivoSinFila(ambas, fila('vacantes')), /no tuvo admisión de estudiantes nuevos/);
 });

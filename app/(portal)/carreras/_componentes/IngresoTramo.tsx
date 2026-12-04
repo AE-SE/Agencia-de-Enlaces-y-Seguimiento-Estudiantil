@@ -23,7 +23,7 @@ export function IngresoTramo({ ingreso }: { ingreso?: TramoIngreso }) {
       <h3 id={ID_TITULO}>{TITULO}</h3>
       <p className={estilosDato.valor}>{ingreso.tramo}</p>
       <p>{QUE_MIDE}</p>
-      <p>Dato por carrera genérica en la institución. No distingue sede ni jornada.</p>
+      <p>Este dato es de la carrera en toda la institución: no distingue sede ni jornada.</p>
       <p>Período: {periodoLegible(ingreso.periodo)}</p>
       {ingreso.nota ? <p>{ingreso.nota}</p> : null}
       <p>
