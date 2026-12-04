@@ -106,7 +106,7 @@ export default async function PaginaCarrera({ params }: { params: Promise<Params
   const retencion = indicador(carrera, 'retencion_1er_anio');
   const continuidad = indicador(carrera, 'continuidad_estudios');
   const duracionFormal = indicador(carrera, 'duracion_formal_semestres');
-  // Una carrera sin código DEMRE no se postula por el sistema de admisión centralizado: se dice, en vez de dejar un hueco.
+  // La ausencia de código DEMRE no confirma la vía de admisión.
   const fueraDelSistema = carrera.admision_centralizada === false;
   // Sin estudiantes nuevos en 2026 (ADR 0041): tampoco hay admisión directa, y decirlo sería falso.
   const sinAdmision = carrera.recibe_estudiantes_nuevos === false;
@@ -117,7 +117,7 @@ export default async function PaginaCarrera({ params }: { params: Promise<Params
     : porConfirmar
     ? 'No tenemos un dato oficial de cómo se postula a esta carrera en 2027: lee el aviso al comienzo de esta página.'
     : fueraDelSistema
-    ? `Esta carrera no entra por el sistema de admisión centralizado, el de la Prueba de Acceso a la Educación Superior (PAES): se ingresa directamente en la institución. Por eso no tiene ${dato}.`
+    ? `El sitio no tiene ${dato} para esta carrera. Confirma los requisitos y cupos directamente con la institución.`
     : undefined;
   const sinSies = 'Mi Futuro no publica este dato para esta carrera, o no pudimos asociarla con seguridad a sus cifras.';
   const arancel = indicador(carrera, 'arancel_anual');
@@ -147,7 +147,7 @@ export default async function PaginaCarrera({ params }: { params: Promise<Params
     { clave: 'matricula-inscripcion', conDato: conValor(matriculaInscripcion), nodo: <DatoOficial titulo="Costo de matrícula" queMide="Valor en pesos que se paga para hacer efectiva la matrícula, aparte del arancel anual." indicador={matriculaInscripcion} valor={valorTexto(matriculaInscripcion)} /> },
     { clave: 'costo', conDato: costo.total !== null, nodo: <DatoOficial titulo="Costo del primer año" queMide={`Arancel anual más costo de matrícula, antes de aplicar beneficios. ${COMO_SE_CALCULA}`} indicador={costo.total === null ? undefined : costo.arancel} valor={costo.total === null ? undefined : formatoNumero(costo.total, 'pesos')} motivo={costo.total === null ? costo.motivo : undefined} /> },
     { clave: 'duracion', conDato: conValor(duracionFormal) || conValor(duracionReal), nodo: <Duracion formal={duracionFormal} real={duracionReal} /> },
-    { clave: 'vacantes', conDato: conValor(vacantes), nodo: <DatoOficial titulo="Vacantes" queMide="Cupos disponibles para postular" indicador={vacantes} valor={valorTexto(vacantes)} motivo={sinSistema('vacantes publicadas ahí. Consulta los cupos en la institución', 'vacantes de ingreso')} /> },
+    { clave: 'vacantes', conDato: conValor(vacantes), nodo: <DatoOficial titulo="Vacantes" queMide="Cupos disponibles para postular" indicador={vacantes} valor={valorTexto(vacantes)} motivo={sinSistema('vacantes', 'vacantes de ingreso')} /> },
     { clave: 'acreditacion', conDato: carrera.institucion.acreditacion !== undefined, nodo: <Acreditacion acreditacion={carrera.institucion.acreditacion} tipo={carrera.institucion.tipo} hoy={hoyEnChile()} /> },
     { clave: 'corte', conDato: conValor(corte), nodo: <DatoOficial titulo="Puntaje de corte del año anterior" queMide="Puntaje ponderado de la última persona seleccionada por la vía regular. Elaboración propia con Datos abiertos DEMRE 2026." indicador={corte} valor={valorTexto(corte)} motivo={sinSistema('puntaje de corte') ?? 'El DEMRE solo publica datos de las carreras que se postulan por su sistema de admisión.'} /> },
   ];

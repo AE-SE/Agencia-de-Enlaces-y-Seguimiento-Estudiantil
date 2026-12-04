@@ -11,8 +11,7 @@ import { proximosPlazos } from '@/lib/meta/proximo-plazo';
 
 import estilos from './meta.module.css';
 
-// Los plazos son datos públicos del DEMRE: nada de la meta viaja. Si la carrera se postula directo en la
-// institución, el calendario centralizado no le aplica y se dice (nunca se inventa un plazo).
+// Los plazos son datos públicos del DEMRE: nada de la meta viaja. La ausencia de código no confirma la vía de admisión.
 export function ProximoPlazo({ meta }: { meta: Preferencia }) {
   const centralizada = meta.admision_centralizada !== false;
   const siguiente = centralizada ? proximosPlazos(calendario.plazos, hoyEnChile()) : null;
@@ -25,7 +24,7 @@ export function ProximoPlazo({ meta }: { meta: Preferencia }) {
         <p>No tenemos un dato oficial de si tu meta se postula por el sistema centralizado o directamente en la institución: pregúntalo en la institución. Lo que sigue vale solo si se postula por el sistema centralizado.</p>
       ) : null}
       {!centralizada ? (
-        <p>Tu meta se postula directo en la institución, no por el sistema centralizado. Los plazos los publica la institución: revísalos en su sitio.</p>
+        <p>No tenemos datos del sistema de admisión centralizado para esta carrera. Revisa en la institución si se postula con la PAES y cuáles son sus plazos.</p>
       ) : !siguiente ? (
         <p>Ya pasaron todos los hitos del calendario de admisión 2027 que tienen fecha publicada.</p>
       ) : (

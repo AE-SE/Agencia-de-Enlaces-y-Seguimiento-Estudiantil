@@ -71,10 +71,11 @@ test('la hoja trae el tramo de ingreso en palabras y los datos nuevos, cada uno 
 });
 
 test('un dato faltante dice por qué en la hoja, no solo «sin datos»', () => {
-  // IP Duoc UC no entra por el sistema de admisión centralizado.
+  // La muestra incluye una variante sin datos de admisión centralizada cargados.
   const duoc = carreras.find((c) => c.admision_centralizada === false)!;
   const texto = textoDeLaHoja({ opciones: [duoc], respaldo: null, anotaciones: { influencia: '', pregunta: '' }, fecha: '2026-11-11' });
-  assert.match(texto, /Vacantes: Sin datos suficientes \(Esta carrera no entra por el sistema de admisión centralizado/);
+  assert.match(texto, /Vacantes: Sin datos suficientes \(No tenemos datos de admisión centralizada para esta carrera en el sitio\./);
+  assert.doesNotMatch(texto, /Esta carrera no entra por el sistema de admisión centralizado/);
 });
 
 test('el texto de la hoja agrupa los datos con los mismos títulos que el comparador, en orden', () => {
