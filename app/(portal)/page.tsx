@@ -20,6 +20,7 @@ export default function Inicio() {
       <main id="contenido" tabIndex={-1}>
         <section id="explorar" className={estilos.hero} aria-labelledby="titulo-portada" data-estacion="Explorar">
           <div className={estilos.heroInterior}>
+            <AvisoFuasCerrado plazos={soloPlazos(plazos.plazos, PLAZOS_DEL_PRIMER_PERIODO)} />
             <div className={estilos.presentacion}>
               <h1 id="titulo-portada">Tu camino a la educación superior</h1>
               <p className={estilos.entrada}>La Agencia reúne información oficial de carreras para quienes egresan de 4.º medio o están por egresar. Aquí comparas opciones y decides tu próximo paso. Es gratis y no necesitas una cuenta.</p>
@@ -31,7 +32,6 @@ export default function Inicio() {
             </div>
             <Carrusel />
             <p className={estilos.notaHero}>Datos del Ministerio de Educación (Mineduc), su Servicio de Información de Educación Superior (SIES) y el Departamento de Evaluación, Medición y Registro Educacional (DEMRE).<br />Beneficios consultados el <time dateTime={beneficios.fecha_consulta}>{fechaLarga(beneficios.fecha_consulta)}</time>.<br /><a href="#fuentes">Consulta las fuentes y sus fechas.</a></p>
-            <AvisoFuasCerrado plazos={soloPlazos(plazos.plazos, PLAZOS_DEL_PRIMER_PERIODO)} />
           </div>
           <a className={estilos.bajar} href="#comparar">Sigue tu recorrido <span aria-hidden="true">↓</span></a>
         </section>

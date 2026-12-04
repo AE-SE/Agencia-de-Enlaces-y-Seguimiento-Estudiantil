@@ -176,10 +176,13 @@
   gap: var(--espacio-3);
 }
 .avisoFuas {
+  grid-row: 1;
   grid-column: 1 / -1;
   min-inline-size: 0;
   color: var(--color-texto);
 }
+
+.heroInterior:has(.avisoFuas) .carrusel { grid-row: auto; }
 
 /* Acción secundaria de la portada: mismo tamaño que la principal, pero con borde y sin relleno coral
    para que haya una sola acción principal por pantalla (docs/diseno.md). */

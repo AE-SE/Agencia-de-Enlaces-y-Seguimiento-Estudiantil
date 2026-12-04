@@ -358,6 +358,8 @@ Las once filas del comparador van en cuatro grupos que responden una pregunta de
 
 ### Beneficios
 
+El aviso vigente del FUAS aparece antes de la presentación y del carrusel, en todo el ancho de la cuadrícula. Su orden visual coincide con el DOM para que también se lea primero con tecnología de asistencia. Conserva las fuentes y la lógica de fecha: sin JavaScript no afirma un cierre dependiente del día.
+
 La página de beneficios usa la misma cabecera compartida que el explorador, la ficha y el comparador (`CabeceraInterior`), con dos accesos a sus secciones: «Ver calendario» y «Buscar beneficios». Justificación: la persona reconoce dónde está con el mismo recorrido en todo el portal, y los accesos evitan recorrer el catálogo completo para llegar a los plazos.
 
 La búsqueda de beneficios filtra el catálogo en el dispositivo y requiere JavaScript; no es un formulario GET como el explorador de carreras. Sin JavaScript se conserva el catálogo completo, sus fuentes y el calendario, con un aviso junto al buscador. Una prueba de accesibilidad comprueba que cada beneficio y cada plazo muestren su fuente y su fecha sin JavaScript.
