@@ -1135,7 +1135,7 @@ Para H5, el instrumento es la tabla de evidencia secundaria de la sección 10.5.
 
 Los datos se presentan sin interpretar. Las celdas `[COMPLETAR]` se llenan con el registro de la medición, que trae **Alejandro Tapia**, y las revisa **Cristóbal Rojas**, antes del 7 de diciembre de 2026.
 
-**Avance descriptivo de cinco sesiones, no validación final.** Fuente: registro parcial de medición del equipo, actualizado el 30 de noviembre de 2026, y checklist individual P1–P5, conservados fuera del repositorio. Se informan solo datos agregados. El ensayo del 26 de noviembre, identificado como `ENSAYO` en [su registro](../ensayo-registro-medicion.md), no se incluye.
+**Avance descriptivo de cinco sesiones, no validación final.** Fuente: registro parcial de medición del equipo, actualizado el 30 de noviembre de 2026, y checklist individual P1–P5, conservados fuera del repositorio. Se informan solo datos agregados. El ensayo del 26 de noviembre, identificado como `ENSAYO` en [su registro](../ensayo-registro-medicion.md), no se incluye. Las sesiones del 25 de noviembre ocurrieron antes de ese ensayo, aunque el protocolo indica ensayar primero. Esta desviación debe considerarse al interpretar los resultados.
 
 | Medida preliminar | Sitios consultados | Sitio de la agencia |
 |---|---:|---:|
@@ -3450,7 +3450,7 @@ Cada caso del capítulo 12 se ejecuta con uno o más subcasos. Aquí se aplican 
 
 ---
 
-**Actualización de cobertura propuesta:** el [PR #388](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/pull/388) incorpora pruebas para los casos pendientes de frontera de CP-25 y CP-26. La nueva batería pasó cuatro pruebas locales sobre las funciones de `main`; el PR está en borrador y la revisión y ejecución independiente siguen pendientes. Hasta su fusión, la cobertura descrita arriba refleja `main`.
+**Actualización de cobertura propuesta:** el [PR #388](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/pull/388) incorpora pruebas para los casos pendientes de frontera de CP-25 y CP-26. La ejecución automática [1323](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/actions/runs/47415299029) aprobó para el commit `8ff2225e`; otra ejecución del mismo commit estaba en curso al revisar. El PR está en borrador y la revisión humana independiente sigue pendiente. Hasta su fusión, la cobertura descrita arriba refleja `main`.
 
 ### 13.9 Casos de prueba y su ejecución
 
