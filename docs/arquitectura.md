@@ -219,3 +219,7 @@ Detalle de tratamiento de datos personales: [`docs/privacidad.md`](privacidad.md
 | Tráfico alto en admisión (enero) | Pasar las fichas a páginas en caché (revalidación periódica) para que Cloudflare las sirva sin consultar Supabase en cada visita, y revisar el plan de Supabase |
 | Otro proveedor de IA | Cambiar `lib/ia/proveedor.ts` |
 | App en tiendas | La PWA puede empaquetarse sin reescribir; solo si los usuarios lo piden |
+
+### Errores frecuentes de escritura en la búsqueda
+
+`lib/datos/errores-busqueda.json` reúne equivalencias de palabras mal escritas con su forma correcta, normalizadas sin tildes. `terminosDeBusqueda` las aplica antes de expandir siglas, tanto en el catálogo local como en las consultas remotas del explorador y el comparador. Por ejemplo, «ingeneria comercial» usa los mismos términos que «ingeniería comercial». No modifica los nombres oficiales, la consulta escrita en el formulario ni los filtros. Las palabras desconocidas conservan la búsqueda literal; no se infieren equivalencias por similitud. Para añadir un caso, se agrega una clave explícita al JSON y se comprueba que corresponda a la misma palabra, evitando términos válidos o ambiguos.

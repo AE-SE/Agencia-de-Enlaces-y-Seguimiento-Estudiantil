@@ -114,3 +114,15 @@ test('la frase de la institución distingue a la Universidad de Chile de la Aust
 test('una propiedad heredada de Object no es una sigla', () => {
   assert.deepEqual(terminosDeBusqueda('constructor civil'), ['constructor', 'civil']);
 });
+
+test('corrige errores frecuentes sin alterar nombres oficiales ni palabras desconocidas', () => {
+  assert.deepEqual(terminosDeBusqueda('Ingéneria comercial USACH'), terminosDeBusqueda('ingeniería comercial USACH'));
+  assert.deepEqual(terminosDeBusqueda('enfemeria'), ['enfermeria']);
+  assert.deepEqual(terminosDeBusqueda('derehco'), ['derecho']);
+  assert.deepEqual(terminosDeBusqueda('ingeniera constructor palabraquenoexiste'), ['ingeniera', 'constructor', 'palabraquenoexiste']);
+  for (const [error, correcto] of [['ingeneria', 'ingenieria'], ['enfemeria', 'enfermeria'], ['derehco', 'derecho']]) {
+    const encontrados = filtrarCarreras(carreras, { texto: error });
+    assert.ok(encontrados.length > 0);
+    assert.deepEqual(encontrados, filtrarCarreras(carreras, { texto: correcto }));
+  }
+});
