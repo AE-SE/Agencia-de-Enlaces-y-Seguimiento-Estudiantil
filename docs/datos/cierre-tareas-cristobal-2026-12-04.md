@@ -4,7 +4,7 @@ Actualizado el 4 de diciembre de 2026. Prioridades tomadas de `docs/plan.md` y `
 
 | Prioridad | Tarea | Avance comprobado | Siguiente evidencia necesaria |
 |---|---|---|---|
-| 1 | C12, verificación de fichas | Nueva lectura de 30 fichas, 406 bloques y 210 controles acotados contra archivos oficiales; [registro](revision-c12-2026-12-04.md) | Resto de indicadores, comparaciones, cruces, revisión independiente y segunda pasada del 11-dic |
+| 1 | C12, verificación de fichas | Nueva lectura de 30 fichas, 406 bloques y 210 controles acotados contra archivos oficiales; [registro](revision-c12-2026-12-04.md) | [Segunda muestra adelantada](segunda-pasada-c12-2026-12-04.md): 120 controles de oferta coincidentes. Falta contrastar los demás indicadores, comparaciones y revisión independiente |
 | 2 | Correcciones derivadas de C12 | Problemas de nivel SIES y acceso al enlace de fuente identificados; aviso USACH V1 comprobado en producción | Código corregido, publicación y reconsulta de cada hallazgo; el PR #379 cubre el texto de nivel |
 | 3 | C13, informe de datos | [Borrador actualizado](informe-datos-c13.md), resultados y límites separados de I-OE1a global | Incorporar la segunda pasada y aprobación; fecha del plan: 14–16 dic |
 | 4 | N15, cierre de medición | Los PR #394 y #395 documentan resultados de diez sesiones; no se reconstruyen aquí ni se sustituyen los registros de Alejandro | Confirmar integridad del registro, las cinco entrevistas y la revisión de la clave. No se inventan respuestas ni resultados de entrevistas |
