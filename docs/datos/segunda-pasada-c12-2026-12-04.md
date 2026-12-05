@@ -52,6 +52,14 @@ Se procesaron en memoria los dos archivos oficiales descargados por Cristóbal d
 
 De cinco cortes publicados, uno cumple el control de recuento y coincide con el mínimo. En cuatro, el mínimo calculado coincide con la cifra publicada pero los recuentos difieren: 97/100, 23/24, 26/27 y 47/49. Según la regla del cargador, esas cuatro cifras **no quedan validadas** y requieren investigar la versión de los archivos y la carga publicada antes de concluir si corresponde ocultarlas. El [detalle agregado](../../datos/verificacion/c12-segunda-pasada/contraste-cortes-demre.csv) no incluye identificadores personales. Las versiones de los archivos descargados podrían diferir de las usadas en la carga original; no se atribuye la discrepancia a una causa sin comprobarla.
 
+## Investigación de versiones · 5 de diciembre
+
+El [PR #248](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/pull/248) registra que el Archivo D original y las estadísticas fueron descargados el 17 de noviembre y que los archivos individuales se borraron de la carpeta temporal; no se versionaron. El informe agregado tampoco aparece en el historial Git ni en las copias locales revisadas. El registro no aporta huellas originales, así que no es posible comprobar identidad de archivos.
+
+Se reprodujo el control de recuentos para todas las 2.147 carreras con seleccionados oficiales usando los archivos descargados el 5 de diciembre: **1.030** coinciden y **1.117** difieren. El PR #248 había registrado **1.650** coincidencias y **497** diferencias para las mismas 2.147 carreras. Esto demuestra que el resultado de la combinación actual no reproduce el resultado histórico; por sí solo no identifica cuál archivo cambió ni demuestra un error de la carga original. Las diferencias actuales van de 1 a 14 registros; no se guardaron registros individuales.
+
+El corte de las cinco fichas publicadas indica consulta el 17 de noviembre. Para decidir si mantenerlos o corregirlos hay que recuperar los dos originales o el informe por carrera de esa carga y comparar sus huellas y conteos. Se conservan intactas las cifras originales y la evidencia nueva; no se usa la descarga posterior como prueba de que la anterior era incorrecta.
+
 ## Pendiente para completar C12
 
 Contrastar las nueve fichas sin correspondencia exacta y las demás fuentes para esta muestra, comprobar las comparaciones y validar semánticamente la fuente y explicación de cada bloque; registrar cualquier diferencia y su corrección. Otra persona debe revisar la muestra y el contraste. Si el equipo necesita conocer el estado del 11 de diciembre, tendrá que volver a verificar entonces: este adelanto no permite anticiparlo.
