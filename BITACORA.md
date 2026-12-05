@@ -2,6 +2,14 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-05 (revisión de los PR 403 a 407 de Cris)
+
+**Hecho**: revisión `revisar-pr` con ciclo completo. Se fusionaron, en este orden, el 407 (enlace al XLSX del SIES con `www`), el 403 (paginación del comparador), el 404 (equivalencias y sugerencia «¿Buscabas…?») y el 406 (filtros con selectores e instituciones, salto a resultados, navegación de portada en las páginas interiores). Cada uno tiene un solo comentario con los hallazgos. Claude agregó commits a los cuatro: en el 407, `urlDeFuente` también en el explorador, el ingreso y la lista de fuentes de la ficha; en el 404, la sugerencia con tildes (`textoParaLectura`) y antes de la lista del comparador; en el 406, las instituciones cuentan en el mensaje vacío y se conservan en la sugerencia. En los tres últimos, las secciones de `docs/diseno.md` pasaron a ir antes de «10. Pendientes». La integración de las cuatro ramas se probó en local (lint, tipos y 417 pruebas unitarias) y `main` quedó idéntico a ella; Playwright pasó en la integración continua de cada PR.
+**Contrastado**: la URL del SIES sin `www` responde 200 con HTML de 4.909 bytes; con `www`, el XLSX de 297.026 bytes y SHA-256 `d55d54eb…5b474`.
+**Sin fusionar**: el 405 (capa de pantalla completa con el metro al entrar a Carreras) espera la decisión del líder: bloquea la página en cada visita con una espera promedio de 0,88 s; la alternativa propuesta es `carreras/loading.tsx` con el esqueleto existente. El 394 y el 395 de Ale y los borradores de Cris (379 a 388) no tienen cambios desde la revisión del 4-dic.
+**Decisión a revisar**: el 406 cambió las casillas por selectores de una opción; ya no se pueden elegir varias regiones, tipos o jornadas desde los controles.
+**Siguiente**: decisión sobre el 405; revisión del martes 8-dic.
+
 ## 2026-12-04 («revisa el PR» es el ciclo completo)
 
 **Decisión del líder**: cuando pide «revisa el PR», Claude revisa, comenta en el PR (un solo comentario), arregla lo que puede, aprueba y fusiona sin volver a preguntar. Se detiene si queda un Crítico o Alto que no puede arreglar o que pide decisión, si el PR está en borrador o si Claude es autor de la rama.
