@@ -8,7 +8,7 @@ Actualizado el 4 de diciembre de 2026. Prioridades tomadas de `docs/plan.md` y `
 | 2 | Correcciones derivadas de C12 | Problemas de nivel SIES y acceso al enlace de fuente identificados; aviso USACH V1 comprobado en producción | Código corregido, publicación y reconsulta de cada hallazgo; el PR #379 cubre el texto de nivel |
 | 3 | C13, informe de datos | [Borrador actualizado](informe-datos-c13.md), resultados y límites separados de I-OE1a global | Incorporar la segunda pasada y aprobación; fecha del plan: 14–16 dic |
 | 4 | N15, cierre de medición | Los PR #394 y #395 documentan resultados de diez sesiones; no se reconstruyen aquí ni se sustituyen los registros de Alejandro | Confirmar integridad del registro, las cinco entrevistas y la revisión de la clave. No se inventan respuestas ni resultados de entrevistas |
-| 5 | Hallazgos de medición | El feedback motivó los PR #396–#406 | Vincular cada hallazgo real con su tarea observada, gravedad, cambio y estado. La opinión del equipo se distingue de una observación con participantes |
+| 5 | Hallazgos de medición | [Seguimiento de cinco observaciones](seguimiento-hallazgos-medicion-2026-12-04.md), con PR relacionados y límites del registro | Confirmar tarea, frecuencia y gravedad con el registro original; evaluar los cambios con personas |
 | 6 | Entregable Parte II | Avance C12 incorporado en capítulo 13 sin modificar secciones de medición de #395 | Horas reales de Cristóbal, evidencias del equipo, datos y decisiones que aún estén marcados; no se estiman horas ni se declaran firmas |
 | 7 | Presentación | Se puede explicar el método y los límites de C12/C13 con evidencia | Integrar resultados finales y ensayar del 14 al 17-dic; entrega 19-dic |
 
