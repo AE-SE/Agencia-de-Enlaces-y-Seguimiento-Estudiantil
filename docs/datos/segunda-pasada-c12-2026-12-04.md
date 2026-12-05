@@ -18,6 +18,20 @@ Las páginas de resultados respondieron HTTP 200, pero la consulta directa autom
 
 Se cruzaron las 30 variantes con Oferta 2026 por código único, y sus claves de institución y carrera genérica con el Buscador SIES. Se encontraron 21 correspondencias exactas, incluyendo el traspaso CFT a IP INACAP según ADR 0038; las nueve restantes no tienen coincidencia exacta y no se concluye que no existan bajo otra denominación. Se contrastaron empleabilidad, retención, continuidad, duración real e ingreso en las 21: **105 de 105 controles coincidieron**, incluyendo ausencias y redondeos. Las [correspondencias](../../datos/verificacion/c12-segunda-pasada/correspondencias-sies.csv) y el [detalle](../../datos/verificacion/c12-segunda-pasada/contraste-sies.csv) registran la fila y el valor observado. No sustituye el contraste de ponderaciones, vacantes, matrícula, acreditación ni la revisión independiente.
 
+## Contraste DEMRE · 5 de diciembre
+
+Las cinco fichas de la muestra que muestran ponderaciones y cupos se contrastaron con la [Oferta Definitiva DEMRE 2027](https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf), descargada el 5 de diciembre, SHA-256 `cb272c0bdad3b352278a89e107f3f8eec712e7740cd0cbf7d005830f42d4b355`. La asociación SIES–DEMRE se tomó del código DEMRE en Oferta Académica 2026 y se cotejó nombre y sede. Las páginas indicadas son páginas físicas del PDF. Se revisaron NEM, ranking, Lectora, M1, electiva, M2 cuando aplica, promedio mínimo y cupos regulares.
+
+| Variante | Código DEMRE | Página | Cupos en fuente y ficha | Resultado |
+|---|---:|---:|---:|---|
+| I89S3C24J1V2 | 14034 | 49 | 30 | Coinciden ponderaciones, mínimo y cupos |
+| I89S1C430J1V1 | 14104 | 51 | 85 | Coinciden ponderaciones, mínimo y cupos |
+| I81S1C60J1V1 | 23056 | 152 | 20 | Coinciden ponderaciones, mínimo y cupos |
+| I72S5C543J1V1 | 19035 | 423 | 40 | Coinciden ponderaciones, mínimo y cupos |
+| I39S2C26J1V1 | 50126 | 524 | 90 | Coinciden ponderaciones, mínimo y cupos |
+
+La extracción textual orientó la revisión; queda pendiente la lectura independiente del PDF. Esto no certifica la ausencia de oferta en las otras 25 fichas, ni el puntaje de corte, matrícula total o acreditación.
+
 ## Pendiente para completar C12
 
 Contrastar las nueve fichas sin correspondencia exacta y las demás fuentes para esta muestra, comprobar las comparaciones y validar semánticamente la fuente y explicación de cada bloque; registrar cualquier diferencia y su corrección. Otra persona debe revisar la muestra y el contraste. Si el equipo necesita conocer el estado del 11 de diciembre, tendrá que volver a verificar entonces: este adelanto no permite anticiparlo.
