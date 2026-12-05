@@ -1,0 +1,242 @@
+[
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/cft-ceduc-ucn/instrumentacion-y-control-industrial-casa-central-coquimbo-i456s1c17j2v1",
+    "status": 200,
+    "scrapeId": "01a243e0-3abf-74c6-aeaf-9ecb8f771a2c",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/cft-de-la-region-del-libertador-general-bernardo-o-higgins/tecnico-de-nivel-superior-en-educacion-parvularia-sede-san-vicente-i913s1c2j1v1",
+    "status": 200,
+    "scrapeId": "01a243e0-ea86-75ff-9db7-d99d78d290c4",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/ip-aiep/ingenieria-en-informatica-sede-puerto-montt-i143s12c15j2v2",
+    "status": 200,
+    "scrapeId": "01a243e0-ebfb-76f4-bb6e-02041761a23e",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/cft-de-enac/tecnico-en-rehabilitacion-por-uso-de-drogas-casa-central-santiago-i218s1c176j1v1",
+    "status": 200,
+    "scrapeId": "01a243e0-ebff-7141-8eea-788c5d0c55c1",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/ip-duoc-uc/ilustracion-sede-san-carlos-de-apoquindo-i111s6c67j2v1",
+    "status": 200,
+    "scrapeId": "01a243e0-eaa8-7610-b6c5-f02f54a5e51c",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/cft-de-la-region-de-arica-y-parinacota/tecnico-de-nivel-superior-en-gestion-de-recursos-humanos-campus-las-acacias-i902s1c26j2v1",
+    "status": 200,
+    "scrapeId": "01a243e0-fdd3-73b5-9d39-c4f77eb099f7",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/universidad-de-los-lagos/tecnico-universitario-en-transporte-maritimo-costero-sede-puerto-montt-i84s2c383j1v1",
+    "status": 200,
+    "scrapeId": "01a243e0-fdc7-74dc-bfd9-687363ecfe50",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/universidad-de-santiago-de-chile/ingenieria-civil-en-mecanica-casa-central-santiago-i71s1c20j1v1",
+    "status": 200,
+    "scrapeId": "01a243e0-fe42-7568-a110-7e5b377b731f",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/ip-santo-tomas/tecnico-en-sonido-sede-san-joaquin-i116s39c22j2v1",
+    "status": 200,
+    "scrapeId": "01a243e0-fdcc-7048-9817-66d67746cad4",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/ip-aiep/tecnico-en-administracion-de-empresas-mencion-comercio-exterior-sede-bellavista-i143s26c114j2v2",
+    "status": 200,
+    "scrapeId": "01a243e1-0e9d-761b-9afb-f3502c0d7843",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/universidad-san-sebastian/ingenieria-en-administracion-de-empresas-sede-santiago-i39s6c180j4v1",
+    "status": 200,
+    "scrapeId": "01a243e1-0e9d-725e-8fa7-72b3e9d68b2c",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/universidad-de-valparaiso/ingenieria-en-gestion-logistica-casa-central-valparaiso-i72s1c819j1v1",
+    "status": 200,
+    "scrapeId": "01a243e1-0e94-71ba-85d5-575ea90d3398",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/universidad-catolica-de-temuco/ingenieria-civil-en-obras-civiles-casa-central-temuco-i94s1c207j1v1",
+    "status": 200,
+    "scrapeId": "01a243e1-0e75-74f8-9554-e219632f0009",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/cft-de-la-region-de-tarapaca/tecnico-de-nivel-superior-electricidad-industrial-sede-central-alto-hospicio-i906s1c20j1v1",
+    "status": 200,
+    "scrapeId": "01a243e1-539f-72c7-9b41-989381f3c7e6",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/universidad-mayor/psicologia-sede-manuel-montt-i10s7c31j1v1",
+    "status": 200,
+    "scrapeId": "01a243e1-5411-72cd-88ff-608e145614fc",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/universidad-de-o-higgins/pedagogia-en-matematica-sede-rancagua-i895s1c9j1v1",
+    "status": 200,
+    "scrapeId": "01a243e1-539b-71bf-a352-53e26dc0f3f3",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/pontificia-universidad-catolica-de-chile/licenciatura-en-astronomia-campus-san-joaquin-i86s5c62j1v1",
+    "status": 200,
+    "scrapeId": "01a243e1-53b0-75ab-a78a-47e7e450a18e",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/ip-aiep/tecnico-deportivo-sede-barrio-universitario-i143s15c42j1v2",
+    "status": 200,
+    "scrapeId": "01a243e1-6355-70af-8b35-fe4292b6b48e",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/ip-aiep/tecnico-deportivo-sede-vina-del-mar-i143s6c42j2v2",
+    "status": 200,
+    "scrapeId": "01a243e1-6346-775d-a0b8-67db0fb16c5a",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/universidad-de-los-lagos/tecnico-de-nivel-superior-en-enfermeria-casa-central-osorno-i84s1c485j1v1",
+    "status": 200,
+    "scrapeId": "01a243e1-63b4-72f8-98fb-a1c3a204658a",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/universidad-san-sebastian/trabajo-social-sede-concepcion-i39s2c6j2v1",
+    "status": 200,
+    "scrapeId": "01a243e1-636a-75fa-aef9-25656aa37519",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/universidad-catolica-del-norte/nutricion-y-dietetica-sede-coquimbo-i91s2c106j1v1",
+    "status": 200,
+    "scrapeId": "01a243e1-7324-726f-9ca0-e3848ea5f7e1",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/ip-inacap/ingenieria-en-mantenimiento-industrial-sede-talca-i100s29c21j1v1",
+    "status": 200,
+    "scrapeId": "01a243e1-729d-77cb-ab22-415729d75d1f",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/ip-inacap/tecnico-en-construccion-sede-valdivia-i100s9c366j1v1",
+    "status": 200,
+    "scrapeId": "01a243e1-72a1-769e-af5b-bc8c237723e4",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/ip-inacap/administracion-turistica-internacional-sede-concepcion-talcahuano-i100s33c272j1v1",
+    "status": 200,
+    "scrapeId": "01a243e1-71b1-755b-8829-035f6602bd52",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/ip-escuela-de-comercio-de-santiago/ingenieria-en-comercio-internacional-casa-central-santiago-i171s1c26j1v1",
+    "status": 200,
+    "scrapeId": "01a243e1-80c6-70fa-b90d-8ee45c61dbbe",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/ip-iacc/tecnico-en-administracion-financiera-casa-central-santiago-i117s1c45j4v1",
+    "status": 200,
+    "scrapeId": "01a243e1-823c-707d-8a10-c0f61ed8405f",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/ip-de-chile/ingenieria-en-mecanica-automotriz-y-autotronica-casa-central-santiago-i123s2c50j1v1",
+    "status": 200,
+    "scrapeId": "01a243e1-8199-76e9-bccb-a09b593f8eb3",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/ip-inacap/tecnico-en-automatizacion-y-robotica-sede-san-pedro-de-la-paz-i100s41c364j1v1",
+    "status": 200,
+    "scrapeId": "01a243e1-81bf-737e-9270-76befd43a8fd",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  },
+  {
+    "url": "https://agencia-de-enlace.rafajaqued.workers.dev/carreras/universidad-de-magallanes/ingenieria-en-construccion-casa-central-punta-arenas-i77s1c76j1v1",
+    "status": 200,
+    "scrapeId": "01a243e1-8dc9-77be-a25e-bce60ac7eff2",
+    "contentType": "text/html; charset=utf-8",
+    "maxAge_solicitado": 0,
+    "formato": "HTML procesado por Firecrawl"
+  }
+]

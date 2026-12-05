@@ -1,0 +1,91 @@
+variante,fila_sies,institucion_sies,carrera_generica_sies,indicador,valor_original,valor_esperado_sin_redondear,observado,coincide_presentacion
+I456S1C17J2V1,111,456,"Técnico en Instrumentación, Automatización y Control Industrial",Empleabilidad al 1.er año,0.81521739130434778,81.52173913043477800,81.52,True
+I456S1C17J2V1,111,456,"Técnico en Instrumentación, Automatización y Control Industrial",Retención de primer año,0.65217391304347827,65.21739130434782700,65.22,True
+I456S1C17J2V1,111,456,"Técnico en Instrumentación, Automatización y Control Industrial",Continuidad de estudios,0.27167630057803466,27.16763005780346600,27.17,True
+I456S1C17J2V1,111,456,"Técnico en Instrumentación, Automatización y Control Industrial",Duración de la carrera: plan y realidad,6.5227272727272716,6.5227272727272716,6.5,True
+I456S1C17J2V1,111,456,"Técnico en Instrumentación, Automatización y Control Industrial",Ingreso al 4.º año,De $1 millón 600 mil a $1 millón 700 mil,De $1 millón 600 mil a $1 millón 700 mil,De $1 millón 600 mil a $1 millón 700 mil,True
+I143S12C15J2V2,239,143,Ingeniería en Computación e Informática,Empleabilidad al 1.er año,0.76731301939058172,76.73130193905817200,76.73,True
+I143S12C15J2V2,239,143,Ingeniería en Computación e Informática,Retención de primer año,0.61495844875346262,61.49584487534626200,61.5,True
+I143S12C15J2V2,239,143,Ingeniería en Computación e Informática,Continuidad de estudios,0.097451274362818585,9.745127436281858500,9.75,True
+I143S12C15J2V2,239,143,Ingeniería en Computación e Informática,Duración de la carrera: plan y realidad,10.087248322147653,10.087248322147653,10.1,True
+I143S12C15J2V2,239,143,Ingeniería en Computación e Informática,Ingreso al 4.º año,De $1 millón 500 mil a $1 millón 600 mil,De $1 millón 500 mil a $1 millón 600 mil,De $1 millón 500 mil a $1 millón 600 mil,True
+I218S1C176J1V1,150,218,Técnico en Prevención y Rehabilitación,Empleabilidad al 1.er año,0.50704225352112675,50.70422535211267500,50.7,True
+I218S1C176J1V1,150,218,Técnico en Prevención y Rehabilitación,Retención de primer año,0.6271186440677966,62.7118644067796600,62.71,True
+I218S1C176J1V1,150,218,Técnico en Prevención y Rehabilitación,Continuidad de estudios,0.2074074074074074,20.7407407407407400,20.74,True
+I218S1C176J1V1,150,218,Técnico en Prevención y Rehabilitación,Duración de la carrera: plan y realidad,6.0540540540540535,6.0540540540540535,6.1,True
+I218S1C176J1V1,150,218,Técnico en Prevención y Rehabilitación,Ingreso al 4.º año,s/i,Sin cifra,Sin cifra,True
+I71S1C20J1V1,895,71,Ingeniería Civil Mecánica,Empleabilidad al 1.er año,0.93203883495145634,93.20388349514563400,93.2,True
+I71S1C20J1V1,895,71,Ingeniería Civil Mecánica,Retención de primer año,0.79545454545454541,79.54545454545454100,79.55,True
+I71S1C20J1V1,895,71,Ingeniería Civil Mecánica,Continuidad de estudios,0.035999999999999997,3.599999999999999700,3.6,True
+I71S1C20J1V1,895,71,Ingeniería Civil Mecánica,Duración de la carrera: plan y realidad,15.3018867924528,15.3018867924528,15.3,True
+I71S1C20J1V1,895,71,Ingeniería Civil Mecánica,Ingreso al 4.º año,Desde $2 millones 500 mil a $3 millones,Desde $2 millones 500 mil a $3 millones,Desde $2 millones 500 mil a $3 millones,True
+I116S39C22J2V1,476,116,Técnico en Sonido,Empleabilidad al 1.er año,0.3597560975609756,35.9756097560975600,35.98,True
+I116S39C22J2V1,476,116,Técnico en Sonido,Retención de primer año,0.7321428571428571,73.2142857142857100,73.21,True
+I116S39C22J2V1,476,116,Técnico en Sonido,Continuidad de estudios,0.11790393013100436,11.79039301310043600,11.79,True
+I116S39C22J2V1,476,116,Técnico en Sonido,Duración de la carrera: plan y realidad,6.9999999999999982,6.9999999999999982,7,True
+I116S39C22J2V1,476,116,Técnico en Sonido,Ingreso al 4.º año,s/i,Sin cifra,Sin cifra,True
+I143S26C114J2V2,339,143,Técnico en Administración de Empresas,Empleabilidad al 1.er año,0.68310970797158643,68.31097079715864300,68.31,True
+I143S26C114J2V2,339,143,Técnico en Administración de Empresas,Retención de primer año,0.66642857142857148,66.64285714285714800,66.64,True
+I143S26C114J2V2,339,143,Técnico en Administración de Empresas,Continuidad de estudios,0.40470162748643762,40.47016274864376200,40.47,True
+I143S26C114J2V2,339,143,Técnico en Administración de Empresas,Duración de la carrera: plan y realidad,5.7340659340659332,5.7340659340659332,5.7,True
+I143S26C114J2V2,339,143,Técnico en Administración de Empresas,Ingreso al 4.º año,De $1 millón a $1 millón 100 mil,De $1 millón a $1 millón 100 mil,De $1 millón a $1 millón 100 mil,True
+I39S6C180J4V1,521,39,Administración de Empresas e Ing. Asociadas,Empleabilidad al 1.er año,0.8392857142857143,83.9285714285714300,83.93,True
+I39S6C180J4V1,521,39,Administración de Empresas e Ing. Asociadas,Retención de primer año,s/i,Sin cifra,Sin cifra,True
+I39S6C180J4V1,521,39,Administración de Empresas e Ing. Asociadas,Continuidad de estudios,0.11317254174397032,11.31725417439703200,11.32,True
+I39S6C180J4V1,521,39,Administración de Empresas e Ing. Asociadas,Duración de la carrera: plan y realidad,s/i,Sin cifra,Sin cifra,True
+I39S6C180J4V1,521,39,Administración de Empresas e Ing. Asociadas,Ingreso al 4.º año,De $1 millón 500 mil a $1 millón 600 mil,De $1 millón 500 mil a $1 millón 600 mil,De $1 millón 500 mil a $1 millón 600 mil,True
+I94S1C207J1V1,845,94,Ingeniería Civil en Obras Civiles,Empleabilidad al 1.er año,0.80722891566265065,80.72289156626506500,80.72,True
+I94S1C207J1V1,845,94,Ingeniería Civil en Obras Civiles,Retención de primer año,0.77419354838709675,77.41935483870967500,77.42,True
+I94S1C207J1V1,845,94,Ingeniería Civil en Obras Civiles,Continuidad de estudios,0,0,0,True
+I94S1C207J1V1,845,94,Ingeniería Civil en Obras Civiles,Duración de la carrera: plan y realidad,15.3829787234043,15.3829787234043,15.4,True
+I94S1C207J1V1,845,94,Ingeniería Civil en Obras Civiles,Ingreso al 4.º año,s/i,Sin cifra,Sin cifra,True
+I10S7C31J1V1,1484,10,Psicología,Empleabilidad al 1.er año,0.48519362186788156,48.51936218678815600,48.52,True
+I10S7C31J1V1,1484,10,Psicología,Retención de primer año,0.92783505154639179,92.78350515463917900,92.78,True
+I10S7C31J1V1,1484,10,Psicología,Continuidad de estudios,0.041904761904761903,4.190476190476190300,4.19,True
+I10S7C31J1V1,1484,10,Psicología,Duración de la carrera: plan y realidad,10.672514619883048,10.672514619883048,10.7,True
+I10S7C31J1V1,1484,10,Psicología,Ingreso al 4.º año,De $1 millón 100 mil a $1 millón 200 mil,De $1 millón 100 mil a $1 millón 200 mil,De $1 millón 100 mil a $1 millón 200 mil,True
+I143S15C42J1V2,396,143,"Técnico en Deporte, Recreación y Preparación Física",Empleabilidad al 1.er año,0.36746143057503505,36.74614305750350500,36.75,True
+I143S15C42J1V2,396,143,"Técnico en Deporte, Recreación y Preparación Física",Retención de primer año,0.67751937984496124,67.75193798449612400,67.75,True
+I143S15C42J1V2,396,143,"Técnico en Deporte, Recreación y Preparación Física",Continuidad de estudios,0.14381591562799617,14.38159156279961700,14.38,True
+I143S15C42J1V2,396,143,"Técnico en Deporte, Recreación y Preparación Física",Duración de la carrera: plan y realidad,6.0172413793103452,6.0172413793103452,6,True
+I143S15C42J1V2,396,143,"Técnico en Deporte, Recreación y Preparación Física",Ingreso al 4.º año,De $800 mil a $900 mil,De $800 mil a $900 mil,De $800 mil a $900 mil,True
+I143S6C42J2V2,396,143,"Técnico en Deporte, Recreación y Preparación Física",Empleabilidad al 1.er año,0.36746143057503505,36.74614305750350500,36.75,True
+I143S6C42J2V2,396,143,"Técnico en Deporte, Recreación y Preparación Física",Retención de primer año,0.67751937984496124,67.75193798449612400,67.75,True
+I143S6C42J2V2,396,143,"Técnico en Deporte, Recreación y Preparación Física",Continuidad de estudios,0.14381591562799617,14.38159156279961700,14.38,True
+I143S6C42J2V2,396,143,"Técnico en Deporte, Recreación y Preparación Física",Duración de la carrera: plan y realidad,6.0172413793103452,6.0172413793103452,6,True
+I143S6C42J2V2,396,143,"Técnico en Deporte, Recreación y Preparación Física",Ingreso al 4.º año,De $800 mil a $900 mil,De $800 mil a $900 mil,De $800 mil a $900 mil,True
+I39S2C6J2V1,1680,39,Trabajo Social,Empleabilidad al 1.er año,0.61209068010075562,61.20906801007556200,61.21,True
+I39S2C6J2V1,1680,39,Trabajo Social,Retención de primer año,0.67741935483870963,67.74193548387096300,67.74,True
+I39S2C6J2V1,1680,39,Trabajo Social,Continuidad de estudios,0.027065527065527065,2.706552706552706500,2.71,True
+I39S2C6J2V1,1680,39,Trabajo Social,Duración de la carrera: plan y realidad,11.014492753623202,11.014492753623202,11,True
+I39S2C6J2V1,1680,39,Trabajo Social,Ingreso al 4.º año,De $1 millón 100 mil a $1 millón 200 mil,De $1 millón 100 mil a $1 millón 200 mil,De $1 millón 100 mil a $1 millón 200 mil,True
+I91S2C106J1V1,1161,91,Nutrición y Dietética,Empleabilidad al 1.er año,0.52,52.00,52,True
+I91S2C106J1V1,1161,91,Nutrición y Dietética,Retención de primer año,0.77551020408163263,77.55102040816326300,77.55,True
+I91S2C106J1V1,1161,91,Nutrición y Dietética,Continuidad de estudios,0.047058823529411764,4.705882352941176400,4.71,True
+I91S2C106J1V1,1161,91,Nutrición y Dietética,Duración de la carrera: plan y realidad,s/i,Sin cifra,Sin cifra,True
+I91S2C106J1V1,1161,91,Nutrición y Dietética,Ingreso al 4.º año,s/i,Sin cifra,Sin cifra,True
+I100S9C366J1V1,66,430,Técnico en Construcción y Obras Civiles,Empleabilidad al 1.er año,0.61767728674203493,61.76772867420349300,61.77,True
+I100S9C366J1V1,66,430,Técnico en Construcción y Obras Civiles,Retención de primer año,0.6823899371069182,68.2389937106918200,68.24,True
+I100S9C366J1V1,66,430,Técnico en Construcción y Obras Civiles,Continuidad de estudios,0.34242424242424241,34.24242424242424100,34.24,True
+I100S9C366J1V1,66,430,Técnico en Construcción y Obras Civiles,Duración de la carrera: plan y realidad,7.3718861209964395,7.3718861209964395,7.4,True
+I100S9C366J1V1,66,430,Técnico en Construcción y Obras Civiles,Ingreso al 4.º año,De $1 millón 100 mil a $1 millón 200 mil,De $1 millón 100 mil a $1 millón 200 mil,De $1 millón 100 mil a $1 millón 200 mil,True
+I100S33C272J1V1,199,100,Administración Turística y Hotelera,Empleabilidad al 1.er año,0.54659498207885304,54.65949820788530400,54.66,True
+I100S33C272J1V1,199,100,Administración Turística y Hotelera,Retención de primer año,0.77181208053691275,77.18120805369127500,77.18,True
+I100S33C272J1V1,199,100,Administración Turística y Hotelera,Continuidad de estudios,0.041095890410958902,4.109589041095890200,4.11,True
+I100S33C272J1V1,199,100,Administración Turística y Hotelera,Duración de la carrera: plan y realidad,10.754385964912277,10.754385964912277,10.8,True
+I100S33C272J1V1,199,100,Administración Turística y Hotelera,Ingreso al 4.º año,De $900 mil a $1 millón,De $900 mil a $1 millón,De $900 mil a $1 millón,True
+I171S1C26J1V1,237,171,Ingeniería en Comercio Exterior,Empleabilidad al 1.er año,0.85106382978723405,85.10638297872340500,85.11,True
+I171S1C26J1V1,237,171,Ingeniería en Comercio Exterior,Retención de primer año,0.70731707317073167,70.73170731707316700,70.73,True
+I171S1C26J1V1,237,171,Ingeniería en Comercio Exterior,Continuidad de estudios,0.03968253968253968,3.96825396825396800,3.97,True
+I171S1C26J1V1,237,171,Ingeniería en Comercio Exterior,Duración de la carrera: plan y realidad,s/i,Sin cifra,Sin cifra,True
+I171S1C26J1V1,237,171,Ingeniería en Comercio Exterior,Ingreso al 4.º año,s/i,Sin cifra,Sin cifra,True
+I123S2C50J1V1,266,123,Ingeniería en Mecánica Automotriz,Empleabilidad al 1.er año,0.72549019607843135,72.54901960784313500,72.55,True
+I123S2C50J1V1,266,123,Ingeniería en Mecánica Automotriz,Retención de primer año,0.76,76.00,76,True
+I123S2C50J1V1,266,123,Ingeniería en Mecánica Automotriz,Continuidad de estudios,0.036199095022624438,3.619909502262443800,3.62,True
+I123S2C50J1V1,266,123,Ingeniería en Mecánica Automotriz,Duración de la carrera: plan y realidad,s/i,Sin cifra,Sin cifra,True
+I123S2C50J1V1,266,123,Ingeniería en Mecánica Automotriz,Ingreso al 4.º año,De $1 millón 100 mil a $1 millón 200 mil,De $1 millón 100 mil a $1 millón 200 mil,De $1 millón 100 mil a $1 millón 200 mil,True
+I100S41C364J1V1,112,430,"Técnico en Instrumentación, Automatización y Control Industrial",Empleabilidad al 1.er año,0.77545084351367077,77.54508435136707700,77.55,True
+I100S41C364J1V1,112,430,"Técnico en Instrumentación, Automatización y Control Industrial",Retención de primer año,0.68027210884353739,68.02721088435373900,68.03,True
+I100S41C364J1V1,112,430,"Técnico en Instrumentación, Automatización y Control Industrial",Continuidad de estudios,0.28109783089862772,28.10978308986277200,28.11,True
+I100S41C364J1V1,112,430,"Técnico en Instrumentación, Automatización y Control Industrial",Duración de la carrera: plan y realidad,7.4907216494845361,7.4907216494845361,7.5,True
+I100S41C364J1V1,112,430,"Técnico en Instrumentación, Automatización y Control Industrial",Ingreso al 4.º año,De $1 millón 400 mil a $1 millón 500 mil,De $1 millón 400 mil a $1 millón 500 mil,De $1 millón 400 mil a $1 millón 500 mil,True
