@@ -520,3 +520,7 @@
     align-content: space-between;
   }
 }
+
+.paginasResultados { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espacio-4); margin-block: var(--espacio-4); }
+.paginasResultados a { display: inline-flex; align-items: center; min-block-size: var(--objetivo-tactil); text-decoration: underline; }
+.paginasResultados a:focus-visible { outline: var(--anillo-foco) solid var(--color-foco); outline-offset: var(--espacio-1); }

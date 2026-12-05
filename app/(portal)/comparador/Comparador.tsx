@@ -30,6 +30,10 @@ type Props = {
   quitarFiltrosHref: string;
   carrerasActuales: string;
   error?: boolean;
+  pagina?: number;
+  paginas?: number;
+  anteriorHref?: string;
+  siguienteHref?: string;
 };
 
 // `repetidos`: ofertas que en pantalla tendrían el mismo nombre, sede y jornada; solo ellas suman su versión del plan.
@@ -117,7 +121,7 @@ function BloqueCarrera({ carrera, repetidos }: { carrera: Carrera; repetidos: Re
   );
 }
 
-export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, hayBusqueda, totalResultados, quitarFiltrosHref, carrerasActuales, error }: Props) {
+export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, hayBusqueda, totalResultados, quitarFiltrosHref, carrerasActuales, error, pagina = 1, paginas = 1, anteriorHref, siguienteHref }: Props) {
   // Elegidas y resultados juntos: un resultado gemelo de una carrera ya elegida también debe distinguirse.
   const repetidos = codigosRepetidos([...seleccionadas, ...resultados.map(({ carrera }) => carrera)]);
   return (
@@ -162,7 +166,7 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
             {hayBusqueda && !error && seleccionadas.length < 3 ? (
               resultados.length ? (
                 <>
-                <p>{totalResultados > resultados.length ? `Mostramos ${resultados.length} de ${totalResultados.toLocaleString('es-CL')}. Agrega palabras o filtros para acotar.` : `${totalResultados.toLocaleString('es-CL')} ${totalResultados === 1 ? 'carrera encontrada' : 'carreras encontradas'}.`}</p>
+                <p>{totalResultados > resultados.length ? `Mostramos ${resultados.length} de ${totalResultados.toLocaleString('es-CL')}. Puedes afinar la búsqueda con palabras o filtros.` : `${totalResultados.toLocaleString('es-CL')} ${totalResultados === 1 ? 'carrera encontrada' : 'carreras encontradas'}.`}</p>
                 <ul className={estilos.resultadosComparador} aria-label="Resultados para agregar">
                   {resultados.map(({ carrera, href }) => (
                     <li key={carrera.codigo_sies} data-reveal="tarjeta">
@@ -173,6 +177,12 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
                 </>
               ) : <p className={estilos.vacio}>{q ? `No encontramos carreras con «${q}».` : 'No encontramos carreras con esos filtros.'} {filtros.regiones.length + filtros.tipos.length + filtros.jornadas.length ? 'Prueba quitando algunos filtros o con otra palabra.' : 'Prueba con otra palabra.'}</p>
             ) : null}
+
+            {hayBusqueda && !error && paginas > 1 ? <nav className={estilos.paginasResultados} aria-label="Páginas de resultados">
+              {anteriorHref ? <Link href={anteriorHref}>Página anterior</Link> : null}
+              <p>Página {pagina} de {paginas}</p>
+              {siguienteHref ? <Link href={siguienteHref}>Página siguiente</Link> : null}
+            </nav> : null}
 
             {seleccionadas.length ? <p className={estilos.compartir}>La dirección de esta página guarda solo las carreras elegidas. Puedes copiarla para compartir esta comparación.</p> : null}
           </section>

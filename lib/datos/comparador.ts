@@ -28,8 +28,10 @@ export function indicadorDe(carrera: Carrera, tipo: Indicador['tipo']): Indicado
 export function rutaDelComparadorConBusqueda(
   carreras: readonly Carrera[],
   busqueda: { texto: string; regiones: readonly string[]; tipos: readonly string[]; jornadas: readonly string[] },
+  pagina = 1,
 ): string {
   const p = new URLSearchParams();
+  if (Number.isSafeInteger(pagina) && pagina > 1) p.set('pagina', String(pagina));
   if (busqueda.texto) p.set('q', busqueda.texto);
   for (const r of busqueda.regiones) p.append('region', r);
   for (const t of busqueda.tipos) p.append('tipo', t);
