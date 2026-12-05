@@ -404,3 +404,5 @@ Trazos, anchos y alturas del mapa usan tokens del grupo `forma`, con su razón e
 - Bringhurst, R. *The Elements of Typographic Style* (largo de línea de 45–75 caracteres).
 - Lucide. https://lucide.dev (licencia ISC).
 - Machado, G. M., Oliveira, M. M. y Fernandes, L. A. F. (2009). *A Physiologically-based Model for Simulation of Color Vision Deficiency.* IEEE Transactions on Visualization and Computer Graphics, 15(6). Matrices usadas para simular daltonismo (severidad máxima).
+
+La sugerencia de búsqueda se explica con texto y enlace («¿Buscabas…?»), sin depender de color ni sustituir silenciosamente lo escrito. Conserva filtros y selección en el enlace del comparador. «Mi meta» es el último enlace de navegación de portada para quedar en el extremo derecho en escritorio; en móvil conserva el mismo orden de lectura.

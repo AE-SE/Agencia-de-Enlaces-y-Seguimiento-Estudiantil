@@ -1,3 +1,4 @@
+import { SugerenciaBusqueda } from '@/app/_componentes/SugerenciaBusqueda';
 import { AlertTriangle, ArrowUpRight, Search, X } from 'lucide-react';
 import Link from 'next/link';
 
@@ -22,6 +23,7 @@ type Props = {
   quitarHref: Record<string, string>;
   resultados: Resultado[];
   q: string;
+  textoSugerido?: string;
   filtros: FiltrosBusqueda;
   // Hay texto o algún filtro: solo entonces se listan resultados.
   hayBusqueda: boolean;
@@ -117,7 +119,7 @@ function BloqueCarrera({ carrera, repetidos }: { carrera: Carrera; repetidos: Re
   );
 }
 
-export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, hayBusqueda, totalResultados, quitarFiltrosHref, carrerasActuales, error }: Props) {
+export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, hayBusqueda, totalResultados, quitarFiltrosHref, carrerasActuales, textoSugerido, error }: Props) {
   // Elegidas y resultados juntos: un resultado gemelo de una carrera ya elegida también debe distinguirse.
   const repetidos = codigosRepetidos([...seleccionadas, ...resultados.map(({ carrera }) => carrera)]);
   return (
@@ -174,6 +176,7 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
               ) : <p className={estilos.vacio}>{q ? `No encontramos carreras con «${q}».` : 'No encontramos carreras con esos filtros.'} {filtros.regiones.length + filtros.tipos.length + filtros.jornadas.length ? 'Prueba quitando algunos filtros o con otra palabra.' : 'Prueba con otra palabra.'}</p>
             ) : null}
 
+            {textoSugerido ? <SugerenciaBusqueda texto={textoSugerido} filtros={filtros} ruta="/comparador" carreras={seleccionadas.map(c => c.codigo_sies).join(',')} /> : null}
             {seleccionadas.length ? <p className={estilos.compartir}>La dirección de esta página guarda solo las carreras elegidas. Puedes copiarla para compartir esta comparación.</p> : null}
           </section>
 

@@ -1,3 +1,5 @@
+import { terminosDeBusqueda } from './buscar.ts';
+import { sugerirTerminos } from './tolerancia.ts';
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 // Lectura en vivo de la oferta desde Supabase (solo en el servidor).
 // Usa la clave pública de lectura (SUPABASE_ANON_KEY). RLS da SELECT a anon en estas tablas.
@@ -189,9 +191,9 @@ async function carrerasLocales(): Promise<Carrera[]> {
   return listarCarreras();
 }
 
-export type ResultadoBusqueda = { carreras: Carrera[]; total: number };
+export type ResultadoBusqueda = { carreras: Carrera[]; total: number; sugerencia?: string };
 
-export async function buscarCarreras(filtros: FiltrosBusqueda, pagina: number, conRequisitos = false): Promise<ResultadoBusqueda> {
+async function buscarExactas(filtros: FiltrosBusqueda, pagina: number, conRequisitos = false): Promise<ResultadoBusqueda> {
   if (modoLocal()) {
     const { filtrarCarreras } = await import('./buscar.ts');
     const todas = filtrarCarreras(await carrerasLocales(), filtros as Parameters<typeof filtrarCarreras>[1]);
@@ -209,6 +211,16 @@ export async function buscarCarreras(filtros: FiltrosBusqueda, pagina: number, c
   grupos.b.set('limit', String(ventana.limit));
   const b = await consultar('variante_busqueda', grupos.b, { contar: true });
   return { carreras: await cargarCarreras([...a.filas, ...b.filas], conRequisitos), total: a.total + b.total };
+}
+
+// Solo se intenta una alternativa cuando no existe ninguna coincidencia literal.
+export async function buscarCarreras(filtros: FiltrosBusqueda, pagina: number, conRequisitos = false): Promise<ResultadoBusqueda> {
+  const exactas = await buscarExactas(filtros, pagina, conRequisitos);
+  if (exactas.total || !filtros.texto) return exactas;
+  const sugerencia = sugerirTerminos(terminosDeBusqueda(filtros.texto));
+  if (!sugerencia) return exactas;
+  const alternativas = await buscarExactas({ ...filtros, texto: sugerencia }, pagina, conRequisitos);
+  return alternativas.total ? { ...alternativas, sugerencia } : exactas;
 }
 
 export async function carrerasPorCodigos(codigos: readonly string[], conRequisitos = false): Promise<Carrera[]> {
