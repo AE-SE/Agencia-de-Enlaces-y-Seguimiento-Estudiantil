@@ -1,0 +1,33 @@
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--espacio-6);
+  overflow: hidden;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  padding: var(--espacio-4);
+}
+.escena { inline-size: min(100%, var(--ancho-controles)); }
+.escena svg { display: block; inline-size: 100%; block-size: auto; }
+.fondo[data-fase='cargando'] .escena { animation: llegada var(--mov-carga) var(--mov-curva) infinite; }
+.fondo[data-fase='saliendo'] { animation: barrido var(--mov-normal) var(--mov-curva) both; }
+@keyframes llegada {
+  0% { transform: translateX(-150%); opacity: 0; }
+  30%, 60% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(150%); opacity: 0; }
+}
+@keyframes barrido { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .fondo[data-fase='cargando'] .escena { animation: none; }
+}
+
+.omitir { position: absolute; inset-block-end: var(--espacio-8); min-block-size: var(--objetivo-tactil); padding-inline: var(--espacio-4); border: var(--borde) solid var(--color-linea); border-radius: var(--radio); color: var(--color-texto); background: var(--color-superficie); }
+.omitir:focus-visible { outline: var(--anillo-foco) solid var(--color-foco); outline-offset: var(--espacio-1); }
+.soloLectores { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.omitir { display: grid; place-items: center; min-inline-size: var(--objetivo-tactil); inset-inline-end: var(--espacio-4); inset-block-start: var(--espacio-4); inset-block-end: auto; padding: var(--espacio-2); }
+.omitir svg { inline-size: var(--espacio-6); block-size: var(--espacio-6); }

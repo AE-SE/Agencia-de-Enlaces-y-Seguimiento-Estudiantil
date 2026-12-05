@@ -1,3 +1,4 @@
+import { TransicionExplorador } from '@/app/_componentes/TransicionExplorador';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { Apariciones } from '@/app/_componentes/Apariciones';
@@ -8,7 +9,7 @@ import estilos from '@/app/_componentes/componentes.module.css';
 // Contacto se agregan cuando estén revisados (AGENTS.md 2.2 y 2.4).
 export default function LayoutPortal({ children }: { children: ReactNode }) {
   return (
-    <>
+    <TransicionExplorador>
       <Apariciones />
       {children}
       <footer className={estilos.pie}>
@@ -25,6 +26,6 @@ export default function LayoutPortal({ children }: { children: ReactNode }) {
           </ul>
         </nav>
       </footer>
-    </>
+    </TransicionExplorador>
   );
 }

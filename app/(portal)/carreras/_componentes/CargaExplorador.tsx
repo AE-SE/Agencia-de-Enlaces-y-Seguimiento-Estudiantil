@@ -7,6 +7,7 @@ export function CargaExplorador({ children }: { children: ReactNode }) {
   const [cargando, establecerCargando] = useState(false);
 
   useEffect(() => {
+    window.dispatchEvent(new Event('explorador-listo'));
     // Al volver con el historial, el navegador puede restaurar la página que estaba esperando.
     const restaurar = () => establecerCargando(false);
     window.addEventListener('pageshow', restaurar);

@@ -404,3 +404,7 @@ Trazos, anchos y alturas del mapa usan tokens del grupo `forma`, con su razón e
 - Bringhurst, R. *The Elements of Typographic Style* (largo de línea de 45–75 caracteres).
 - Lucide. https://lucide.dev (licencia ISC).
 - Machado, G. M., Oliveira, M. M. y Fernandes, L. A. F. (2009). *A Physiologically-based Model for Simulation of Color Vision Deficiency.* IEEE Transactions on Visualization and Computer Graphics, 15(6). Matrices usadas para simular daltonismo (severidad máxima).
+
+### Transición al explorador
+
+Al navegar desde otra pantalla al explorador de carreras, una capa con `--color-fondo` oculta temporalmente el contenido e ilustra la espera con el metro existente. El convoy completo entra, se detiene en el centro y sale en ciclos de `--mov-carga`; no se animan ruedas. El explorador avisa al montarse, incluso con un error de datos mostrado en pantalla: la capa se retira hacia la izquierda en `--mov-normal`. No se agrega demora mínima a la navegación. El contenido cubierto queda inerte y la espera se anuncia con texto. Se puede omitir con un botón o Escape. Con movimiento reducido el metro permanece quieto y la capa se elimina sin barrido. Sin JavaScript se conserva el enlace normal. La animación acompaña una carga real, no funciona como adorno permanente.
