@@ -44,7 +44,13 @@ Los promedios de área visibles en las 17 comparaciones coinciden con los result
 
 Para las nueve variantes sin correspondencia exacta se consultaron las denominaciones de la misma institución y del CFT INACAP cuando corresponde. El [listado de candidatos](../../datos/verificacion/c12-segunda-pasada/alternativas-denominacion-sies.csv) es orientativo: la similitud de nombres no acredita equivalencia ni justifica publicar un indicador. Se mantienen sin asociación confirmada.
 
-La fuente de los puntajes de corte requiere el archivo D de Datos Abiertos DEMRE 2026 y las estadísticas de selección. La página oficial exige una búsqueda con reCAPTCHA y entrega direcciones temporales; no se obtuvo el archivo en esta pasada. Los cinco cortes visibles siguen sin contraste contra el original y no se declaran verificados.
+El contraste posterior de los cinco cortes y sus discrepancias se registra más abajo.
+
+## Contraste de cortes DEMRE · 5 de diciembre
+
+Se procesaron en memoria los dos archivos oficiales descargados por Cristóbal desde [Datos abiertos DEMRE](https://portal-transparencia.demre.cl/portal-base-datos), sin conservar registros de personas. Archivo Postulación SHA-256 `a363c71610503ad8e3a0970a61f2decdb4f3902deb1fcbe4fd3ec900fbaa88d0`; Estadísticas de Selección SHA-256 `454061065e0788bdc39346da26903e4b3bc81251356b9076f6eced37e31d498c`. Se contó la vía regular con estado 24 y se comparó con `NUM_SELEC_REG`; el mínimo es el puntaje ponderado del último seleccionado, no del último matriculado.
+
+De cinco cortes publicados, uno cumple el control de recuento y coincide con el mínimo. En cuatro, el mínimo calculado coincide con la cifra publicada pero los recuentos difieren: 97/100, 23/24, 26/27 y 47/49. Según la regla del cargador, esas cuatro cifras **no quedan validadas** y requieren investigar la versión de los archivos y la carga publicada antes de concluir si corresponde ocultarlas. El [detalle agregado](../../datos/verificacion/c12-segunda-pasada/contraste-cortes-demre.csv) no incluye identificadores personales. Las versiones de los archivos descargados podrían diferir de las usadas en la carga original; no se atribuye la discrepancia a una causa sin comprobarla.
 
 ## Pendiente para completar C12
 
