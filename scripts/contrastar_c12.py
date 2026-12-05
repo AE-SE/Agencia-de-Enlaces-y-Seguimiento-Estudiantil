@@ -40,11 +40,11 @@ def contrastar_sies(root, archivo):
        esperado='Sin cifra';numero='Sin cifra' if coincide else None
       controles.append({'variante':codigo,'fila_sies':mapa['fila_sies'],'institucion_sies':str(fila[0]),'carrera_generica_sies':fila[5],'indicador':titulo,'valor_original':str(valor),'valor_esperado_sin_redondear':str(esperado),'observado':str(numero),'coincide_presentacion':coincide})
     with (root/'contraste-sies.csv').open('w',newline='') as f:
-     w=csv.DictWriter(f,fieldnames=list(controles[0]));w.writeheader();w.writerows(controles)
+     w=csv.DictWriter(f,fieldnames=list(controles[0]),lineterminator='\n');w.writeheader();w.writerows(controles)
     print('Controles:',len(controles),'coinciden:',sum(r['coincide_presentacion'] for r in controles))
     for r in controles:
      if not r['coincide_presentacion']:print(r)
-    
+
     assert len(controles) == 90 and all(r['coincide_presentacion'] for r in controles), "Hay diferencias: revisar contraste-sies.csv"
 
 
@@ -66,11 +66,11 @@ def contrastar_oferta(root, archivo):
        observado=Decimal(m.group(1).replace('.','').replace(',','.')) if m else None;esperado=valor;coincide=observado==esperado
       salida.append({'variante':codigo,'fila_oferta':numero,'indicador':titulo,'valor_original':str(valor),'esperado':str(esperado),'observado':str(observado),'coincide_presentacion':coincide,'vigencia_oferta':fila[68]})
     with (root/'contraste-oferta.csv').open('w',newline='') as f:
-     w=csv.DictWriter(f,fieldnames=list(salida[0]));w.writeheader();w.writerows(salida)
+     w=csv.DictWriter(f,fieldnames=list(salida[0]),lineterminator='\n');w.writeheader();w.writerows(salida)
     print('Controles:',len(salida),'coinciden:',sum(r['coincide_presentacion'] for r in salida))
     for r in salida:
      if not r['coincide_presentacion']:print(r)
-    
+
     assert len(salida) == 120 and all(r['coincide_presentacion'] for r in salida), "Hay diferencias: revisar contraste-oferta.csv"
 
 
