@@ -161,6 +161,7 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
               </form>
             ) : <p>Ya elegiste tres carreras. Quita una para agregar otra.</p>}
 
+            {textoSugerido ? <SugerenciaBusqueda texto={textoSugerido} filtros={filtros} ruta="/comparador" carreras={seleccionadas.map(c => c.codigo_sies).join(',')} /> : null}
             {hayBusqueda && !error && seleccionadas.length < 3 ? (
               resultados.length ? (
                 <>
@@ -176,7 +177,6 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
               ) : <p className={estilos.vacio}>{q ? `No encontramos carreras con «${q}».` : 'No encontramos carreras con esos filtros.'} {filtros.regiones.length + filtros.tipos.length + filtros.jornadas.length ? 'Prueba quitando algunos filtros o con otra palabra.' : 'Prueba con otra palabra.'}</p>
             ) : null}
 
-            {textoSugerido ? <SugerenciaBusqueda texto={textoSugerido} filtros={filtros} ruta="/comparador" carreras={seleccionadas.map(c => c.codigo_sies).join(',')} /> : null}
             {seleccionadas.length ? <p className={estilos.compartir}>La dirección de esta página guarda solo las carreras elegidas. Puedes copiarla para compartir esta comparación.</p> : null}
           </section>
 
