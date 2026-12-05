@@ -59,3 +59,11 @@ test('el enlace con búsqueda escapa signos del texto sin romper la dirección',
   assert.equal(params.get('carreras'), carreras[0].codigo_sies);
   assert.equal([...params.keys()].length, 2);
 });
+
+test('agregar o quitar carreras conserva la institución elegida', () => {
+  const filtros = { texto: '', regiones: [], tipos: [], jornadas: [], instituciones: ['IP Duoc UC', 'IP INACAP'] };
+  for (const seleccion of [[], carreras.slice(0, 1)]) {
+    const params = new URL(rutaDelComparadorConBusqueda(seleccion, filtros), 'http://local').searchParams;
+    assert.deepEqual(params.getAll('institucion'), ['IP Duoc UC', 'IP INACAP']);
+  }
+});

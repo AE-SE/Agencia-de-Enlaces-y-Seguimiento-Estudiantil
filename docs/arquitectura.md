@@ -219,3 +219,7 @@ Detalle de tratamiento de datos personales: [`docs/privacidad.md`](privacidad.md
 | Tráfico alto en admisión (enero) | Pasar las fichas a páginas en caché (revalidación periódica) para que Cloudflare las sirva sin consultar Supabase en cada visita, y revisar el plan de Supabase |
 | Otro proveedor de IA | Cambiar `lib/ia/proveedor.ts` |
 | App en tiendas | La PWA puede empaquetarse sin reescribir; solo si los usuarios lo piden |
+
+### Filtro por institución
+
+`listarInstituciones` consulta solo los nombres de la tabla `institucion` y reutiliza la caché y paginación de consultas. En modo local usa los nombres de la oferta de ejemplo. El formulario GET envía una entrada `institucion` por nombre exacto elegido. Las etiquetas permiten agregar y quitar instituciones; la consulta remota usa `in` en `programa.institucion.nombre` y el filtro local incluye las carreras de cualquiera de las instituciones elegidas. Los enlaces de resultados y de selección del comparador conservan este parámetro. Si la lista no está disponible, la búsqueda y los demás filtros permanecen operativos y se informa junto al campo.

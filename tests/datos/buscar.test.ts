@@ -114,3 +114,20 @@ test('la frase de la institución distingue a la Universidad de Chile de la Aust
 test('una propiedad heredada de Object no es una sigla', () => {
   assert.deepEqual(terminosDeBusqueda('constructor civil'), ['constructor', 'civil']);
 });
+
+test('el filtro de institución es exacto y se combina con la búsqueda', () => {
+  const institucion = carreras[0].institucion.nombre;
+  const resultados = filtrarCarreras(carreras, { instituciones: [institucion] });
+  assert.ok(resultados.length > 0);
+  assert.ok(resultados.every(c => c.institucion.nombre === institucion));
+  assert.equal(filtrarCarreras(carreras, { instituciones: ['No existe'] }).length, 0);
+});
+
+
+test('varias instituciones se combinan como alternativas, sin duplicar carreras', () => {
+  const instituciones = [...new Set(carreras.map(c => c.institucion.nombre))].slice(0, 2);
+  const resultados = filtrarCarreras(carreras, { instituciones });
+  assert.ok(instituciones.every(nombre => resultados.some(c => c.institucion.nombre === nombre)));
+  assert.ok(resultados.every(c => instituciones.includes(c.institucion.nombre)));
+  assert.equal(new Set(resultados.map(c => c.codigo_sies)).size, resultados.length);
+});

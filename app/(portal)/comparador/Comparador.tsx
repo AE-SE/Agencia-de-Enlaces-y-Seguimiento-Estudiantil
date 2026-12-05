@@ -1,3 +1,4 @@
+import { IrAResultados } from '@/app/_componentes/IrAResultados';
 import { AlertTriangle, ArrowUpRight, Search, X } from 'lucide-react';
 import Link from 'next/link';
 
@@ -23,6 +24,7 @@ type Props = {
   resultados: Resultado[];
   q: string;
   filtros: FiltrosBusqueda;
+  instituciones?: string[];
   // Hay texto o algún filtro: solo entonces se listan resultados.
   hayBusqueda: boolean;
   // Total de coincidencias; la lista muestra solo las primeras.
@@ -117,7 +119,7 @@ function BloqueCarrera({ carrera, repetidos }: { carrera: Carrera; repetidos: Re
   );
 }
 
-export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, hayBusqueda, totalResultados, quitarFiltrosHref, carrerasActuales, error }: Props) {
+export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, hayBusqueda, totalResultados, quitarFiltrosHref, carrerasActuales, error, instituciones = [] }: Props) {
   // Elegidas y resultados juntos: un resultado gemelo de una carrera ya elegida también debe distinguirse.
   const repetidos = codigosRepetidos([...seleccionadas, ...resultados.map(({ carrera }) => carrera)]);
   return (
@@ -152,13 +154,16 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
                 {carrerasActuales ? <input type="hidden" name="carreras" value={carrerasActuales} /> : null}
                 <label htmlFor="buscar-carrera">Busca una carrera para agregar</label>
                 <div className={estilos.entrada}>
+                  <input type="hidden" name="ver" value="resultados" />
                   <input id="buscar-carrera" name="q" defaultValue={q} />
                   <button type="submit" className={seleccionadas.length ? estilos.buscarSecundario : undefined}><Search aria-hidden="true" />Buscar</button>
                 </div>
-                <FiltrosCarreras filtros={filtros} quitarHref={quitarFiltrosHref} />
+                <FiltrosCarreras instituciones={instituciones} filtros={filtros} quitarHref={quitarFiltrosHref} />
               </form>
             ) : <p>Ya elegiste tres carreras. Quita una para agregar otra.</p>}
 
+            {hayBusqueda && !error && seleccionadas.length < 3 ? <IrAResultados destino="resultados-busqueda" /> : null}
+            <div id="resultados-busqueda" tabIndex={-1}>
             {hayBusqueda && !error && seleccionadas.length < 3 ? (
               resultados.length ? (
                 <>
@@ -174,6 +179,7 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
               ) : <p className={estilos.vacio}>{q ? `No encontramos carreras con «${q}».` : 'No encontramos carreras con esos filtros.'} {filtros.regiones.length + filtros.tipos.length + filtros.jornadas.length ? 'Prueba quitando algunos filtros o con otra palabra.' : 'Prueba con otra palabra.'}</p>
             ) : null}
 
+            </div>
             {seleccionadas.length ? <p className={estilos.compartir}>La dirección de esta página guarda solo las carreras elegidas. Puedes copiarla para compartir esta comparación.</p> : null}
           </section>
 

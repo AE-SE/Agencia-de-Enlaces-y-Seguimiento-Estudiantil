@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { NavegacionPortal } from "../(portal)/Viaje";
 import type { ReactNode } from "react";
 
 import { Tren, ComparacionIlustrada, CalendarioIlustrado, FuentesIlustradas } from "./Tren";
@@ -51,12 +51,7 @@ export function CabeceraInterior({ pagina, titulo, children, acciones }: { pagin
   return (
     <>
       <header className={estilos.cabecera} data-cabecera-portal>
-        <div className={estilos.marca}>
-          <Link href="/" aria-label="Agencia de Enlace y Seguimiento Estudiantil, inicio">
-            <Image src="/marca/logo-horizontal-oscuro.svg" alt="Agencia de Enlace y Seguimiento Estudiantil" width={1547} height={314} priority className={estilos.logo} />
-          </Link>
-          <Link href="/meta" className={estilos.accesoMeta} aria-current={pagina === "meta" ? "page" : undefined}>Mi meta</Link>
-        </div>
+        <NavegacionPortal actual={pagina === "meta" ? "/meta" : pagina === "simulador" ? "/simulador" : parada?.href} />
         <nav className={estilos.recorrido} aria-label="Recorrido del portal">
           {PARADAS.map(({ href, nombre }) => (
             <Link key={href} href={href} className={estilos.parada} aria-current={href === parada?.href ? (parada.exacta ? "page" : "true") : undefined}>

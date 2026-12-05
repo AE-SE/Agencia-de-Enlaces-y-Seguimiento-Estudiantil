@@ -16,10 +16,10 @@ const ESTACIONES = [
 
 const ENLACES = [
   { href: "/simulador", texto: "Simulador de puntaje" },
-  { href: "/meta", texto: "Mi meta" },
   { href: "/carreras", texto: "Carreras" },
   { href: "/comparador", texto: "Comparador" },
   { href: "/beneficios", texto: "Beneficios y plazos" },
+  { href: "/meta", texto: "Mi meta" },
 ] as const;
 
 export function NavegacionPortal({ actual }: { actual?: string }) {

@@ -386,9 +386,9 @@
 .contenido {
   display: grid;
   gap: var(--espacio-6);
-  max-inline-size: var(--medida-comparativa);
+  max-inline-size: var(--ancho-sitio);
   margin-inline: auto;
-  padding: var(--espacio-8) var(--espacio-4);
+  padding: var(--espacio-6) var(--espacio-4) var(--espacio-12);
 }
 
 .comparador[data-pagina-interior] .contenido > * {
@@ -520,3 +520,8 @@
     align-content: space-between;
   }
 }
+
+.comparador :global(#resultados-busqueda) { scroll-margin-block-start: var(--espacio-8); }
+
+/* Mantiene el mismo eje y ritmo que el explorador de carreras. */
+@media (min-width: 48rem) { .contenido { padding-inline: var(--espacio-8); } }
