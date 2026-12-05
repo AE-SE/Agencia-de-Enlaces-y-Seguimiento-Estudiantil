@@ -380,6 +380,14 @@ La búsqueda de beneficios filtra el catálogo en el dispositivo y requiere Java
 
 El aviso va en un recuadro de borde punteado (`--borde` dashed, `--color-borde`) sobre `--color-superficie`, con el rótulo «PUBLICIDAD» en texto, antes del contenido (`EspacioPublicitario`). Justificación: la Ley 19.496 sanciona la publicidad que induce a error, y un aviso que se confunda con una ficha o una cifra del sitio haría eso. Lo que distingue el aviso es el rótulo escrito, no el color (WCAG 1.4.1), y lo anuncia también a quien usa lector de pantalla (`aside` con `aria-label="Publicidad"`). El borde punteado sigue la convención del sitio para un espacio vacío (un `DatoOficial` sin dato): mientras no haya anunciante, el espacio está vacío. Cuando se firme el primer aviso se revisa la forma, para que no se lea como «sin dato». No usa coral, que marca la acción principal, ni el estilo de botón. Va al final del contenido principal, después de la tarea de la página, y solo en la portada, `/beneficios` y `/preguntas`. Sin tokens nuevos.
 
+### Resultados del buscador del comparador
+
+El comparador muestra la página completa del buscador compartido (hasta 25 resultados) y ofrece enlaces «Página anterior» y «Página siguiente». Conserva la búsqueda, los filtros y las carreras elegidas; los enlaces funcionan sin JavaScript y tienen objetivo táctil y foco con tokens. Esto permite llegar a coincidencias que antes se ocultaban después de las diez primeras. Las carreras ya elegidas se omiten de cada página.
+
+### Sugerencia de búsqueda y orden de la navegación
+
+La sugerencia de búsqueda se explica con texto y enlace («¿Buscabas…?»), sin depender de color ni sustituir silenciosamente lo escrito. Conserva filtros y selección en el enlace del comparador. «Mi meta» es el último enlace de navegación de portada para quedar en el extremo derecho en escritorio; en móvil conserva el mismo orden de lectura.
+
 ### Organización de filtros de carreras
 
 Los filtros compartidos usan tres selectores compactos (tipo de institución, región y jornada) y un campo de instituciones con etiquetas y sugerencias nativas del catálogo oficial. Cada selector permite una opción o todas; las instituciones admiten selección múltiple. Las URL antiguas con varios valores siguen filtrando los resultados; al aplicar desde los controles se elige una opción por grupo. En escritorio se muestran en dos columnas y en móvil se apilan. Esto reduce el desplazamiento y conserva etiquetas visibles, controles táctiles y navegación sin JavaScript. Las etiquetas elegidas y la entrada para añadir otra institución comparten un único borde de campo; se distribuyen en líneas según el espacio disponible para que la selección y la escritura se perciban como un mismo control. Las instituciones incluyen universidades, institutos profesionales y centros de formación técnica; no se presentan todas como universidades. Al aplicar, el panel conserva las selecciones y permanece abierto.

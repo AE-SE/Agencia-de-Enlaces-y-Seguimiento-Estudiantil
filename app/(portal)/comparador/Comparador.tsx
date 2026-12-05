@@ -1,3 +1,4 @@
+import { SugerenciaBusqueda } from '@/app/_componentes/SugerenciaBusqueda';
 import { IrAResultados } from '@/app/_componentes/IrAResultados';
 import { AlertTriangle, ArrowUpRight, Search, X } from 'lucide-react';
 import Link from 'next/link';
@@ -6,7 +7,7 @@ import { rutaDeLaHoja } from '@/lib/datos/hoja';
 import { datoDeFila, filasDelGrupo, GRUPOS_DE_FILAS, type FilaIndicador } from '@/lib/datos/indicadores-vista';
 import type { Carrera } from '@/lib/datos/carreras';
 import { fechaLarga, periodoLegible } from '@/lib/datos/fechas';
-import { nombreDeFuente } from '@/lib/datos/fuentes';
+import { nombreDeFuente, urlDeFuente } from '@/lib/datos/fuentes';
 import { textoParaLectura } from '@/lib/datos/texto';
 import { codigosRepetidos, textoDeVersion } from '@/lib/datos/version-plan';
 import { aPreferencia } from '@/lib/meta/preferencias';
@@ -23,6 +24,7 @@ type Props = {
   quitarHref: Record<string, string>;
   resultados: Resultado[];
   q: string;
+  textoSugerido?: string;
   filtros: FiltrosBusqueda;
   instituciones?: string[];
   // Hay texto o algún filtro: solo entonces se listan resultados.
@@ -32,6 +34,10 @@ type Props = {
   quitarFiltrosHref: string;
   carrerasActuales: string;
   error?: boolean;
+  pagina?: number;
+  paginas?: number;
+  anteriorHref?: string;
+  siguienteHref?: string;
 };
 
 // `repetidos`: ofertas que en pantalla tendrían el mismo nombre, sede y jornada; solo ellas suman su versión del plan.
@@ -62,7 +68,7 @@ function Celda({ carrera, fila, repetidos }: { carrera: Carrera; fila: FilaIndic
           <div className={estilos.metadatos}>
             <p>Período: {periodoLegible(dato.periodo)}</p>
             {dato.nota ? <p>{dato.nota}</p> : null}
-            <p>Fuente: <a href={dato.url}>{nombreDeFuente(dato.fuente)}</a> · Consultada el <time dateTime={dato.fecha_consulta}>{fechaLarga(dato.fecha_consulta)}</time>.</p>
+            <p>Fuente: <a href={urlDeFuente(dato.url)}>{nombreDeFuente(dato.fuente)}</a> · Consultada el <time dateTime={dato.fecha_consulta}>{fechaLarga(dato.fecha_consulta)}</time>.</p>
           </div>
         </>
       )}
@@ -119,7 +125,7 @@ function BloqueCarrera({ carrera, repetidos }: { carrera: Carrera; repetidos: Re
   );
 }
 
-export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, hayBusqueda, totalResultados, quitarFiltrosHref, carrerasActuales, error, instituciones = [] }: Props) {
+export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, hayBusqueda, totalResultados, quitarFiltrosHref, carrerasActuales, textoSugerido, error, pagina = 1, paginas = 1, anteriorHref, siguienteHref, instituciones = [] }: Props) {
   // Elegidas y resultados juntos: un resultado gemelo de una carrera ya elegida también debe distinguirse.
   const repetidos = codigosRepetidos([...seleccionadas, ...resultados.map(({ carrera }) => carrera)]);
   return (
@@ -162,12 +168,13 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
               </form>
             ) : <p>Ya elegiste tres carreras. Quita una para agregar otra.</p>}
 
+            {textoSugerido ? <SugerenciaBusqueda texto={textoSugerido} filtros={filtros} ruta="/comparador" carreras={seleccionadas.map(c => c.codigo_sies).join(',')} /> : null}
             {hayBusqueda && !error && seleccionadas.length < 3 ? <IrAResultados destino="resultados-busqueda" /> : null}
             <div id="resultados-busqueda" tabIndex={-1}>
             {hayBusqueda && !error && seleccionadas.length < 3 ? (
               resultados.length ? (
                 <>
-                <p>{totalResultados > resultados.length ? `Mostramos ${resultados.length} de ${totalResultados.toLocaleString('es-CL')}. Agrega palabras o filtros para acotar.` : `${totalResultados.toLocaleString('es-CL')} ${totalResultados === 1 ? 'carrera encontrada' : 'carreras encontradas'}.`}</p>
+                <p>{totalResultados > resultados.length ? `Mostramos ${resultados.length} de ${totalResultados.toLocaleString('es-CL')}. Puedes afinar la búsqueda con palabras o filtros.` : `${totalResultados.toLocaleString('es-CL')} ${totalResultados === 1 ? 'carrera encontrada' : 'carreras encontradas'}.`}</p>
                 <ul className={estilos.resultadosComparador} aria-label="Resultados para agregar">
                   {resultados.map(({ carrera, href }) => (
                     <li key={carrera.codigo_sies} data-reveal="tarjeta">
@@ -178,6 +185,12 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
                 </>
               ) : <p className={estilos.vacio}>{q ? `No encontramos carreras con «${q}».` : 'No encontramos carreras con esos filtros.'} {filtros.regiones.length + filtros.tipos.length + filtros.jornadas.length + (filtros.instituciones?.length ?? 0) ? 'Prueba quitando algunos filtros o con otra palabra.' : 'Prueba con otra palabra.'}</p>
             ) : null}
+
+            {hayBusqueda && !error && paginas > 1 ? <nav className={estilos.paginasResultados} aria-label="Páginas de resultados">
+              {anteriorHref ? <Link href={anteriorHref}>Página anterior</Link> : null}
+              <p>Página {pagina} de {paginas}</p>
+              {siguienteHref ? <Link href={siguienteHref}>Página siguiente</Link> : null}
+            </nav> : null}
 
             </div>
             {seleccionadas.length ? <p className={estilos.compartir}>La dirección de esta página guarda solo las carreras elegidas. Puedes copiarla para compartir esta comparación.</p> : null}
