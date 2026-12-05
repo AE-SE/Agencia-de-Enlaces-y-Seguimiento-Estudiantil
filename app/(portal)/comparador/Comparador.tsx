@@ -176,7 +176,7 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
                   ))}
                 </ul>
                 </>
-              ) : <p className={estilos.vacio}>{q ? `No encontramos carreras con «${q}».` : 'No encontramos carreras con esos filtros.'} {filtros.regiones.length + filtros.tipos.length + filtros.jornadas.length ? 'Prueba quitando algunos filtros o con otra palabra.' : 'Prueba con otra palabra.'}</p>
+              ) : <p className={estilos.vacio}>{q ? `No encontramos carreras con «${q}».` : 'No encontramos carreras con esos filtros.'} {filtros.regiones.length + filtros.tipos.length + filtros.jornadas.length + (filtros.instituciones?.length ?? 0) ? 'Prueba quitando algunos filtros o con otra palabra.' : 'Prueba con otra palabra.'}</p>
             ) : null}
 
             </div>
