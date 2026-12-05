@@ -153,7 +153,7 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
                 <label htmlFor="buscar-carrera">Busca una carrera para agregar</label>
                 <div className={estilos.entrada}>
                   <input id="buscar-carrera" name="q" defaultValue={q} />
-                  <button type="submit"><Search aria-hidden="true" />Buscar</button>
+                  <button type="submit" className={seleccionadas.length ? estilos.buscarSecundario : undefined}><Search aria-hidden="true" />Buscar</button>
                 </div>
                 <FiltrosCarreras filtros={filtros} quitarHref={quitarFiltrosHref} />
               </form>
@@ -177,6 +177,8 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
             {seleccionadas.length ? <p className={estilos.compartir}>La dirección de esta página guarda solo las carreras elegidas. Puedes copiarla para compartir esta comparación.</p> : null}
           </section>
 
+          {seleccionadas.length ? <div className={estilos.accionesComparacion}><a className={estilos.accionComparar} href="#datos-comparados">Ver comparación de carreras</a></div> : null}
+          <div id="datos-comparados" tabIndex={-1}>
           {seleccionadas.length ? (
             <section className={estilos.tabla} aria-label="Datos comparados">
               <div className={estilos.columnas}>
@@ -202,6 +204,7 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
               {seleccionadas.map((carrera) => <BloqueCarrera key={carrera.codigo_sies} carrera={carrera} repetidos={repetidos} />)}
             </section>
           ) : null}
+          </div>
         </div>
       </main>
     </div>
