@@ -74,3 +74,11 @@ test('la paginación conserva selección y filtros y reinicia al agregar una car
   assert.equal(alAgregar.searchParams.has('pagina'), false);
   assert.equal(new URL(rutaDelComparadorConBusqueda([], filtros, 0), 'http://local').searchParams.has('pagina'), false);
 });
+
+test('agregar o quitar carreras conserva la institución elegida', () => {
+  const filtros = { texto: '', regiones: [], tipos: [], jornadas: [], instituciones: ['IP Duoc UC', 'IP INACAP'] };
+  for (const seleccion of [[], carreras.slice(0, 1)]) {
+    const params = new URL(rutaDelComparadorConBusqueda(seleccion, filtros), 'http://local').searchParams;
+    assert.deepEqual(params.getAll('institucion'), ['IP Duoc UC', 'IP INACAP']);
+  }
+});

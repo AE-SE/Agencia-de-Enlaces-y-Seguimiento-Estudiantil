@@ -6,7 +6,7 @@
 .navegacion { max-inline-size: var(--ancho-sitio); margin-inline: auto; padding: var(--espacio-3) var(--espacio-4); display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: var(--espacio-6); }
 .navegacion > a { min-inline-size: 0; flex: 0 1 var(--ancho-logo); }
 .logo { inline-size: var(--ancho-logo); max-inline-size: 100%; block-size: auto; }
-.menuEscritorio { display: none; gap: var(--espacio-8); }
+.menuEscritorio { display: none; flex-wrap: wrap; min-inline-size: 0; gap: var(--espacio-2) var(--espacio-8); }
 .menuEscritorio a, .menuMovil a { display: flex; align-items: center; min-block-size: var(--objetivo-tactil); text-decoration: none; font-weight: var(--peso-titulo); }
 .menuEscritorio a:hover, .menuMovil a:hover { text-decoration: underline; text-underline-offset: var(--espacio-2); }
 .menuEscritorio a[aria-current="page"], .menuMovil a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--color-marca-linea); text-underline-offset: var(--espacio-2); }

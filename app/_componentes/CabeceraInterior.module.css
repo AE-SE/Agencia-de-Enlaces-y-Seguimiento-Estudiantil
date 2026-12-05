@@ -16,36 +16,6 @@
   outline-offset: var(--espacio-1);
 }
 
-.marca {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espacio-4);
-  max-inline-size: var(--ancho-sitio);
-  margin-inline: auto;
-  padding: var(--espacio-3) var(--espacio-4);
-}
-
-.accesoMeta {
-  color: var(--color-marca-texto);
-  text-decoration: underline;
-  text-underline-offset: var(--espacio-1);
-}
-
-.marca > a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: var(--objetivo-tactil);
-  max-inline-size: 100%;
-}
-
-.logo {
-  inline-size: var(--ancho-logo);
-  max-inline-size: 100%;
-  block-size: auto;
-}
-
 .recorrido {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -195,7 +165,7 @@
 
 @media (min-width: 48rem) {
   .cabecera { position: sticky; }
-  .marca, .interior { padding-inline: var(--espacio-8); }
+  .interior { padding-inline: var(--espacio-8); }
   .recorrido { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline: var(--espacio-8); }
   .hero { padding-block: var(--espacio-8) var(--espacio-16); }
   .hero h1 { font-size: var(--texto-4); }

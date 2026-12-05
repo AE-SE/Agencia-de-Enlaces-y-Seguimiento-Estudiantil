@@ -337,3 +337,10 @@ export async function candidatasAlternativas(area: string, region: string): Prom
 }
 
 export { POR_PAGINA };
+
+// Lista breve de nombres oficiales; comparte la caché de consultas existente.
+export async function listarInstituciones(): Promise<string[]> {
+  if (modoLocal()) return [...new Set((await carrerasLocales()).map(c => c.institucion.nombre))].sort((a, b) => a.localeCompare(b, 'es'));
+  const { filas } = await todasLasPaginas('institucion', new URLSearchParams({ select: 'nombre', order: 'nombre.asc' }));
+  return [...new Set(filas.flatMap(fila => typeof fila.nombre === 'string' ? [fila.nombre] : []))];
+}

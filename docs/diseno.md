@@ -388,6 +388,18 @@ El comparador muestra la página completa del buscador compartido (hasta 25 resu
 
 La sugerencia de búsqueda se explica con texto y enlace («¿Buscabas…?»), sin depender de color ni sustituir silenciosamente lo escrito. Conserva filtros y selección en el enlace del comparador. «Mi meta» es el último enlace de navegación de portada para quedar en el extremo derecho en escritorio; en móvil conserva el mismo orden de lectura.
 
+### Organización de filtros de carreras
+
+Los filtros compartidos usan tres selectores compactos (tipo de institución, región y jornada) y un campo de instituciones con etiquetas y sugerencias nativas del catálogo oficial. Cada selector permite una opción o todas; las instituciones admiten selección múltiple. Las URL antiguas con varios valores siguen filtrando los resultados; al aplicar desde los controles se elige una opción por grupo. En escritorio se muestran en dos columnas y en móvil se apilan. Esto reduce el desplazamiento y conserva etiquetas visibles, controles táctiles y navegación sin JavaScript. Las etiquetas elegidas y la entrada para añadir otra institución comparten un único borde de campo; se distribuyen en líneas según el espacio disponible para que la selección y la escritura se perciban como un mismo control. Las instituciones incluyen universidades, institutos profesionales y centros de formación técnica; no se presentan todas como universidades. Al aplicar, el panel conserva las selecciones y permanece abierto.
+
+Al elegir una institución se fija como etiqueta y el campo queda libre para añadir otra. Cada etiqueta tiene un botón «Quitar [nombre]» con objetivo táctil y foco visible. La selección se anuncia a lectores de pantalla, no admite duplicados y se envía como valores repetidos del formulario GET. Un borrador incompleto pide elegir una sugerencia antes de enviar.
+
+Al enviar la búsqueda o aplicar filtros, el formulario añade `ver=resultados`. Cuando la respuesta se muestra sin error, el foco pasa al inicio de los resultados y la página se desplaza suavemente hasta ellos. Con movimiento reducido el desplazamiento es inmediato. Los enlaces para agregar carreras no conservan esa marca, evitando saltos al modificar la comparación. Sin JavaScript el formulario sigue funcionando sin desplazamiento programático.
+
+### Continuidad entre páginas del portal
+
+La cabecera interior reutiliza la navegación de la portada: las mismas herramientas conservan nombre, orden y posición; Mi meta queda al extremo derecho. El recorrido de estaciones permanece como orientación secundaria. Comparador, simulador, meta y páginas de ayuda usan el ancho exterior y los márgenes del explorador (ancho-sitio, espacio-4 en móvil y espacio-8 en escritorio), con el mismo inicio y cierre vertical del contenido. Los párrafos y formularios de lectura mantienen medida como límite interior, alineados al eje izquierdo común, para evitar líneas excesivamente largas. Así la navegación no cambia al pasar de una herramienta a otra y la lectura conserva su comodidad.
+
 ## 10. Pendientes
 
 

@@ -27,11 +27,12 @@ export function indicadorDe(carrera: Carrera, tipo: Indicador['tipo']): Indicado
 // una carrera no hay que volver a buscar para elegir la siguiente.
 export function rutaDelComparadorConBusqueda(
   carreras: readonly Carrera[],
-  busqueda: { texto: string; regiones: readonly string[]; tipos: readonly string[]; jornadas: readonly string[] },
+  busqueda: { instituciones?: readonly string[]; texto: string; regiones: readonly string[]; tipos: readonly string[]; jornadas: readonly string[] },
   pagina = 1,
 ): string {
   const p = new URLSearchParams();
   if (Number.isSafeInteger(pagina) && pagina > 1) p.set('pagina', String(pagina));
+  for (const nombre of busqueda.instituciones ?? []) p.append('institucion', nombre);
   if (busqueda.texto) p.set('q', busqueda.texto);
   for (const r of busqueda.regiones) p.append('region', r);
   for (const t of busqueda.tipos) p.append('tipo', t);

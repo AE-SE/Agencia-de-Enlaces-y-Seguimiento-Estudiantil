@@ -3,6 +3,7 @@ import type { TipoInstitucion } from './tipos.ts';
 import erroresBusqueda from './errores-busqueda.json' with { type: 'json' };
 
 export type FiltrosCarreras = {
+  instituciones?: readonly string[];
   texto?: string;
   regiones?: readonly string[];
   tipos?: readonly TipoInstitucion[];
@@ -130,6 +131,7 @@ export function filtrarCarreras(carreras: readonly Carrera[], filtros: FiltrosCa
     const texto = normalizar(`${carrera.carrera} ${carrera.institucion.nombre} ${carrera.sede} ${carrera.comuna}`);
     return carrera.recibe_estudiantes_nuevos !== false
       && palabras.every((palabra) => texto.includes(palabra))
+      && (!filtros.instituciones?.length || filtros.instituciones.includes(carrera.institucion.nombre))
       && coincide(filtros.regiones, carrera.region)
       && coincide(filtros.tipos, carrera.institucion.tipo)
       && coincide(filtros.jornadas, carrera.jornada);

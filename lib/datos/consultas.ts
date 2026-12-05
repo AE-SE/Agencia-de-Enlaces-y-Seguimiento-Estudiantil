@@ -36,6 +36,7 @@ export const JORNADAS = ['Diurna', 'Vespertina', 'A Distancia', 'Semipresencial'
 export const TIPOS = ['universidad', 'instituto_profesional', 'centro_formacion_tecnica'] as const;
 
 export type FiltrosBusqueda = {
+  instituciones?: readonly string[];
   texto: string;
   regiones: string[];
   tipos: string[];
@@ -95,6 +96,7 @@ export function parametrosBusqueda(filtros: FiltrosBusqueda, pagina: number): UR
   const regiones = filtros.regiones.filter((r) => (REGIONES as readonly string[]).includes(r));
   if (regiones.length) p.set('region', listaPostgrest(regiones));
 
+  if (filtros.instituciones?.length) p.set('programa.institucion.nombre', listaPostgrest(filtros.instituciones));
   const tipos = filtros.tipos.filter((t) => (TIPOS as readonly string[]).includes(t));
   if (tipos.length) p.set('programa.institucion.tipo', listaPostgrest(tipos));
 
@@ -145,10 +147,11 @@ export function filtrosDesdeUrl(params: Record<string, string | string[] | undef
   const lista = (clave: string) => {
     const valor = params[clave];
     if (!valor) return [];
-    return Array.isArray(valor) ? valor : [valor];
+    return (Array.isArray(valor) ? valor : [valor]).filter(Boolean);
   };
   const texto = params.q;
   return {
+    ...(lista('institucion').length ? { instituciones: [...new Set(lista('institucion').map(nombre => nombre.slice(0, 200)))] } : {}),
     texto: (Array.isArray(texto) ? texto[0] : texto) ?? '',
     regiones: lista('region'),
     tipos: lista('tipo'),

@@ -4,7 +4,7 @@ import type { Carrera } from '@/lib/datos/carreras';
 import { MAXIMO_CARRERAS_COMPARADAS, rutaDelComparadorConBusqueda } from '@/lib/datos/comparador';
 import { filtrarCarreras } from '@/lib/datos/buscar';
 import { filtrosDesdeUrl, paginaDesdeUrl, POR_PAGINA } from '@/lib/datos/consultas';
-import { carrerasPorCodigos, buscarCarreras } from '@/lib/datos/oferta-remota';
+import { carrerasPorCodigos, buscarCarreras, listarInstituciones } from '@/lib/datos/oferta-remota';
 
 import { Comparador } from './Comparador';
 
@@ -29,6 +29,7 @@ export default async function PaginaComparador({ searchParams }: Props) {
   const params = await searchParams;
   const pagina = paginaDesdeUrl(params);
   let paginas = 1;
+  const instituciones = await listarInstituciones().catch(() => []);
   const codigos = valor(params.carreras)
     .split(',')
     .filter(Boolean)
@@ -36,7 +37,7 @@ export default async function PaginaComparador({ searchParams }: Props) {
     .slice(0, MAXIMO_CARRERAS_COMPARADAS);
   const filtros = { ...filtrosDesdeUrl(params), texto: valor(params.q).trim() };
   const q = filtros.texto;
-  const hayFiltros = filtros.regiones.length + filtros.tipos.length + filtros.jornadas.length > 0;
+  const hayFiltros = filtros.regiones.length + filtros.tipos.length + filtros.jornadas.length + (filtros.instituciones?.length ?? 0) > 0;
 
   let seleccionadas: Carrera[] = [];
   let resultados: { carrera: Carrera; href: string }[] = [];
@@ -85,6 +86,7 @@ export default async function PaginaComparador({ searchParams }: Props) {
       siguienteHref={pagina < paginas ? rutaDelComparadorConBusqueda(seleccionadas, filtros, pagina + 1) : undefined}
       textoSugerido={textoSugerido}
       filtros={filtros}
+      instituciones={instituciones}
       hayBusqueda={Boolean(q || hayFiltros)}
       totalResultados={totalResultados}
       // Quitar filtros conserva lo escrito: solo limpia región, tipo y jornada.
