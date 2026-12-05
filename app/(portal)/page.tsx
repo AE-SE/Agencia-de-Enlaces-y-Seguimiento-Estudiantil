@@ -70,7 +70,8 @@ export default function Inicio() {
               <h2 id="titulo-beneficios">Cada oportunidad<br />tiene su momento.</h2>
               <p>Conoce gratuidad, becas y créditos. Revisa requisitos, cómo postular y las fechas publicadas por el Ministerio de Educación.</p>
               <Link className={estilos.accionOscura} href="/beneficios">Revisar beneficios <ArrowUpRight aria-hidden="true" /></Link>
-              <Link className={estilos.enlaceSimple} href="/beneficios#calendario-plazos">Ver el calendario de plazos</Link>
+              <Link className={estilos.enlaceSimple} href="/beneficios#calendario-plazos">Ver plazos de beneficios</Link>
+              <Link className={estilos.enlaceSimple} href="/beneficios#calendario-admision">Ver calendario de admisión universitaria</Link>
               <p className={estilos.fechaCatalogo}>Catálogo de beneficios 2027 · Consultado el <time dateTime={beneficios.fecha_consulta}>{fechaLarga(beneficios.fecha_consulta)}</time>.</p>
             </div>
           </div>

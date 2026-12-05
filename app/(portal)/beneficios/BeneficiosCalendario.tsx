@@ -102,7 +102,7 @@ export function BeneficiosCalendario({ beneficios, plazos, admision }: Props) {
     <div className={estilos.pagina} data-pagina-interior>
       <CabeceraInterior pagina="beneficios" titulo="Beneficios y plazos 2027" acciones={
           <nav className={estilos.accesos} aria-label="En esta página">
-            <a className={estilos.accion} href="#calendario-plazos">Ver calendario<ArrowDown aria-hidden="true" /></a>
+            <a className={estilos.accion} href="#calendario-plazos">Ver plazos de beneficios<ArrowDown aria-hidden="true" /></a>
             <a className={estilos.enlaceHero} href="#calendario-admision">Ver calendario de admisión<ArrowDown aria-hidden="true" /></a>
             <a className={estilos.enlaceHero} href="#buscar-beneficios">Buscar beneficios<ArrowDown aria-hidden="true" /></a>
           </nav>
@@ -146,7 +146,7 @@ export function BeneficiosCalendario({ beneficios, plazos, admision }: Props) {
           </section>
 
           <section aria-labelledby="calendario-plazos" className={estilos.seccion}>
-            <h2 id="calendario-plazos" tabIndex={-1}>Calendario de plazos</h2>
+            <h2 id="calendario-plazos" tabIndex={-1}>Plazos de beneficios 2027</h2>
             <p>Primero van los plazos en curso o por venir; los que ya pasaron quedan al final. Revisa la fuente antes de hacer una postulación.</p>
             <ListaDePlazos plazos={plazosOrdenados} />
           </section>
