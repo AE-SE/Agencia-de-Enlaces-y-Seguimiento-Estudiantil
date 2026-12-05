@@ -12,6 +12,11 @@ test('la portada conserva el acceso a la guía y el aviso vigente del FUAS', asy
   const aviso = page.getByText('el primer período de postulación ya cerró', { exact: false });
   if (cerrado) {
     await expect(aviso).toBeVisible();
+    expect(await page.locator('#explorar').evaluate(seccion => {
+      const aviso = seccion.querySelector('[data-aviso-plazo]');
+      const titulo = seccion.querySelector('h1');
+      return Boolean(aviso && titulo && (aviso.compareDocumentPosition(titulo) & Node.DOCUMENT_POSITION_FOLLOWING));
+    })).toBe(true);
     await expect(page.locator(`time[datetime="${cerrado.cierre}"]`)).toBeVisible();
     await expect(page.locator(`a[href="${cerrado.url}"]`)).toBeVisible();
   } else {

@@ -358,9 +358,21 @@ El comparador usa la cabecera compartida (`CabeceraInterior`), igual que el expl
 
 Las once filas del comparador van en cuatro grupos que responden una pregunta de la persona: «Cuánto cuesta», «Cómo entrar», «Cómo es estudiarla» y «Después de titularte» (`GRUPOS_DE_FILAS`, `lib/datos/indicadores-vista.ts`). Justificación: una lista plana de once datos obliga a leerlo todo para encontrar uno; el título de cada grupo permite saltar con un lector de pantalla por la lista de encabezados (grupo en nivel 2 y fila en nivel 3 en la tabla; en el bloque por carrera, grupo en 3 y fila en 4). Cada fila está en un solo grupo, y una prueba lo comprueba. La hoja de decisión usa los mismos grupos, en pantalla y en el texto descargable. Los grupos no ordenan ni destacan carreras: solo ordenan los datos. El título del grupo lleva una línea de `--color-linea` y `--texto-2`, sin color nuevo. El tramo de ingreso es un texto largo y parte en los espacios; las cifras no se parten.
 
+### Acceso a Mi meta
+
+El encabezado incluye un enlace «Mi meta», también en el menú móvil de la portada. Permite volver a las preferencias guardadas sin abrir de nuevo una ficha. En las páginas interiores va junto a la marca, como acceso auxiliar, para conservar las cuatro paradas del recorrido. Usa los colores, el foco y el objetivo táctil del encabezado; en la página de meta indica la ubicación con `aria-current="page"`.
+
+### Portada: carrusel y cabecera
+
+El carrusel reúne accesos a carreras, comparación, puntaje, meta, beneficios, FUAS, admisión, ocupaciones, preguntas y fuentes. Conserva flechas y contador, sin avance automático. Las escenas nuevas usan rieles, colores existentes e iconos de calculadora, meta y orientación. Al cambiar de diapositiva, una llegada de `--mov-entrada` explica la transición y termina; en el metro se mueve solo el convoy sobre los rieles. Los tokens anulan el movimiento si la persona pide movimiento reducido.
+
+La cabecera de portada ofrece «Simulador de puntaje» en su navegación de escritorio y menú móvil, junto a «Mi meta». Reutiliza los enlaces y su foco para dar acceso directo a la herramienta existente.
+
+El aviso vigente del FUAS aparece antes de la presentación y del carrusel, en todo el ancho de la cuadrícula. Su orden visual coincide con el DOM para que también se lea primero con tecnología de asistencia. Conserva las fuentes y la lógica de fecha: sin JavaScript no afirma un cierre dependiente del día.
+
 ### Beneficios
 
-La página de beneficios usa la misma cabecera compartida que el explorador, la ficha y el comparador (`CabeceraInterior`), con dos accesos a sus secciones: «Ver calendario» y «Buscar beneficios». Justificación: la persona reconoce dónde está con el mismo recorrido en todo el portal, y los accesos evitan recorrer el catálogo completo para llegar a los plazos.
+La página de beneficios usa la misma cabecera compartida que el explorador, la ficha y el comparador (`CabeceraInterior`), con accesos separados a los plazos de beneficios, al calendario de admisión y a la búsqueda de beneficios. La portada enlaza directamente a ambos calendarios, y «Mi meta» enlaza al calendario de admisión completo. Justificación: la persona distingue los plazos de beneficios de las fechas del proceso de admisión y puede llegar a cada calendario sin fijar primero una carrera ni recorrer el catálogo.
 
 La búsqueda de beneficios filtra el catálogo en el dispositivo y requiere JavaScript; no es un formulario GET como el explorador de carreras. Sin JavaScript se conserva el catálogo completo, sus fuentes y el calendario, con un aviso junto al buscador. Una prueba de accesibilidad comprueba que cada beneficio y cada plazo muestren su fuente y su fecha sin JavaScript.
 
