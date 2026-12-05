@@ -366,6 +366,8 @@ El carrusel reúne accesos a carreras, comparación, puntaje, meta, beneficios, 
 
 La cabecera de portada ofrece «Simulador de puntaje» en su navegación de escritorio y menú móvil, junto a «Mi meta». Reutiliza los enlaces y su foco para dar acceso directo a la herramienta existente.
 
+El aviso vigente del FUAS aparece antes de la presentación y del carrusel, en todo el ancho de la cuadrícula. Su orden visual coincide con el DOM para que también se lea primero con tecnología de asistencia. Conserva las fuentes y la lógica de fecha: sin JavaScript no afirma un cierre dependiente del día.
+
 ### Beneficios
 
 La página de beneficios usa la misma cabecera compartida que el explorador, la ficha y el comparador (`CabeceraInterior`), con accesos separados a los plazos de beneficios, al calendario de admisión y a la búsqueda de beneficios. La portada enlaza directamente a ambos calendarios, y «Mi meta» enlaza al calendario de admisión completo. Justificación: la persona distingue los plazos de beneficios de las fechas del proceso de admisión y puede llegar a cada calendario sin fijar primero una carrera ni recorrer el catálogo.
