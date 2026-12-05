@@ -52,6 +52,12 @@ Se procesaron en memoria los dos archivos oficiales descargados por Cristóbal d
 
 De cinco cortes publicados, uno cumple el control de recuento y coincide con el mínimo. En cuatro, el mínimo calculado coincide con la cifra publicada pero los recuentos difieren: 97/100, 23/24, 26/27 y 47/49. Según la regla del cargador, esas cuatro cifras **no quedan validadas** y requieren investigar la versión de los archivos y la carga publicada antes de concluir si corresponde ocultarlas. El [detalle agregado](../../datos/verificacion/c12-segunda-pasada/contraste-cortes-demre.csv) no incluye identificadores personales. Las versiones de los archivos descargados podrían diferir de las usadas en la carga original; no se atribuye la discrepancia a una causa sin comprobarla.
 
+## Ampliación del contraste de cortes
+
+Se contrastaron además los cinco cortes visibles de la primera muestra de 30 fichas con la misma combinación de archivos descargada el 5 de diciembre. En tres de ellos el número de seleccionados difiere de la estadística (48/50, 28/29 y 46/47), aunque los mínimos reproducen el valor publicado. En los otros dos los conteos y mínimos coinciden. [Detalle por carrera](../../datos/verificacion/c12-2026-12-04/contraste-cortes-demre.csv).
+
+Entre las dos muestras hay **siete cortes con recuentos discrepantes de diez cortes visibles examinados**. Esto no estima cuántos hay en todo el portal: las muestras no se diseñaron para ese indicador y las versiones de los archivos pueden diferir de las de la carga original. La comprobación se realizó contra capturas del 4 de diciembre, no contra una nueva lectura de cada ficha.
+
 ## Investigación de versiones · 5 de diciembre
 
 El [PR #248](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/pull/248) registra que el Archivo D original y las estadísticas fueron descargados el 17 de noviembre y que los archivos individuales se borraron de la carpeta temporal; no se versionaron. El informe agregado tampoco aparece en el historial Git ni en las copias locales revisadas. El registro no aporta huellas originales, así que no es posible comprobar identidad de archivos.
