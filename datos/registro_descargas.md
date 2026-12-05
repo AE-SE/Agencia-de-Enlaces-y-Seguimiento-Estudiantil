@@ -43,3 +43,9 @@ python datos/verificar_oferta_sies.py datos/crudos/Oferta_Academica_2026_SIES_05
 ```
 
 El script toma diez códigos únicos al azar, con semilla fija, entre las variantes de pregrado con al menos un cupo informado, ambas columnas de cupos numéricas y arancel positivo en pesos o UF. La salida `datos/procesados/muestra_oferta_sies_2026.csv` indica la fila exacta del XLSX, el código, la sede, la jornada, ambos semestres, el monto y su moneda original. Se lee el XLSX original sin modificarlo.
+
+## Reconsulta C12 · 4 de diciembre de 2026
+
+Sin modificar las fechas de las cargas originales, se descargaron para contraste local: [Buscador SIES 2025–2026](https://www.mifuturo.cl/wp-content/uploads/2025/12/Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx), 297.026 bytes, SHA-256 `d55d54ebf7c2cc471ec9d3bd370b4219d0dfa0558771058746cef20ec4a5b474`; y [Oferta Académica 2026](https://www.mifuturo.cl/wp-content/uploads/2026/06/Oferta_Academica_2026_SIES_05_06_2026_WEB_E.xlsx), 8.456.705 bytes, SHA-256 `6fd87f38d53747752d46ebb1f1bfda532c157297b1f1bc23b267887e46e87d56`. Ambos son XLSX válidos y coinciden con las huellas documentadas el 1 de diciembre. Se conservan fuera de Git en `datos/crudos/c12-2026-12-04/`; no se hizo una carga en la base.
+
+La dirección del Buscador sin `www` devolvió una página HTML de fuera de servicio, 4.909 bytes, SHA-256 de esa respuesta `a05e65ce86eeecd5b1d652f36f7b12cebe36d54abf68937d0e822fe50eda44a5`. Esta huella **no corresponde a una planilla SIES**. Véase [C12, revisión del 4 de diciembre](../docs/datos/revision-c12-2026-12-04.md).

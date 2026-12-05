@@ -1,0 +1,10 @@
+{
+  "fecha_ejecucion": "2026-12-04T22:51:41-03:00",
+  "muestra": "docs/datos/verificacion-de-fichas.md",
+  "modo": "capturas_locales",
+  "fichas_solicitadas": 30,
+  "fichas_leidas": 30,
+  "bloques": 406,
+  "errores": [],
+  "limite": "Presencia de contexto y enlaces; no contrasta exactitud ni contenido de las fuentes oficiales."
+}
