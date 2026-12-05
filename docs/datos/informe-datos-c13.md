@@ -48,6 +48,10 @@ El resultado no acredita la exactitud global: faltan otros indicadores, nueva co
 
 Se detectó que el enlace al Buscador sin `www` entrega HTML de fuera de servicio pese al HTTP 200; con `www` se obtiene el XLSX original. Falta corregir el enlace publicado. Permanece pendiente la aclaración de nivel SIES junto a los indicadores, propuesta en el PR #379. El aviso de la variante USACH V1 ya explica que no recibió estudiantes nuevos en 2026.
 
+## Segunda muestra adelantada
+
+El 4 de diciembre se seleccionaron 30 posiciones únicas sobre las 8.662 carreras que mostraba el explorador, incluyendo la última página parcial en el universo. La [segunda pasada parcial](segunda-pasada-c12-2026-12-04.md) encontró 120 controles de duración formal y costos coincidentes con Oferta Académica 2026. Sus 290 bloques con cifra mostraban fuente, período y fecha; 117 sin cifra mostraban explicación. Es un control de presencia para estos bloques, no una certificación de los demás indicadores. Falta contraste de las restantes fuentes y revisión independiente; no describe el estado futuro del 11 de diciembre.
+
 ## Datos no disponibles y limitaciones
 
 Una ausencia o supresión se presenta sin convertirla en cero y con el motivo correspondiente. La interpretación de las cifras debe respetar su nivel de origen, período y definición. Las comparaciones calculadas por el equipo requieren rótulo de elaboración propia y método.

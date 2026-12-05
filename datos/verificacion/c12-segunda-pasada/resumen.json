@@ -1,0 +1,10 @@
+{
+  "fecha_ejecucion": "2026-12-04T23:58:19-03:00",
+  "muestra": "datos/verificacion/c12-segunda-pasada/muestra.csv",
+  "modo": "capturas_locales",
+  "fichas_solicitadas": 30,
+  "fichas_leidas": 30,
+  "bloques": 407,
+  "errores": [],
+  "limite": "Presencia de contexto y enlaces; no contrasta exactitud ni contenido de las fuentes oficiales."
+}
