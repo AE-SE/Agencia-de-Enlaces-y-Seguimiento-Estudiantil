@@ -32,6 +32,12 @@ Las cinco fichas de la muestra que muestran ponderaciones y cupos se contrastaro
 
 La extracción textual orientó la revisión; queda pendiente la lectura independiente del PDF. Esto no certifica la ausencia de oferta en las otras 25 fichas, ni el puntaje de corte, matrícula total o acreditación.
 
+## Matrícula, acreditación y comparaciones · 5 de diciembre
+
+Se consultó [Matrícula en Educación Superior 2026 de Datos Abiertos Mineduc](https://datosabiertos.mineduc.cl/wp-content/uploads/2026/09/Matricula-Ed-Superior-2026.rar), SHA-256 `f3b1a496a8b96e0cf977a642fa7bfb4f477e7eb181e1568649b021455af19505`. El archivo contiene registros individuales: se procesó en memoria y solo se guardaron conteos por código de carrera e información institucional, sin filas de personas. Los 30 conteos de matrícula coinciden con las fichas. Los 30 estados de acreditación coinciden: 28 acreditadas con sus años y ambas fechas coincidentes, una no acreditada y una bajo tutela. Son los estados informados en la fuente de matrícula 2026, no una verificación de vigencia actual ante la CNA. [Detalle agregado](../../datos/verificacion/c12-segunda-pasada/contraste-matricula-acreditacion.csv).
+
+Se recalcularon con la planilla SIES las comparaciones de empleabilidad de las 17 fichas que las muestran. Sus mínimos, máximos y medianas visibles coinciden con el cálculo del proyecto cuando hay rango; [detalle](../../datos/verificacion/c12-segunda-pasada/contraste-comparaciones.csv). Esta comprobación usa los mismos algoritmos del proyecto y no constituye una validación independiente del método, del promedio por área ni de todos los conteos.
+
 ## Pendiente para completar C12
 
 Contrastar las nueve fichas sin correspondencia exacta y las demás fuentes para esta muestra, comprobar las comparaciones y validar semánticamente la fuente y explicación de cada bloque; registrar cualquier diferencia y su corrección. Otra persona debe revisar la muestra y el contraste. Si el equipo necesita conocer el estado del 11 de diciembre, tendrá que volver a verificar entonces: este adelanto no permite anticiparlo.
