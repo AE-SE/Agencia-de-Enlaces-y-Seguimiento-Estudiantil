@@ -50,7 +50,7 @@ Se detectó que el enlace al Buscador sin `www` entrega HTML de fuera de servici
 
 ## Segunda muestra adelantada
 
-El 4 de diciembre se seleccionaron 30 posiciones únicas sobre las 8.662 carreras que mostraba el explorador, incluyendo la última página parcial en el universo. La [segunda pasada parcial](segunda-pasada-c12-2026-12-04.md) encontró 120 controles de duración formal y costos coincidentes con Oferta Académica 2026. Sus 290 bloques con cifra mostraban fuente, período y fecha; 117 sin cifra mostraban explicación. Es un control de presencia para estos bloques, no una certificación de los demás indicadores. Falta contraste de las restantes fuentes y revisión independiente; no describe el estado futuro del 11 de diciembre.
+El 4 de diciembre se seleccionaron 30 posiciones únicas sobre las 8.662 carreras que mostraba el explorador, incluyendo la última página parcial en el universo. La [segunda pasada parcial](segunda-pasada-c12-2026-12-04.md) encontró 120 controles de duración formal y costos coincidentes con Oferta Académica 2026. Sus 290 bloques con cifra mostraban fuente, período y fecha; 117 sin cifra mostraban explicación. Es un control de presencia para estos bloques, no una certificación de los demás indicadores. El 5 de diciembre coincidieron además 105 controles de cinco indicadores SIES en 21 fichas con correspondencia; nueve no tuvieron coincidencia exacta. Falta contraste de las restantes fuentes y revisión independiente; no describe el estado futuro del 11 de diciembre.
 
 ## Datos no disponibles y limitaciones
 

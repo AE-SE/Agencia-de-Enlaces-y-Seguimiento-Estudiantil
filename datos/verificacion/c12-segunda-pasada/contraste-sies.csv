@@ -1,0 +1,106 @@
+variante,fila_sies,institucion_sies,carrera_generica_sies,indicador,valor_original,valor_esperado_sin_redondear,observado,coincide_presentacion
+I143S0C25J2V1,478,143,Técnico en Topografía,Empleabilidad al 1.er año,0.79661016949152541,79.66101694915254100,79.66,True
+I143S0C25J2V1,478,143,Técnico en Topografía,Retención de primer año,0.69512195121951215,69.51219512195121500,69.51,True
+I143S0C25J2V1,478,143,Técnico en Topografía,Continuidad de estudios,0.2462686567164179,24.6268656716417900,24.63,True
+I143S0C25J2V1,478,143,Técnico en Topografía,Duración de la carrera: plan y realidad,5.5853658536585362,5.5853658536585362,5.6,True
+I143S0C25J2V1,478,143,Técnico en Topografía,Ingreso al 4.º año,De $1 millón 200 mil a $1 millón 300 mil,De $1 millón 200 mil a $1 millón 300 mil,De $1 millón 200 mil a $1 millón 300 mil,True
+I100S5C350J1V1,40,430,Técnico en Administración de Empresas,Empleabilidad al 1.er año,0.58369002027483663,58.36900202748366300,58.37,True
+I100S5C350J1V1,40,430,Técnico en Administración de Empresas,Retención de primer año,0.67355864811133204,67.35586481113320400,67.36,True
+I100S5C350J1V1,40,430,Técnico en Administración de Empresas,Continuidad de estudios,0.33590441621294614,33.59044162129461400,33.59,True
+I100S5C350J1V1,40,430,Técnico en Administración de Empresas,Duración de la carrera: plan y realidad,6.732167832167832,6.732167832167832,6.7,True
+I100S5C350J1V1,40,430,Técnico en Administración de Empresas,Ingreso al 4.º año,De $1 millón a $1 millón 100 mil,De $1 millón a $1 millón 100 mil,De $1 millón a $1 millón 100 mil,True
+I89S3C24J1V2,1263,89,Pedagogía en Educación de Párvulos,Empleabilidad al 1.er año,0.57954545454545459,57.95454545454545900,57.95,True
+I89S3C24J1V2,1263,89,Pedagogía en Educación de Párvulos,Retención de primer año,0.9375,93.7500,93.75,True
+I89S3C24J1V2,1263,89,Pedagogía en Educación de Párvulos,Continuidad de estudios,0.038095238095238099,3.809523809523809900,3.81,True
+I89S3C24J1V2,1263,89,Pedagogía en Educación de Párvulos,Duración de la carrera: plan y realidad,9.1428571428571406,9.1428571428571406,9.1,True
+I89S3C24J1V2,1263,89,Pedagogía en Educación de Párvulos,Ingreso al 4.º año,De $900 mil a $1 millón,De $900 mil a $1 millón,De $900 mil a $1 millón,True
+I89S1C430J1V1,981,89,Ingeniería en Computación e Informática,Empleabilidad al 1.er año,0.77419354838709675,77.41935483870967500,77.42,True
+I89S1C430J1V1,981,89,Ingeniería en Computación e Informática,Retención de primer año,0.80172413793103448,80.17241379310344800,80.17,True
+I89S1C430J1V1,981,89,Ingeniería en Computación e Informática,Continuidad de estudios,0.021739130434782608,2.173913043478260800,2.17,True
+I89S1C430J1V1,981,89,Ingeniería en Computación e Informática,Duración de la carrera: plan y realidad,10.6,10.6,10.6,True
+I89S1C430J1V1,981,89,Ingeniería en Computación e Informática,Ingreso al 4.º año,De $2 millones a $2 millones 100 mil,De $2 millones a $2 millones 100 mil,De $2 millones a $2 millones 100 mil,True
+I100S24C357J2V1,105,430,Técnico en Gastronomía y Cocina,Empleabilidad al 1.er año,0.40363743033147553,40.36374303314755300,40.36,True
+I100S24C357J2V1,105,430,Técnico en Gastronomía y Cocina,Retención de primer año,0.76623376623376627,76.62337662337662700,76.62,True
+I100S24C357J2V1,105,430,Técnico en Gastronomía y Cocina,Continuidad de estudios,0.14114238410596028,14.11423841059602800,14.11,True
+I100S24C357J2V1,105,430,Técnico en Gastronomía y Cocina,Duración de la carrera: plan y realidad,6.569667738478028,6.569667738478028,6.6,True
+I100S24C357J2V1,105,430,Técnico en Gastronomía y Cocina,Ingreso al 4.º año,De $700 mil a $800 mil,De $700 mil a $800 mil,De $700 mil a $800 mil,True
+I137S1C40J1V1,501,137,Traducción e Interpretación,Empleabilidad al 1.er año,0.5,50.0,50,True
+I137S1C40J1V1,501,137,Traducción e Interpretación,Retención de primer año,0.625,62.500,62.5,True
+I137S1C40J1V1,501,137,Traducción e Interpretación,Continuidad de estudios,0.070512820512820512,7.051282051282051200,7.05,True
+I137S1C40J1V1,501,137,Traducción e Interpretación,Duración de la carrera: plan y realidad,11.593749999999991,11.593749999999991,11.6,True
+I137S1C40J1V1,501,137,Traducción e Interpretación,Ingreso al 4.º año,s/i,Sin cifra,Sin cifra,True
+I116S36C8J1V2,244,116,Ingeniería en Computación e Informática,Empleabilidad al 1.er año,0.70992366412213737,70.99236641221373700,70.99,True
+I116S36C8J1V2,244,116,Ingeniería en Computación e Informática,Retención de primer año,0.79545454545454541,79.54545454545454100,79.55,True
+I116S36C8J1V2,244,116,Ingeniería en Computación e Informática,Continuidad de estudios,0.016694490818030049,1.669449081803004900,1.67,True
+I116S36C8J1V2,244,116,Ingeniería en Computación e Informática,Duración de la carrera: plan y realidad,10.910447761194023,10.910447761194023,10.9,True
+I116S36C8J1V2,244,116,Ingeniería en Computación e Informática,Ingreso al 4.º año,De $1 millón 500 mil a $1 millón 600 mil,De $1 millón 500 mil a $1 millón 600 mil,De $1 millón 500 mil a $1 millón 600 mil,True
+I116S8C4J1V2,500,116,Trabajo Social,Empleabilidad al 1.er año,0.49687778768956287,49.68777876895628700,49.69,True
+I116S8C4J1V2,500,116,Trabajo Social,Retención de primer año,0.78097062579821197,78.09706257982119700,78.1,True
+I116S8C4J1V2,500,116,Trabajo Social,Continuidad de estudios,0.0087027468044601573,0.8702746804460157300,0.87,True
+I116S8C4J1V2,500,116,Trabajo Social,Duración de la carrera: plan y realidad,9.3430321592649328,9.3430321592649328,9.3,True
+I116S8C4J1V2,500,116,Trabajo Social,Ingreso al 4.º año,De $1 millón a $1 millón 100 mil,De $1 millón a $1 millón 100 mil,De $1 millón a $1 millón 100 mil,True
+I100S23C351J2V1,60,430,Técnico en Computación e Informática,Empleabilidad al 1.er año,0.65870488322717624,65.87048832271762400,65.87,True
+I100S23C351J2V1,60,430,Técnico en Computación e Informática,Retención de primer año,0.71454795777879765,71.45479577787976500,71.45,True
+I100S23C351J2V1,60,430,Técnico en Computación e Informática,Continuidad de estudios,0.20182787509520184,20.18278750952018400,20.18,True
+I100S23C351J2V1,60,430,Técnico en Computación e Informática,Duración de la carrera: plan y realidad,7.5377245508982007,7.5377245508982007,7.5,True
+I100S23C351J2V1,60,430,Técnico en Computación e Informática,Ingreso al 4.º año,De $1 millón 400 mil a $1 millón 500 mil,De $1 millón 400 mil a $1 millón 500 mil,De $1 millón 400 mil a $1 millón 500 mil,True
+I111S25C104J2V2,249,111,Ingeniería en Construcción,Empleabilidad al 1.er año,0.66046511627906979,66.04651162790697900,66.05,True
+I111S25C104J2V2,249,111,Ingeniería en Construcción,Retención de primer año,0.72727272727272729,72.72727272727272900,72.73,True
+I111S25C104J2V2,249,111,Ingeniería en Construcción,Continuidad de estudios,0.018884120171673818,1.888412017167381800,1.89,True
+I111S25C104J2V2,249,111,Ingeniería en Construcción,Duración de la carrera: plan y realidad,10.333021515434982,10.333021515434982,10.3,True
+I111S25C104J2V2,249,111,Ingeniería en Construcción,Ingreso al 4.º año,De $1 millón 300 mil a $1 millón 400 mil,De $1 millón 300 mil a $1 millón 400 mil,De $1 millón 300 mil a $1 millón 400 mil,True
+I113S6C459J1V1,469,113,Técnico en Servicio Social,Empleabilidad al 1.er año,0.34453781512605042,34.45378151260504200,34.45,True
+I113S6C459J1V1,469,113,Técnico en Servicio Social,Retención de primer año,0.59863945578231292,59.86394557823129200,59.86,True
+I113S6C459J1V1,469,113,Técnico en Servicio Social,Continuidad de estudios,0.24605678233438485,24.60567823343848500,24.61,True
+I113S6C459J1V1,469,113,Técnico en Servicio Social,Duración de la carrera: plan y realidad,6.2439024390243905,6.2439024390243905,6.2,True
+I113S6C459J1V1,469,113,Técnico en Servicio Social,Ingreso al 4.º año,s/i,Sin cifra,Sin cifra,True
+I456S1C66J2V1,36,456,Técnico en Administración de Empresas,Empleabilidad al 1.er año,0.30555555555555558,30.55555555555555800,30.56,True
+I456S1C66J2V1,36,456,Técnico en Administración de Empresas,Retención de primer año,0.70270270270270274,70.27027027027027400,70.27,True
+I456S1C66J2V1,36,456,Técnico en Administración de Empresas,Continuidad de estudios,0.30827067669172931,30.82706766917293100,30.83,True
+I456S1C66J2V1,36,456,Técnico en Administración de Empresas,Duración de la carrera: plan y realidad,6.4339622641509422,6.4339622641509422,6.4,True
+I456S1C66J2V1,36,456,Técnico en Administración de Empresas,Ingreso al 4.º año,s/i,Sin cifra,Sin cifra,True
+I100S24C374J1V1,129,430,Técnico en Mecánica Automotriz,Empleabilidad al 1.er año,0.70935435755380349,70.93543575538034900,70.94,True
+I100S24C374J1V1,129,430,Técnico en Mecánica Automotriz,Retención de primer año,0.6942990911594602,69.4299091159460200,69.43,True
+I100S24C374J1V1,129,430,Técnico en Mecánica Automotriz,Continuidad de estudios,0.20452082365691285,20.45208236569128500,20.45,True
+I100S24C374J1V1,129,430,Técnico en Mecánica Automotriz,Duración de la carrera: plan y realidad,6.9693034238488769,6.9693034238488769,7,True
+I100S24C374J1V1,129,430,Técnico en Mecánica Automotriz,Ingreso al 4.º año,De $1 millón 100 mil a $1 millón 200 mil,De $1 millón 100 mil a $1 millón 200 mil,De $1 millón 100 mil a $1 millón 200 mil,True
+I139S3C57J1V1,431,139,Técnico en Laboratorio Clínico,Empleabilidad al 1.er año,0.38461538461538464,38.46153846153846400,38.46,True
+I139S3C57J1V1,431,139,Técnico en Laboratorio Clínico,Retención de primer año,0.80555555555555558,80.55555555555555800,80.56,True
+I139S3C57J1V1,431,139,Técnico en Laboratorio Clínico,Continuidad de estudios,0.076271186440677971,7.627118644067797100,7.63,True
+I139S3C57J1V1,431,139,Técnico en Laboratorio Clínico,Duración de la carrera: plan y realidad,6.1063829787234027,6.1063829787234027,6.1,True
+I139S3C57J1V1,431,139,Técnico en Laboratorio Clínico,Ingreso al 4.º año,De $700 mil a $800 mil,De $700 mil a $800 mil,De $700 mil a $800 mil,True
+I143S0C26J2V2,383,143,Técnico en Construcción y Obras Civiles,Empleabilidad al 1.er año,0.65172413793103445,65.17241379310344500,65.17,True
+I143S0C26J2V2,383,143,Técnico en Construcción y Obras Civiles,Retención de primer año,0.63658536585365855,63.65853658536585500,63.66,True
+I143S0C26J2V2,383,143,Técnico en Construcción y Obras Civiles,Continuidad de estudios,0.46258992805755395,46.25899280575539500,46.26,True
+I143S0C26J2V2,383,143,Técnico en Construcción y Obras Civiles,Duración de la carrera: plan y realidad,6.1564482029598313,6.1564482029598313,6.2,True
+I143S0C26J2V2,383,143,Técnico en Construcción y Obras Civiles,Ingreso al 4.º año,De $1 millón a $1 millón 100 mil,De $1 millón a $1 millón 100 mil,De $1 millón a $1 millón 100 mil,True
+I143S20C651J1V1,339,143,Técnico en Administración de Empresas,Empleabilidad al 1.er año,0.68310970797158643,68.31097079715864300,68.31,True
+I143S20C651J1V1,339,143,Técnico en Administración de Empresas,Retención de primer año,0.66642857142857148,66.64285714285714800,66.64,True
+I143S20C651J1V1,339,143,Técnico en Administración de Empresas,Continuidad de estudios,0.40470162748643762,40.47016274864376200,40.47,True
+I143S20C651J1V1,339,143,Técnico en Administración de Empresas,Duración de la carrera: plan y realidad,5.7340659340659332,5.7340659340659332,5.7,True
+I143S20C651J1V1,339,143,Técnico en Administración de Empresas,Ingreso al 4.º año,De $1 millón a $1 millón 100 mil,De $1 millón a $1 millón 100 mil,De $1 millón a $1 millón 100 mil,True
+I71S1C69J2V3,1431,71,Periodismo,Empleabilidad al 1.er año,0.72549019607843135,72.54901960784313500,72.55,True
+I71S1C69J2V3,1431,71,Periodismo,Retención de primer año,0.83870967741935487,83.87096774193548700,83.87,True
+I71S1C69J2V3,1431,71,Periodismo,Continuidad de estudios,0.051470588235294115,5.147058823529411500,5.15,True
+I71S1C69J2V3,1431,71,Periodismo,Duración de la carrera: plan y realidad,11.4166666666667,11.4166666666667,11.4,True
+I71S1C69J2V3,1431,71,Periodismo,Ingreso al 4.º año,De $1 millón 200 mil a $1 millón 300 mil,De $1 millón 200 mil a $1 millón 300 mil,De $1 millón 200 mil a $1 millón 300 mil,True
+I39S2C26J1V1,1178,39,Nutrición y Dietética,Empleabilidad al 1.er año,0.47008547008547008,47.00854700854700800,47.01,True
+I39S2C26J1V1,1178,39,Nutrición y Dietética,Retención de primer año,0.79430379746835444,79.43037974683544400,79.43,True
+I39S2C26J1V1,1178,39,Nutrición y Dietética,Continuidad de estudios,0.015850144092219021,1.585014409221902100,1.59,True
+I39S2C26J1V1,1178,39,Nutrición y Dietética,Duración de la carrera: plan y realidad,11.915151515151502,11.915151515151502,11.9,True
+I39S2C26J1V1,1178,39,Nutrición y Dietética,Ingreso al 4.º año,De $1 millón a $1 millón 100 mil,De $1 millón a $1 millón 100 mil,De $1 millón a $1 millón 100 mil,True
+I143S20C30J1V1,487,143,Técnico Jurídico,Empleabilidad al 1.er año,0.56688963210702337,56.68896321070233700,56.69,True
+I143S20C30J1V1,487,143,Técnico Jurídico,Retención de primer año,0.68627450980392157,68.62745098039215700,68.63,True
+I143S20C30J1V1,487,143,Técnico Jurídico,Continuidad de estudios,0.25561312607944731,25.56131260794473100,25.56,True
+I143S20C30J1V1,487,143,Técnico Jurídico,Duración de la carrera: plan y realidad,5.7138728323699413,5.7138728323699413,5.7,True
+I143S20C30J1V1,487,143,Técnico Jurídico,Ingreso al 4.º año,De $900 mil a $1 millón,De $900 mil a $1 millón,De $900 mil a $1 millón,True
+I123S2C7J4V3,204,123,Comunicación Audiovisual y/o Multimedia,Empleabilidad al 1.er año,0.59154929577464788,59.15492957746478800,59.15,True
+I123S2C7J4V3,204,123,Comunicación Audiovisual y/o Multimedia,Retención de primer año,0.76470588235294112,76.47058823529411200,76.47,True
+I123S2C7J4V3,204,123,Comunicación Audiovisual y/o Multimedia,Continuidad de estudios,0.047058823529411764,4.705882352941176400,4.71,True
+I123S2C7J4V3,204,123,Comunicación Audiovisual y/o Multimedia,Duración de la carrera: plan y realidad,s/i,Sin cifra,Sin cifra,True
+I123S2C7J4V3,204,123,Comunicación Audiovisual y/o Multimedia,Ingreso al 4.º año,s/i,Sin cifra,Sin cifra,True
+I143S2C84J1V1,222,143,Diseño Gráfico,Empleabilidad al 1.er año,0.46610169491525422,46.61016949152542200,46.61,True
+I143S2C84J1V1,222,143,Diseño Gráfico,Retención de primer año,0.70056497175141241,70.05649717514124100,70.06,True
+I143S2C84J1V1,222,143,Diseño Gráfico,Continuidad de estudios,0.077777777777777779,7.777777777777777900,7.78,True
+I143S2C84J1V1,222,143,Diseño Gráfico,Duración de la carrera: plan y realidad,10.388888888888877,10.388888888888877,10.4,True
+I143S2C84J1V1,222,143,Diseño Gráfico,Ingreso al 4.º año,De $900 mil a $1 millón,De $900 mil a $1 millón,De $900 mil a $1 millón,True
