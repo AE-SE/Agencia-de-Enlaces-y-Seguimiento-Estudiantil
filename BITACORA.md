@@ -6,6 +6,11 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
 **Decisión del líder**: cuando pide «revisa el PR», Claude revisa, comenta en el PR (un solo comentario), arregla lo que puede, aprueba y fusiona sin volver a preguntar. Se detiene si queda un Crítico o Alto que no puede arreglar o que pide decisión, si el PR está en borrador o si Claude es autor de la rama.
 **Hecho**: regla escrita en AGENTS.md (sección 4.6), la skill `revisar-pr` y los documentos del equipo (`docs/equipo/README.md`, `primeros-pasos-github.md`, `reparto.md`, `protocolo-revision-prs-equipo.md`). El ADR 0008 queda igual: es histórico.
+**Revisión de los PR de Cris y Ale** (primera con la regla nueva): dos comentarios en vez de diecisiete, por el ritmo de GitHub (issue 389 para Cris; PR 395 para Ale, que cubre el 394).
+**Fusionados por decisión del líder**, aunque Cris no marcó «Leí y entiendo»: 397 (calendarios), 398 (Mi meta en el encabezado), 399 (carrusel de diez herramientas y simulador en la portada), 400 (aviso del FUAS antes del título) y 396 (acceso a la comparación). Claude agregó un commit en 399, 400 y 396: choques de `docs/diseno.md` (sección nueva «Portada: carrusel y cabecera»), estilos `.indicadores` sin uso y el párrafo del comparador que decía que «Buscar» era la única acción principal. Integración probada antes de fusionar: lint, tipos, 404 pruebas unitarias y Playwright; `main` quedó idéntico a esa integración.
+**Callejón**: en local fallan 10 de 154 pruebas de Playwright (admisión directa, comparador a 200 %, hoja, tarjetas y cabeceras), también sobre `main` limpio; en la integración continua pasan. Probable causa: los datos locales no son los de ejemplo. Sin investigar.
+**Sin fusionar**: 394 y 395 de Ale (dos Altos: H1, H3 y H4 «cumplidas» frente a «tareas en secuencia», y registro de P6 a P10 sin ubicación ni contraste; el 395 choca con el 387). Borradores de Cris: el 379 ya corrigió lo del 2-dic; 381 y 388 se pueden fusionar al salir de borrador; 384, 385 y 387 sin la casilla.
+**Siguiente**: revisión del martes 8-dic.
 
 ## 2026-12-02 (noche: las 13 carreras DEMRE 2027 quedan «por confirmar»)
 
