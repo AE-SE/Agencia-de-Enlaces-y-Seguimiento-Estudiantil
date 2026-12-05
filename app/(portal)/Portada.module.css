@@ -62,10 +62,6 @@
 .controlesCarrusel[hidden] { display: flex; visibility: hidden; }
 .controlesCarrusel > button { display: grid; place-items: center; min-inline-size: var(--objetivo-tactil); min-block-size: var(--objetivo-tactil); border: var(--borde) solid var(--color-marca-linea); border-radius: 50%; cursor: pointer; }
 .controlesCarrusel > button:disabled { opacity: 0.4; cursor: default; }
-.indicadores { display: flex; }
-.indicadores button { display: grid; place-items: center; inline-size: var(--objetivo-tactil); block-size: var(--objetivo-tactil); cursor: pointer; }
-.indicadores span { inline-size: var(--espacio-2); block-size: var(--espacio-2); border: var(--borde) solid var(--color-marca-texto); border-radius: 50%; }
-.indicadores [aria-pressed="true"] span { background: var(--color-marca-linea); border-color: var(--color-marca-linea); inline-size: var(--espacio-3); block-size: var(--espacio-3); }
 .cuentaCarrusel { font-family: var(--fuente-cifras); font-size: var(--texto-m1); white-space: nowrap; }
 .controlesCarrusel { flex-wrap: wrap; }
 .estacion, .hero { scroll-margin-block-start: calc(var(--alto-cabecera-portal, 0px) + var(--espacio-4)); }

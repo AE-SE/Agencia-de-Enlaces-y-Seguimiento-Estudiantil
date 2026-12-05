@@ -27,3 +27,13 @@ description: Pauta para revisar un pull request de este repositorio. Úsala cuan
 ## Regla final
 
 Si tienes dudas sobre un punto Crítico o Alto, no se aprueba: se pregunta en el PR.
+
+## Después del informe (Claude, cuando el líder pide «revisa el PR»)
+
+El pedido es la confirmación del líder: el trabajo termina con el PR fusionado, no con el informe ([AGENTS.md, sección 4](../../../AGENTS.md)).
+
+1. Publica el informe en el PR como **un solo comentario**.
+2. Aplica en la rama los arreglos que puedes hacer tú (commit y push).
+3. Aprueba y fusiona a `main` como un solo commit. En un PR del líder GitHub no deja aprobar: comenta y fusiona.
+4. **Detente, sin aprobar ni fusionar, y avisa al líder** si queda un Crítico o Alto que no puedes arreglar o que pide su decisión, si el PR está en borrador o si eres autor de la rama (el líder revisa además lo visual y los textos).
+5. Antes de fusionar, comprueba que la rama esté al día con `main` y que pasen los checks.

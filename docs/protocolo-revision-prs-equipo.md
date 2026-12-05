@@ -131,6 +131,8 @@ El informe tiene siempre el mismo orden:
 3. Con la confirmación, el PR se fusiona a `main` como un solo commit.
 4. Quien escribió el PR no fusiona su propio PR.
 
+Cuando el líder le pide a Claude «revisa el PR», ese pedido es la confirmación: Claude comenta, arregla lo que puede, aprueba y fusiona, salvo las excepciones de [AGENTS.md, sección 4](../AGENTS.md).
+
 **Tiempos:** cada PR se revisa en la ventana de martes o viernes y como máximo en 2 días hábiles.
 
 ---

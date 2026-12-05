@@ -17,7 +17,7 @@ R: ejecuta; A: aprueba (uno por tarea); C: consultado; I: informado.
 | Encuesta, medición de tiempo y entrevistas | A | R | R |
 | Informe y presentación | A/R | R | R |
 
-Roles: Rafael, arquitectura, privacidad y criterio de alternativas (líder); Alejandro, interfaz y medición con personas; Cristóbal, datos, contenido e identidad visual. Claude revisa y fusiona con la confirmación del líder.
+Roles: Rafael, arquitectura, privacidad y criterio de alternativas (líder); Alejandro, interfaz y medición con personas; Cristóbal, datos, contenido e identidad visual. Claude revisa y fusiona cuando el líder se lo pide.
 
 ## 2. Calendario y entregables (`plan.md`, Tablas 3.7 y 3.10). Estado al 26 de noviembre: las filas con fecha anterior están cumplidas, reasignadas o retiradas; el estado vigente está en `plan.md`
 
