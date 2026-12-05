@@ -348,7 +348,7 @@ la búsqueda y los filtros mantienen el formulario GET y su navegación normal.
 
 Con carreras elegidas, una acción principal coral permite ir directamente a los datos comparados. El destino funciona con teclado y sin JavaScript, tanto en la tabla como en la vista por carrera del teléfono. «Buscar» pasa a acción secundaria mientras haya carreras elegidas.
 
-Cada carrera elegida es una tarjeta con los colores de marca, igual que el bloque de identidad de las tarjetas del explorador, y su nombre completo en negrita. «Quitar carrera» va subrayado sobre ese fondo, sin relleno, para que la única acción principal (coral) siga siendo «Buscar». Los resultados para agregar son filas con separador y enlace subrayado. El buscador conserva su formulario GET, que funciona sin JavaScript. No se cambia el ancho de la página ni el quiebre de palabras de la tabla (ver el comparador a 200 %).
+Cada carrera elegida es una tarjeta con los colores de marca, igual que el bloque de identidad de las tarjetas del explorador, y su nombre completo en negrita. «Quitar carrera» va subrayado sobre ese fondo, sin relleno, para no competir con la única acción principal (coral): «Buscar» mientras no hay carreras elegidas y «Ver comparación de carreras» cuando las hay. Los resultados para agregar son filas con separador y enlace subrayado. El buscador conserva su formulario GET, que funciona sin JavaScript. No se cambia el ancho de la página ni el quiebre de palabras de la tabla (ver el comparador a 200 %).
 
 ### Cabecera y tarjetas del comparador
 
