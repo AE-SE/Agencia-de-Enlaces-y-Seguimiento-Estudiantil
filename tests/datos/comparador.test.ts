@@ -59,3 +59,18 @@ test('el enlace con búsqueda escapa signos del texto sin romper la dirección',
   assert.equal(params.get('carreras'), carreras[0].codigo_sies);
   assert.equal([...params.keys()].length, 2);
 });
+
+test('la paginación conserva selección y filtros y reinicia al agregar una carrera', () => {
+  const filtros = { texto: 'derecho', regiones: ['Metropolitana'], tipos: ['universidad'], jornadas: ['Diurna'] };
+  const seleccion = carreras.slice(0, 1);
+  const ruta = new URL(rutaDelComparadorConBusqueda(seleccion, filtros, 2), 'http://local');
+  assert.equal(ruta.searchParams.get('pagina'), '2');
+  assert.equal(ruta.searchParams.get('carreras'), seleccion[0].codigo_sies);
+  assert.equal(ruta.searchParams.get('q'), filtros.texto);
+  assert.deepEqual(ruta.searchParams.getAll('region'), filtros.regiones);
+  assert.deepEqual(ruta.searchParams.getAll('tipo'), filtros.tipos);
+  assert.deepEqual(ruta.searchParams.getAll('jornada'), filtros.jornadas);
+  const alAgregar = new URL(rutaDelComparadorConBusqueda(carreras.slice(0, 2), filtros), 'http://local');
+  assert.equal(alAgregar.searchParams.has('pagina'), false);
+  assert.equal(new URL(rutaDelComparadorConBusqueda([], filtros, 0), 'http://local').searchParams.has('pagina'), false);
+});

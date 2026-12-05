@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import type { Carrera } from '@/lib/datos/carreras';
 import { MAXIMO_CARRERAS_COMPARADAS, rutaDelComparadorConBusqueda } from '@/lib/datos/comparador';
 import { filtrarCarreras } from '@/lib/datos/buscar';
-import { filtrosDesdeUrl } from '@/lib/datos/consultas';
+import { filtrosDesdeUrl, paginaDesdeUrl, POR_PAGINA } from '@/lib/datos/consultas';
 import { carrerasPorCodigos, buscarCarreras } from '@/lib/datos/oferta-remota';
 
 import { Comparador } from './Comparador';
@@ -23,10 +23,12 @@ function valor(v: string | string[] | undefined): string {
 }
 
 // Cuántas carreras se listan para agregar; el total se informa aparte.
-const MAXIMO_RESULTADOS = 10;
+const MAXIMO_RESULTADOS = POR_PAGINA;
 
 export default async function PaginaComparador({ searchParams }: Props) {
   const params = await searchParams;
+  const pagina = paginaDesdeUrl(params);
+  let paginas = 1;
   const codigos = valor(params.carreras)
     .split(',')
     .filter(Boolean)
@@ -43,7 +45,8 @@ export default async function PaginaComparador({ searchParams }: Props) {
   try {
     seleccionadas = await carrerasPorCodigos(codigos);
     if ((q || hayFiltros) && seleccionadas.length < MAXIMO_CARRERAS_COMPARADAS) {
-      const { carreras, total } = await buscarCarreras(filtros, 1);
+      const { carreras, total } = await buscarCarreras(filtros, pagina);
+      paginas = Math.max(1, Math.ceil(total / POR_PAGINA));
       const disponibles = carreras.filter((carrera) => !seleccionadas.some((item) => item.codigo_sies === carrera.codigo_sies));
       // El total de la búsqueda incluye las carreras ya elegidas, que no se listan: se descuentan para
       // no decir «Mostramos 1 de 2» cuando la otra es la que ya está en la comparación. Se cuentan con
@@ -74,6 +77,10 @@ export default async function PaginaComparador({ searchParams }: Props) {
       quitarHref={quitarHref}
       resultados={resultados}
       q={q}
+      pagina={pagina}
+      paginas={paginas}
+      anteriorHref={pagina > 1 ? rutaDelComparadorConBusqueda(seleccionadas, filtros, pagina - 1) : undefined}
+      siguienteHref={pagina < paginas ? rutaDelComparadorConBusqueda(seleccionadas, filtros, pagina + 1) : undefined}
       filtros={filtros}
       hayBusqueda={Boolean(q || hayFiltros)}
       totalResultados={totalResultados}
