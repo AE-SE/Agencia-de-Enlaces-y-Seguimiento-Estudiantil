@@ -52,7 +52,7 @@ export function ProximoPlazo({ meta }: { meta: Preferencia }) {
           ))}
         </ul>
       )}
-      <p><Link className={estilos.enlace} href="/beneficios#calendario-admision" prefetch={false}>Ver el calendario completo</Link></p>
+      <p><Link className={estilos.enlace} href="/beneficios#calendario-admision" prefetch={false}>Ver calendario de admisión completo</Link></p>
     </section>
   );
 }

@@ -358,7 +358,7 @@ Las once filas del comparador van en cuatro grupos que responden una pregunta de
 
 ### Beneficios
 
-La página de beneficios usa la misma cabecera compartida que el explorador, la ficha y el comparador (`CabeceraInterior`), con dos accesos a sus secciones: «Ver calendario» y «Buscar beneficios». Justificación: la persona reconoce dónde está con el mismo recorrido en todo el portal, y los accesos evitan recorrer el catálogo completo para llegar a los plazos.
+La página de beneficios usa la misma cabecera compartida que el explorador, la ficha y el comparador (`CabeceraInterior`), con accesos separados a los plazos de beneficios, al calendario de admisión y a la búsqueda de beneficios. La portada enlaza directamente a ambos calendarios, y «Mi meta» enlaza al calendario de admisión completo. Justificación: la persona distingue los plazos de beneficios de las fechas del proceso de admisión y puede llegar a cada calendario sin fijar primero una carrera ni recorrer el catálogo.
 
 La búsqueda de beneficios filtra el catálogo en el dispositivo y requiere JavaScript; no es un formulario GET como el explorador de carreras. Sin JavaScript se conserva el catálogo completo, sus fuentes y el calendario, con un aviso junto al buscador. Una prueba de accesibilidad comprueba que cada beneficio y cada plazo muestren su fuente y su fecha sin JavaScript.
 
