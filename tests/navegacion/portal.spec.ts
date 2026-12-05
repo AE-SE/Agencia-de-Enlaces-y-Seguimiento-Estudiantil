@@ -13,7 +13,7 @@ test("el menú cierra con Escape, clic fuera y salida del foco", async ({ page }
   const resumen = page.getByText("Menú", { exact: true });
   await resumen.click();
   const enlaces = page.getByRole("navigation", { name: "Navegación móvil" }).getByRole("link");
-  await expect(enlaces).toHaveText(["Simulador de puntaje", "Mi meta", "Carreras", "Comparador", "Beneficios y plazos"]);
+  await expect(enlaces).toHaveText(["Simulador de puntaje", "Carreras", "Comparador", "Beneficios y plazos", "Mi meta"]);
   await enlaces.first().focus();
   await enlaces.first().press("Escape");
   await expect(menu).not.toHaveAttribute("open");

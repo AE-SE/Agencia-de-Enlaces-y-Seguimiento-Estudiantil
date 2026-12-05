@@ -41,18 +41,20 @@ export default async function PaginaComparador({ searchParams }: Props) {
   let seleccionadas: Carrera[] = [];
   let resultados: { carrera: Carrera; href: string }[] = [];
   let totalResultados = 0;
+  let textoSugerido: string | undefined;
   let error = false;
   try {
     seleccionadas = await carrerasPorCodigos(codigos);
     if ((q || hayFiltros) && seleccionadas.length < MAXIMO_CARRERAS_COMPARADAS) {
-      const { carreras, total } = await buscarCarreras(filtros, pagina);
+      const { carreras, total, sugerencia } = await buscarCarreras(filtros, pagina);
+      textoSugerido = sugerencia;
       paginas = Math.max(1, Math.ceil(total / POR_PAGINA));
       const disponibles = carreras.filter((carrera) => !seleccionadas.some((item) => item.codigo_sies === carrera.codigo_sies));
       // El total de la búsqueda incluye las carreras ya elegidas, que no se listan: se descuentan para
       // no decir «Mostramos 1 de 2» cuando la otra es la que ya está en la comparación. Se cuentan con
       // el mismo criterio de la búsqueda (filtrarCarreras), aunque no estén en la primera página.
       // Mismo cast que usa oferta-remota.ts: un tipo que no existe en la URL simplemente no coincide.
-      const elegidasQueCoinciden = filtrarCarreras(seleccionadas, filtros as Parameters<typeof filtrarCarreras>[1]).length;
+      const elegidasQueCoinciden = filtrarCarreras(seleccionadas, { ...filtros, texto: sugerencia ?? filtros.texto } as Parameters<typeof filtrarCarreras>[1]).length;
       totalResultados = Math.max(disponibles.length, total - elegidasQueCoinciden);
       resultados = disponibles
         .slice(0, MAXIMO_RESULTADOS)
@@ -81,6 +83,7 @@ export default async function PaginaComparador({ searchParams }: Props) {
       paginas={paginas}
       anteriorHref={pagina > 1 ? rutaDelComparadorConBusqueda(seleccionadas, filtros, pagina - 1) : undefined}
       siguienteHref={pagina < paginas ? rutaDelComparadorConBusqueda(seleccionadas, filtros, pagina + 1) : undefined}
+      textoSugerido={textoSugerido}
       filtros={filtros}
       hayBusqueda={Boolean(q || hayFiltros)}
       totalResultados={totalResultados}

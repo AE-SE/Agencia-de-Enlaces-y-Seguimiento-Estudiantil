@@ -1,5 +1,6 @@
 import type { Carrera } from './carreras.ts';
 import type { TipoInstitucion } from './tipos.ts';
+import erroresBusqueda from './errores-busqueda.json' with { type: 'json' };
 
 export type FiltrosCarreras = {
   texto?: string;
@@ -80,7 +81,10 @@ export const MAXIMO_TERMINOS = 5;
 // «u de chile» se busca como la frase «universidad de chile»: palabra por palabra coincidía con la Austral,
 // la Católica y toda institución con «chile» en el nombre. Sin palabra de enlace («u chile») no se arma frase.
 export function terminosDeBusqueda(texto: string): string[] {
-  const palabras = normalizar(texto).split(' ').filter(Boolean);
+  // Solo equivalencias explícitas: nunca se adivina una carrera por parecido ni se cambia el dato oficial.
+  const correcciones: Readonly<Record<string, string>> = erroresBusqueda;
+  const palabras = normalizar(texto).split(' ').filter(Boolean)
+    .map((palabra) => Object.hasOwn(correcciones, palabra) ? correcciones[palabra] : palabra);
   const terminos: string[] = [];
   for (let i = 0; i < palabras.length; i += 1) {
     const palabra = palabras[i];

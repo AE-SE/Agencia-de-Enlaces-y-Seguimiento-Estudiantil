@@ -384,6 +384,10 @@ El aviso va en un recuadro de borde punteado (`--borde` dashed, `--color-borde`)
 
 El comparador muestra la página completa del buscador compartido (hasta 25 resultados) y ofrece enlaces «Página anterior» y «Página siguiente». Conserva la búsqueda, los filtros y las carreras elegidas; los enlaces funcionan sin JavaScript y tienen objetivo táctil y foco con tokens. Esto permite llegar a coincidencias que antes se ocultaban después de las diez primeras. Las carreras ya elegidas se omiten de cada página.
 
+### Sugerencia de búsqueda y orden de la navegación
+
+La sugerencia de búsqueda se explica con texto y enlace («¿Buscabas…?»), sin depender de color ni sustituir silenciosamente lo escrito. Conserva filtros y selección en el enlace del comparador. «Mi meta» es el último enlace de navegación de portada para quedar en el extremo derecho en escritorio; en móvil conserva el mismo orden de lectura.
+
 ## 10. Pendientes
 
 

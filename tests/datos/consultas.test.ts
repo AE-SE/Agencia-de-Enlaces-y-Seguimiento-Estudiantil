@@ -171,3 +171,9 @@ test("la región de O'Higgins se muestra sin abreviaturas y las demás igual", (
   assert.equal(nombreDeRegion('Biobío'), 'Biobío');
   assert.equal(nombreDeRegion('constructor'), 'constructor');
 });
+
+test('la búsqueda remota corrige los mismos errores que la búsqueda local', () => {
+  const filtros = { texto: 'ingeneria comercial', regiones: [], tipos: [], jornadas: [] };
+  assert.equal(parametrosBusqueda(filtros, 1).toString(), parametrosBusqueda({ ...filtros, texto: 'ingeniería comercial' }, 1).toString());
+  assert.deepEqual(parametrosPorGrupos(filtros, 1), parametrosPorGrupos({ ...filtros, texto: 'ingeniería comercial' }, 1));
+});

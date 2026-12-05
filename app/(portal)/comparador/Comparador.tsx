@@ -1,3 +1,4 @@
+import { SugerenciaBusqueda } from '@/app/_componentes/SugerenciaBusqueda';
 import { AlertTriangle, ArrowUpRight, Search, X } from 'lucide-react';
 import Link from 'next/link';
 
@@ -22,6 +23,7 @@ type Props = {
   quitarHref: Record<string, string>;
   resultados: Resultado[];
   q: string;
+  textoSugerido?: string;
   filtros: FiltrosBusqueda;
   // Hay texto o algún filtro: solo entonces se listan resultados.
   hayBusqueda: boolean;
@@ -121,7 +123,7 @@ function BloqueCarrera({ carrera, repetidos }: { carrera: Carrera; repetidos: Re
   );
 }
 
-export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, hayBusqueda, totalResultados, quitarFiltrosHref, carrerasActuales, error, pagina = 1, paginas = 1, anteriorHref, siguienteHref }: Props) {
+export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, hayBusqueda, totalResultados, quitarFiltrosHref, carrerasActuales, textoSugerido, error, pagina = 1, paginas = 1, anteriorHref, siguienteHref }: Props) {
   // Elegidas y resultados juntos: un resultado gemelo de una carrera ya elegida también debe distinguirse.
   const repetidos = codigosRepetidos([...seleccionadas, ...resultados.map(({ carrera }) => carrera)]);
   return (
@@ -163,6 +165,7 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
               </form>
             ) : <p>Ya elegiste tres carreras. Quita una para agregar otra.</p>}
 
+            {textoSugerido ? <SugerenciaBusqueda texto={textoSugerido} filtros={filtros} ruta="/comparador" carreras={seleccionadas.map(c => c.codigo_sies).join(',')} /> : null}
             {hayBusqueda && !error && seleccionadas.length < 3 ? (
               resultados.length ? (
                 <>

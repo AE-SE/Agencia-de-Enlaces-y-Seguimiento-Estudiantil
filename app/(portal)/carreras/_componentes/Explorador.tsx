@@ -1,3 +1,4 @@
+import { SugerenciaBusqueda } from '@/app/_componentes/SugerenciaBusqueda';
 import Link from 'next/link';
 import { ArrowUpRight, Columns2, Search, MapPin, CircleAlert } from 'lucide-react';
 
@@ -23,6 +24,7 @@ import { CargaExplorador } from './CargaExplorador';
 type Props = {
   carreras: Carrera[];
   total: number;
+  textoSugerido?: string;
   pagina: number;
   paginas: number;
   filtros: FiltrosBusqueda;
@@ -97,7 +99,7 @@ function hrefConPagina(filtros: FiltrosBusqueda, pagina: number): string {
   return texto ? `/carreras?${texto}` : '/carreras';
 }
 
-export function Explorador({ carreras, total, pagina, paginas, filtros, error }: Props) {
+export function Explorador({ carreras, total, pagina, paginas, filtros, error, textoSugerido }: Props) {
   const hayFiltros = filtros.regiones.length + filtros.tipos.length + filtros.jornadas.length > 0;
   const sugerencia = filtros.texto
     ? (hayFiltros ? 'Prueba con otra palabra o quitando algunos filtros.' : 'Prueba con otra palabra o revisa cómo está escrita.')
@@ -121,6 +123,8 @@ export function Explorador({ carreras, total, pagina, paginas, filtros, error }:
         <p>Escribe la carrera, la institución o la comuna, y filtra por región, tipo de institución o jornada.</p>
       </CabeceraInterior>
       <main id="contenido" tabIndex={-1} aria-labelledby="titulo-pagina">
+      {textoSugerido ? <SugerenciaBusqueda texto={textoSugerido} filtros={filtros} ruta="/carreras" /> : null}
+
         <CargaExplorador>
           <form className={estilos.buscador} method="get" action="/carreras" aria-label="Buscar y filtrar carreras">
             <div className={estilos.campo}>
