@@ -5,7 +5,7 @@ import { rutaDeLaHoja } from '@/lib/datos/hoja';
 import { datoDeFila, filasDelGrupo, GRUPOS_DE_FILAS, type FilaIndicador } from '@/lib/datos/indicadores-vista';
 import type { Carrera } from '@/lib/datos/carreras';
 import { fechaLarga, periodoLegible } from '@/lib/datos/fechas';
-import { nombreDeFuente } from '@/lib/datos/fuentes';
+import { nombreDeFuente, urlDeFuente } from '@/lib/datos/fuentes';
 import { textoParaLectura } from '@/lib/datos/texto';
 import { codigosRepetidos, textoDeVersion } from '@/lib/datos/version-plan';
 import { aPreferencia } from '@/lib/meta/preferencias';
@@ -64,7 +64,7 @@ function Celda({ carrera, fila, repetidos }: { carrera: Carrera; fila: FilaIndic
           <div className={estilos.metadatos}>
             <p>Período: {periodoLegible(dato.periodo)}</p>
             {dato.nota ? <p>{dato.nota}</p> : null}
-            <p>Fuente: <a href={dato.url}>{nombreDeFuente(dato.fuente)}</a> · Consultada el <time dateTime={dato.fecha_consulta}>{fechaLarga(dato.fecha_consulta)}</time>.</p>
+            <p>Fuente: <a href={urlDeFuente(dato.url)}>{nombreDeFuente(dato.fuente)}</a> · Consultada el <time dateTime={dato.fecha_consulta}>{fechaLarga(dato.fecha_consulta)}</time>.</p>
           </div>
         </>
       )}
