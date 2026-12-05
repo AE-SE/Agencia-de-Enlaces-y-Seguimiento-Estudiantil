@@ -360,6 +360,12 @@ Las once filas del comparador van en cuatro grupos que responden una pregunta de
 
 El encabezado incluye un enlace «Mi meta», también en el menú móvil de la portada. Permite volver a las preferencias guardadas sin abrir de nuevo una ficha. En las páginas interiores va junto a la marca, como acceso auxiliar, para conservar las cuatro paradas del recorrido. Usa los colores, el foco y el objetivo táctil del encabezado; en la página de meta indica la ubicación con `aria-current="page"`.
 
+### Portada: carrusel y cabecera
+
+El carrusel reúne accesos a carreras, comparación, puntaje, meta, beneficios, FUAS, admisión, ocupaciones, preguntas y fuentes. Conserva flechas y contador, sin avance automático. Las escenas nuevas usan rieles, colores existentes e iconos de calculadora, meta y orientación. Al cambiar de diapositiva, una llegada de `--mov-entrada` explica la transición y termina; en el metro se mueve solo el convoy sobre los rieles. Los tokens anulan el movimiento si la persona pide movimiento reducido.
+
+La cabecera de portada ofrece «Simulador de puntaje» en su navegación de escritorio y menú móvil, junto a «Mi meta». Reutiliza los enlaces y su foco para dar acceso directo a la herramienta existente.
+
 ### Beneficios
 
 La página de beneficios usa la misma cabecera compartida que el explorador, la ficha y el comparador (`CabeceraInterior`), con accesos separados a los plazos de beneficios, al calendario de admisión y a la búsqueda de beneficios. La portada enlaza directamente a ambos calendarios, y «Mi meta» enlaza al calendario de admisión completo. Justificación: la persona distingue los plazos de beneficios de las fechas del proceso de admisión y puede llegar a cada calendario sin fijar primero una carrera ni recorrer el catálogo.
