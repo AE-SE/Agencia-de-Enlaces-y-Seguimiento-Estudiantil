@@ -4,11 +4,37 @@ import { test } from 'node:test';
 import { filtrarCarreras, normalizar, ordenarAlfabetico, terminosDeBusqueda } from '../../lib/datos/buscar.ts';
 import { listarCarreras } from '../../lib/datos/carreras.ts';
 import { rutaDeCarrera } from '../../lib/datos/ruta.ts';
+import erroresBusqueda from '../../lib/datos/errores-busqueda.json' with { type: 'json' };
 
 // Las pruebas usan la muestra, no la oferta exportada.
 process.env.OFERTA_RUTA = new URL('../../datos/ejemplos/carreras.json', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 
 const carreras = listarCarreras();
+
+test('cada equivalencia es normalizada, directa y produce los mismos términos que su destino', () => {
+  for (const [error, correcto] of Object.entries(erroresBusqueda)) {
+    assert.equal(normalizar(error), error);
+    assert.equal(normalizar(correcto), correcto);
+    assert.notEqual(error, correcto);
+    assert.equal(Object.hasOwn(erroresBusqueda, correcto), false, `Corrección encadenada: ${error}`);
+    assert.deepEqual(terminosDeBusqueda(error), terminosDeBusqueda(correcto), error);
+  }
+});
+
+test('combina varios errores con filtros y conserva los nombres de las carreras', () => {
+  for (const [error, correcto] of [
+    ['tecncio enfemeRIA', 'tecnico enfermeria'],
+    ['ingeneria infromatica', 'ingenieria informatica'],
+    ['diseon graifco', 'diseno grafico'],
+    ['gastronmia internacinoal', 'gastronomia internacional'],
+    ['trabajo soical', 'trabajo social'],
+  ]) {
+    const filtros = { texto: error, regiones: [] as string[], tipos: [] as const };
+    const encontrados = filtrarCarreras(carreras, filtros);
+    assert.ok(encontrados.length > 0, error);
+    assert.deepEqual(encontrados, filtrarCarreras(carreras, { ...filtros, texto: correcto }));
+  }
+});
 
 test('normaliza tildes, mayusculas y signos', () => {
   assert.equal(normalizar('Enfermería: ¡TÉCNICA!'), 'enfermeria tecnica');
