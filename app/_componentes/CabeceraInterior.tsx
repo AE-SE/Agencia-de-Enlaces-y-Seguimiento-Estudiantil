@@ -55,6 +55,7 @@ export function CabeceraInterior({ pagina, titulo, children, acciones }: { pagin
           <Link href="/" aria-label="Agencia de Enlace y Seguimiento Estudiantil, inicio">
             <Image src="/marca/logo-horizontal-oscuro.svg" alt="Agencia de Enlace y Seguimiento Estudiantil" width={1547} height={314} priority className={estilos.logo} />
           </Link>
+          <Link href="/meta" className={estilos.accesoMeta} aria-current={pagina === "meta" ? "page" : undefined}>Mi meta</Link>
         </div>
         <nav className={estilos.recorrido} aria-label="Recorrido del portal">
           {PARADAS.map(({ href, nombre }) => (

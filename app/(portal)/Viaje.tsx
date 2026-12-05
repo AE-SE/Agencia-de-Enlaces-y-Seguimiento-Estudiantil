@@ -15,6 +15,7 @@ const ESTACIONES = [
 ] as const;
 
 const ENLACES = [
+  { href: "/meta", texto: "Mi meta" },
   { href: "/carreras", texto: "Carreras" },
   { href: "/comparador", texto: "Comparador" },
   { href: "/beneficios", texto: "Beneficios y plazos" },
