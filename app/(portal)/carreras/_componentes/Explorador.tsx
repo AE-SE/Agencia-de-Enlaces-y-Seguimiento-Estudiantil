@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight, Columns2, Search, MapPin, CircleAlert } from 'lucide-react';
 
 import { fechaLarga, periodoLegible } from '@/lib/datos/fechas';
-import { nombreDeFuente } from '@/lib/datos/fuentes';
+import { nombreDeFuente, urlDeFuente } from '@/lib/datos/fuentes';
 import type { Carrera, Indicador } from '@/lib/datos/carreras';
 import { parametrosPorGrupos, usaOrdenPorRelevancia, type FiltrosBusqueda, nombreDeRegion } from '@/lib/datos/consultas';
 import { FILAS_INDICADORES, motivoSinFila } from '@/lib/datos/indicadores-vista';
@@ -58,7 +58,7 @@ function DatoClave({ carrera, tipo, titulo, queMide }: { carrera: Carrera; tipo:
           {indicador.nota ? <p>{indicador.nota}</p> : null}
           <p className={estilos.fuente}>
             Fuente:{' '}
-            <a href={indicador.url}>{nombreDeFuente(indicador.fuente)}</a>
+            <a href={urlDeFuente(indicador.url)}>{nombreDeFuente(indicador.fuente)}</a>
             {' '}· Consultada el {fechaLarga(indicador.fecha_consulta)}
           </p>
         </>
