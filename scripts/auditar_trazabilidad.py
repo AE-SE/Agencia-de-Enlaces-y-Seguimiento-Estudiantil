@@ -110,7 +110,7 @@ def main():
     errores = [r for r in resultados if 'error' in r]
     if filas:
         with (args.salida / 'indicadores.csv').open('w', newline='') as archivo:
-            escritor = csv.DictWriter(archivo, fieldnames=list(filas[0]))
+            escritor = csv.DictWriter(archivo, fieldnames=list(filas[0]), lineterminator='\n')
             escritor.writeheader()
             escritor.writerows(filas)
     resumen = {'fecha_ejecucion': datetime.now(ZoneInfo('America/Santiago')).isoformat(timespec='seconds'), 'muestra': str(args.muestra), 'modo': 'capturas_locales' if args.sin_red else 'consulta_directa', 'fichas_solicitadas': len(urls), 'fichas_leidas': len(resultados) - len(errores), 'bloques': len(filas), 'errores': errores, 'limite': 'Presencia de contexto y enlaces; no contrasta exactitud ni contenido de las fuentes oficiales.'}
