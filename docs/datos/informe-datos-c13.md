@@ -1,6 +1,6 @@
 # C13 · Informe de datos para el entregable
 
-**Borrador actualizado el 4 de diciembre de 2026.** No constituye el informe final ni acredita el cumplimiento total de I-OE1a. Se completará con la revisión del 11 de diciembre y las correcciones aprobadas.
+**Borrador actualizado el 5 de diciembre de 2026.** No constituye el informe final ni acredita el cumplimiento total de I-OE1a. Se completará con la revisión del 11 de diciembre y las correcciones aprobadas.
 
 ## Objetivo y alcance
 
@@ -50,7 +50,21 @@ Se detectó que el enlace al Buscador sin `www` entrega HTML de fuera de servici
 
 ## Segunda muestra adelantada
 
-El 4 de diciembre se seleccionaron 30 posiciones únicas sobre las 8.662 carreras que mostraba el explorador, incluyendo la última página parcial en el universo. La [segunda pasada parcial](segunda-pasada-c12-2026-12-04.md) encontró 120 controles de duración formal y costos coincidentes con Oferta Académica 2026. Sus 290 bloques con cifra mostraban fuente, período y fecha; 117 sin cifra mostraban explicación. Es un control de presencia para estos bloques, no una certificación de los demás indicadores. El 5 de diciembre coincidieron además 105 controles de cinco indicadores SIES en 21 fichas con correspondencia; nueve no tuvieron coincidencia exacta. Falta contraste de las restantes fuentes y revisión independiente; no describe el estado futuro del 11 de diciembre.
+El 4 de diciembre se seleccionaron 30 posiciones únicas sobre las 8.662 carreras que mostraba el explorador, incluyendo la última página parcial en el universo. La [segunda pasada parcial](segunda-pasada-c12-2026-12-04.md) registra estos controles:
+
+- Coincidieron 120 controles de duración formal y costos con Oferta Académica 2026. Incluyen ausencias y sumas, no son 120 cifras independientes.
+- Los 290 bloques con cifra mostraban fuente, período y fecha; los 117 sin cifra mostraban explicación. Es un control de presencia, no de la validez de cada enlace o explicación.
+- Coincidieron 105 controles de cinco indicadores SIES en 21 fichas con correspondencia exacta. Las nueve restantes no tuvieron coincidencia exacta; los nombres similares no acreditan equivalencia.
+- Coincidieron las ponderaciones, mínimos y cupos de las cinco fichas que los mostraban con la oferta DEMRE 2027, y los 30 conteos de matrícula con Datos Abiertos Mineduc 2026. El estado de acreditación coincide con esa fuente histórica, sin verificar su vigencia actual ante la CNA.
+- Los rangos, medianas y promedios por área de 17 comparaciones reproducen los cálculos del proyecto; esto no valida independientemente el método.
+
+La consulta adelantada no describe el estado del 11 de diciembre. Faltan controles y revisión independiente.
+
+## Puntajes de corte: discrepancias pendientes
+
+En las dos muestras se revisaron diez cortes visibles con archivos de Datos abiertos DEMRE descargados el 5 de diciembre. En siete, el mínimo calculado reproduce la cifra publicada, pero el número de seleccionados no coincide con la estadística oficial. Los otros tres cumplen ambos controles. El detalle y el método están en el [registro de la segunda pasada](segunda-pasada-c12-2026-12-04.md#contraste-de-cortes-demre--5-de-diciembre).
+
+En el conjunto de 2.147 carreras con seleccionados oficiales, la combinación de archivos descargada el 5 de diciembre produce 1.030 recuentos coincidentes y 1.117 diferentes. La carga histórica del [PR #248](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/pull/248) registró 1.650 y 497, respectivamente. No se conservaron las huellas de los archivos originales, por lo que no se sabe si son las mismas versiones. Estos resultados no permiten estimar cuántos cortes publicados están afectados ni concluir que la carga original sea incorrecta.
 
 ## Datos no disponibles y limitaciones
 
@@ -60,8 +74,9 @@ La primera muestra no incluyó las 14 fichas de la última página y no cubrió 
 
 ## Pendientes para el cierre
 
-1. Completar el contraste de los indicadores y cruces que aún faltan en C12, incluida la variante de admisión USACH, y registrar valores, ubicación, períodos y tratamiento.
+1. Completar el contraste de los indicadores y cruces que aún faltan en C12, incluidas las nueve correspondencias SIES no resueltas, y registrar valores, ubicación, períodos y tratamiento.
 2. Completar la segunda pasada prevista para el 11 de diciembre con una selección que incluya todo el listado y documentar el procedimiento.
 3. Verificar en el sitio publicado las correcciones aprobadas y dejar evidencia de los hallazgos y su estado.
 4. Incorporar al informe final los resultados reales de la segunda pasada y la revisión independiente. No atribuir un resultado global de 100 % antes de contar con las comprobaciones.
-5. Revisar vigencia y términos de las fuentes, y entregar este informe al responsable de integrar el entregable.
+5. Recuperar los archivos DEMRE originales o el informe agregado por carrera, y contrastar la carga publicada antes de decidir el tratamiento de los cortes.
+6. Revisar vigencia y términos de las fuentes, y entregar este informe al responsable de integrar el entregable.
