@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Calculator, Flag, Compass } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Tren, Vagon, ComparacionIlustrada, CalendarioIlustrado, FuentesIlustradas } from "./Tren";
@@ -22,6 +22,11 @@ const ENLACES = [
   { href: "/meta", texto: "Mi meta" },
 ] as const;
 
+function EstadoEnlaceCarreras() {
+  const { pending } = useLinkStatus();
+  return <span role="status">{pending ? " · Cargando carreras…" : ""}</span>;
+}
+
 export function NavegacionPortal({ actual }: { actual?: string }) {
   const menu = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
@@ -36,7 +41,7 @@ export function NavegacionPortal({ actual }: { actual?: string }) {
     <div className={estilos.navegacion}>
       <Link href="/" aria-label="Agencia de Enlace y Seguimiento Estudiantil, inicio"><Image src="/marca/logo-horizontal-oscuro.svg" alt="Agencia de Enlace & Seguimiento Estudiantil" width={1547} height={314} priority className={estilos.logo} /></Link>
       <nav className={estilos.menuEscritorio} aria-label="Navegación principal">
-        {ENLACES.map(({ href, texto }) => <Link key={href} href={href} aria-current={actual === href ? "page" : undefined}>{texto}</Link>)}
+        {ENLACES.map(({ href, texto }) => <Link key={href} href={href} aria-current={actual === href ? "page" : undefined}>{texto}{href === "/carreras" ? <EstadoEnlaceCarreras /> : null}</Link>)}
       </nav>
       <details key={actual ?? "/"} ref={menu} className={estilos.menuMovil} onKeyDown={(evento) => {
         if (evento.key === "Escape") {
@@ -47,7 +52,7 @@ export function NavegacionPortal({ actual }: { actual?: string }) {
       }} onBlur={(evento) => {
         if (!evento.currentTarget.contains(evento.relatedTarget)) evento.currentTarget.open = false;
       }}><summary>Menú</summary><nav aria-label="Navegación móvil">
-        {ENLACES.map(({ href, texto }) => <Link key={href} href={href} aria-current={actual === href ? "page" : undefined}>{texto}</Link>)}
+        {ENLACES.map(({ href, texto }) => <Link key={href} href={href} aria-current={actual === href ? "page" : undefined}>{texto}{href === "/carreras" ? <EstadoEnlaceCarreras /> : null}</Link>)}
       </nav></details>
     </div>
   );

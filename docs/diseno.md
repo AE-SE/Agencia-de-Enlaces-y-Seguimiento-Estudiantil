@@ -336,6 +336,11 @@ sede y jornada. La medida, el período, la fuente y la fecha acompañan su valor
 
 ### Espera accesible del explorador
 
+Los enlaces «Carreras» de la navegación anuncian «Cargando carreras…» mientras
+Next.js completa la navegación (`useLinkStatus`). No mueven el foco ni bloquean
+el sitio. Se conserva la respuesta HTML completa sin JavaScript: `loading.tsx`
+deja las páginas dinámicas en la espera si no se ejecuta el reemplazo del contenido.
+
 Al enviar un formulario válido se anuncia «Buscando carreras…». Las tres tarjetas
 son decorativas: no representan la cantidad de resultados y quedan ocultas para
 lectores de pantalla. El ciclo usa `--mov-carga` y solo se anima si la persona
