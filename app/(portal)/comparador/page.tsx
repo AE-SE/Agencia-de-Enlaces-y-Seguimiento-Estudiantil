@@ -82,7 +82,7 @@ export default async function PaginaComparador({ searchParams }: Props) {
       q={q}
       pagina={pagina}
       paginas={paginas}
-      anteriorHref={pagina > 1 ? rutaDelComparadorConBusqueda(seleccionadas, filtros, pagina - 1) : undefined}
+      anteriorHref={pagina > 1 ? rutaDelComparadorConBusqueda(seleccionadas, filtros, pagina > paginas ? 1 : pagina - 1) : undefined}
       siguienteHref={pagina < paginas ? rutaDelComparadorConBusqueda(seleccionadas, filtros, pagina + 1) : undefined}
       textoSugerido={textoSugerido}
       filtros={filtros}
