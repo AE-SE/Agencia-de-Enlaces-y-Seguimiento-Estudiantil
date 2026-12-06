@@ -1,6 +1,6 @@
 # Revisión del Entregable Parte II contra la plantilla
 
-Revisión de contenido del 6 de diciembre de 2026, con apoyo de Codex. Base: `main`, commit `2d0944c`. No certifica cumplimiento ni reemplaza la evaluación docente.
+Revisión de contenido del 5 de diciembre de 2026, con apoyo de Codex. Base: `main`, commit `2d0944c`. No certifica cumplimiento ni reemplaza la evaluación docente.
 
 ## Documento recibido
 
