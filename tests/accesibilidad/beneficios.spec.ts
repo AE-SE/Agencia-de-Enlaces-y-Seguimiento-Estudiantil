@@ -66,11 +66,11 @@ test('la búsqueda actualiza el catálogo y mantiene disponible el calendario', 
   const buscador = page.getByRole('searchbox');
   const beneficios = page.getByRole('region', { name: 'Busca beneficios' });
   await buscador.fill('  gratuidad  ');
-  await expect(page.getByRole('status')).toHaveText('1 beneficio encontrado.');
+  await expect(beneficios.getByRole('status')).toHaveText('1 beneficio encontrado.');
   await expect(beneficios.getByRole('article')).toHaveCount(1);
   await expect(beneficios.getByRole('heading', { name: 'Gratuidad', exact: true })).toBeVisible();
   await buscador.fill('busqueda sin coincidencias');
-  await expect(page.getByRole('status')).toHaveText('0 beneficios encontrados.');
+  await expect(beneficios.getByRole('status')).toHaveText('0 beneficios encontrados.');
   await expect(beneficios.getByRole('article')).toHaveCount(0);
   await expect(beneficios.getByText('No encontramos beneficios con esa búsqueda. Prueba con otro nombre.')).toBeVisible();
   await expect(page.getByRole('region', { name: 'Plazos de beneficios 2027' }).getByRole('listitem')).toHaveCount(calendario.plazos.length);
