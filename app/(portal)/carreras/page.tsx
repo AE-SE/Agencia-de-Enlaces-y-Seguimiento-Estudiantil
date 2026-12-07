@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 import { Explorador } from './_componentes/Explorador';
 import { filtrosDesdeUrl, paginaDesdeUrl, totalPaginas } from '@/lib/datos/consultas';
-import { buscarCarreras } from '@/lib/datos/oferta-remota';
+import { buscarCarreras, listarInstituciones } from '@/lib/datos/oferta-remota';
 
 export const metadata: Metadata = {
   title: 'Explorador de carreras',
@@ -16,13 +16,15 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 
 export default async function PaginaExplorador({ searchParams }: Props) {
   const params = await searchParams;
+  const instituciones = await listarInstituciones().catch(() => []);
   const filtros = filtrosDesdeUrl(params);
   const pagina = paginaDesdeUrl(params);
   let carreras: Awaited<ReturnType<typeof buscarCarreras>>['carreras'] = [];
   let total = 0;
+  let sugerencia: string | undefined;
   let error = false;
   try {
-    ({ carreras, total } = await buscarCarreras(filtros, pagina));
+    ({ carreras, total, sugerencia } = await buscarCarreras(filtros, pagina));
   } catch (e) {
     console.error('explorador: no se pudo consultar la oferta', e instanceof Error ? e.message : String(e));
     error = true;
@@ -32,9 +34,11 @@ export default async function PaginaExplorador({ searchParams }: Props) {
     <Explorador
       carreras={carreras}
       total={total}
+      textoSugerido={sugerencia}
       pagina={pagina}
       paginas={totalPaginas(total)}
       filtros={filtros}
+      instituciones={instituciones}
       error={error}
     />
   );

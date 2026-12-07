@@ -18,7 +18,7 @@ import { filasDePonderaciones } from '@/lib/datos/ponderaciones';
 import { carrerasPorCodigos } from '@/lib/datos/oferta-remota';
 import { COMO_SE_CALCULA, costoPrimerAnio } from '@/lib/datos/costo';
 import { fechaLarga } from '@/lib/datos/fechas';
-import { nombreDeFuente } from '@/lib/datos/fuentes';
+import { nombreDeFuente, urlDeFuente } from '@/lib/datos/fuentes';
 import { rutaDelComparador } from '@/lib/datos/comparador';
 import { hoyEnChile } from '../../../beneficios/beneficios';
 import { codigoDeSegmento, rutaDeCarrera } from '@/lib/datos/ruta';
@@ -79,7 +79,7 @@ function Fuentes({ carrera }: { carrera: Carrera }) {
       <ul>
         {fuentes.map((fuente) => (
           <li key={fuente.url}>
-            <a href={fuente.url}>{nombreDeFuente(fuente.fuente)}</a> · Consultada el {fechaLarga(fuente.fecha_consulta)}
+            <a href={urlDeFuente(fuente.url)}>{nombreDeFuente(fuente.fuente)}</a> · Consultada el {fechaLarga(fuente.fecha_consulta)}
           </li>
         ))}
       </ul>

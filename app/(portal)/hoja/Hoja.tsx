@@ -7,7 +7,7 @@ import { Boton } from '@/app/_componentes/Boton';
 import { CabeceraInterior } from '@/app/_componentes/CabeceraInterior';
 import type { Carrera } from '@/lib/datos/carreras';
 import { fechaLarga, periodoLegible } from '@/lib/datos/fechas';
-import { nombreDeFuente } from '@/lib/datos/fuentes';
+import { nombreDeFuente, urlDeFuente } from '@/lib/datos/fuentes';
 import { nombreCompleto, textoDeLaHoja, type Anotaciones } from '@/lib/datos/hoja';
 import { codigosRepetidos } from '@/lib/datos/version-plan';
 import { datoDeFila, filasDelGrupo, GRUPOS_DE_FILAS } from '@/lib/datos/indicadores-vista';
@@ -103,7 +103,7 @@ function BloqueDeCarrera({ etiqueta, carrera, repetidos }: { etiqueta: string; c
                     <dd className={estilos.nota}>{dato.motivo}</dd>
                   ) : (
                     <dd className={estilos.nota}>
-                      Período: {periodoLegible(dato.periodo)}. Fuente: <a href={dato.url}>{nombreDeFuente(dato.fuente)}</a>. Consultada el {fechaLarga(dato.fecha_consulta)}.
+                      Período: {periodoLegible(dato.periodo)}. Fuente: <a href={urlDeFuente(dato.url)}>{nombreDeFuente(dato.fuente)}</a>. Consultada el {fechaLarga(dato.fecha_consulta)}.
                       {dato.nota ? ` ${dato.nota}` : null}
                     </dd>
                   )}

@@ -1,8 +1,10 @@
+import { SugerenciaBusqueda } from '@/app/_componentes/SugerenciaBusqueda';
+import { IrAResultados } from '@/app/_componentes/IrAResultados';
 import Link from 'next/link';
 import { ArrowUpRight, Columns2, Search, MapPin, CircleAlert } from 'lucide-react';
 
 import { fechaLarga, periodoLegible } from '@/lib/datos/fechas';
-import { nombreDeFuente } from '@/lib/datos/fuentes';
+import { nombreDeFuente, urlDeFuente } from '@/lib/datos/fuentes';
 import type { Carrera, Indicador } from '@/lib/datos/carreras';
 import { parametrosPorGrupos, usaOrdenPorRelevancia, type FiltrosBusqueda, nombreDeRegion } from '@/lib/datos/consultas';
 import { FILAS_INDICADORES, motivoSinFila } from '@/lib/datos/indicadores-vista';
@@ -23,9 +25,11 @@ import { CargaExplorador } from './CargaExplorador';
 type Props = {
   carreras: Carrera[];
   total: number;
+  textoSugerido?: string;
   pagina: number;
   paginas: number;
   filtros: FiltrosBusqueda;
+  instituciones?: string[];
   error?: boolean;
 };
 
@@ -56,7 +60,7 @@ function DatoClave({ carrera, tipo, titulo, queMide }: { carrera: Carrera; tipo:
           {indicador.nota ? <p>{indicador.nota}</p> : null}
           <p className={estilos.fuente}>
             Fuente:{' '}
-            <a href={indicador.url}>{nombreDeFuente(indicador.fuente)}</a>
+            <a href={urlDeFuente(indicador.url)}>{nombreDeFuente(indicador.fuente)}</a>
             {' '}· Consultada el {fechaLarga(indicador.fecha_consulta)}
           </p>
         </>
@@ -88,6 +92,7 @@ function TextoPista({ pista, filtros }: { pista: Pista; filtros: FiltrosBusqueda
 // Enlace a otra página de resultados, manteniendo los filtros.
 function hrefConPagina(filtros: FiltrosBusqueda, pagina: number): string {
   const p = new URLSearchParams();
+  for (const nombre of filtros.instituciones ?? []) p.append('institucion', nombre);
   if (filtros.texto) p.set('q', filtros.texto);
   for (const r of filtros.regiones) p.append('region', r);
   for (const t of filtros.tipos) p.append('tipo', t);
@@ -97,8 +102,8 @@ function hrefConPagina(filtros: FiltrosBusqueda, pagina: number): string {
   return texto ? `/carreras?${texto}` : '/carreras';
 }
 
-export function Explorador({ carreras, total, pagina, paginas, filtros, error }: Props) {
-  const hayFiltros = filtros.regiones.length + filtros.tipos.length + filtros.jornadas.length > 0;
+export function Explorador({ carreras, total, pagina, paginas, filtros, error, textoSugerido, instituciones = [] }: Props) {
+  const hayFiltros = filtros.regiones.length + filtros.tipos.length + filtros.jornadas.length + (filtros.instituciones?.length ?? 0) > 0;
   const sugerencia = filtros.texto
     ? (hayFiltros ? 'Prueba con otra palabra o quitando algunos filtros.' : 'Prueba con otra palabra o revisa cómo está escrita.')
     : filtros.regiones.length === 1 && !filtros.tipos.length && !filtros.jornadas.length
@@ -121,6 +126,8 @@ export function Explorador({ carreras, total, pagina, paginas, filtros, error }:
         <p>Escribe la carrera, la institución o la comuna, y filtra por región, tipo de institución o jornada.</p>
       </CabeceraInterior>
       <main id="contenido" tabIndex={-1} aria-labelledby="titulo-pagina">
+      {textoSugerido ? <SugerenciaBusqueda texto={textoSugerido} filtros={filtros} ruta="/carreras" /> : null}
+
         <CargaExplorador>
           <form className={estilos.buscador} method="get" action="/carreras" aria-label="Buscar y filtrar carreras">
             <div className={estilos.campo}>
@@ -128,12 +135,13 @@ export function Explorador({ carreras, total, pagina, paginas, filtros, error }:
               {/* El ejemplo describe el campo; fuera de la etiqueta para que no alargue su nombre accesible. */}
               <p id="busqueda-ejemplo" className={estilos.ejemplo}>Por ejemplo: enfermería u de chile</p>
               <div className={estilos.entrada}>
+                <input type="hidden" name="ver" value="resultados" />
                 <input id="busqueda" name="q" defaultValue={filtros.texto} aria-describedby="busqueda-ejemplo" />
                 <button className={estilos.buscar} type="submit"><Search aria-hidden="true" />Buscar</button>
               </div>
             </div>
 
-            <FiltrosCarreras filtros={filtros} quitarHref="/carreras" />
+            <FiltrosCarreras instituciones={instituciones} filtros={filtros} quitarHref="/carreras" />
           </form>
 
           {error ? (
@@ -145,7 +153,8 @@ export function Explorador({ carreras, total, pagina, paginas, filtros, error }:
 
           {!error ? <section className={estilos.resultados} aria-labelledby="resultados">
             <div className={estilos.resumen}>
-              <h2 id="resultados">Resultados</h2>
+              <IrAResultados destino="resultados" />
+              <h2 id="resultados" tabIndex={-1}>Resultados</h2>
               <p aria-live="polite">{total.toLocaleString('es-CL')} {total === 1 ? 'carrera encontrada' : 'carreras encontradas'}</p>
               {pista ? <TextoPista pista={pista} filtros={filtros} /> : null}
               {/* Con cero resultados no hay orden que explicar. */}

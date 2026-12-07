@@ -171,3 +171,23 @@ test("la región de O'Higgins se muestra sin abreviaturas y las demás igual", (
   assert.equal(nombreDeRegion('Biobío'), 'Biobío');
   assert.equal(nombreDeRegion('constructor'), 'constructor');
 });
+
+test('la búsqueda remota corrige los mismos errores que la búsqueda local', () => {
+  const filtros = { texto: 'ingeneria comercial', regiones: [], tipos: [], jornadas: [] };
+  assert.equal(parametrosBusqueda(filtros, 1).toString(), parametrosBusqueda({ ...filtros, texto: 'ingeniería comercial' }, 1).toString());
+  assert.deepEqual(parametrosPorGrupos(filtros, 1), parametrosPorGrupos({ ...filtros, texto: 'ingeniería comercial' }, 1));
+});
+
+test('la institución se conserva en la URL y consulta por igualdad sin mezclarla con el texto', () => {
+  const filtros = filtrosDesdeUrl({ institucion: 'Duoc UC', q: 'enfermería', tipo: '' });
+  assert.deepEqual(filtros.instituciones, ['Duoc UC']);
+  assert.deepEqual(filtros.tipos, []);
+  assert.equal(parametrosBusqueda(filtros, 1).get('programa.institucion.nombre'), 'in.("Duoc UC")');
+});
+
+
+test('la URL admite varias instituciones, elimina duplicados y omite el campo vacío', () => {
+  const filtros = filtrosDesdeUrl({ institucion: ['IP Duoc UC', 'IP INACAP', 'IP Duoc UC', ''] });
+  assert.deepEqual(filtros.instituciones, ['IP Duoc UC', 'IP INACAP']);
+  assert.equal(parametrosBusqueda(filtros, 1).get('programa.institucion.nombre'), 'in.("IP Duoc UC","IP INACAP")');
+});

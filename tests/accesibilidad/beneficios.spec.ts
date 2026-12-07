@@ -19,7 +19,7 @@ test('los beneficios y plazos conservan sus datos y fuentes sin JavaScript', asy
     await expect(tarjeta.getByRole('link', { name: beneficio.url, exact: false })).toHaveAttribute('href', beneficio.url);
     await expect(tarjeta.locator('time')).toHaveAttribute('datetime', beneficio.fecha_consulta);
   }
-  const plazos = pagina.getByRole('region', { name: 'Calendario de plazos' });
+  const plazos = pagina.getByRole('region', { name: 'Plazos de beneficios 2027' });
   await expect(plazos.getByRole('listitem')).toHaveCount(calendario.plazos.length);
   for (const plazo of calendario.plazos) {
     const fila = plazos.getByRole('listitem').filter({ has: pagina.getByRole('heading', { name: plazo.proceso, exact: true }) });
@@ -38,8 +38,8 @@ test('los beneficios y plazos conservan sus datos y fuentes sin JavaScript', asy
       await expect(fila).toContainText(plazo.motivo_sin_fecha!);
     }
   }
-  await pagina.getByRole('link', { name: 'Ver calendario', exact: true }).click();
-  await expect(pagina.getByRole('heading', { name: 'Calendario de plazos', exact: true })).toBeInViewport();
+  await pagina.getByRole('link', { name: 'Ver plazos de beneficios', exact: true }).click();
+  await expect(pagina.getByRole('heading', { name: 'Plazos de beneficios 2027', exact: true })).toBeInViewport();
   await contexto.close();
 });
 
@@ -73,7 +73,7 @@ test('la búsqueda actualiza el catálogo y mantiene disponible el calendario', 
   await expect(page.getByRole('status')).toHaveText('0 beneficios encontrados.');
   await expect(beneficios.getByRole('article')).toHaveCount(0);
   await expect(beneficios.getByText('No encontramos beneficios con esa búsqueda. Prueba con otro nombre.')).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Calendario de plazos' }).getByRole('listitem')).toHaveCount(calendario.plazos.length);
+  await expect(page.getByRole('region', { name: 'Plazos de beneficios 2027' }).getByRole('listitem')).toHaveCount(calendario.plazos.length);
   await buscador.fill('');
   await expect(beneficios.getByRole('article')).toHaveCount(catalogo.beneficios.length);
 });
@@ -81,10 +81,10 @@ test('la búsqueda actualiza el catálogo y mantiene disponible el calendario', 
 test('los accesos al calendario y al catálogo trasladan el foco de teclado', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/beneficios');
-  const calendario = page.getByRole('link', { name: 'Ver calendario', exact: true });
+  const calendario = page.getByRole('link', { name: 'Ver plazos de beneficios', exact: true });
   await calendario.focus();
   await calendario.press('Enter');
-  const titulo = page.getByRole('heading', { name: 'Calendario de plazos', exact: true });
+  const titulo = page.getByRole('heading', { name: 'Plazos de beneficios 2027', exact: true });
   await expect(titulo).toBeFocused();
   await expect(titulo).toBeInViewport();
   expect(await titulo.evaluate(elemento => getComputedStyle(elemento).outlineStyle)).toBe('solid');

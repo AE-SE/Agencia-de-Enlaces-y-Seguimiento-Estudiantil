@@ -2,6 +2,24 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-05 (revisión de los PR 403 a 407 de Cris)
+
+**Hecho**: revisión `revisar-pr` con ciclo completo. Se fusionaron, en este orden, el 407 (enlace al XLSX del SIES con `www`), el 403 (paginación del comparador), el 404 (equivalencias y sugerencia «¿Buscabas…?») y el 406 (filtros con selectores e instituciones, salto a resultados, navegación de portada en las páginas interiores). Cada uno tiene un solo comentario con los hallazgos. Claude agregó commits a los cuatro: en el 407, `urlDeFuente` también en el explorador, el ingreso y la lista de fuentes de la ficha; en el 404, la sugerencia con tildes (`textoParaLectura`) y antes de la lista del comparador; en el 406, las instituciones cuentan en el mensaje vacío y se conservan en la sugerencia. En los tres últimos, las secciones de `docs/diseno.md` pasaron a ir antes de «10. Pendientes». La integración de las cuatro ramas se probó en local (lint, tipos y 417 pruebas unitarias) y `main` quedó idéntico a ella; Playwright pasó en la integración continua de cada PR.
+**Contrastado**: la URL del SIES sin `www` responde 200 con HTML de 4.909 bytes; con `www`, el XLSX de 297.026 bytes y SHA-256 `d55d54eb…5b474`.
+**Sin fusionar**: el 405 (capa de pantalla completa con el metro al entrar a Carreras) espera la decisión del líder: bloquea la página en cada visita con una espera promedio de 0,88 s; la alternativa propuesta es `carreras/loading.tsx` con el esqueleto existente. El 394 y el 395 de Ale y los borradores de Cris (379 a 388) no tienen cambios desde la revisión del 4-dic.
+**Decisión a revisar**: el 406 cambió las casillas por selectores de una opción; ya no se pueden elegir varias regiones, tipos o jornadas desde los controles.
+**Siguiente**: decisión sobre el 405; revisión del martes 8-dic.
+
+## 2026-12-04 («revisa el PR» es el ciclo completo)
+
+**Decisión del líder**: cuando pide «revisa el PR», Claude revisa, comenta en el PR (un solo comentario), arregla lo que puede, aprueba y fusiona sin volver a preguntar. Se detiene si queda un Crítico o Alto que no puede arreglar o que pide decisión, si el PR está en borrador o si Claude es autor de la rama.
+**Hecho**: regla escrita en AGENTS.md (sección 4.6), la skill `revisar-pr` y los documentos del equipo (`docs/equipo/README.md`, `primeros-pasos-github.md`, `reparto.md`, `protocolo-revision-prs-equipo.md`). El ADR 0008 queda igual: es histórico.
+**Revisión de los PR de Cris y Ale** (primera con la regla nueva): dos comentarios en vez de diecisiete, por el ritmo de GitHub (issue 389 para Cris; PR 395 para Ale, que cubre el 394).
+**Fusionados por decisión del líder**, aunque Cris no marcó «Leí y entiendo»: 397 (calendarios), 398 (Mi meta en el encabezado), 399 (carrusel de diez herramientas y simulador en la portada), 400 (aviso del FUAS antes del título) y 396 (acceso a la comparación). Claude agregó un commit en 399, 400 y 396: choques de `docs/diseno.md` (sección nueva «Portada: carrusel y cabecera»), estilos `.indicadores` sin uso y el párrafo del comparador que decía que «Buscar» era la única acción principal. Integración probada antes de fusionar: lint, tipos, 404 pruebas unitarias y Playwright; `main` quedó idéntico a esa integración.
+**Callejón**: en local fallan 10 de 154 pruebas de Playwright (admisión directa, comparador a 200 %, hoja, tarjetas y cabeceras), también sobre `main` limpio; en la integración continua pasan. Probable causa: los datos locales no son los de ejemplo. Sin investigar.
+**Sin fusionar**: 394 y 395 de Ale (dos Altos: H1, H3 y H4 «cumplidas» frente a «tareas en secuencia», y registro de P6 a P10 sin ubicación ni contraste; el 395 choca con el 387). Borradores de Cris: el 379 ya corrigió lo del 2-dic; 381 y 388 se pueden fusionar al salir de borrador; 384, 385 y 387 sin la casilla.
+**Siguiente**: revisión del martes 8-dic.
+
 ## 2026-12-02 (noche: las 13 carreras DEMRE 2027 quedan «por confirmar»)
 
 **Pedido**: asignar código DEMRE a las 13 carreras. **No se hizo**: ninguna fuente oficial une su código SIES con el DEMRE 2027 (el PDF no trae código SIES; la oferta 2026 de Mineduc no las tiene), y emparejar por nombre rompe la regla 8; en dos hay dos versiones del plan. **Decisión del líder**: dejar de decir «ingreso directo».
