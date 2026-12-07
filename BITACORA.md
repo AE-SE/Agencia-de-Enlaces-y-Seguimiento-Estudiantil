@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-06 (revisión de los PR de Cris y Ale)
+
+**Hecho**: revisión `revisar-pr` con ciclo completo de los PR de Cris que no están en borrador. Fusionados: 381 (hoja de registro de la medición, con Tabla C), 388 (fronteras de puntajes en los archivos de prueba existentes), 410 (página inexistente del comparador), 411 (revisión del Entregable II contra la plantilla), 412 (actualización mensual y control K4), 413 (manual de instalación y despliegue) y 379 (avisos de admisión y nivel de las cifras SIES). El 379 se actualizó con `main` antes de fusionar y pasó toda la CI. Claude agregó un commit al 413 (`e276a59`): equivalentes en PowerShell de `cp -n` y `OFERTA_LOCAL=1 npm run test:a11y`, porque la prueba independiente del manual la hará Ale en Windows.
+**Contrastado**: el manual del 413 contra `package.json` (scripts y `engines`), `.env.example`, `wrangler.jsonc` y la muestra local; los enlaces internos de 411 y 412.
+**Sin fusionar**: el 386 (cobertura de las becas): `portal.beneficiosestudiantiles.cl` sigue en mantenimiento el 6-dic y la frase no se pudo verificar (regla 2.1); se pidió a Cris la frase textual. El 394 y el 395 de Ale siguen sin cambios desde la revisión del 4-dic (dos Altos). Borradores sin tocar: 380, 382, 384, 385, 387 y 409.
+**Siguiente**: contrastar el 386 cuando vuelva el portal; decisión del líder sobre las variantes sin alumnos nuevos y las 877 sin código (ADR 0041); revisión del martes 8-dic.
+
 ## 2026-12-05 (revisión de los PR 403 a 407 de Cris)
 
 **Hecho**: revisión `revisar-pr` con ciclo completo. Se fusionaron, en este orden, el 407 (enlace al XLSX del SIES con `www`), el 403 (paginación del comparador), el 404 (equivalencias y sugerencia «¿Buscabas…?») y el 406 (filtros con selectores e instituciones, salto a resultados, navegación de portada en las páginas interiores). Cada uno tiene un solo comentario con los hallazgos. Claude agregó commits a los cuatro: en el 407, `urlDeFuente` también en el explorador, el ingreso y la lista de fuentes de la ficha; en el 404, la sugerencia con tildes (`textoParaLectura`) y antes de la lista del comparador; en el 406, las instituciones cuentan en el mensaje vacío y se conservan en la sugerencia. En los tres últimos, las secciones de `docs/diseno.md` pasaron a ir antes de «10. Pendientes». La integración de las cuatro ramas se probó en local (lint, tipos y 417 pruebas unitarias) y `main` quedó idéntico a ella; Playwright pasó en la integración continua de cada PR.
