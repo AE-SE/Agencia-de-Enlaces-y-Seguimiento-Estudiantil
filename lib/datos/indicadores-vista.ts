@@ -76,7 +76,7 @@ export function motivoSinFila(carrera: Carrera, fila: FilaIndicador): string {
     return 'No tenemos un dato oficial de si esta carrera se postula por el sistema de admisión centralizado (el de la Prueba de Acceso a la Educación Superior, PAES) en 2027. Su ficha explica cómo confirmarlo.';
   }
   if (TIPOS_DE_ADMISION.includes(fila.tipo) && carrera.admision_centralizada === false) {
-    return 'Esta carrera no entra por el sistema de admisión centralizado (el de la Prueba de Acceso a la Educación Superior, PAES): se ingresa directamente en la institución.';
+    return 'No tenemos datos de admisión centralizada para esta carrera en el sitio. Confirma los requisitos y cupos directamente con la institución.';
   }
   if (TIPOS_DEL_SIES.includes(fila.tipo)) {
     return 'Mi Futuro no publica este dato para esta carrera, o no pudimos asociarla con seguridad a sus cifras.';

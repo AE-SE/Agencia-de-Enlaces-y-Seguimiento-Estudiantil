@@ -16,7 +16,7 @@ export function AvisoFuasCerrado({ plazos }: { plazos: Plazo[] }) {
   const cerrado = hoy ? primerPeriodoCerrado(plazos, hoy) : null;
   if (!cerrado) return null;
   return (
-    <div className={estilos.avisoFuas}>
+    <div className={estilos.avisoFuas} data-aviso-plazo>
       <Aviso tipo="plazo" titulo="el primer período de postulación ya cerró">
         <div className={estilos.textoAviso}>
           <p>La postulación al Formulario Único de Acreditación Socioeconómica (FUAS) cerró el <time dateTime={cerrado.cierre}>{fechaLarga(cerrado.cierre)}</time>, con su extensión incluida.</p>

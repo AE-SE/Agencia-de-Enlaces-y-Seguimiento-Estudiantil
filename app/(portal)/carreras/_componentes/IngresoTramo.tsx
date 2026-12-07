@@ -1,6 +1,6 @@
 import { periodoLegible, fechaLarga } from '@/lib/datos/fechas';
 import type { TramoIngreso } from '@/lib/datos/carreras';
-import { nombreDeFuente } from '@/lib/datos/fuentes';
+import { nombreDeFuente, urlDeFuente } from '@/lib/datos/fuentes';
 
 import { DatoOficial } from '@/app/_componentes/DatoOficial';
 import estilosDato from '@/app/_componentes/DatoOficial.module.css';
@@ -23,11 +23,12 @@ export function IngresoTramo({ ingreso }: { ingreso?: TramoIngreso }) {
       <h3 id={ID_TITULO}>{TITULO}</h3>
       <p className={estilosDato.valor}>{ingreso.tramo}</p>
       <p>{QUE_MIDE}</p>
+      <p>Este dato es de la carrera en toda la institución: no distingue sede ni jornada.</p>
       <p>Período: {periodoLegible(ingreso.periodo)}</p>
       {ingreso.nota ? <p>{ingreso.nota}</p> : null}
       <p>
         Fuente:{' '}
-        <a href={ingreso.url} aria-label={`Fuente de ${TITULO}: ${nombreDeFuente(ingreso.fuente)}`}>
+        <a href={urlDeFuente(ingreso.url)} aria-label={`Fuente de ${TITULO}: ${nombreDeFuente(ingreso.fuente)}`}>
           {nombreDeFuente(ingreso.fuente)}
         </a>
         {' '}· Consultada el {fechaLarga(ingreso.fecha_consulta)}

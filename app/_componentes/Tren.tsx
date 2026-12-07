@@ -15,6 +15,7 @@ export function Tren({ compacto = false }: { compacto?: boolean }) {
       <path d="M-20 92h660" stroke="var(--color-marca-fondo)" strokeWidth="6" />
       <circle cx="150" cy="92" r="15" fill="var(--color-marca-texto)" stroke="var(--color-marca-fondo)" strokeWidth="6" />
       <circle cx="470" cy="92" r="15" fill="var(--color-marca-linea)" stroke="var(--color-marca-fondo)" strokeWidth="6" />
+      <g data-convoy>
       <path d="M-20 158h336v12H-20zM342 158h200c4 0 8 4 10 12H342z" fill="var(--color-marca-fondo)" />
       <path d="M-20 170h326c6 0 10 4 10 10v130H-20V170Z" fill="var(--color-marca-texto)" stroke="var(--color-marca-fondo)" strokeWidth="7" strokeLinejoin="round" />
       <path d="M342 170h204c40 0 66 42 72 92v48H332V180c0-6 4-10 10-10Z" fill="var(--color-marca-texto)" stroke="var(--color-marca-fondo)" strokeWidth="7" strokeLinejoin="round" />
@@ -29,6 +30,7 @@ export function Tren({ compacto = false }: { compacto?: boolean }) {
       <path d="M-20 310h336v12H-20zM332 310h286v12H332z" fill="var(--color-marca-fondo)" />
       <path d="M28 326h68M208 326h68M368 326h68M528 326h68" stroke="var(--color-marca-fondo)" strokeWidth="10" strokeLinecap="round" />
       {[40, 84, 220, 264, 380, 424, 540, 584].map(x => <g key={x}><circle cx={x} cy="338" r="16" fill="var(--color-marca-fondo)" /><circle cx={x} cy="338" r="6" fill="var(--color-marca-linea)" /></g>)}
+      </g>
       <path d="M-20 357h680" stroke="var(--color-marca-fondo)" strokeWidth="8" />
       <path d="M10 368v26m60-26v26m60-26v26m60-26v26m60-26v26m60-26v26m60-26v26m60-26v26m60-26v26m60-26v26m60-26v26" stroke="var(--color-marca-fondo)" strokeWidth="5" />
       <path d="M54 30h56m-28-28v56M570 30h48m-24-24v48" stroke="var(--color-marca-fondo)" strokeWidth="4" />
