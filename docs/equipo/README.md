@@ -23,8 +23,8 @@ Este documento es común para todo el equipo. Cada integrante tiene además su g
 flowchart LR
     F["Tu copia (fork)"] -->|"rama nueva"| T["Trabajas con tu IA"]
     T -->|"git push a tu fork"| PR["Pull request al<br/>repositorio principal"]
-    PR -->|"Claude revisa<br/>con revisar-pr"| R{"¿El líder confirma<br/>la revisión?"}
-    R -->|"sí"| M["Claude fusiona a main"]
+    PR -->|"el líder pide la revisión;<br/>Claude revisa con revisar-pr"| R{"¿Queda algo que<br/>debas cambiar tú?"}
+    R -->|"no"| M["Claude aplica los arreglos menores,<br/>aprueba y fusiona a main"]
     R -->|"pide cambios"| T
 ```
 
@@ -32,9 +32,9 @@ flowchart LR
 2. **Una tarea = una rama = un pull request (PR).** Nada de mezclar dos tareas.
 3. **Abres el PR** desde tu fork hacia `AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil`, rama `main`, completando la plantilla.
 4. **Avisas en el grupo del equipo** con el enlace del PR.
-5. **Claude revisa** con la pauta [`revisar-pr`](../../.claude/skills/revisar-pr/SKILL.md) y el líder confirma o pide cambios.
+5. **Claude revisa** con la pauta [`revisar-pr`](../../.claude/skills/revisar-pr/SKILL.md) cuando el líder se lo pide, y deja el informe en el PR. Ese pedido ya es la confirmación del líder: si no queda nada que debas cambiar tú, Claude aplica los arreglos menores, aprueba y fusiona.
 6. **Si hay cambios pedidos:** los haces en la misma rama y vuelves a subir. El PR se actualiza solo.
-7. **Claude fusiona** a `main` como un solo commit. El líder cierra el PR.
+7. **Claude fusiona** a `main` como un solo commit. Un PR en borrador no se fusiona.
 8. **Actualizas tu fork** antes de empezar la siguiente tarea (sección 3).
 
 Plazo de revisión: en la ventana de martes o viernes y como máximo 2 días hábiles (K3 del entregable).

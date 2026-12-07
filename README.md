@@ -27,6 +27,7 @@ Empieza por [`AGENTS.md`](AGENTS.md) y luego por [`docs/equipo/README.md`](docs/
 | [`AGENTS.md`](AGENTS.md) | Reglas del proyecto, flujo de Git, definición de "terminado" |
 | [`docs/equipo/`](docs/equipo/) | Forma de trabajo y guía personal de cada integrante |
 | [`docs/plan.md`](docs/plan.md) | Plan de trabajo y entregables |
+| [`docs/manuales/instalacion-despliegue.md`](docs/manuales/instalacion-despliegue.md) | Instalación local, datos, comprobaciones y publicación; prueba independiente pendiente |
 | [`docs/arquitectura.md`](docs/arquitectura.md) | Cómo se arma el sistema |
 | [`docs/diseno.md`](docs/diseno.md) | Sistema visual «Mapa de trayecto» con la base Andén urbano, y su justificación |
 | [`docs/fuentes.md`](docs/fuentes.md) | Catálogo de fuentes oficiales |

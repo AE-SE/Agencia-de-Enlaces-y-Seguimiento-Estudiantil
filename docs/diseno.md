@@ -64,7 +64,7 @@ Para lo que el logo no define, partimos de la paleta de Diseño Universal del Co
 |---|---|---|---|
 | `exito` | `#009E73` | Verde azulado Okabe-Ito | Confirmaciones, requisito cumplido |
 | `estacion-avanzar` | `#CC79A7` | Púrpura rojizo Okabe-Ito | Estación 4 |
-| `alerta` | `#B42318` | Rojo oscuro (propio) | Errores, plazos que vencen |
+| `alerta` | `#B42318` | Rojo oscuro (propio) | Errores, plazos que vencen, avisos de que no se puede postular o de que la vía de admisión está por confirmar (ADR 0041) |
 
 **Por qué el error es rojo oscuro y no coral ni bermellón:** el coral ya es la acción principal. Un error del mismo tono confundiría "haz esto" con "algo salió mal". El rojo oscuro (L\* 40) se separa del coral (L\* 62) por luminosidad, que resiste el daltonismo (ΔE 23 a 25 en las tres simulaciones), y además todo error lleva ícono y palabra (regla 2.7).
 
@@ -346,7 +346,9 @@ la búsqueda y los filtros mantienen el formulario GET y su navegación normal.
 
 ### Controles del comparador
 
-Cada carrera elegida es una tarjeta con los colores de marca, igual que el bloque de identidad de las tarjetas del explorador, y su nombre completo en negrita. «Quitar carrera» va subrayado sobre ese fondo, sin relleno, para que la única acción principal (coral) siga siendo «Buscar». Los resultados para agregar son filas con separador y enlace subrayado. El buscador conserva su formulario GET, que funciona sin JavaScript. No se cambia el ancho de la página ni el quiebre de palabras de la tabla (ver el comparador a 200 %).
+Con carreras elegidas, una acción principal coral permite ir directamente a los datos comparados. El destino funciona con teclado y sin JavaScript, tanto en la tabla como en la vista por carrera del teléfono. «Buscar» pasa a acción secundaria mientras haya carreras elegidas.
+
+Cada carrera elegida es una tarjeta con los colores de marca, igual que el bloque de identidad de las tarjetas del explorador, y su nombre completo en negrita. «Quitar carrera» va subrayado sobre ese fondo, sin relleno, para no competir con la única acción principal (coral): «Buscar» mientras no hay carreras elegidas y «Ver comparación de carreras» cuando las hay. Los resultados para agregar son filas con separador y enlace subrayado. El buscador conserva su formulario GET, que funciona sin JavaScript. No se cambia el ancho de la página ni el quiebre de palabras de la tabla (ver el comparador a 200 %).
 
 ### Cabecera y tarjetas del comparador
 
@@ -356,15 +358,47 @@ El comparador usa la cabecera compartida (`CabeceraInterior`), igual que el expl
 
 Las once filas del comparador van en cuatro grupos que responden una pregunta de la persona: «Cuánto cuesta», «Cómo entrar», «Cómo es estudiarla» y «Después de titularte» (`GRUPOS_DE_FILAS`, `lib/datos/indicadores-vista.ts`). Justificación: una lista plana de once datos obliga a leerlo todo para encontrar uno; el título de cada grupo permite saltar con un lector de pantalla por la lista de encabezados (grupo en nivel 2 y fila en nivel 3 en la tabla; en el bloque por carrera, grupo en 3 y fila en 4). Cada fila está en un solo grupo, y una prueba lo comprueba. La hoja de decisión usa los mismos grupos, en pantalla y en el texto descargable. Los grupos no ordenan ni destacan carreras: solo ordenan los datos. El título del grupo lleva una línea de `--color-linea` y `--texto-2`, sin color nuevo. El tramo de ingreso es un texto largo y parte en los espacios; las cifras no se parten.
 
+### Acceso a Mi meta
+
+El encabezado incluye un enlace «Mi meta», también en el menú móvil de la portada. Permite volver a las preferencias guardadas sin abrir de nuevo una ficha. En las páginas interiores va junto a la marca, como acceso auxiliar, para conservar las cuatro paradas del recorrido. Usa los colores, el foco y el objetivo táctil del encabezado; en la página de meta indica la ubicación con `aria-current="page"`.
+
+### Portada: carrusel y cabecera
+
+El carrusel reúne accesos a carreras, comparación, puntaje, meta, beneficios, FUAS, admisión, ocupaciones, preguntas y fuentes. Conserva flechas y contador, sin avance automático. Las escenas nuevas usan rieles, colores existentes e iconos de calculadora, meta y orientación. Al cambiar de diapositiva, una llegada de `--mov-entrada` explica la transición y termina; en el metro se mueve solo el convoy sobre los rieles. Los tokens anulan el movimiento si la persona pide movimiento reducido.
+
+La cabecera de portada ofrece «Simulador de puntaje» en su navegación de escritorio y menú móvil, junto a «Mi meta». Reutiliza los enlaces y su foco para dar acceso directo a la herramienta existente.
+
+El aviso vigente del FUAS aparece antes de la presentación y del carrusel, en todo el ancho de la cuadrícula. Su orden visual coincide con el DOM para que también se lea primero con tecnología de asistencia. Conserva las fuentes y la lógica de fecha: sin JavaScript no afirma un cierre dependiente del día.
+
 ### Beneficios
 
-La página de beneficios usa la misma cabecera compartida que el explorador, la ficha y el comparador (`CabeceraInterior`), con dos accesos a sus secciones: «Ver calendario» y «Buscar beneficios». Justificación: la persona reconoce dónde está con el mismo recorrido en todo el portal, y los accesos evitan recorrer el catálogo completo para llegar a los plazos.
+La página de beneficios usa la misma cabecera compartida que el explorador, la ficha y el comparador (`CabeceraInterior`), con accesos separados a los plazos de beneficios, al calendario de admisión y a la búsqueda de beneficios. La portada enlaza directamente a ambos calendarios, y «Mi meta» enlaza al calendario de admisión completo. Justificación: la persona distingue los plazos de beneficios de las fechas del proceso de admisión y puede llegar a cada calendario sin fijar primero una carrera ni recorrer el catálogo.
 
 La búsqueda de beneficios filtra el catálogo en el dispositivo y requiere JavaScript; no es un formulario GET como el explorador de carreras. Sin JavaScript se conserva el catálogo completo, sus fuentes y el calendario, con un aviso junto al buscador. Una prueba de accesibilidad comprueba que cada beneficio y cada plazo muestren su fuente y su fecha sin JavaScript.
 
 ### Espacio publicitario (ADR 0040)
 
 El aviso va en un recuadro de borde punteado (`--borde` dashed, `--color-borde`) sobre `--color-superficie`, con el rótulo «PUBLICIDAD» en texto, antes del contenido (`EspacioPublicitario`). Justificación: la Ley 19.496 sanciona la publicidad que induce a error, y un aviso que se confunda con una ficha o una cifra del sitio haría eso. Lo que distingue el aviso es el rótulo escrito, no el color (WCAG 1.4.1), y lo anuncia también a quien usa lector de pantalla (`aside` con `aria-label="Publicidad"`). El borde punteado sigue la convención del sitio para un espacio vacío (un `DatoOficial` sin dato): mientras no haya anunciante, el espacio está vacío. Cuando se firme el primer aviso se revisa la forma, para que no se lea como «sin dato». No usa coral, que marca la acción principal, ni el estilo de botón. Va al final del contenido principal, después de la tarea de la página, y solo en la portada, `/beneficios` y `/preguntas`. Sin tokens nuevos.
+
+### Resultados del buscador del comparador
+
+El comparador muestra la página completa del buscador compartido (hasta 25 resultados) y ofrece enlaces «Página anterior» y «Página siguiente». Conserva la búsqueda, los filtros y las carreras elegidas; los enlaces funcionan sin JavaScript y tienen objetivo táctil y foco con tokens. Esto permite llegar a coincidencias que antes se ocultaban después de las diez primeras. Las carreras ya elegidas se omiten de cada página.
+
+### Sugerencia de búsqueda y orden de la navegación
+
+La sugerencia de búsqueda se explica con texto y enlace («¿Buscabas…?»), sin depender de color ni sustituir silenciosamente lo escrito. Conserva filtros y selección en el enlace del comparador. «Mi meta» es el último enlace de navegación de portada para quedar en el extremo derecho en escritorio; en móvil conserva el mismo orden de lectura.
+
+### Organización de filtros de carreras
+
+Los filtros compartidos usan tres selectores compactos (tipo de institución, región y jornada) y un campo de instituciones con etiquetas y sugerencias nativas del catálogo oficial. Cada selector permite una opción o todas; las instituciones admiten selección múltiple. Las URL antiguas con varios valores siguen filtrando los resultados; al aplicar desde los controles se elige una opción por grupo. En escritorio se muestran en dos columnas y en móvil se apilan. Esto reduce el desplazamiento y conserva etiquetas visibles, controles táctiles y navegación sin JavaScript. Las etiquetas elegidas y la entrada para añadir otra institución comparten un único borde de campo; se distribuyen en líneas según el espacio disponible para que la selección y la escritura se perciban como un mismo control. Las instituciones incluyen universidades, institutos profesionales y centros de formación técnica; no se presentan todas como universidades. Al aplicar, el panel conserva las selecciones y permanece abierto.
+
+Al elegir una institución se fija como etiqueta y el campo queda libre para añadir otra. Cada etiqueta tiene un botón «Quitar [nombre]» con objetivo táctil y foco visible. La selección se anuncia a lectores de pantalla, no admite duplicados y se envía como valores repetidos del formulario GET. Un borrador incompleto pide elegir una sugerencia antes de enviar.
+
+Al enviar la búsqueda o aplicar filtros, el formulario añade `ver=resultados`. Cuando la respuesta se muestra sin error, el foco pasa al inicio de los resultados y la página se desplaza suavemente hasta ellos. Con movimiento reducido el desplazamiento es inmediato. Los enlaces para agregar carreras no conservan esa marca, evitando saltos al modificar la comparación. Sin JavaScript el formulario sigue funcionando sin desplazamiento programático.
+
+### Continuidad entre páginas del portal
+
+La cabecera interior reutiliza la navegación de la portada: las mismas herramientas conservan nombre, orden y posición; Mi meta queda al extremo derecho. El recorrido de estaciones permanece como orientación secundaria. Comparador, simulador, meta y páginas de ayuda usan el ancho exterior y los márgenes del explorador (ancho-sitio, espacio-4 en móvil y espacio-8 en escritorio), con el mismo inicio y cierre vertical del contenido. Los párrafos y formularios de lectura mantienen medida como límite interior, alineados al eje izquierdo común, para evitar líneas excesivamente largas. Así la navegación no cambia al pasar de una herramienta a otra y la lectura conserva su comodidad.
 
 ## 10. Pendientes
 

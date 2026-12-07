@@ -176,7 +176,7 @@ test('alternativas cercanas: pide solo área y región, muestra las candidatas y
   const seccion = page.getByRole('region', { name: 'Alternativas cercanas a tu meta' });
   await expect(seccion.getByRole('link', { name: 'Kinesiología' })).toBeVisible();
   await expect(seccion.getByText('Puntaje de corte del año anterior: 700,2 puntos')).toBeVisible();
-  await expect(seccion.getByRole('heading', { name: 'Se postula directo en la institución' })).toBeVisible();
+  await expect(seccion.getByRole('heading', { name: 'Sin datos de admisión centralizada' })).toBeVisible();
   await expect(seccion.getByRole('link', { name: 'Técnico en Enfermería' })).toBeVisible();
   await expect(seccion.getByText('Consultado el 17 de noviembre de 2026')).toBeVisible();
 
@@ -217,7 +217,7 @@ test('alternativas cercanas con la oferta local: aparece la sección y termina c
   const seccion = page.getByRole('region', { name: 'Alternativas cercanas a tu meta' });
   await expect(seccion).toBeVisible();
   await expect(seccion.getByText('Buscando alternativas…')).toHaveCount(0);
-  await expect(seccion.getByText(/No encontramos carreras|Puntaje de corte del año anterior|Se postula directo/)).not.toHaveCount(0);
+  await expect(seccion.getByText(/No encontramos carreras|Puntaje de corte del año anterior|Sin datos de admisión centralizada/)).not.toHaveCount(0);
 });
 
 test('próximos plazos: muestra los hitos del calendario de admisión con su fuente y enlaza al calendario', async ({ page }) => {
@@ -233,7 +233,7 @@ test('próximos plazos: muestra los hitos del calendario de admisión con su fue
   await expect(seccion.getByRole('heading', { name: calendarioAdmision.plazos.find((p) => p.codigo === 'postulacion_centralizada')!.proceso })).toBeVisible();
   await expect(seccion.getByRole('link', { name: 'DEMRE' }).first()).toHaveAttribute('href', calendarioAdmision.url);
   await expect(seccion.getByText('Consultada el 21 de noviembre de 2026').first()).toBeVisible();
-  await expect(seccion.getByRole('link', { name: 'Ver el calendario completo', exact: true })).toHaveAttribute('href', '/beneficios#calendario-admision');
+  await expect(seccion.getByRole('link', { name: 'Ver calendario de admisión completo', exact: true })).toHaveAttribute('href', '/beneficios#calendario-admision');
   const { violations } = await new AxeBuilder({ page }).withTags(ETIQUETAS_WCAG).analyze();
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
 });

@@ -23,7 +23,7 @@ Imagina que el proyecto es **un libro que escribimos entre todos**.
 | **Commit** | Guardar un avance con una nota de qué cambiaste. |
 | **Push** | Subir tus commits desde tu computador a tu fork en GitHub. |
 | **Pull request (PR)** | Pedirle al equipo que revise tu borrador y lo agregue al libro oficial. |
-| **Fusionar (merge)** | Agregar el borrador aprobado al libro oficial. Lo hace Claude, después de que el líder confirma la revisión. |
+| **Fusionar (merge)** | Agregar el borrador aprobado al libro oficial. Lo hace Claude cuando el líder le pide revisar el PR y la revisión no deja cambios pendientes. |
 
 **El camino de cada tarea, siempre igual:**
 

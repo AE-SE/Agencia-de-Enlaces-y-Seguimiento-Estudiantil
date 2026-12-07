@@ -1,0 +1,67 @@
+{
+  "fuente": "DEMRE, Oferta definitiva de carreras, Admisión 2027",
+  "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf",
+  "fecha_consulta": "2026-12-02",
+  "variantes": {
+    "I11S2C232J1V1": {
+      "codigo_demre": "52496",
+      "pagina": 61
+    },
+    "I11S2C64J1V1": {
+      "codigo_demre": "52176",
+      "pagina": 62
+    },
+    "I19S5C19J1V2": {
+      "codigo_demre": "56609",
+      "pagina": 318
+    },
+    "I39S8C21J1V2": {
+      "codigo_demre": "50212",
+      "pagina": 525
+    },
+    "I73S2C215J1V1": {
+      "codigo_demre": "24087",
+      "pagina": 251
+    },
+    "I73S2C31J1V1": {
+      "codigo_demre": "24041",
+      "pagina": 250
+    },
+    "I73S2C39J1V1": {
+      "codigo_demre": "24070",
+      "pagina": 250
+    },
+    "I73S2C41J1V1": {
+      "codigo_demre": "24055",
+      "pagina": 251
+    },
+    "I73S2C42J1V1": {
+      "codigo_demre": "24052",
+      "pagina": 251
+    },
+    "I73S2C48J1V1": {
+      "codigo_demre": "24060",
+      "pagina": 249
+    },
+    "I80S1C18J1V1": {
+      "codigo_demre": "22065",
+      "pagina": 415
+    },
+    "I80S1C18J1V2": {
+      "codigo_demre": "22065",
+      "pagina": 415
+    },
+    "I86S4C586J1V2": {
+      "codigo_demre": "12102",
+      "pagina": 19
+    },
+    "I90S1C472J1V2": {
+      "codigo_demre": "17816",
+      "pagina": 161
+    },
+    "I90S1C472J1V3": {
+      "codigo_demre": "17816",
+      "pagina": 161
+    }
+  }
+}

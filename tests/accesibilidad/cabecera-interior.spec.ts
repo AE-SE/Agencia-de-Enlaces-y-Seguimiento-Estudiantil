@@ -14,8 +14,9 @@ test("la ficha tiene enlaces de recorrido utilizables con teclado", async ({ pag
   for (const [indice, ruta] of ["/", "/carreras", "/comparador", "/beneficios"].entries()) {
     await expect(enlaces.nth(indice)).toHaveAttribute("href", ruta);
   }
-  await expect(cabecera.locator('[aria-current="page"]')).toHaveCount(1);
-  await expect(cabecera.locator('[aria-current="page"]')).toHaveText("Carreras");
+  const actual = cabecera.getByRole("navigation", { name: "Recorrido del portal" }).locator('[aria-current="page"]');
+  await expect(actual).toHaveCount(1);
+  await expect(actual).toHaveText("Carreras");
   await page.keyboard.press("Tab");
   const salto = page.getByRole("link", { name: "Ir al contenido", exact: true });
   await expect(salto).toBeFocused();

@@ -12,6 +12,11 @@ test('la portada conserva el acceso a la guía y el aviso vigente del FUAS', asy
   const aviso = page.getByText('el primer período de postulación ya cerró', { exact: false });
   if (cerrado) {
     await expect(aviso).toBeVisible();
+    expect(await page.locator('#explorar').evaluate(seccion => {
+      const aviso = seccion.querySelector('[data-aviso-plazo]');
+      const titulo = seccion.querySelector('h1');
+      return Boolean(aviso && titulo && (aviso.compareDocumentPosition(titulo) & Node.DOCUMENT_POSITION_FOLLOWING));
+    })).toBe(true);
     await expect(page.locator(`time[datetime="${cerrado.cierre}"]`)).toBeVisible();
     await expect(page.locator(`a[href="${cerrado.url}"]`)).toBeVisible();
   } else {
@@ -30,10 +35,10 @@ const paginas = [
 test('la navegación conserva el logo, el tren y la estación actual entre páginas', async ({ page }) => {
   await page.goto('/');
   for (const pagina of paginas) {
-    await page.locator('header').getByRole('link', { name: pagina.parada === 'Beneficios' ? /^Beneficios( y plazos)?$/ : pagina.parada, exact: true }).click();
+    await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: pagina.parada === 'Beneficios' ? /^Beneficios( y plazos)?$/ : pagina.parada, exact: true }).click();
     await expect(page).toHaveURL(pagina.ruta);
     await expect(page.getByRole('heading', { name: pagina.titulo, exact: true })).toBeVisible();
-    await expect(page.getByRole('img', { name: 'Agencia de Enlace y Seguimiento Estudiantil', exact: true })).toBeVisible();
+    await expect(page.locator('header').getByRole('link', { name: 'Agencia de Enlace y Seguimiento Estudiantil, inicio' })).toBeVisible();
     const recorrido = page.getByRole('navigation', { name: 'Recorrido del portal' });
     await expect(recorrido.locator('[aria-current="page"]')).toHaveText(pagina.parada);
     await expect(recorrido.locator('[aria-current="page"] svg')).toHaveCount(1);
@@ -42,7 +47,7 @@ test('la navegación conserva el logo, el tren y la estación actual entre pági
   // La pila conserva temporalmente la cabecera anterior mientras se incorpora el #158.
   const menu = page.locator('[data-cabecera-portal] summary');
   if (await menu.count()) await menu.click();
-  await page.locator('header').getByRole('link', { name: 'Carreras', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Navegación móvil' }).getByRole('link', { name: 'Carreras', exact: true }).click();
   await expect(page).toHaveURL('/carreras');
   await expect(page.locator('[data-cabecera-portal] details[open]')).toHaveCount(0);
 });

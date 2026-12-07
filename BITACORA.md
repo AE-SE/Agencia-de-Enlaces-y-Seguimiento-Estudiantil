@@ -2,6 +2,62 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-06 (revisión de los PR de Cris y Ale)
+
+**Hecho**: revisión `revisar-pr` con ciclo completo de los PR de Cris que no están en borrador. Fusionados: 381 (hoja de registro de la medición, con Tabla C), 388 (fronteras de puntajes en los archivos de prueba existentes), 410 (página inexistente del comparador), 411 (revisión del Entregable II contra la plantilla), 412 (actualización mensual y control K4), 413 (manual de instalación y despliegue) y 379 (avisos de admisión y nivel de las cifras SIES). El 379 se actualizó con `main` antes de fusionar y pasó toda la CI. Claude agregó un commit al 413 (`e276a59`): equivalentes en PowerShell de `cp -n` y `OFERTA_LOCAL=1 npm run test:a11y`, porque la prueba independiente del manual la hará Ale en Windows.
+**Contrastado**: el manual del 413 contra `package.json` (scripts y `engines`), `.env.example`, `wrangler.jsonc` y la muestra local; los enlaces internos de 411 y 412.
+**Sin fusionar**: el 386 (cobertura de las becas): `portal.beneficiosestudiantiles.cl` sigue en mantenimiento el 6-dic y la frase no se pudo verificar (regla 2.1); se pidió a Cris la frase textual. El 394 y el 395 de Ale siguen sin cambios desde la revisión del 4-dic (dos Altos). Borradores sin tocar: 380, 382, 384, 385, 387 y 409.
+**Siguiente**: contrastar el 386 cuando vuelva el portal; decisión del líder sobre las variantes sin alumnos nuevos y las 877 sin código (ADR 0041); revisión del martes 8-dic.
+
+## 2026-12-05 (revisión de los PR 403 a 407 de Cris)
+
+**Hecho**: revisión `revisar-pr` con ciclo completo. Se fusionaron, en este orden, el 407 (enlace al XLSX del SIES con `www`), el 403 (paginación del comparador), el 404 (equivalencias y sugerencia «¿Buscabas…?») y el 406 (filtros con selectores e instituciones, salto a resultados, navegación de portada en las páginas interiores). Cada uno tiene un solo comentario con los hallazgos. Claude agregó commits a los cuatro: en el 407, `urlDeFuente` también en el explorador, el ingreso y la lista de fuentes de la ficha; en el 404, la sugerencia con tildes (`textoParaLectura`) y antes de la lista del comparador; en el 406, las instituciones cuentan en el mensaje vacío y se conservan en la sugerencia. En los tres últimos, las secciones de `docs/diseno.md` pasaron a ir antes de «10. Pendientes». La integración de las cuatro ramas se probó en local (lint, tipos y 417 pruebas unitarias) y `main` quedó idéntico a ella; Playwright pasó en la integración continua de cada PR.
+**Contrastado**: la URL del SIES sin `www` responde 200 con HTML de 4.909 bytes; con `www`, el XLSX de 297.026 bytes y SHA-256 `d55d54eb…5b474`.
+**Sin fusionar**: el 405 (capa de pantalla completa con el metro al entrar a Carreras) espera la decisión del líder: bloquea la página en cada visita con una espera promedio de 0,88 s; la alternativa propuesta es `carreras/loading.tsx` con el esqueleto existente. El 394 y el 395 de Ale y los borradores de Cris (379 a 388) no tienen cambios desde la revisión del 4-dic.
+**Decisión a revisar**: el 406 cambió las casillas por selectores de una opción; ya no se pueden elegir varias regiones, tipos o jornadas desde los controles.
+**Siguiente**: decisión sobre el 405; revisión del martes 8-dic.
+
+## 2026-12-04 («revisa el PR» es el ciclo completo)
+
+**Decisión del líder**: cuando pide «revisa el PR», Claude revisa, comenta en el PR (un solo comentario), arregla lo que puede, aprueba y fusiona sin volver a preguntar. Se detiene si queda un Crítico o Alto que no puede arreglar o que pide decisión, si el PR está en borrador o si Claude es autor de la rama.
+**Hecho**: regla escrita en AGENTS.md (sección 4.6), la skill `revisar-pr` y los documentos del equipo (`docs/equipo/README.md`, `primeros-pasos-github.md`, `reparto.md`, `protocolo-revision-prs-equipo.md`). El ADR 0008 queda igual: es histórico.
+**Revisión de los PR de Cris y Ale** (primera con la regla nueva): dos comentarios en vez de diecisiete, por el ritmo de GitHub (issue 389 para Cris; PR 395 para Ale, que cubre el 394).
+**Fusionados por decisión del líder**, aunque Cris no marcó «Leí y entiendo»: 397 (calendarios), 398 (Mi meta en el encabezado), 399 (carrusel de diez herramientas y simulador en la portada), 400 (aviso del FUAS antes del título) y 396 (acceso a la comparación). Claude agregó un commit en 399, 400 y 396: choques de `docs/diseno.md` (sección nueva «Portada: carrusel y cabecera»), estilos `.indicadores` sin uso y el párrafo del comparador que decía que «Buscar» era la única acción principal. Integración probada antes de fusionar: lint, tipos, 404 pruebas unitarias y Playwright; `main` quedó idéntico a esa integración.
+**Callejón**: en local fallan 10 de 154 pruebas de Playwright (admisión directa, comparador a 200 %, hoja, tarjetas y cabeceras), también sobre `main` limpio; en la integración continua pasan. Probable causa: los datos locales no son los de ejemplo. Sin investigar.
+**Sin fusionar**: 394 y 395 de Ale (dos Altos: H1, H3 y H4 «cumplidas» frente a «tareas en secuencia», y registro de P6 a P10 sin ubicación ni contraste; el 395 choca con el 387). Borradores de Cris: el 379 ya corrigió lo del 2-dic; 381 y 388 se pueden fusionar al salir de borrador; 384, 385 y 387 sin la casilla.
+**Siguiente**: revisión del martes 8-dic.
+
+## 2026-12-02 (noche: las 13 carreras DEMRE 2027 quedan «por confirmar»)
+
+**Pedido**: asignar código DEMRE a las 13 carreras. **No se hizo**: ninguna fuente oficial une su código SIES con el DEMRE 2027 (el PDF no trae código SIES; la oferta 2026 de Mineduc no las tiene), y emparejar por nombre rompe la regla 8; en dos hay dos versiones del plan. **Decisión del líder**: dejar de decir «ingreso directo».
+**Hecho**: `lib/datos/admision-por-confirmar.json` (15 variantes, generado desde `vigencia_2026.csv`); la ficha muestra un aviso con el código y la página DEMRE como pista; comparador y hoja dicen que no hay dato de la vía; las alternativas no las cuentan como de ingreso directo. Probado en local a 360 px.
+**Siguiente**: asignar el código cuando el SIES publique la oferta académica 2027 con ambos códigos.
+
+## 2026-12-02 (noche: migración y lote 16 en producción)
+
+**Hecho**: la migración `20261202120000` no estaba aplicada (la API respondía 42703); Claude la aplicó en el editor SQL a pedido del líder y cargó el lote 16. Conteos: 8.642 `true`, 2.702 `false`, 20 nulas; la API pública devuelve 8.662 con `not.is.false`. Registro en `supabase/README.md` y `carga-lotes.md`.
+**Callejón**: sin `SUPABASE_SERVICE_ROLE_KEY` en `.env.local` no se puede escribir por la API; pegar 45 KB en el editor no funcionó con portapapeles ni `fetch` local. Funcionó pasar el SQL en 4 tramos verificados con SHA-256.
+**Aviso de Supabase**: «Organization exceeded its quota in the previous billing cycle»; los proyectos quedan restringidos desde el 21-dic-2026 si sigue sobre la cuota. Revisar el uso.
+**PR B = PR 392**, revisado con `revisar-pr` (un hallazgo medio: el comparador y la hoja decían «se ingresa directamente» en estas carreras; corregido en `motivoSinFila` con prueba), confirmado por el líder y fusionado (`328cd00`). Comprobado en producción: la búsqueda de la USACH muestra solo la V2 de Mecánica; la ficha de la V1 trae el aviso y el comparador dice «no tuvo admisión de estudiantes nuevos en 2026».
+**Siguiente**: código DEMRE de las 13 carreras (corrección aparte); avisar a Cris (PR 379); revisar la cuota de Supabase antes del 21-dic.
+
+## 2026-12-02 (noche: carreras sin estudiantes nuevos, ADR 0041)
+
+**Hallazgo**: la variante de la USACH sin código DEMRE no es un dato faltante. Es la V1 de Ingeniería Civil en Mecánica (`I71S1C20J1V1`), que Mineduc marca «VIGENTE SIN ALUMNOS NUEVOS»; la V2 tiene el 16005. En la oferta hay 2.722 de 11.364 variantes así (1.267 de universidades, 1.211 de institutos profesionales y 244 de centros de formación técnica), ninguna con código DEMRE. La carga no guardaba la vigencia: el sitio las mostraba como postulables y, en universidades, como de ingreso directo. Además, 877 variantes abiertas de las 47 universidades con oferta DEMRE no tienen código: 654 son vespertinas, a distancia o semipresenciales, y 24 diurnas tienen una gemela con código (sin verificar una por una).
+**Decisión del líder**: ocultarlas y rotularlas (ADR 0041). Columna `programa_variante.recibe_estudiantes_nuevos`, lote 16, filtro `not.is.false` en búsquedas y alternativas, y aviso «Atención» en la ficha con la fuente de la matrícula del lote 15. Probado en local con datos de ejemplo: la búsqueda la oculta y la ficha muestra el aviso a 360 px sin desborde. Revisado por Codex (revisor): se corrigieron la vigencia vacía (vuelve a nula), el aviso sin fuente y la justificación del color; el mapa y ocupaciones quedan declarados como no cubiertos.
+**Por qué en dos PR**: el README de `supabase/` prohíbe aplicar una migración no fusionada, y fusionar en `main` despliega. Si el filtro del sitio llega antes que la columna, todas las búsquedas fallan. PR A: ADR, migración, lote 16 y documentos. PR B (apilado): sitio.
+**Callejón**: la definición oficial de la vigencia está en el diccionario del RAR de Matrícula 2026, que no está en local; el aviso cita la etiqueta tal cual (`TODO(fuente)` en el ADR).
+**Revisión del PR 391** (`revisar-pr`, Claude autor): el ADR afirmaba que la oferta DEMRE 2027 confirmaba que ninguna de estas variantes entra por la PAES, y era falso. Verificados uno a uno en el PDF: 13 carreras de la oferta 2027 (15 variantes) cuya única variante de igual nombre, institución y ciudad está «sin alumnos nuevos». También hay 5 variantes «sin» con primer año 2026 en la base del SIES; en total, 3.601 de 3.606 variantes con primer año 2026 están «con», lo que confirma qué significa la etiqueta. Las 20 quedan nulas por `datos/correcciones/vigencia_2026.csv`: lote 16 = 8.642 / 2.702 / 20.
+**Siguiente**: el líder confirma la revisión → fusión del 391 → aplica la migración `20261202120000` y el lote 16 y comprueba los conteos → PR B. Aparte: asignar código DEMRE a las 13 carreras (siguen como de ingreso directo). Avisar a Cris que el texto «sin código DEMRE» del PR 379 queda en parte cubierto por esto.
+
+## 2026-12-02 (revisión de los PR 379 a 388 de Cris)
+
+**Hecho**: revisión `revisar-pr` de los 10 borradores de Cris, confirmada por el líder. Encargo publicado en el issue 389 con plazo al 4-dic. Aprobables al salir de borrador: 381, 384 y 388. Con cambios: 379, 380, 382 y 387; el 383 se cierra porque repite al 387. En la rama del 379, con la prueba del 388, pasan las 400 pruebas unitarias, el lint y los tipos; la prueba de navegador del 379 no se corrió.
+**Por qué no se fusionó nada**: los 10 dicen «revisión humana pendiente» y ninguno declara que Cris leyó el código (AGENTS.md, sección 4).
+**Hallazgo de fondo**: la variante de la USACH (código DEMRE 16005) trae `codigo_demre` nulo en la oferta de Mineduc, y el sitio la presenta como de ingreso directo. El 379 corrige la ficha, el comparador y la hoja, pero no la meta (`ProximoPlazo.tsx` y `Alternativas.tsx`), donde se ocultan los plazos de la PAES. Falta contar cuántas variantes de universidades vienen sin código.
+**Callejón**: el 385 (gratuidad) y el 386 (becas) no se pudieron contrastar: el portal de Beneficios Estudiantiles estaba en mantenimiento el 2-dic. Las huellas SHA-256 del 380 y el 382 no se comprobaron: los archivos originales no están en local.
+**Siguiente**: revisar qué PR salieron de borrador y fusionar en este orden: 381, 384 y 388 → 379 → 380 y 382 → 387 → 385 y 386.
+
 ## 2026-12-01 (cierre del 30-nov: estado y pendientes)
 
 **Estado**: entre el 30-nov y la madrugada del 1-dic entraron a `main` 25 PR (336 a 342, de Cris, y 360 a 377). En el sitio: buscador por sigla y nombre de institución (365), caché de assets de OpenNext (367), portada, beneficios y FUAS estáticas (373 y 374), menores de la auditoría (371) y la decisión de dejar dinámicos explorador, ficha y comparador (376, ADR 0003). Producción a la 01:30 del 1-dic: 100 visitas sin 1102 (377). No quedan PR abiertos.

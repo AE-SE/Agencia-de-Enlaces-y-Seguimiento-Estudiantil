@@ -346,13 +346,49 @@
   outline-offset: var(--espacio-1);
 }
 
+.accionesComparacion {
+  display: flex;
+  justify-content: center;
+  margin-block-start: var(--espacio-4);
+}
+
+.accionComparar,
+.buscarSecundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  min-block-size: var(--objetivo-tactil);
+  padding: var(--espacio-3) var(--espacio-4);
+  border: var(--borde) solid var(--color-accion);
+  border-radius: var(--radio);
+  background: var(--color-accion);
+  color: var(--color-sobre-accion);
+  font: inherit;
+  font-weight: var(--peso-titulo);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.accionComparar:focus-visible,
+.buscarSecundario:focus-visible {
+  outline: var(--anillo-foco) solid var(--color-foco);
+  outline-offset: var(--espacio-1);
+}
+
+.buscarCarrera button.buscarSecundario {
+  border-color: var(--color-linea);
+  background: var(--color-superficie);
+  color: var(--color-linea-texto);
+}
+
 /* Página interior: la cabecera compartida trae el título; el contenido va en una columna centrada. */
 .contenido {
   display: grid;
   gap: var(--espacio-6);
-  max-inline-size: var(--medida-comparativa);
+  max-inline-size: var(--ancho-sitio);
   margin-inline: auto;
-  padding: var(--espacio-8) var(--espacio-4);
+  padding: var(--espacio-6) var(--espacio-4) var(--espacio-12);
 }
 
 .comparador[data-pagina-interior] .contenido > * {
@@ -484,3 +520,12 @@
     align-content: space-between;
   }
 }
+
+.paginasResultados { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espacio-4); margin-block: var(--espacio-4); }
+.paginasResultados a { display: inline-flex; align-items: center; min-block-size: var(--objetivo-tactil); text-decoration: underline; }
+.paginasResultados a:focus-visible { outline: var(--anillo-foco) solid var(--color-foco); outline-offset: var(--espacio-1); }
+
+.comparador :global(#resultados-busqueda) { scroll-margin-block-start: var(--espacio-8); }
+
+/* Mantiene el mismo eje y ritmo que el explorador de carreras. */
+@media (min-width: 48rem) { .contenido { padding-inline: var(--espacio-8); } }

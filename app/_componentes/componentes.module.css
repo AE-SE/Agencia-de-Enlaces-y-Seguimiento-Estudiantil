@@ -64,8 +64,8 @@ a.boton {
 .tituloAviso > strong { min-inline-size: 0; overflow-wrap: break-word; }
 .exito { border-color: var(--color-exito); }
 .exito .tituloAviso { color: var(--color-exito-texto); }
-.error, .plazo { border-color: var(--color-alerta); }
-.error .tituloAviso, .plazo .tituloAviso { color: var(--color-alerta-texto); }
+.error, .plazo, .informacion { border-color: var(--color-alerta); }
+.error .tituloAviso, .plazo .tituloAviso, .informacion .tituloAviso { color: var(--color-alerta-texto); }
 .pie { display: grid; gap: var(--espacio-4); padding: var(--espacio-8) var(--espacio-4); border-block-start: var(--borde) solid var(--color-borde); background: var(--color-superficie-suave); }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

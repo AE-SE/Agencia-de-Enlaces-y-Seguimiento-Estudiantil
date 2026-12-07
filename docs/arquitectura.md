@@ -219,3 +219,13 @@ Detalle de tratamiento de datos personales: [`docs/privacidad.md`](privacidad.md
 | Tráfico alto en admisión (enero) | Pasar las fichas a páginas en caché (revalidación periódica) para que Cloudflare las sirva sin consultar Supabase en cada visita, y revisar el plan de Supabase |
 | Otro proveedor de IA | Cambiar `lib/ia/proveedor.ts` |
 | App en tiendas | La PWA puede empaquetarse sin reescribir; solo si los usuarios lo piden |
+
+### Errores frecuentes de escritura en la búsqueda
+
+`lib/datos/errores-busqueda.json` reúne equivalencias de palabras mal escritas con su forma correcta, normalizadas sin tildes. `terminosDeBusqueda` las aplica antes de expandir siglas, tanto en el catálogo local como en las consultas remotas del explorador y el comparador. Por ejemplo, «ingeneria comercial» usa los mismos términos que «ingeniería comercial». No modifica los nombres oficiales, la consulta escrita en el formulario ni los filtros. Las palabras que no están en el JSON conservan la búsqueda literal; solo si la búsqueda no encuentra nada se aplica la tolerancia del párrafo siguiente. Para añadir un caso, se agrega una clave explícita al JSON y se comprueba que corresponda a la misma palabra, evitando términos válidos o ambiguos.
+
+La búsqueda aplica tolerancia automática solo tras obtener cero coincidencias (incluidas las equivalencias explícitas). `tolerancia.ts` propone como máximo una consulta alternativa, usando las palabras destino del JSON: una inserción, omisión, sustitución o inversión de letras contiguas, palabras de cinco o más letras y candidato único. Conserva filtros y paginación, evita siglas y frases institucionales y no descarga el catálogo completo. Si la alternativa tiene resultados, ambas pantallas muestran el texto propuesto y un enlace para usarlo; si no, mantienen el estado vacío original. Las coincidencias exactas siempre tienen prioridad.
+
+### Filtro por institución
+
+`listarInstituciones` consulta solo los nombres de la tabla `institucion` y reutiliza la caché y paginación de consultas. En modo local usa los nombres de la oferta de ejemplo. El formulario GET envía una entrada `institucion` por nombre exacto elegido. Las etiquetas permiten agregar y quitar instituciones; la consulta remota usa `in` en `programa.institucion.nombre` y el filtro local incluye las carreras de cualquiera de las instituciones elegidas. Los enlaces de resultados y de selección del comparador conservan este parámetro. Si la lista no está disponible, la búsqueda y los demás filtros permanecen operativos y se informa junto al campo.
