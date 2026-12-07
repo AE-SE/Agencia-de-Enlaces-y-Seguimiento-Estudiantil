@@ -24,6 +24,12 @@ Copiar la plantilla local, sin sobrescribir una configuración existente:
 cp -n .env.example .env.local
 ```
 
+En Windows (PowerShell):
+
+```powershell
+if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
+```
+
 ### Prueba local sin credenciales
 
 En `.env.local`, establecer `OFERTA_LOCAL=1`. La muestra viene en `datos/ejemplos/carreras.json`; no contiene el catálogo completo. Prepararla y arrancar:
@@ -70,6 +76,12 @@ Para accesibilidad, instalar Chromium de Playwright y ejecutar con la muestra lo
 ```sh
 npx playwright install chromium
 OFERTA_LOCAL=1 npm run test:a11y
+```
+
+En Windows (PowerShell):
+
+```powershell
+$env:OFERTA_LOCAL = '1'; npm run test:a11y
 ```
 
 Las pruebas en Chromium no prueban por sí solas Firefox, Safari ni la instalación en Android. Registrar aparte esos controles si se realizan. Las pruebas de privacidad se ejecutan siguiendo [Supabase](../../supabase/README.md), sobre una base local de prueba.
