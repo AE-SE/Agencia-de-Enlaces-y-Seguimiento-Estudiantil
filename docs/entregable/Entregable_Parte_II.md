@@ -1138,10 +1138,10 @@ Los datos se presentan sin interpretar. La tarea cronometrada se consolidó en d
 
 | N.º | Criterio de éxito | Resultado obtenido | Conclusión | Decisión tomada |
 |---|---|---|---|---|
-| H1 | ≥ 32 de 40 tareas sin ayuda | P6 a P10: 19 de 20 tareas sin ayuda | Cumplida en P6 a P10: supera el umbral proporcional de 16 de 20 | No se declara un resultado único para las diez sesiones sin el conteo de P1 a P5 |
+| H1 | ≥ 32 de 40 tareas sin ayuda | P6 a P10: 19 de 20 tareas sin ayuda | Cumplida en P6 a P10: supera el umbral proporcional de 16 de 20 | Mantener la meta y el recorrido; revisar el paso después de fijar la meta que P6 no encontró |
 | H2 | Mediana baja ≥ 50 % frente a los sitios oficiales | P1 a P5: 7:06 en sitios oficiales y 3:30 en el sitio, reducción de 50,7 %. P6 a P10: 9:12 y 2:31, reducción de 72,6 % | Parcial: ambas medianas por grupo superan el umbral, con limitaciones de protocolo | Mantener el hallazgo como evidencia de tiempo y no generalizarlo a la población |
-| H3 | ≥ 8 de 10 identifican los cuatro datos y explican la empleabilidad | P6 a P10: 5 de 5 completan T2 sin ayuda | Cumplida en P6 a P10: supera el umbral proporcional de 4 de 5 | No se declara un resultado único para las diez sesiones sin el conteo de P1 a P5 |
-| H4 | ≥ 8 de 10 identifican su próximo plazo y una alternativa | P6 a P10: 4 de 5 completan T4 sin ayuda | Cumplida en P6 a P10: alcanza el umbral proporcional de 4 de 5 | No se declara un resultado único para las diez sesiones sin el conteo de P1 a P5 |
+| H3 | ≥ 8 de 10 identifican los cuatro datos y explican la empleabilidad | P6 a P10: 5 de 5 completan T2 sin ayuda | Cumplida en P6 a P10: supera el umbral proporcional de 4 de 5 | Mantener el texto actual y no declarar un resultado único para las diez sesiones sin el conteo de P1 a P5 |
+| H4 | ≥ 8 de 10 identifican su próximo plazo y una alternativa | P6 a P10: 4 de 5 completan T4 sin ayuda | Cumplida en P6 a P10: alcanza el umbral proporcional de 4 de 5 | Mantener el recorrido y no declarar un resultado único para las diez sesiones sin el conteo de P1 a P5 |
 | H5 | Evidencia secundaria, declarada como limitación | Ver Tabla 10.9 | Ver sección 10.7 | Ver sección 10.8 |
 
 **Tabla 10.7.** Tarea cronometrada, por condición.
@@ -1263,9 +1263,9 @@ Una validación que no cambia nada no sirvió. Antes de medir (26 de noviembre d
 | Pocos pares carrera–institución (A y B) | No representa el conjunto de carreras: los resultados pueden cambiar con otra carrera |
 | Clave de respuestas hecha por el equipo | Un error en la clave cambiaría el conteo de datos correctos; por eso una segunda persona la verifica contra la fuente oficial |
 | P1 a P5 usó carreras distintas de los pares A y B del protocolo | No permite tratar las diez sesiones como un único diseño contrabalanceado ni calcular una mediana general a partir de las medianas de ambos grupos |
+| P1 a P5 hizo las tareas en secuencia y algunas búsquedas incluyeron respuestas de Google generadas con inteligencia artificial | No permite atribuir con certeza cada resultado de tareas centrales a una tarea separada ni el tiempo de sitios oficiales solo a los portales consultados |
 | Registro agregado incompleto de P1 a P5 para tareas centrales y exactitud | No permite calcular H1, H3 ni H4 para las diez sesiones, ni la mediana solo entre quienes dieron los cuatro datos correctos en ambas condiciones |
-| Búsquedas con respuestas generadas por inteligencia artificial de Google | No permite atribuir el tiempo de la condición de sitios oficiales solo a los portales consultados |
-| Tareas realizadas en secuencia | Falta comprobar cuáles se aplicaron como tareas centrales separadas; no permite desagregar con certeza cada resultado por tarea |
+| Las sesiones del 25 de noviembre ocurrieron antes del ensayo del 26 | No permite afirmar que el protocolo se ensayó antes de iniciar la medición |
 | H5 con datos secundarios | No mide disposición a pagar. No distingue entre gasto que existe y gasto que este proyecto podría captar |
 | No se valida el supuesto causal del proyecto | Que informarse mejor aumente el ingreso a la educación superior queda como proyección |
 | Versión del sitio distinta entre sesiones | Las funciones se congelaron el 27 de noviembre, pero hubo fusiones hasta el martes 1 de diciembre. Cada sesión anotó el commit que vio la persona, y los resultados no se leen como de una sola versión sin declarar esa diferencia |
@@ -1413,7 +1413,7 @@ En la Parte I (puntos 3.3 y 3.5) se declaró el impacto esperado: una proyecció
 
 | Dimensión | Impacto esperado (Parte I) | Impacto observado | Fuente del dato | Diferencia y explicación |
 |---|---|---|---|---|
-| Social: comprensión y uso | Al menos 32 de 40 tareas centrales completadas sin ayuda (I-OG); al menos 8 de 10 personas identifican los cuatro datos de una carrera y explican qué mide su empleabilidad (I-OE1b); al menos 8 de 10 identifican su próximo plazo y una alternativa (I-OE3a) | `[COMPLETAR: n de 40; n de 10; n de 10]` | Registro de la medición (Tablas A, B y C), capítulo 10 | `[COMPLETAR: mayor, menor o igual; por qué]` |
+| Social: comprensión y uso | Al menos 32 de 40 tareas centrales completadas sin ayuda (I-OG); al menos 8 de 10 personas identifican los cuatro datos de una carrera y explican qué mide su empleabilidad (I-OE1b); al menos 8 de 10 identifican su próximo plazo y una alternativa (I-OE3a) | P6 a P10: 19 de 20; 5 de 5; 4 de 5 | Registro de la medición, capítulo 10 | Cumple los umbrales proporcionales en P6 a P10; faltan los conteos de P1 a P5 para una conclusión de las diez sesiones |
 | Económica: tiempo ahorrado | Reducción de al menos 50 % en la mediana del tiempo para reunir y comparar los datos de una carrera (I-OE2) | P1 a P5: 7:06 a 3:30 (50,7 %). P6 a P10: 9:12 a 2:31 (72,6 %) | Registro de tiempos con cronómetro, capítulo 10 | H2 parcial: ambos grupos alcanzan la meta, con limitaciones de protocolo y sin mediana única de las diez sesiones |
 | Económica: costo y ingresos | Costo en dinero de $0 durante el prototipo (planes gratuitos) y de $29.491 al mes desde la puesta en marcha; ningún ingreso supuesto en el período (Parte I, 9.1 y 10) | `[COMPLETAR: gasto real y ventas; ver 11.4]` | Facturación de los proveedores | `[COMPLETAR]` |
 | Ambiental | Páginas livianas: primera carga de menos de 1 MB, que se mide con Lighthouse y «aún no es un logro» (Parte I, 3.5). Menos desplazamientos y papel para informarse: hipótesis cualitativa, sin medir | Primera carga de 365 kB en la portada y 254 kB en la ficha | Medición propia: medido el 28 de noviembre de 2026 en producción (versión `83b57fd`), a 360 px de ancho y sin caché, con Playwright y Chromium; no se usó Lighthouse (capítulo 12, RNF-05) | Se cumple la meta de menos de 1 MB. La reducción de desplazamientos y papel sigue sin medir |

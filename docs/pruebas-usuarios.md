@@ -197,7 +197,7 @@ Sesiones completadas: **0 de 10**.
 |---|---|---|---|
 | I-OG: tareas sin ayuda | Pendiente de 40 | 32 de 40 (80 %) | Pendiente |
 | I-OE1b: identifican los cuatro datos y explican la empleabilidad | Pendiente de 10 | 8 de 10 | Pendiente |
-| I-OE2: reducción de la mediana del tiempo | Pendiente | 50 % o más | Pendiente |
+| I-OE2: reducción de la mediana del tiempo | Ver [resultados completos de la medición](medicion-usuarios.md) | 50 % o más | Ver [resultados completos de la medición](medicion-usuarios.md) |
 | I-OE3a: identifican su próximo plazo y una alternativa | Pendiente de 10 | 8 de 10 | Pendiente |
 
 | Medida de la tarea cronometrada | Sitios oficiales | Sitio de la agencia |
