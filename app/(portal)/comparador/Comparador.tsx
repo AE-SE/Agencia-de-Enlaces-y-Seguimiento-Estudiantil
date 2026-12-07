@@ -172,7 +172,9 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
             {hayBusqueda && !error && seleccionadas.length < 3 ? <IrAResultados destino="resultados-busqueda" /> : null}
             <div id="resultados-busqueda" tabIndex={-1}>
             {hayBusqueda && !error && seleccionadas.length < 3 ? (
-              resultados.length ? (
+              pagina > paginas && totalResultados > 0 ? (
+                <p className={estilos.vacio}>Esta página de resultados no existe. <Link href={anteriorHref!}>Volver a la primera página</Link></p>
+              ) : resultados.length ? (
                 <>
                 <p>{totalResultados > resultados.length ? `Mostramos ${resultados.length} de ${totalResultados.toLocaleString('es-CL')}. Puedes afinar la búsqueda con palabras o filtros.` : `${totalResultados.toLocaleString('es-CL')} ${totalResultados === 1 ? 'carrera encontrada' : 'carreras encontradas'}.`}</p>
                 <ul className={estilos.resultadosComparador} aria-label="Resultados para agregar">
@@ -186,7 +188,7 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
               ) : <p className={estilos.vacio}>{q ? `No encontramos carreras con «${q}».` : 'No encontramos carreras con esos filtros.'} {filtros.regiones.length + filtros.tipos.length + filtros.jornadas.length + (filtros.instituciones?.length ?? 0) ? 'Prueba quitando algunos filtros o con otra palabra.' : 'Prueba con otra palabra.'}</p>
             ) : null}
 
-            {hayBusqueda && !error && paginas > 1 ? <nav className={estilos.paginasResultados} aria-label="Páginas de resultados">
+            {hayBusqueda && !error && paginas > 1 && pagina <= paginas ? <nav className={estilos.paginasResultados} aria-label="Páginas de resultados">
               {anteriorHref ? <Link href={anteriorHref}>Página anterior</Link> : null}
               <p>Página {pagina} de {paginas}</p>
               {siguienteHref ? <Link href={siguienteHref}>Página siguiente</Link> : null}
