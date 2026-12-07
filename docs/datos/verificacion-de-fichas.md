@@ -47,3 +47,7 @@ Estos resultados cubren los cuatro campos indicados. Siguen pendientes el contra
 | [198 / 17](https://agencia-de-enlace.rafajaqued.workers.dev/carreras/ip-de-chile/ingenieria-en-mecanica-automotriz-y-autotronica-casa-central-santiago-i123s2c50j1v1) | `I123S2C50J1V1` | 20243 | 8 | $2.072.000 | $156.000 | $2.228.000 |
 | [348 / 25](https://agencia-de-enlace.rafajaqued.workers.dev/carreras/ip-inacap/tecnico-en-automatizacion-y-robotica-sede-san-pedro-de-la-paz-i100s41c364j1v1) | `I100S41C364J1V1` | 25026 | 4 | $3.050.000 | $310.000 | $3.360.000 |
 | [170 / 15](https://agencia-de-enlace.rafajaqued.workers.dev/carreras/universidad-de-magallanes/ingenieria-en-construccion-casa-central-punta-arenas-i77s1c76j1v1) | `I77S1C76J1V1` | 3948 | 10 | $4.834.000 | $166.000 | $5.000.000 |
+
+## Revisión complementaria
+
+El [registro del 1 de diciembre](revision-trazabilidad-2026-12-01.md) amplía la revisión de contexto y trazabilidad de estas 30 variantes y registra los hallazgos. El contraste completo con las fuentes y la segunda pasada siguen pendientes.
