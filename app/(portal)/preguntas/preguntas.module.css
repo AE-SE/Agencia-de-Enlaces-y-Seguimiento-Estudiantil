@@ -1,8 +1,8 @@
 /* Preguntas frecuentes y glosario. Solo valores de diseno/tokens.css (docs/diseno.md). */
 .pagina {
-  max-inline-size: var(--medida);
+  max-inline-size: var(--ancho-sitio);
   margin-inline: auto;
-  padding: var(--espacio-8) var(--espacio-4);
+  padding: var(--espacio-6) var(--espacio-4) var(--espacio-12);
   display: grid;
   gap: var(--espacio-8);
   container-type: inline-size;
@@ -168,3 +168,8 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* Mantiene el mismo eje y ritmo que el explorador de carreras. */
+@media (min-width: 48rem) { .pagina { padding-inline: var(--espacio-8); } }
+.pagina :where(p) { max-inline-size: var(--medida); }
+.pagina > * { min-inline-size: 0; max-inline-size: var(--medida); }

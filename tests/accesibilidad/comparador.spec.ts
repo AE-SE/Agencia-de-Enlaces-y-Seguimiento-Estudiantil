@@ -109,14 +109,23 @@ test('los filtros del buscador viajan por GET junto con las carreras elegidas', 
   await pagina.goto('/comparador?carreras=I70S1C41J1V1');
   const formulario = pagina.locator('form');
   await formulario.getByText('Filtros', { exact: false }).first().click();
-  await formulario.getByLabel('Diurna').check();
+  await formulario.getByLabel('Jornada', { exact: true }).selectOption('Diurna');
   await formulario.getByRole('button', { name: 'Aplicar filtros' }).click();
   const url = new URL(pagina.url());
   expect(url.searchParams.get('carreras')).toBe('I70S1C41J1V1');
   expect(url.searchParams.getAll('jornada')).toEqual(['Diurna']);
-  // Tras enviar, el desplegable vuelve cerrado: se abre para ver el enlace, como en carreras.spec.ts.
-  await pagina.locator('form summary').click();
+  await expect(pagina.locator('form details')).toHaveAttribute('open', '');
   await expect(pagina.getByRole('link', { name: 'Quitar filtros' })).toBeVisible();
   await expect(pagina.getByRole('link', { name: 'Quitar filtros' })).toHaveAttribute('href', '/comparador?carreras=I70S1C41J1V1');
   await contexto.close();
+});
+
+
+test('una página fuera de rango permite volver a los resultados', async ({ page }) => {
+  await page.goto('/comparador?q=ingenieria&pagina=99999');
+  await expect(page.getByText('Esta página de resultados no existe.', { exact: false })).toBeVisible();
+  const volver = page.getByRole('link', { name: 'Volver a la primera página', exact: true });
+  await expect(volver).toHaveAttribute('href', '/comparador?q=ingenieria');
+  await volver.click();
+  await expect(page.getByRole('list', { name: 'Resultados para agregar' })).toBeVisible();
 });

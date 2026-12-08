@@ -1,7 +1,11 @@
 /* Página de la meta. Solo valores de diseno/tokens.css (docs/diseno.md). */
 .pagina {
-  max-inline-size: var(--medida);
+  max-inline-size: var(--ancho-sitio);
   min-inline-size: 0;
   margin-inline: auto;
-  padding: var(--espacio-8) var(--espacio-4);
+  padding: var(--espacio-6) var(--espacio-4) var(--espacio-12);
 }
+
+/* Mantiene el mismo eje y ritmo que el explorador de carreras. */
+@media (min-width: 48rem) { .pagina { padding-inline: var(--espacio-8); } }
+.pagina :where(p) { max-inline-size: var(--medida); }

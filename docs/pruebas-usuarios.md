@@ -189,16 +189,16 @@ Resumen de la muestra:
 
 ## Informe de resultados
 
-Sesiones completadas: **0 de 10**.
+Sesiones completadas: **10 de 10**, del 25 de noviembre al 3 de diciembre de 2026. Los resultados agregados por grupo están en [resultados completos de la medición](medicion-usuarios.md) y en el capítulo 10 del entregable. Lo que sigue «Pendiente» no tiene conteo agregado de las diez sesiones.
 
 ### Resumen contra las metas
 
 | Indicador | Resultado | Meta | ¿Se cumplió? |
 |---|---|---|---|
-| I-OG: tareas sin ayuda | Pendiente de 40 | 32 de 40 (80 %) | Pendiente |
-| I-OE1b: identifican los cuatro datos y explican la empleabilidad | Pendiente de 10 | 8 de 10 | Pendiente |
-| I-OE2: reducción de la mediana del tiempo | Pendiente | 50 % o más | Pendiente |
-| I-OE3a: identifican su próximo plazo y una alternativa | Pendiente de 10 | 8 de 10 | Pendiente |
+| I-OG: tareas sin ayuda | P6 a P10: 19 de 20; P1 a P5 pendiente | 32 de 40 (80 %) | Sí en P6 a P10 (umbral proporcional); sin resultado de las diez sesiones |
+| I-OE1b: identifican los cuatro datos y explican la empleabilidad | P6 a P10: 5 de 5; P1 a P5 pendiente | 8 de 10 | Sí en P6 a P10 (umbral proporcional); sin resultado de las diez sesiones |
+| I-OE2: reducción de la mediana del tiempo | Ver [resultados completos de la medición](medicion-usuarios.md) | 50 % o más | Ver [resultados completos de la medición](medicion-usuarios.md) |
+| I-OE3a: identifican su próximo plazo y una alternativa | P6 a P10: 4 de 5; P1 a P5 pendiente | 8 de 10 | Sí en P6 a P10 (umbral proporcional); sin resultado de las diez sesiones |
 
 | Medida de la tarea cronometrada | Sitios oficiales | Sitio de la agencia |
 |---|---|---|

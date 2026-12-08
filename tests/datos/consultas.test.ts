@@ -11,10 +11,18 @@ import {
   nombreDeRegion,
   paginaDesdeUrl,
   parametrosBusqueda,
+  parametrosPorCodigos,
   POR_PAGINA,
   totalPaginas,
 } from '../../lib/datos/consultas.ts';
 import { codigoDeSegmento, rutaDeCarrera } from '../../lib/datos/ruta.ts';
+
+test('la búsqueda oculta las variantes sin estudiantes nuevos y deja pasar las de valor nulo; los códigos no filtran', () => {
+  const filtros = { texto: '', regiones: [], tipos: [], jornadas: [] };
+  assert.equal(parametrosBusqueda(filtros, 1).get('recibe_estudiantes_nuevos'), 'not.is.false');
+  assert.equal(parametrosPorCodigos(['A1']).has('recibe_estudiantes_nuevos'), false);
+  assert.ok(parametrosPorCodigos(['A1']).get('select')?.includes('recibe_estudiantes_nuevos'));
+});
 
 test('los signos no llegan a la consulta', () => {
   const p = parametrosBusqueda({ texto: '  Enfermería, (a)* %x_ ', regiones: [], tipos: [], jornadas: [] }, 1);
@@ -162,4 +170,24 @@ test("la región de O'Higgins se muestra sin abreviaturas y las demás igual", (
   assert.equal(nombreDeRegion("Lib. Gral. B. O'Higgins"), "Libertador General Bernardo O'Higgins");
   assert.equal(nombreDeRegion('Biobío'), 'Biobío');
   assert.equal(nombreDeRegion('constructor'), 'constructor');
+});
+
+test('la búsqueda remota corrige los mismos errores que la búsqueda local', () => {
+  const filtros = { texto: 'ingeneria comercial', regiones: [], tipos: [], jornadas: [] };
+  assert.equal(parametrosBusqueda(filtros, 1).toString(), parametrosBusqueda({ ...filtros, texto: 'ingeniería comercial' }, 1).toString());
+  assert.deepEqual(parametrosPorGrupos(filtros, 1), parametrosPorGrupos({ ...filtros, texto: 'ingeniería comercial' }, 1));
+});
+
+test('la institución se conserva en la URL y consulta por igualdad sin mezclarla con el texto', () => {
+  const filtros = filtrosDesdeUrl({ institucion: 'Duoc UC', q: 'enfermería', tipo: '' });
+  assert.deepEqual(filtros.instituciones, ['Duoc UC']);
+  assert.deepEqual(filtros.tipos, []);
+  assert.equal(parametrosBusqueda(filtros, 1).get('programa.institucion.nombre'), 'in.("Duoc UC")');
+});
+
+
+test('la URL admite varias instituciones, elimina duplicados y omite el campo vacío', () => {
+  const filtros = filtrosDesdeUrl({ institucion: ['IP Duoc UC', 'IP INACAP', 'IP Duoc UC', ''] });
+  assert.deepEqual(filtros.instituciones, ['IP Duoc UC', 'IP INACAP']);
+  assert.equal(parametrosBusqueda(filtros, 1).get('programa.institucion.nombre'), 'in.("IP Duoc UC","IP INACAP")');
 });

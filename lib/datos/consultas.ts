@@ -36,6 +36,7 @@ export const JORNADAS = ['Diurna', 'Vespertina', 'A Distancia', 'Semipresencial'
 export const TIPOS = ['universidad', 'instituto_profesional', 'centro_formacion_tecnica'] as const;
 
 export type FiltrosBusqueda = {
+  instituciones?: readonly string[];
   texto: string;
   regiones: string[];
   tipos: string[];
@@ -51,6 +52,7 @@ const SELECT_VARIANTE = [
   'id',
   'codigo_sies',
   'codigo_demre',
+  'recibe_estudiantes_nuevos',
   'sede',
   'comuna',
   'region',
@@ -71,6 +73,9 @@ export function usaOrdenPorRelevancia(texto: string): boolean {
 export function parametrosBusqueda(filtros: FiltrosBusqueda, pagina: number): URLSearchParams {
   const p = new URLSearchParams();
   p.set('select', SELECT_VARIANTE);
+  // Se ocultan las variantes que Mineduc marca «vigente sin alumnos nuevos» (ADR 0041). `not.is.false` deja
+  // pasar las de valor nulo: no se oculta lo que no se sabe (y sirve antes de cargar el lote 16).
+  p.set('recibe_estudiantes_nuevos', 'not.is.false');
   // Ya vienen normalizadas (solo a-z, 0-9 y espacios): no tienen sentido en PostgREST ni en LIKE.
   const palabras = terminosDeBusqueda(filtros.texto);
   // Orden neutro y explícito: carrera, luego institución (el código SIES solo desempata). Si se nombra una
@@ -91,6 +96,7 @@ export function parametrosBusqueda(filtros: FiltrosBusqueda, pagina: number): UR
   const regiones = filtros.regiones.filter((r) => (REGIONES as readonly string[]).includes(r));
   if (regiones.length) p.set('region', listaPostgrest(regiones));
 
+  if (filtros.instituciones?.length) p.set('programa.institucion.nombre', listaPostgrest(filtros.instituciones));
   const tipos = filtros.tipos.filter((t) => (TIPOS as readonly string[]).includes(t));
   if (tipos.length) p.set('programa.institucion.tipo', listaPostgrest(tipos));
 
@@ -141,10 +147,11 @@ export function filtrosDesdeUrl(params: Record<string, string | string[] | undef
   const lista = (clave: string) => {
     const valor = params[clave];
     if (!valor) return [];
-    return Array.isArray(valor) ? valor : [valor];
+    return (Array.isArray(valor) ? valor : [valor]).filter(Boolean);
   };
   const texto = params.q;
   return {
+    ...(lista('institucion').length ? { instituciones: [...new Set(lista('institucion').map(nombre => nombre.slice(0, 200)))] } : {}),
     texto: (Array.isArray(texto) ? texto[0] : texto) ?? '',
     regiones: lista('region'),
     tipos: lista('tipo'),

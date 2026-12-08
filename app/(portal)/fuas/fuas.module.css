@@ -1,8 +1,8 @@
 /* Guía del FUAS. Solo valores de diseno/tokens.css (docs/diseno.md). */
 .guia {
-  max-inline-size: var(--medida);
+  max-inline-size: var(--ancho-sitio);
   margin-inline: auto;
-  padding: var(--espacio-8) var(--espacio-4);
+  padding: var(--espacio-6) var(--espacio-4) var(--espacio-12);
   display: grid;
   gap: var(--espacio-6);
 }
@@ -124,3 +124,8 @@
     padding-inline: var(--espacio-3);
   }
 }
+
+/* Mantiene el mismo eje y ritmo que el explorador de carreras. */
+@media (min-width: 48rem) { .guia { padding-inline: var(--espacio-8); } }
+.guia :where(p) { max-inline-size: var(--medida); }
+.guia > * { min-inline-size: 0; max-inline-size: var(--medida); }
