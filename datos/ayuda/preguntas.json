@@ -112,7 +112,7 @@
           "pregunta": "¿Cuál es la diferencia entre gratuidad, beca y crédito?",
           "respuesta": [
             "Gratuidad: podrías estudiar sin pagar matrícula ni arancel durante la duración formal de tu carrera.",
-            "Beca: es un aporte para financiar estudios. Puede cubrir una parte o la totalidad del arancel y, en algunos casos, la matrícula. Por ejemplo, la Beca de Reparación para titulares cubre la matrícula y el arancel anual completo. Cada beca tiene sus propios requisitos y cobertura.",
+            "Beca: es un aporte para financiar estudios. Puede cubrir una parte o la totalidad del arancel y, en algunos casos, la matrícula. Por ejemplo, la Beca de Reparación cubre la matrícula y el arancel anual completo a sus titulares; si la recibe un hijo o nieto por traspaso, la cobertura depende de la institución. Cada beca tiene sus propios requisitos y cobertura.",
             "Crédito: es un préstamo para financiar tus estudios que después tienes que pagar. Un ejemplo es el Crédito con Garantía Estatal (CAE).",
             "Cada beneficio tiene requisitos propios. Revisa los de cada uno en Beneficios y plazos."
           ],
@@ -122,7 +122,7 @@
           "fuentes": [
             { "nombre": "Beneficios Estudiantiles, Mineduc: Gratuidad", "url": "https://portal.beneficiosestudiantiles.cl/gratuidad", "fecha_consulta": "2026-11-05" },
             { "nombre": "Beneficios Estudiantiles, Mineduc: Crédito con Garantía Estatal (CAE)", "url": "https://portal.beneficiosestudiantiles.cl/becas-y-creditos/credito-con-garantia-estatal-cae", "fecha_consulta": "2026-11-05" },
-            { "nombre": "Beneficios Estudiantiles, Mineduc: Becas de Reparación", "url": "https://portal.beneficiosestudiantiles.cl/becas-y-creditos/becas-de-reparacion", "fecha_consulta": "2026-12-04" },
+            { "nombre": "Beneficios Estudiantiles, Mineduc: Becas de Reparación", "url": "https://portal.beneficiosestudiantiles.cl/becas-y-creditos/becas-de-reparacion", "fecha_consulta": "2026-12-08" },
             { "nombre": "Beneficios Estudiantiles, Mineduc", "url": "https://portal.beneficiosestudiantiles.cl/", "fecha_consulta": "2026-11-05" }
           ]
         },
