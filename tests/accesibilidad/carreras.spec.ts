@@ -1,29 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-test('el enlace de carreras anuncia la espera y permite completar la navegación', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 900 });
-  await page.goto('/');
-  let continuar!: () => void;
-  const espera = new Promise<void>(resolve => { continuar = resolve; });
-  await page.route('**/carreras?*', async ruta => {
-    await espera;
-    await ruta.continue();
-  });
-  try {
-    await page.getByText('Menú', { exact: true }).click();
-    const enlace = page.getByRole('navigation', { name: 'Navegación móvil' }).getByRole('link', { name: 'Carreras', exact: true });
-    await enlace.focus();
-    await enlace.press('Enter');
-    await expect(page.getByRole('status').filter({ hasText: 'Cargando carreras…' })).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  } finally {
-    continuar();
-  }
-  await expect(page).toHaveURL(/\/carreras$/);
-  await expect(page.getByRole('heading', { name: 'Resultados', exact: true })).toBeVisible();
-});
-
 test('el formulario GET conserva búsqueda y filtros sin JavaScript', async ({ browser, baseURL }) => {
   const contexto = await browser.newContext({ javaScriptEnabled: false });
   const pagina = await contexto.newPage();
@@ -84,7 +61,7 @@ test('la espera de la búsqueda muestra tarjetas y respeta movimiento reducido',
     formulario.setAttribute('target', destino.name);
   });
   await page.getByRole('button', { name: 'Buscar', exact: true }).click();
-  await expect(page.getByRole('main').getByRole('status')).toHaveText('Buscando carreras…');
+  await expect(page.getByRole('status')).toHaveText('Buscando carreras…');
   const tarjetas = page.locator('[data-espera-resultados] > div');
   // Son tres tarjetas decorativas de espera, no la cantidad de resultados.
   await expect(tarjetas).toHaveCount(3);

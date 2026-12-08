@@ -119,3 +119,13 @@ test('los filtros del buscador viajan por GET junto con las carreras elegidas', 
   await expect(pagina.getByRole('link', { name: 'Quitar filtros' })).toHaveAttribute('href', '/comparador?carreras=I70S1C41J1V1');
   await contexto.close();
 });
+
+
+test('una página fuera de rango permite volver a los resultados', async ({ page }) => {
+  await page.goto('/comparador?q=ingenieria&pagina=99999');
+  await expect(page.getByText('Esta página de resultados no existe.', { exact: false })).toBeVisible();
+  const volver = page.getByRole('link', { name: 'Volver a la primera página', exact: true });
+  await expect(volver).toHaveAttribute('href', '/comparador?q=ingenieria');
+  await volver.click();
+  await expect(page.getByRole('list', { name: 'Resultados para agregar' })).toBeVisible();
+});

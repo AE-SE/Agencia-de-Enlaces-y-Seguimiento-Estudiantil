@@ -336,10 +336,8 @@ sede y jornada. La medida, el período, la fuente y la fecha acompañan su valor
 
 ### Espera accesible del explorador
 
-Los enlaces «Carreras» de la navegación anuncian «Cargando carreras…» mientras
-Next.js completa la navegación (`useLinkStatus`). No mueven el foco ni bloquean
-el sitio. Se conserva la respuesta HTML completa sin JavaScript: `loading.tsx`
-deja las páginas dinámicas en la espera si no se ejecuta el reemplazo del contenido.
+Al llegar desde otra página, Next.js muestra estas tarjetas mientras carga el
+explorador. El aviso de carga se anuncia sin mover el foco ni bloquear la navegación.
 
 Al enviar un formulario válido se anuncia «Buscando carreras…». Las tres tarjetas
 son decorativas: no representan la cantidad de resultados y quedan ocultas para
