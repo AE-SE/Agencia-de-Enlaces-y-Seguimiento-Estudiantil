@@ -2,6 +2,14 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-08 (revisión de los PR de Cris; Ale no tiene PR abiertos)
+
+**Hecho**: 386 (cobertura de las becas) contrastado con el portal de Beneficios, que volvió: la frase es correcta. Comentado y aprobado; **sin fusionar**: la rama está atrasada con `main`, Cris no activó «Allow edits by maintainers» (no se puede actualizar ni empujar a su rama) y el modo automático rechazó `gh pr merge --admin`. Lo fusiona el líder o Cris pulsa «Update branch». Probado sobre `main` actual: 9 de 9 en `ayuda.test.ts`, sin choques.
+**Callejón**: el 409 (`carreras/loading.tsx`, sugerido por Claude el 5-dic) rompe la ficha sin JavaScript: `loading.tsx` envuelve también `carreras/[institucion]/…` y sin JS el contenido transmitido nunca reemplaza al esqueleto (falla `admision-directa.spec.ts`). Se propuso moverlo a un grupo `(explorador)` y probar `/carreras` sin JS; si falla, descartar `loading.tsx`.
+**Borradores**: 385 (gratuidad) contrastado, falta volver a decir que un título profesional impide la gratuidad; 416 listo para salir de borrador; 387 con las fechas de fusión del 336 y el 388 comprobadas. 380, 382 y 384 sin revisar a fondo. Todo en el issue 389.
+**Pendiente**: rama local `claude/beca-reparacion-traspaso` con el texto sin «titulares» del 386 (traspaso a hijo o nieto tiene topes); abrir PR solo si el líder lo pide.
+**Siguiente**: fusionar 386 → 416 → 385 → 387 → 409 a medida que Cris los deje listos.
+
 ## 2026-12-07 (revisión de los PR de Ale y Cris)
 
 **Hecho**: revisión `revisar-pr` con ciclo completo de los PR que no están en borrador. Fusionados el 394 (`docs/medicion-usuarios.md`, resultados de las diez sesiones) y después el 395 (entregable y `pruebas-usuarios.md` con la medición), como pidió Ale. Los dos Altos del 4-dic quedaron corregidos: la frase de las tareas en secuencia y la de las respuestas de IA de Google se limitan a P1 a P5, y el registro dice dónde se guardan las hojas y quién contrastó los conteos. Claude agregó un commit al 395 (`28f0938`): `pruebas-usuarios.md` seguía en «0 de 10» y con I-OG, I-OE1b e I-OE3a «Pendiente». Un solo comentario en el 395 para los dos.
