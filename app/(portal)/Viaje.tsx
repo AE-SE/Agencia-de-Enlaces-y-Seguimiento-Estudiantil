@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Calculator, Flag, Compass } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Tren, Vagon, ComparacionIlustrada, CalendarioIlustrado, FuentesIlustradas } from "./Tren";
 import estilos from "./Portada.module.css";
@@ -15,9 +15,11 @@ const ESTACIONES = [
 ] as const;
 
 const ENLACES = [
+  { href: "/simulador", texto: "Simulador de puntaje" },
   { href: "/carreras", texto: "Carreras" },
   { href: "/comparador", texto: "Comparador" },
   { href: "/beneficios", texto: "Beneficios y plazos" },
+  { href: "/meta", texto: "Mi meta" },
 ] as const;
 
 export function NavegacionPortal({ actual }: { actual?: string }) {
@@ -133,10 +135,30 @@ export function CabeceraViaje() {
   );
 }
 
+// Ilustraciones propias: el mismo riel y colores de las escenas del portal.
+function EscenaHerramienta({ Icono }: { Icono: typeof Calculator }) {
+  return <svg viewBox="0 0 640 440" fill="none" aria-hidden="true">
+    <path d="M-20 360h180c80 0 80-100 160-100h340" stroke="var(--color-marca-fondo)" strokeWidth="8" />
+    <circle cx="140" cy="360" r="16" fill="var(--color-marca-texto)" stroke="var(--color-marca-fondo)" strokeWidth="6" />
+    <circle cx="530" cy="260" r="16" fill="var(--color-marca-texto)" stroke="var(--color-marca-fondo)" strokeWidth="6" />
+    <rect x="200" y="55" width="240" height="260" rx="16" fill="var(--color-marca-texto)" stroke="var(--color-marca-fondo)" strokeWidth="6" />
+    <Icono x="240" y="100" width="160" height="160" stroke="var(--color-marca-fondo)" strokeWidth="1.5" />
+  </svg>;
+}
+function PuntajeIlustrado() { return <EscenaHerramienta Icono={Calculator} />; }
+function MetaIlustrada() { return <EscenaHerramienta Icono={Flag} />; }
+function OcupacionesIlustradas() { return <EscenaHerramienta Icono={Compass} />; }
+
 const DIAPOSITIVAS = [
   { titulo: "Elige dónde empieza tu camino.", texto: "Explora carreras, instituciones y lugares para estudiar.", accion: "Encontrar una carrera", href: "/carreras", clase: "laminaExplorar", Arte: Tren },
   { titulo: "Mira tus opciones en perspectiva.", texto: "Pon hasta tres carreras frente a frente con datos oficiales.", accion: "Comparar carreras", href: "/comparador", clase: "laminaComparar", Arte: ComparacionIlustrada },
+  { titulo: "Calcula tu puntaje para postular.", texto: "Simula tu puntaje ponderado según los requisitos de la carrera que te interesa.", accion: "Simular mi puntaje", href: "/simulador", clase: "laminaExplorar", Arte: PuntajeIlustrado },
+  { titulo: "Vuelve a las carreras que elegiste.", texto: "Revisa tu meta, tus preferencias y los próximos pasos. Se guardan en este dispositivo.", accion: "Ver mi meta", href: "/meta", clase: "laminaComparar", Arte: MetaIlustrada },
   { titulo: "Haz espacio para tu próxima oportunidad.", texto: "Revisa beneficios, requisitos y plazos de postulación.", accion: "Ver beneficios y plazos", href: "/beneficios", clase: "laminaBeneficios", Arte: CalendarioIlustrado },
+  { titulo: "Prepara tu postulación a beneficios.", texto: "Revisa cómo completar el Formulario Único de Acreditación Socioeconómica (FUAS) y qué hacer después.", accion: "Revisar los pasos del FUAS", href: "/fuas", clase: "laminaFuentes", Arte: CalendarioIlustrado },
+  { titulo: "Ten a mano las fechas de admisión.", texto: "Consulta las fechas de pruebas, resultados, postulación y matrícula del sistema universitario centralizado.", accion: "Ver calendario de admisión", href: "/beneficios#calendario-admision", clase: "laminaBeneficios", Arte: CalendarioIlustrado },
+  { titulo: "Explora qué trabajos te interesan.", texto: "Conoce ocupaciones y las carreras relacionadas para ampliar tus opciones.", accion: "Explorar ocupaciones", href: "/ocupaciones", clase: "laminaExplorar", Arte: OcupacionesIlustradas },
+  { titulo: "Resuelve tus dudas antes de decidir.", texto: "Encuentra explicaciones sobre carreras, admisión y beneficios, con sus fuentes oficiales.", accion: "Consultar preguntas frecuentes", href: "/preguntas", clase: "laminaFuentes", Arte: FuentesIlustradas },
   { titulo: "Sigue la línea hasta la fuente.", texto: "Conoce de dónde viene la información que te ayuda a decidir.", accion: "Consultar las fuentes", href: "#fuentes", clase: "laminaFuentes", Arte: FuentesIlustradas },
 ] as const;
 
@@ -182,14 +204,13 @@ export function Carrusel() {
       <div className={estilos.pista} ref={pista} tabIndex={0} aria-label="Diapositivas. Usa las flechas para avanzar o retroceder." onScroll={actualizarPorScroll}>
         {DIAPOSITIVAS.map(({ titulo, texto, accion, href, clase, Arte }, indice) => (
           <div key={href} role="group" aria-roledescription="diapositiva" aria-label={`${indice + 1} de ${DIAPOSITIVAS.length}`} aria-hidden={mejorado && actual !== indice ? true : undefined} className={`${estilos.lamina} ${estilos[clase]}`}>
-            <div className={estilos.arteLamina}><Arte /></div>
+            <div key={`${indice}-${actual === indice}`} className={`${estilos.arteLamina} ${mejorado && actual === indice ? estilos.arteEntrando : ""}`}><Arte /></div>
             <div className={estilos.textoLamina}><h2>{titulo}</h2><p>{texto}</p><Link href={href} tabIndex={mejorado && actual !== indice ? -1 : undefined}>{accion}<ArrowUpRight aria-hidden="true" /></Link></div>
           </div>
         ))}
       </div>
       <div className={estilos.controlesCarrusel} hidden={!mejorado}>
         <button type="button" onClick={() => ir(actual - 1)} disabled={actual === 0} aria-label="Diapositiva anterior"><ArrowLeft aria-hidden="true" /></button>
-        <div className={estilos.indicadores}>{DIAPOSITIVAS.map((item, indice) => <button type="button" key={item.href} aria-label={`Ir a diapositiva ${indice + 1}`} aria-pressed={actual === indice} onClick={() => ir(indice)}><span /></button>)}</div>
         <span className={estilos.cuentaCarrusel} aria-hidden="true">{actual + 1} / {DIAPOSITIVAS.length}</span>
         <button type="button" onClick={() => ir(actual + 1)} disabled={actual === DIAPOSITIVAS.length - 1} aria-label="Diapositiva siguiente"><ArrowRight aria-hidden="true" /></button>
       </div>

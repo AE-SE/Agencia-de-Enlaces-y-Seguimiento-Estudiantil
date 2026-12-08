@@ -14,8 +14,10 @@ test('el validador acepta el resultado del ejemplo oficial de Puntaje Ranking', 
 
 test('acepta los límites oficiales del Puntaje Ranking', () => {
   assert.equal(validarPuntajeRanking(100), 100);
+  assert.equal(validarPuntajeRanking(101), 101);
   // Caso interior genérico, separado del ejemplo.
   assert.equal(validarPuntajeRanking(700), 700);
+  assert.equal(validarPuntajeRanking(999), 999);
   assert.equal(validarPuntajeRanking(1000), 1000);
 });
 
@@ -23,7 +25,10 @@ test('rechaza un Puntaje Ranking fuera de rango o que no es un número', () => {
   const mensaje = /Puntaje Ranking debe ser un número entre 100 y 1000/i;
 
   assert.throws(() => validarPuntajeRanking(99), mensaje);
+  assert.throws(() => validarPuntajeRanking(50), mensaje);
   assert.throws(() => validarPuntajeRanking(1001), mensaje);
+  assert.throws(() => validarPuntajeRanking(1200), mensaje);
   assert.throws(() => validarPuntajeRanking(Number.NaN), mensaje);
   assert.throws(() => validarPuntajeRanking('700' as unknown as number), mensaje);
 });
+

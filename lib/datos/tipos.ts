@@ -104,6 +104,8 @@ type FilaProgramaVariante = {
   codigo_sies: string;
   carrera_codigo_mineduc: string | null;
   codigo_demre: string | null;
+  // Mineduc, matrícula 2026: false si la marca «vigente sin alumnos nuevos»; nula si no se sabe (ADR 0041).
+  recibe_estudiantes_nuevos: boolean | null;
   sede: string | null;
   comuna: string | null;
   region: string | null;
@@ -379,7 +381,7 @@ export type Database = {
       >;
       programa_variante: Tabla<
         FilaProgramaVariante,
-        'id' | 'carrera_codigo_mineduc' | 'codigo_demre' | 'sede' | 'comuna' | 'region' | 'jornada' | 'direccion' | 'duracion_semestres' | 'actualizada_el',
+        'id' | 'carrera_codigo_mineduc' | 'codigo_demre' | 'recibe_estudiantes_nuevos' | 'sede' | 'comuna' | 'region' | 'jornada' | 'direccion' | 'duracion_semestres' | 'actualizada_el',
         [
           Fk<'programa_variante_programa_id_fkey', 'programa_id', 'programa'>,
           Fk<'programa_variante_programa_generico_id_fkey', 'programa_generico_id', 'programa_generico'>,

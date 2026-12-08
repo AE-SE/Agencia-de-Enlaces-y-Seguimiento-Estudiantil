@@ -9,13 +9,13 @@ test('el formulario GET conserva búsqueda y filtros sin JavaScript', async ({ b
   await expect(formulario).toHaveAttribute('method', 'get');
   await formulario.getByRole('textbox').fill('Enfermería');
   await formulario.locator('summary').click();
-  const region = formulario.locator('input[name="region"]').first();
-  const tipo = formulario.locator('input[name="tipo"]').first();
-  const jornada = formulario.locator('input[name="jornada"]').first();
-  const valores = await Promise.all([region, tipo, jornada].map(casilla => casilla.getAttribute('value')));
-  await region.check();
-  await tipo.check();
-  await jornada.check();
+  const region = formulario.locator('select[name="region"]').first();
+  const tipo = formulario.locator('select[name="tipo"]').first();
+  const jornada = formulario.locator('select[name="jornada"]').first();
+  const valores = await Promise.all([region, tipo, jornada].map(control => control.locator('option').nth(1).getAttribute('value')));
+  await region.selectOption(valores[0]!);
+  await tipo.selectOption(valores[1]!);
+  await jornada.selectOption(valores[2]!);
   await formulario.getByRole('button', { name: 'Aplicar filtros' }).click();
   await expect(pagina).toHaveURL(/q=/);
   const parametros = new URL(pagina.url()).searchParams;
@@ -24,10 +24,10 @@ test('el formulario GET conserva búsqueda y filtros sin JavaScript', async ({ b
   expect(parametros.get('tipo')).toBe(valores[1]);
   expect(parametros.get('jornada')).toBe(valores[2]);
   await expect(pagina.getByRole('textbox')).toHaveValue('Enfermería');
-  await pagina.locator('form summary').click();
-  await expect(pagina.locator('input[name="region"]:checked')).toHaveCount(1);
-  await expect(pagina.locator('input[name="tipo"]:checked')).toHaveCount(1);
-  await expect(pagina.locator('input[name="jornada"]:checked')).toHaveCount(1);
+  await expect(pagina.locator('form details')).toHaveAttribute('open', '');
+  await expect(pagina.locator('select[name="region"]')).toHaveValue(valores[0]!);
+  await expect(pagina.locator('select[name="tipo"]')).toHaveValue(valores[1]!);
+  await expect(pagina.locator('select[name="jornada"]')).toHaveValue(valores[2]!);
   await pagina.getByRole('link', { name: 'Quitar filtros' }).click();
   await expect(pagina).toHaveURL(`${baseURL}/carreras`);
   await contexto.close();
@@ -42,9 +42,9 @@ test('los filtros se abren con teclado y el foco es visible', async ({ page }) =
   await resumen.press('Enter');
   await expect(page.locator('form details')).toHaveAttribute('open', '');
   await page.keyboard.press('Tab');
-  await expect(page.locator('input[name="region"]').first()).toBeFocused();
-  await page.keyboard.press('Space');
-  await expect(page.locator('input[name="region"]').first()).toBeChecked();
+  await expect(page.getByRole('combobox', { name: 'Institución', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('combobox', { name: 'Tipo de institución', exact: true })).toBeFocused();
 });
 
 test('la espera de la búsqueda muestra tarjetas y respeta movimiento reducido', async ({ page }) => {
@@ -118,4 +118,18 @@ test('sin resultados sugiere otra palabra y una página fuera de rango no se con
   await expect(page.getByText(/Página 9999 de/)).toHaveCount(0);
   await page.getByRole('link', { name: /^Ir a la página \d+$/ }).click();
   await expect(page.locator('article').first()).toBeVisible();
+});
+
+test('el filtro de institución usa nombres del catálogo y mantiene la selección', async ({ page }) => {
+  await page.goto('/carreras');
+  await page.locator('form summary').click();
+  const nombre = await page.locator('datalist option').first().getAttribute('value');
+  expect(nombre).toBeTruthy();
+  await page.getByRole('combobox', { name: 'Institución', exact: true }).fill(nombre!);
+  await page.getByRole('combobox', { name: 'Institución', exact: true }).press('Tab');
+  await page.getByRole('button', { name: 'Aplicar filtros', exact: true }).click();
+  await expect(page).toHaveURL(/institucion=/);
+  expect(new URL(page.url()).searchParams.get('institucion')).toBe(nombre);
+  await expect(page.getByRole('button', { name: `Quitar ${nombre}`, exact: true })).toBeVisible();
+  await expect(page.getByRole('combobox', { name: 'Institución', exact: true })).toHaveValue('');
 });

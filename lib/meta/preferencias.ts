@@ -20,6 +20,8 @@ export type Preferencia = {
   area: string | null;
   puntaje_corte: number | null;
   admision_centralizada?: boolean;
+  // Verdadero si la vía de admisión 2027 no se sabe (ADR 0041): el próximo plazo lo advierte.
+  admision_por_confirmar?: true;
 };
 
 export function aPreferencia(carrera: Carrera): Preferencia {
@@ -34,6 +36,7 @@ export function aPreferencia(carrera: Carrera): Preferencia {
     area,
     puntaje_corte,
   };
+  if (carrera.admision_por_confirmar) return { ...base, admision_por_confirmar: true };
   return admision_centralizada === undefined ? base : { ...base, admision_centralizada };
 }
 
@@ -95,6 +98,7 @@ function comoPreferencia(v: unknown): Preferencia | null {
     puntaje_corte: typeof o.puntaje_corte === 'number' && Number.isFinite(o.puntaje_corte) ? o.puntaje_corte : null,
   };
   if (typeof o.admision_centralizada === 'boolean') item.admision_centralizada = o.admision_centralizada;
+  if (o.admision_por_confirmar === true) item.admision_por_confirmar = true;
   return item;
 }
 

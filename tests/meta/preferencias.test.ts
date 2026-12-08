@@ -86,3 +86,17 @@ test("leer rechaza rutas de ficha con «..», «?» o «#»", () => {
   const malas = ["/carreras/../simulador", "/carreras/x/y?z=1", "/carreras/x/y#z", "/carreras/X/y"].map((href, i) => ({ ...p(`M${i}`), href }));
   assert.deepEqual(leer(JSON.stringify([...malas, p("A")])).map((x) => x.codigo_sies), ["A"]);
 });
+
+test("una meta con la vía por confirmar lo guarda y lo conserva al leer (ADR 0041)", () => {
+  const carrera = {
+    codigo_sies: "I73S2C31J1V1", carrera: "Pedagogía en Biología", institucion: { nombre: "Universidad de Antofagasta", tipo: "universidad" },
+    sede: "Antofagasta", comuna: "Antofagasta", region: "Antofagasta", jornada: "Diurno", duracion_semestres: 10, indicadores: [],
+    admision_por_confirmar: { codigo_demre: "24041", pagina: 250, fuente: "DEMRE", url: "https://demre.cl/x.pdf", fecha_consulta: "2026-12-02" },
+  } as unknown as Carrera;
+  const meta = aPreferencia(carrera);
+  assert.equal(meta.admision_por_confirmar, true);
+  assert.equal("admision_centralizada" in meta, false);
+  assert.equal(leer(serializar([meta]))[0].admision_por_confirmar, true);
+  // Un valor distinto de true no se acepta desde el almacenamiento.
+  assert.equal("admision_por_confirmar" in leer(serializar([{ ...p("A"), admision_por_confirmar: "si" } as unknown as Preferencia]))[0], false);
+});

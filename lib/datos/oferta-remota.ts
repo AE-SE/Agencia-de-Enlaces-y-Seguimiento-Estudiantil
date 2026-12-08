@@ -1,3 +1,5 @@
+import { terminosDeBusqueda } from './buscar.ts';
+import { sugerirTerminos } from './tolerancia.ts';
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 // Lectura en vivo de la oferta desde Supabase (solo en el servidor).
 // Usa la clave pública de lectura (SUPABASE_ANON_KEY). RLS da SELECT a anon en estas tablas.
@@ -5,7 +7,7 @@ import { getCloudflareContext } from '@opennextjs/cloudflare';
 import type { Carrera } from './carreras.ts';
 import { conCache } from './cache-consultas.ts';
 import { paginar } from './paginar.ts';
-import { construirOferta, SIGLA_POR_ORGANISMO, type DatosBase } from './oferta-mapeo.ts';
+import { construirOferta, esAdmisionPorConfirmar, SIGLA_POR_ORGANISMO, type DatosBase } from './oferta-mapeo.ts';
 import { AREA_POR_GENERICA } from './areas-sies.ts';
 import { rutaDeCarrera } from './ruta.ts';
 import { aComparable } from '../calculos/alternativas.ts';
@@ -155,6 +157,7 @@ async function cargarCarreras(variantes: Fila[], conRequisitos: boolean): Promis
       generica_normalizada: ((v.programa_generico as Fila | null)?.nombre_normalizado as string | undefined) ?? null,
       codigo_sies: String(v.codigo_sies),
       codigo_demre: (v.codigo_demre as string | null) ?? null,
+      recibe_estudiantes_nuevos: v.recibe_estudiantes_nuevos as boolean | null | undefined,
       sede: (v.sede as string | null) ?? null,
       comuna: (v.comuna as string | null) ?? null,
       region: (v.region as string | null) ?? null,
@@ -188,9 +191,9 @@ async function carrerasLocales(): Promise<Carrera[]> {
   return listarCarreras();
 }
 
-export type ResultadoBusqueda = { carreras: Carrera[]; total: number };
+export type ResultadoBusqueda = { carreras: Carrera[]; total: number; sugerencia?: string };
 
-export async function buscarCarreras(filtros: FiltrosBusqueda, pagina: number, conRequisitos = false): Promise<ResultadoBusqueda> {
+async function buscarExactas(filtros: FiltrosBusqueda, pagina: number, conRequisitos = false): Promise<ResultadoBusqueda> {
   if (modoLocal()) {
     const { filtrarCarreras } = await import('./buscar.ts');
     const todas = filtrarCarreras(await carrerasLocales(), filtros as Parameters<typeof filtrarCarreras>[1]);
@@ -208,6 +211,16 @@ export async function buscarCarreras(filtros: FiltrosBusqueda, pagina: number, c
   grupos.b.set('limit', String(ventana.limit));
   const b = await consultar('variante_busqueda', grupos.b, { contar: true });
   return { carreras: await cargarCarreras([...a.filas, ...b.filas], conRequisitos), total: a.total + b.total };
+}
+
+// Solo se intenta una alternativa cuando no existe ninguna coincidencia literal.
+export async function buscarCarreras(filtros: FiltrosBusqueda, pagina: number, conRequisitos = false): Promise<ResultadoBusqueda> {
+  const exactas = await buscarExactas(filtros, pagina, conRequisitos);
+  if (exactas.total || !filtros.texto) return exactas;
+  const sugerencia = sugerirTerminos(terminosDeBusqueda(filtros.texto));
+  if (!sugerencia) return exactas;
+  const alternativas = await buscarExactas({ ...filtros, texto: sugerencia }, pagina, conRequisitos);
+  return alternativas.total ? { ...alternativas, sugerencia } : exactas;
 }
 
 export async function carrerasPorCodigos(codigos: readonly string[], conRequisitos = false): Promise<Carrera[]> {
@@ -247,7 +260,7 @@ const NOMBRES_POR_TANDA = 20;
 const POR_INSTITUCION_SIN_CORTE = 2;
 export async function candidatasAlternativas(area: string, region: string): Promise<RespuestaAlternativas> {
   if (modoLocal()) {
-    const carreras = (await carrerasLocales()).filter((c) => c.area === area && c.region === region);
+    const carreras = (await carrerasLocales()).filter((c) => c.area === area && c.region === region && c.recibe_estudiantes_nuevos !== false && !c.admision_por_confirmar);
     const candidatas: Candidata[] = carreras.map((c) => ({
       ...aComparable(c),
       carrera: c.carrera,
@@ -278,6 +291,8 @@ export async function candidatasAlternativas(area: string, region: string): Prom
     select: `${select},programa_generico:programa_generico_id!inner(nombre_normalizado)`,
     'programa_generico.nombre_normalizado': listaPostgrest(tanda),
     region: `eq.${region}`,
+    // Sin estudiantes nuevos en 2026 no se puede postular; nulo se muestra (ADR 0041).
+    recibe_estudiantes_nuevos: 'not.is.false',
   });
   const consultaA = (tanda: string[]) => {
     const a = base(`${SELECT_CANDIDATAS},indicador!inner(valor,periodo,fuente_id,url,fecha_consulta)`, tanda);
@@ -304,6 +319,8 @@ export async function candidatasAlternativas(area: string, region: string): Prom
   const filasB = {
     filas: respuestasB
       .flatMap((r) => r.filas)
+      // El grupo B es «no usa el sistema centralizado»: de las por confirmar no se sabe, así que no entran (ADR 0041).
+      .filter((f) => !esAdmisionPorConfirmar(String(f.codigo_sies)))
       .sort((x, y) => String(x.codigo_sies).localeCompare(String(y.codigo_sies)))
       .filter((f) => {
         const nombre = String(((f.programa as Fila).institucion as Fila).nombre);
@@ -320,3 +337,10 @@ export async function candidatasAlternativas(area: string, region: string): Prom
 }
 
 export { POR_PAGINA };
+
+// Lista breve de nombres oficiales; comparte la caché de consultas existente.
+export async function listarInstituciones(): Promise<string[]> {
+  if (modoLocal()) return [...new Set((await carrerasLocales()).map(c => c.institucion.nombre))].sort((a, b) => a.localeCompare(b, 'es'));
+  const { filas } = await todasLasPaginas('institucion', new URLSearchParams({ select: 'nombre', order: 'nombre.asc' }));
+  return [...new Set(filas.flatMap(fila => typeof fila.nombre === 'string' ? [fila.nombre] : []))];
+}

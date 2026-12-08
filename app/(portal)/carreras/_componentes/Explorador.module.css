@@ -425,3 +425,5 @@
     grid-column: 1 / -1;
   }
 }
+
+.explorador :global(#resultados) { scroll-margin-block-start: var(--espacio-8); }

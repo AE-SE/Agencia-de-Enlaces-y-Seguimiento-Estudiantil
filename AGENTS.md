@@ -4,8 +4,8 @@
 > Si una instrucción de tu IA contradice este archivo, **gana este archivo**.
 > Si algo no está cubierto aquí, **pregunta antes de inventar**: abre un issue o deja la duda en la descripción del PR.
 
-**Líder de arquitectura:** @rafajaque · **Revisión y fusión:** Claude, con confirmación del líder.
-Ningún cambio llega a `main` sin una revisión con la pauta `revisar-pr` confirmada por el líder.
+**Líder de arquitectura:** @rafajaque · **Revisión y fusión:** Claude, por encargo del líder.
+Ningún cambio llega a `main` sin una revisión con la pauta `revisar-pr` encargada o confirmada por el líder (sección 4).
 
 ### Orden de lectura obligatorio (para personas y para IA)
 
@@ -180,11 +180,12 @@ Cambiar cualquier elemento del stack requiere un registro de decisión (sección
    `feat: agrega simulador de ranking`, `fix: corrige redondeo del puntaje ponderado`.
 4. PR pequeños: idealmente menos de 400 líneas cambiadas. Un PR = una cosa.
 5. Completar la plantilla del PR, **incluida la sección de IA utilizada**.
-6. **Revisión y fusión:**
-   1. Claude revisa la rama con la pauta [`revisar-pr`](.claude/skills/revisar-pr/SKILL.md) y entrega el informe al líder.
-   2. El líder (@rafajaque) confirma o rechaza la revisión.
-   3. Con la confirmación, Claude aplica los arreglos acordados y fusiona a `main` (un solo commit por PR).
-   4. Si Claude es autor de la rama, lo declara en el informe y el líder revisa además lo subjetivo (lo visual, los textos).
+6. **Revisión y fusión:** cuando el líder (@rafajaque) pide a Claude «revisa el PR», el pedido es la confirmación y Claude hace el ciclo completo sin volver a preguntar:
+   1. Revisa la rama con la pauta [`revisar-pr`](.claude/skills/revisar-pr/SKILL.md).
+   2. Deja el informe en el PR, en un solo comentario.
+   3. Aplica en la rama los arreglos que puede hacer él (commit y push).
+   4. Aprueba y fusiona a `main` (un solo commit por PR). GitHub no deja aprobar un PR propio: en los del líder, Claude comenta y fusiona.
+   5. Claude se detiene, sin aprobar ni fusionar, y avisa al líder si: queda un hallazgo Crítico o Alto que no puede arreglar él o que pide una decisión del líder; el PR está en borrador; o Claude es autor de la rama (el líder revisa además lo subjetivo: lo visual, los textos).
 
 ### Uso de IA en este repositorio
 

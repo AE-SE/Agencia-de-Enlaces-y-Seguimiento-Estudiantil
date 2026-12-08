@@ -1,4 +1,4 @@
-.pagina { display: grid; gap: var(--espacio-6); max-inline-size: var(--medida); margin-inline: auto; padding: var(--espacio-4); }
+.pagina { display: grid; gap: var(--espacio-6); max-inline-size: var(--ancho-sitio); margin-inline: auto; padding: var(--espacio-6) var(--espacio-4) var(--espacio-12); }
 .formulario, .resultado { display: grid; gap: var(--espacio-4); }
 .resultado h2 { margin: 0; line-height: var(--interlineado-titulos); }
 .pagina h2 { font-size: var(--texto-2); font-weight: var(--peso-titulo); }
@@ -17,3 +17,8 @@
 .error, .aviso { padding: var(--espacio-4); border: var(--borde) solid var(--color-alerta); border-inline-start-width: var(--borde-linea); border-radius: var(--radio); background: var(--color-superficie); color: var(--color-alerta-texto); }
 .resultado h2 span { display: block; margin-block-start: var(--espacio-2); font-family: var(--fuente-cifras); font-size: var(--texto-3); color: var(--color-texto); }
 .resultado a, .formulario a { color: var(--color-linea-texto); text-decoration: underline; }
+
+/* Mantiene el mismo eje y ritmo que el explorador de carreras. */
+@media (min-width: 48rem) { .pagina { padding-inline: var(--espacio-8); } }
+.pagina :where(p) { max-inline-size: var(--medida); }
+.pagina > * { min-inline-size: 0; max-inline-size: var(--medida); }

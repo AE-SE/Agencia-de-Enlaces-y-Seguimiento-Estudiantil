@@ -4,7 +4,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { Boton } from '@/app/_componentes/Boton';
+import { Aviso } from '@/app/_componentes/Aviso';
 import { DatoOficial } from '@/app/_componentes/DatoOficial';
+import { Enlace } from '@/app/_componentes/Enlace';
 import { Acreditacion } from '../../_componentes/Acreditacion';
 import { Ponderaciones } from '../../_componentes/Ponderaciones';
 import { IngresoTramo } from '../../_componentes/IngresoTramo';
@@ -16,7 +18,7 @@ import { filasDePonderaciones } from '@/lib/datos/ponderaciones';
 import { carrerasPorCodigos } from '@/lib/datos/oferta-remota';
 import { COMO_SE_CALCULA, costoPrimerAnio } from '@/lib/datos/costo';
 import { fechaLarga } from '@/lib/datos/fechas';
-import { nombreDeFuente } from '@/lib/datos/fuentes';
+import { nombreDeFuente, urlDeFuente } from '@/lib/datos/fuentes';
 import { rutaDelComparador } from '@/lib/datos/comparador';
 import { hoyEnChile } from '../../../beneficios/beneficios';
 import { codigoDeSegmento, rutaDeCarrera } from '@/lib/datos/ruta';
@@ -77,7 +79,7 @@ function Fuentes({ carrera }: { carrera: Carrera }) {
       <ul>
         {fuentes.map((fuente) => (
           <li key={fuente.url}>
-            <a href={fuente.url}>{nombreDeFuente(fuente.fuente)}</a> · Consultada el {fechaLarga(fuente.fecha_consulta)}
+            <a href={urlDeFuente(fuente.url)}>{nombreDeFuente(fuente.fuente)}</a> · Consultada el {fechaLarga(fuente.fecha_consulta)}
           </li>
         ))}
       </ul>
@@ -104,10 +106,18 @@ export default async function PaginaCarrera({ params }: { params: Promise<Params
   const retencion = indicador(carrera, 'retencion_1er_anio');
   const continuidad = indicador(carrera, 'continuidad_estudios');
   const duracionFormal = indicador(carrera, 'duracion_formal_semestres');
-  // Una carrera sin código DEMRE no se postula por el sistema de admisión centralizado: se dice, en vez de dejar un hueco.
+  // La ausencia de código DEMRE no confirma la vía de admisión.
   const fueraDelSistema = carrera.admision_centralizada === false;
-  const sinSistema = (dato: string) => fueraDelSistema
-    ? `Esta carrera no entra por el sistema de admisión centralizado, el de la Prueba de Acceso a la Educación Superior (PAES): se ingresa directamente en la institución. Por eso no tiene ${dato}.`
+  // Sin estudiantes nuevos en 2026 (ADR 0041): tampoco hay admisión directa, y decirlo sería falso.
+  const sinAdmision = carrera.recibe_estudiantes_nuevos === false;
+  // Sin código DEMRE en 2026, pero con una de igual nombre en la oferta DEMRE 2027 (ADR 0041): no se afirma ninguna vía.
+  const porConfirmar = carrera.admision_por_confirmar;
+  const sinSistema = (dato: string, datoSinAdmision = dato) => sinAdmision
+    ? `Esta carrera no tuvo admisión de estudiantes nuevos en 2026, según el Mineduc. Por eso no tiene ${datoSinAdmision}.`
+    : porConfirmar
+    ? 'No tenemos un dato oficial de cómo se postula a esta carrera en 2027: lee el aviso al comienzo de esta página.'
+    : fueraDelSistema
+    ? `El sitio no tiene ${dato} para esta carrera. Confirma los requisitos y cupos directamente con la institución.`
     : undefined;
   const sinSies = 'Mi Futuro no publica este dato para esta carrera, o no pudimos asociarla con seguridad a sus cifras.';
   const arancel = indicador(carrera, 'arancel_anual');
@@ -137,7 +147,7 @@ export default async function PaginaCarrera({ params }: { params: Promise<Params
     { clave: 'matricula-inscripcion', conDato: conValor(matriculaInscripcion), nodo: <DatoOficial titulo="Costo de matrícula" queMide="Valor en pesos que se paga para hacer efectiva la matrícula, aparte del arancel anual." indicador={matriculaInscripcion} valor={valorTexto(matriculaInscripcion)} /> },
     { clave: 'costo', conDato: costo.total !== null, nodo: <DatoOficial titulo="Costo del primer año" queMide={`Arancel anual más costo de matrícula, antes de aplicar beneficios. ${COMO_SE_CALCULA}`} indicador={costo.total === null ? undefined : costo.arancel} valor={costo.total === null ? undefined : formatoNumero(costo.total, 'pesos')} motivo={costo.total === null ? costo.motivo : undefined} /> },
     { clave: 'duracion', conDato: conValor(duracionFormal) || conValor(duracionReal), nodo: <Duracion formal={duracionFormal} real={duracionReal} /> },
-    { clave: 'vacantes', conDato: conValor(vacantes), nodo: <DatoOficial titulo="Vacantes" queMide="Cupos disponibles para postular" indicador={vacantes} valor={valorTexto(vacantes)} motivo={sinSistema('vacantes publicadas ahí. Consulta los cupos en la institución')} /> },
+    { clave: 'vacantes', conDato: conValor(vacantes), nodo: <DatoOficial titulo="Vacantes" queMide="Cupos disponibles para postular" indicador={vacantes} valor={valorTexto(vacantes)} motivo={sinSistema('vacantes', 'vacantes de ingreso')} /> },
     { clave: 'acreditacion', conDato: carrera.institucion.acreditacion !== undefined, nodo: <Acreditacion acreditacion={carrera.institucion.acreditacion} tipo={carrera.institucion.tipo} hoy={hoyEnChile()} /> },
     { clave: 'corte', conDato: conValor(corte), nodo: <DatoOficial titulo="Puntaje de corte del año anterior" queMide="Puntaje ponderado de la última persona seleccionada por la vía regular. Elaboración propia con Datos abiertos DEMRE 2026." indicador={corte} valor={valorTexto(corte)} motivo={sinSistema('puntaje de corte') ?? 'El DEMRE solo publica datos de las carreras que se postulan por su sistema de admisión.'} /> },
   ];
@@ -157,6 +167,26 @@ export default async function PaginaCarrera({ params }: { params: Promise<Params
       </CabeceraInterior>
       <main id="contenido" tabIndex={-1} aria-labelledby="titulo-pagina">
         <div className={estilos.contenido}>
+
+          {/* Sin fuente no se publica (AGENTS.md 2.1): el lote 15 da matrícula a toda variante, así que no debería faltar. */}
+          {sinAdmision && matricula ? (
+            <Aviso tipo="informacion" titulo="Esta carrera no recibió estudiantes nuevos en 2026">
+              <p>En su base de matrícula 2026, el Ministerio de Educación (Mineduc) la registra como “vigente sin alumnos nuevos”: siguen en ella quienes ya la estudiaban. Pregunta en la institución si abrirá admisión para 2027.</p>
+              {/* La fuente es la de la matrícula: la vigencia viene de la misma base y la misma consulta (lote 16). */}
+              <p>
+                Fuente: <Enlace href={matricula.url}>{nombreDeFuente(matricula.fuente)}</Enlace> · Consultada el <time dateTime={matricula.fecha_consulta}>{fechaLarga(matricula.fecha_consulta)}</time>
+              </p>
+            </Aviso>
+          ) : null}
+
+          {porConfirmar ? (
+            <Aviso tipo="informacion" titulo="Confirma cómo se postula a esta carrera">
+              <p>No tenemos un dato oficial que diga si para 2027 se postula con la Prueba de Acceso a la Educación Superior (PAES) o directamente en la institución. El Departamento de Evaluación, Medición y Registro Educacional (DEMRE) ofrece para 2027 una carrera con el mismo nombre en esta institución y ciudad (código {porConfirmar.codigo_demre}, página {porConfirmar.pagina} de su oferta), pero no sabemos si es esta misma. Pregúntalo en la institución antes de postular.</p>
+              <p>
+                Fuente: <Enlace href={porConfirmar.url}>{porConfirmar.fuente}</Enlace> · Consultada el <time dateTime={porConfirmar.fecha_consulta}>{fechaLarga(porConfirmar.fecha_consulta)}</time>
+              </p>
+            </Aviso>
+          ) : null}
 
           <section className={estilos.seccion} aria-labelledby="comparaciones">
             <h2 id="comparaciones">Comparaciones</h2>

@@ -6,7 +6,7 @@ Proyecto de Especialidad Profesional (PEP801, código del módulo) · Ingenierí
 
 Integrantes: Rafael Jaque, Alejandro Tapia y Cristóbal Rojas · Entrega: 19 de diciembre de 2026
 
-Este documento continúa el Entregable Parte I. Las tablas, figuras y citas de la Parte I se mencionan como «Parte I» seguidas de su número. Lo que depende de la medición con personas (30 de noviembre al 4 de diciembre de 2026) o de una firma se marca `[COMPLETAR]` hasta tenerlo.
+Este documento continúa el Entregable Parte I. Las tablas, figuras y citas de la Parte I se mencionan como «Parte I» seguidas de su número. La medición con personas se completó entre el 25 de noviembre y el 3 de diciembre de 2026. Lo que aún depende de una firma o de un registro agregado que no está disponible se marca `[COMPLETAR]`.
 
 ### Siglas
 
@@ -68,7 +68,7 @@ Cada sigla se explica además la primera vez que aparece en el texto.
 
 ## 8. Plan de ejecución
 
-La Parte I dejó formulado qué problema se resuelve, para quién y con qué recursos. Este capítulo organiza cómo se ejecuta. El problema que el plan debe resolver es concreto: el equipo tiene hasta el 19 de diciembre de 2026 para medir con 10 personas si una persona que egresó de 4.º medio reúne y compara los datos de una carrera en menos tiempo, y la medición solo ocurre del 30 de noviembre al 4 de diciembre. Cualquier atraso en datos, en funciones o en la convocatoria de participantes deja el proyecto sin evidencia. Por eso el plan dice quién hace qué, cómo circula la información, cuándo se revisa y con qué números. Después de esa fecha, el mismo plan sostiene la puesta en marcha pública proyectada para 2027, de dos meses (Parte I, punto 10).
+La Parte I dejó formulado qué problema se resuelve, para quién y con qué recursos. Este capítulo organiza cómo se ejecuta. El problema que el plan debe resolver es concreto: el equipo debía medir con 10 personas si una persona que egresó de 4.º medio reúne y compara los datos de una carrera en menos tiempo. La medición se completó entre el 25 de noviembre y el 3 de diciembre de 2026. Cualquier atraso en datos, en funciones o en la convocatoria habría dejado el proyecto sin evidencia. Por eso el plan dice quién hace qué, cómo circula la información, cuándo se revisa y con qué números. Después de esa fecha, el mismo plan sostiene la puesta en marcha pública proyectada para 2027, de dos meses (Parte I, punto 10).
 
 Las decisiones de este capítulo se apoyan en lo ya escrito: los cargos salen de la matriz de responsabilidades RACI (responsable, quien aprueba, consultado e informado; Parte I, Tabla 3.8), la segmentación de los puntos 1.1 y 5, la Carta Gantt de la Tabla 3.7 y las suposiciones críticas de la Tabla 3.12. Se distinguen dos cosas que no se mezclan. Una suposición crítica es una condición que debe cumplirse para que el proyecto tenga sentido; un factor de riesgo es un evento de la ejecución que se gestiona. Y un indicador de logro mide el efecto del proyecto (I-OG, I-OE1a, I-OE1b, I-OE2, I-OE3a, I-OE3b, validados en los capítulos 10 y 11); un indicador de gestión mide si la operación funciona. Aquí solo se definen los segundos, que se elevan a indicadores clave de desempeño (KPI, por su sigla en inglés).
 
@@ -574,9 +574,9 @@ Coherencia: cada fila del plan de comunicación aparece como flecha en el flujog
 
 ## 9. Puesta en marcha y gestión de riesgos
 
-Este capítulo cuenta lo que ocurrió, no lo que se planificó. En el Capítulo 8 se definieron los cargos, el flujograma de cambios, los indicadores clave (KPI) y la matriz de riesgos. Aquí se muestra cómo operó todo eso entre el 3 de noviembre y el 25 de noviembre de 2026, con los registros que lo respaldan. La medición con 10 personas (30 de noviembre al 4 de diciembre) todavía no ocurre: lo que depende de ella queda marcado con `[COMPLETAR]`.
+Este capítulo cuenta lo que ocurrió, no lo que se planificó. En el Capítulo 8 se definieron los cargos, el flujograma de cambios, los indicadores clave (KPI) y la matriz de riesgos. Aquí se muestra cómo operó todo eso entre el 3 de noviembre y el 25 de noviembre de 2026, con los registros que lo respaldan. La medición con 10 personas se completó entre el 25 de noviembre y el 3 de diciembre; los indicadores que requieren un conteo agregado no disponible quedan marcados con `[COMPLETAR]`.
 
-**Alcance de la puesta en marcha de este período.** Es el prototipo publicado en Cloudflare, abierto y sin cuenta, que reúne los datos oficiales de más de 11.000 variantes de carrera (11.364 en la última exportación completa), y su operación supervisada por el equipo. No es todavía la puesta en marcha pública con usuarios reales, que se proyecta para 2027 (dos meses, Punto 10 de la Parte I). Es una operación a pequeña escala, con el propio equipo y, desde el 30 de noviembre, con 10 personas de 18 años o más. Se declara así para que ningún dato de este capítulo se lea como resultado de uso público.
+**Alcance de la puesta en marcha de este período.** Es el prototipo publicado en Cloudflare, abierto y sin cuenta, que reúne los datos oficiales de más de 11.000 variantes de carrera (11.364 en la última exportación completa), y su operación supervisada por el equipo. No es todavía la puesta en marcha pública con usuarios reales, que se proyecta para 2027 (dos meses, Punto 10 de la Parte I). Es una operación a pequeña escala, con el propio equipo y con 10 personas de 18 años o más en la medición. Se declara así para que ningún dato de este capítulo se lea como resultado de uso público.
 
 **Fuentes de los registros.** Tres registros respaldan lo que sigue: el *registro de supervisión del equipo* (entradas fechadas de cada sesión de trabajo, Anexo 9.A), el *historial de pull requests* del repositorio (301 solicitudes de cambio fusionadas entre el 3 y el 25 de noviembre; cálculo del autor con los datos de GitHub, elaboración propia) y los paneles de los proveedores (Supabase y Cloudflare). Todas las horas del historial vienen en tiempo universal (UTC): las fechas de fusión de los pull requests se contaron en UTC y los commits, en hora de Chile.
 
@@ -590,8 +590,8 @@ Este capítulo cuenta lo que ocurrió, no lo que se planificó. En el Capítulo 
 |---|---|
 | Qué | Sitio público instalable (aplicación web progresiva, PWA) con vista de carrera y sus comparaciones, comparador, simulación del puntaje ponderado, meta con hasta dos preferencias (tres carreras en total) guardada en el dispositivo, calendario de admisión, preguntas frecuentes y «Quiénes somos» |
 | Dónde | Cloudflare Workers (alojamiento) y Supabase PostgreSQL, región São Paulo (base de datos) |
-| Cuándo | Preparación y operación supervisada: 3 al 25 de noviembre (S1 a S4). Congelamiento de funciones: 27 de noviembre. Medición: 30 de noviembre al 4 de diciembre. Correcciones leves: 7 al 11 de diciembre, con reserva hasta el 17 |
-| Con quién | Equipo de tres personas (Tabla 9.2). Con las personas de la medición, desde el 30 de noviembre: `[COMPLETAR: cuántas personas se confirmaron, de dónde sale, quién lo trae (Alejandro Tapia)]` |
+| Cuándo | Preparación y operación supervisada: 3 al 25 de noviembre (S1 a S4). Congelamiento de funciones: 27 de noviembre. Medición completada: 25 de noviembre al 3 de diciembre. Correcciones leves: 7 al 11 de diciembre, con reserva hasta el 17 |
+| Con quién | Equipo de tres personas (Tabla 9.2). Con 10 personas en la medición, entre el 25 de noviembre y el 3 de diciembre |
 | Preparación | Esquema de datos y primera carga oficial (S1); carga de 15 lotes de datos oficiales (hasta el 17 de noviembre); pruebas automáticas de accesibilidad y de navegación en la integración continua; protocolo, hoja de registro y texto de consentimiento de la medición |
 
 **Tabla 9.1.** Qué se preparó antes de operar.
@@ -885,7 +885,7 @@ Cada cargo se evalúa con el indicador de su descriptor del Capítulo 8, ligado 
 | Datos oficiales y calidad de datos | Tareas de datos cerradas en plazo (K1) | ≥ 90 % | 60 % (3 de 5: N2, N4 y N18 sí; N1 y N3 no) | No | N1 esperó una decisión de la jefatura sobre la licencia de un portal del SIES; N3 esperó la vuelta de Acceso Mineduc para el plazo de retracto. Medida: se respaldó el plazo con el artículo 3 ter de la Ley 19.496 (22-nov). N18 la cerró la jefatura el 14-nov, por lo que la cifra favorece al cargo |
 | Datos oficiales y calidad de datos | Vigencia de los datos publicados (K4) | 100 % | `[COMPLETAR: lectura de K4 con el registro de cargas, Cristóbal Rojas]` | `[COMPLETAR]` | Sin dato: no se hizo la comparación con la publicación vigente |
 | Experiencia de uso y medición | Tareas de su rol cerradas en plazo (K1) | ≥ 90 % | Sin tareas con vencimiento a su cargo tras la reasignación del 22-nov (N9, N10 y N11 se cuentan en la jefatura). Antes de reasignarlas, 0 de 3 estaban cerradas | No evaluable | N9 dependía de N1, que se fusionó el 22-nov; no se había iniciado. Medida: reasignación del 22-nov. Alejandro Tapia fusionó en cambio 22 pull requests de corrección y documentación (0,89 días de revisión promedio) |
-| Experiencia de uso y medición | Personas confirmadas para la medición | 10 | `[COMPLETAR: Alejandro Tapia, al 27-nov]` | `[COMPLETAR]` | Sin dato al 26-nov |
+| Experiencia de uso y medición | Personas confirmadas para la medición | 10 | 10 sesiones completadas entre el 25 de noviembre y el 3 de diciembre | Sí | La medición alcanzó la meta; los resultados agregados están en el capítulo 10 |
 | Todos | Gasto del período (K5) | 90 % a 110 % | `[COMPLETAR: facturas]` | `[COMPLETAR]` | Ver 9.5 |
 
 Universo de la Tabla 9.17: las 12 tareas con vencimiento del 17 al 26 de noviembre, contadas una vez (7 en la jefatura, 5 en Datos oficiales, 0 en Experiencia de uso), con 9 cerradas en plazo, igual que el acumulado de la Tabla 9.12.
@@ -984,7 +984,7 @@ Se aplicaron durante la operación, y están en el registro de supervisión (Tab
 
 Hechos al 26 de noviembre: operación y supervisión de las semanas S1 a S4, con 301 cambios fusionados y 12 entradas del registro de supervisión, cuadro de mando con cuatro lecturas (K3), dos más un acumulado (K1) y ninguna (K2, K4, K5), cinco ajustes de parámetros con su dato y tres planes de contingencia.
 
-Pendiente, con responsable: lecturas de K1 desde la captura del tablero, K4 y K5 (Anexo 9.B); lectura de K1, K2, K3 y K4 de la medición del 30 de noviembre al 4 de diciembre; autoevaluación final con los resultados de la medición `[COMPLETAR: Alejandro Tapia y Cristóbal Rojas, hasta el 4-dic]`; consumo de Supabase al cierre del ciclo (3 de diciembre) `[COMPLETAR: Rafael Jaque]`.
+Pendiente, con responsable: lecturas de K1 desde la captura del tablero, K4 y K5 (Anexo 9.B); consolidación de los conteos por tarea de la medición para K2; autoevaluación final con los resultados disponibles `[COMPLETAR: Alejandro Tapia y Cristóbal Rojas]`; consumo de Supabase al cierre del ciclo (3 de diciembre) `[COMPLETAR: Rafael Jaque]`.
 
 ---
 
@@ -999,7 +999,7 @@ Pendiente, con responsable: lecturas de K1 desde la captura del tablero, K4 y K5
 
 Este capítulo responde una pregunta distinta de la del capítulo 13. Las pruebas del capítulo 13 verifican que el sitio esté bien construido: que cumpla lo que se especificó. Aquí se valida que sea el sitio correcto: que las suposiciones sobre las que se armó el proyecto resistan el contraste con personas reales. Un sistema puede pasar todas sus pruebas y fallar la validación. Si eso ocurre, se reporta como hallazgo.
 
-**Estado de los resultados.** El diseño de la validación (hipótesis, criterios, método e instrumentos) quedó escrito en noviembre de 2026, antes de medir. La medición con personas se aplica del 30 de noviembre al 4 de diciembre de 2026. Todo lo que depende de ella aparece como `[COMPLETAR]` y se llena con el registro de la medición. Este capítulo no informa ningún resultado que aún no exista.
+**Estado de los resultados.** El diseño de la validación (hipótesis, criterios, método e instrumentos) quedó escrito en noviembre de 2026, antes de medir. La medición con personas se completó con diez sesiones entre el 25 de noviembre y el 3 de diciembre de 2026. Este capítulo incorpora los resultados agregados disponibles del registro de medición. No concluye sobre indicadores cuyo conteo agregado no quedó consolidado.
 
 ### 10.1 Hipótesis validadas
 
@@ -1049,13 +1049,13 @@ El método se elige según la hipótesis, no al revés. Tres hipótesis (H1, H3,
 | Participantes | 10 personas de 18 años o más que egresaron de 4.º medio en los últimos cinco años, hayan ingresado o no a la educación superior. Plan B de la Parte I (3.9): si no se consiguen 10, se mide con las que lleguen, con un mínimo de 6, y se declara. Con 6 personas (24 tareas) los umbrales proporcionales, fijados ahora y antes de medir, son: H1 al menos 80 % de las tareas (20 de 24); H3 y H4 al menos 80 % de las personas (5 de 6); H2 sigue en 50 % o más |
 | Instrumento | Consentimiento informado, tarea cronometrada, tareas centrales T1 a T4, pregunta de entrada, cierre de seis preguntas y hoja de registro (Anexo 10.A) |
 | Criterio de éxito | Los de la Tabla 10.1, fijados antes de medir |
-| Fecha de aplicación | Del 30 de noviembre al 4 de diciembre de 2026 |
+| Fecha de aplicación | Del 25 de noviembre al 3 de diciembre de 2026 |
 | Responsable | Alejandro Tapia (experiencia de uso y medición) convoca a las personas y aplica la prueba con Cristóbal Rojas (R); Rafael Jaque aprueba el protocolo y la convocatoria (A) y atiende cualquier señal de riesgo |
 
 El sometimiento tiene cuatro momentos, y los cuatro quedan registrados:
 
 1. **Diseño** (noviembre de 2026, antes de medir): hipótesis, criterios, método, instrumentos. Es lo que contiene este capítulo.
-2. **Aplicación** (30 de noviembre a 4 de diciembre): fecha, dispositivo, navegador y commit del sitio que vio la persona en cada sesión, y qué ocurrió.
+2. **Aplicación** (25 de noviembre a 3 de diciembre): fecha, dispositivo, navegador y commit del sitio que vio la persona en cada sesión, y qué ocurrió.
 3. **Resultados** (hasta el 4 de diciembre): los datos obtenidos, sin interpretar.
 4. **Conclusión** (7 a 11 de diciembre, con reserva hasta el 17): hipótesis confirmada, refutada o parcial, y decisión.
 
@@ -1082,7 +1082,7 @@ flowchart LR
 
 **Contrabalanceo.** Hay dos pares carrera–institución de una lista fija, A y B, con los cuatro datos disponibles en las fuentes oficiales y en el sitio. Cada persona usa uno por condición. Con ello el aprendizaje de hacer la tarea por segunda vez y la dificultad propia de cada carrera no favorecen a ninguna condición (Parte I, Anexo 3.A).
 
-**Tabla 10.4.** Orden de condiciones y pares por participante.
+**Tabla 10.4.** Orden y pares previstos por participante.
 
 | Participantes | Primero | Par en sitios oficiales | Par en el sitio de la agencia |
 |---|---|---|---|
@@ -1091,11 +1091,11 @@ flowchart LR
 | P3, P7 | Sitios oficiales | B | A |
 | P4, P8 | Sitio de la agencia | A | B |
 
-Así, cada orden y cada par quedan en cinco de las diez personas por condición. Si participan menos de 10, se reparte lo más parejo posible y se declara.
+Así, cada orden y cada par quedarían en cinco de las diez personas por condición. Si participan menos de 10, se reparte lo más parejo posible y se declara. En la aplicación, P1 a P5 usaron carreras distintas de los pares A y B; P6 a P10 sí usaron los pares y el orden previstos. La desviación se declara en la sección 10.9.
 
 **Qué se registra.** Tiempo, datos encontrados y correctos, sitios oficiales visitados, búsquedas sin resultado, y por tarea: si se completó sin ayuda, cuánto tardó y dónde dudó. No se registra nombre, RUT, correo, teléfono, dirección, edad exacta, colegio, institución de estudio, situación económica o de salud, ni audio, video o pantalla. Las personas se identifican con códigos de P1 a P10. Los datos de ejemplo que una persona escriba en el sitio son inventados.
 
-**Dónde se aplica `[COMPLETAR: dirección del sitio probado, versión o commit, fechas por sesión, dispositivo y navegador; quién lo trae: Alejandro Tapia, desde el registro de las sesiones].`**
+La dirección probada fue `https://agencia-de-enlace.rafajaqued.workers.dev/`. Cada sesión anotó el commit, la fecha, el dispositivo y el navegador en su registro. Las versiones no fueron idénticas en todas las sesiones, lo que se declara en las limitaciones.
 
 #### 10.2.4 Ética y señal de riesgo
 
@@ -1111,7 +1111,7 @@ Los participantes se identifican por rol, no por nombre.
 
 | Rol | Cuántos | Perfil | Cómo se seleccionaron | Qué hacen |
 |---|---|---|---|---|
-| Personas que egresaron de 4.º medio (actor 1 de la Parte I) | Meta 10; mínimo 6 con el plan B. **Final: `[COMPLETAR: n]`** | 18 años o más; egresaron en los últimos cinco años; hayan ingresado o no a la educación superior | Por conveniencia, por invitación del equipo, entre quienes aceptan. Canal: `[COMPLETAR: totales por canal, p. ej., oficina municipal de juventud, otra persona u otro canal; nunca datos individuales]` | Hacen la tarea cronometrada en las dos condiciones y las tareas T1 a T4 |
+| Personas que egresaron de 4.º medio (actor 1 de la Parte I) | Meta 10; mínimo 6 con el plan B. **Final: 10** | 18 años o más; egresaron en los últimos cinco años; hayan ingresado o no a la educación superior | Por conveniencia, por invitación del equipo, entre quienes aceptan. Canal: `[COMPLETAR: totales por canal; nunca datos individuales]` | Hacen la tarea cronometrada en las dos condiciones y las tareas T1 a T4 |
 | Aplicación de la prueba | 2 | Alejandro Tapia (experiencia de uso y medición) y Cristóbal Rojas (datos oficiales y calidad de datos) | Roles del equipo | Aplican, cronometran, anotan sin ayudar y comparan cada dato con la clave. Una segunda persona revisa la comparación |
 | Aprobación y riesgo | 1 | Rafael Jaque (jefatura de proyecto y arquitectura) | Rol del equipo | Aprueba el protocolo y la convocatoria (A; la ejecuta Alejandro Tapia, R) y atiende cualquier señal de riesgo |
 | Contraparte académica | 1 | Docente tutor | Asignado por AIEP | Es consultado sobre el protocolo |
@@ -1133,25 +1133,28 @@ Para H5, el instrumento es la tabla de evidencia secundaria de la sección 10.5.
 
 ### 10.5 Resultados
 
-Los datos se presentan sin interpretar. Las celdas `[COMPLETAR]` se llenan con el registro de la medición, que trae **Alejandro Tapia**, y las revisa **Cristóbal Rojas**, antes del 7 de diciembre de 2026.
+Los datos se presentan sin interpretar. La tarea cronometrada se consolidó en dos grupos de cinco sesiones, porque las cinco primeras no usaron los pares A y B del protocolo y las cinco siguientes sí. Los conteos agregados de datos correctos y de las tareas centrales de P1 a P5 no están disponibles en el registro consolidado; por eso no se reemplazan por estimaciones.
 
 **Tabla 10.6.** Resultados por hipótesis (plantilla lista para llenar).
 
 | N.º | Criterio de éxito | Resultado obtenido | Conclusión | Decisión tomada |
 |---|---|---|---|---|
-| H1 | ≥ 32 de 40 tareas sin ayuda | `[COMPLETAR: n de 40; fuente: Tabla B del registro]` | `[COMPLETAR: confirmada / parcial / refutada]` | `[COMPLETAR]` |
-| H2 | Mediana baja ≥ 50 % frente a los sitios oficiales | `[COMPLETAR: mediana oficiales, mediana con el sitio, % de reducción; fuente: Tabla A]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| H3 | ≥ 8 de 10 identifican los cuatro datos y explican la empleabilidad | `[COMPLETAR: n de 10; fuente: T2 de la Tabla B]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| H4 | ≥ 8 de 10 identifican su próximo plazo y una alternativa | `[COMPLETAR: n de 10; fuente: T4 de la Tabla B]` | `[COMPLETAR]` | `[COMPLETAR]` |
+| H1 | ≥ 32 de 40 tareas sin ayuda | P6 a P10: 19 de 20 tareas sin ayuda | Cumplida en P6 a P10: supera el umbral proporcional de 16 de 20 | Mantener la meta y el recorrido; revisar el paso después de fijar la meta que P6 no encontró |
+| H2 | Mediana baja ≥ 50 % frente a los sitios oficiales | P1 a P5: 7:06 en sitios oficiales y 3:30 en el sitio, reducción de 50,7 %. P6 a P10: 9:12 y 2:31, reducción de 72,6 % | Parcial: ambas medianas por grupo superan el umbral, con limitaciones de protocolo | Mantener el hallazgo como evidencia de tiempo y no generalizarlo a la población |
+| H3 | ≥ 8 de 10 identifican los cuatro datos y explican la empleabilidad | P6 a P10: 5 de 5 completan T2 sin ayuda | Cumplida en P6 a P10: supera el umbral proporcional de 4 de 5 | Mantener el texto actual y no declarar un resultado único para las diez sesiones sin el conteo de P1 a P5 |
+| H4 | ≥ 8 de 10 identifican su próximo plazo y una alternativa | P6 a P10: 4 de 5 completan T4 sin ayuda | Cumplida en P6 a P10: alcanza el umbral proporcional de 4 de 5 | Mantener el recorrido y no declarar un resultado único para las diez sesiones sin el conteo de P1 a P5 |
 | H5 | Evidencia secundaria, declarada como limitación | Ver Tabla 10.9 | Ver sección 10.7 | Ver sección 10.8 |
 
 **Tabla 10.7.** Tarea cronometrada, por condición.
 
 | Medida | Sitios oficiales | Sitio de la agencia |
 |---|---|---|
-| Mediana del tiempo (min:s) | `[COMPLETAR]` | `[COMPLETAR]` |
-| Mínimo y máximo (min:s) | `[COMPLETAR]` | `[COMPLETAR]` |
-| Personas que terminan dentro de 20 minutos (de `[COMPLETAR: n]`) | `[COMPLETAR]` | `[COMPLETAR]` |
+| Mediana del tiempo (min:s), P1 a P5 | 7:06 | 3:30 |
+| Mínimo y máximo, P1 a P5 (min:s) | 4:20 a 8:10 | 2:22 a 6:11 |
+| Personas que terminan dentro de 20 minutos, P1 a P5 | 5 de 5 | 5 de 5 |
+| Mediana del tiempo (min:s), P6 a P10 | 9:12 | 2:31 |
+| Mínimo y máximo, P6 a P10 (min:s) | 3:42 a 15:32 | 1:31 a 4:50 |
+| Personas que terminan dentro de 20 minutos, P6 a P10 | 5 de 5 | 5 de 5 |
 | Datos correctos (de 40) | `[COMPLETAR]` | `[COMPLETAR]` |
 | Mediana del tiempo, solo personas con los cuatro datos correctos en ambas condiciones, y cuántas son | `[COMPLETAR]` | `[COMPLETAR]` |
 | Sitios oficiales visitados (mediana) | `[COMPLETAR]` | No aplica |
@@ -1162,12 +1165,14 @@ Quien llega al máximo de 20 minutos queda registrado con 20 y «no completó».
 
 | Tarea | Personas que la completaron sin ayuda | Tiempo mediano | Dificultad más frecuente |
 |---|---|---|---|
-| T1 Encontrar una carrera y leer la fuente y la fecha de un dato | `[COMPLETAR: de n]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| T2 Cuatro datos y qué mide la empleabilidad | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| T3 Comparar con otra institución | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| T4 Meta, próximo plazo y alternativa | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
+| T1 Encontrar una carrera y leer la fuente y la fecha de un dato | P6 a P10: 5 de 5 | 0:18 | Sin dificultades registradas |
+| T2 Cuatro datos y qué mide la empleabilidad | P6 a P10: 5 de 5 | 0:44 | Sin dificultades registradas |
+| T3 Comparar con otra institución | P6 a P10: 5 de 5 | 0:24 | Sin dificultades registradas |
+| T4 Meta, próximo plazo y alternativa | P6 a P10: 4 de 5 | 0:32 | P6 no encontró cómo avanzar después de fijar la meta |
 
 Al cierre: personas que identificaron una alternativa compatible `[COMPLETAR]`; que mostraron la fuente de un dato `[COMPLETAR]`; que dijeron un próximo paso concreto `[COMPLETAR]`. Problemas observados, por gravedad (grave: impide completar, muestra un dato incorrecto o expone datos personales; moderada: se completa solo con ayuda o con un dato equivocado; leve: se completa sin ayuda, pero con confusión): `[COMPLETAR: lista con evidencia anónima].`
+
+**Observaciones disponibles.** Se registraron dificultades para encontrar una carrera cuando había varias opciones y para identificar el botón de comparar. También se sugirió un tutorial en video o asistente conversacional, una explicación breve de las carreras y una comparación que permita agregar carreras de manera continua y verla lado a lado. Son observaciones cualitativas: el registro agregado no permite asignarles frecuencia ni gravedad.
 
 **Evidencia de H5, ya reunida.** A diferencia de las otras hipótesis, la evidencia secundaria para H5 se reunió en la Parte I (punto 9.1) con registros oficiales leídos el 25 de noviembre de 2026.
 
@@ -1216,11 +1221,11 @@ Se leen los datos hipótesis por hipótesis, con estas reglas fijadas antes de m
 - **T4 (H4).** El criterio, fijado en el protocolo de la medición el 13 de noviembre de 2026, antes de medir, es identificar al menos una alternativa; si ninguna alternativa cumple lo que la persona necesita (por ejemplo, la región), decirlo correctamente cuenta como completada, porque exigir una alternativa que no calza castigaría una respuesta correcta. Un dato que el sitio no tiene se anota como pregunta abierta, no como error de la persona.
 - **Con 10 personas en un diseño pareado solo se detectan diferencias grandes** (tamaño del efecto cercano a 1,0, con α = 0,05 y potencia de 0,80; Cohen, 1988). Un 8 de 10 contra un 7 de 10 no distingue entre dos situaciones distintas. El criterio de éxito es una regla de decisión del equipo, no una prueba estadística.
 
-**Análisis por hipótesis:** `[COMPLETAR: un párrafo por hipótesis que diga qué muestran los datos frente al criterio; lo trae Alejandro Tapia, lo revisa Rafael Jaque].`
+**Análisis por hipótesis.** En P6 a P10, H1 cumple 19 de 20 tareas sin ayuda; H3, 5 de 5 T2; y H4, 4 de 5 T4. Los tres alcanzan el umbral proporcional de 80 % definido para ese grupo. H2 alcanza el umbral de reducción de tiempo en los dos grupos disponibles: 50,7 % en P1 a P5 y 72,6 % en P6 a P10. Estas conclusiones no se convierten en una cifra única de diez sesiones: P1 a P5 no usó los pares A y B definidos en el protocolo, y no hay conteos agregados de sus tareas centrales, comprensión ni T4.
 
 ### 10.7 Conclusión por hipótesis
 
-**H1 a H4:** `[COMPLETAR: confirmada, refutada o parcial, sin rodeos. Una hipótesis parcial se escribe como tal: por ejemplo, «H1 parcial: 28 de 40; las tareas T3 y T4 concentran las dudas», con los números reales].`
+**H1:** cumplida en P6 a P10: 19 de 20 tareas sin ayuda; sin resultado único para las diez sesiones. **H2:** parcial: los dos grupos alcanzan el umbral de reducción de tiempo, pero el primero no siguió los pares definidos en el protocolo. **H3:** cumplida en P6 a P10: 5 de 5 completan T2 sin ayuda; sin resultado único para las diez sesiones. **H4:** cumplida en P6 a P10: 4 de 5 completan T4 sin ayuda; sin resultado único para las diez sesiones.
 
 **H5, con la evidencia disponible.** La conclusión que admite la evidencia es **parcial**. Hay gasto comprobable de organizaciones públicas en estudios y de personas en preparación para la PAES. Pero ninguna organización ha encargado un informe ni ningún anunciante ha comprado un espacio, y el método más fuerte para esta hipótesis (el pitch con compromisos medidos) no se aplicó. La hipótesis no se declara confirmada.
 
@@ -1258,10 +1263,14 @@ Una validación que no cambia nada no sirvió. Antes de medir (26 de noviembre d
 | Funciones fuera de la prueba | El explorador de ocupaciones, el mapa de carreras y la página del Formulario Único de Acreditación Socioeconómica (FUAS) no forman parte de T1 a T4: no se validan con este ejercicio. El espacio publicitario ya está fusionado en main (pull request 344, 26 de noviembre de 2026), pero no tiene anunciante y no forma parte de T1 a T4: tampoco se valida |
 | Pocos pares carrera–institución (A y B) | No representa el conjunto de carreras: los resultados pueden cambiar con otra carrera |
 | Clave de respuestas hecha por el equipo | Un error en la clave cambiaría el conteo de datos correctos; por eso una segunda persona la verifica contra la fuente oficial |
+| P1 a P5 usó carreras distintas de los pares A y B del protocolo | No permite tratar las diez sesiones como un único diseño contrabalanceado ni calcular una mediana general a partir de las medianas de ambos grupos |
+| P1 a P5 hizo las tareas en secuencia y algunas búsquedas incluyeron respuestas de Google generadas con inteligencia artificial | No permite atribuir con certeza cada resultado de tareas centrales a una tarea separada ni el tiempo de sitios oficiales solo a los portales consultados |
+| Registro agregado incompleto de P1 a P5 para tareas centrales y exactitud | No permite calcular H1, H3 ni H4 para las diez sesiones, ni la mediana solo entre quienes dieron los cuatro datos correctos en ambas condiciones |
+| Las sesiones del 25 de noviembre ocurrieron antes del ensayo del 26 | No permite afirmar que el protocolo se ensayó antes de iniciar la medición |
 | H5 con datos secundarios | No mide disposición a pagar. No distingue entre gasto que existe y gasto que este proyecto podría captar |
 | No se valida el supuesto causal del proyecto | Que informarse mejor aumente el ingreso a la educación superior queda como proyección |
-| Versión del sitio distinta entre sesiones | Las funciones se congelan el 27 de noviembre, pero la fusión previa a la medición sigue hasta el martes 1 de diciembre: las sesiones del 30 de noviembre pueden ver una versión distinta de las del 2 al 4 de diciembre. Cada sesión anota el commit que vio la persona, y los resultados no se leen como de una sola versión sin declarar esa diferencia |
-| Plan B (si se aplicó) | `[COMPLETAR: declarar si se aplicó y con cuántas personas]` |
+| Versión del sitio distinta entre sesiones | Las funciones se congelaron el 27 de noviembre, pero hubo fusiones hasta el martes 1 de diciembre. Cada sesión anotó el commit que vio la persona, y los resultados no se leen como de una sola versión sin declarar esa diferencia |
+| Plan B | No se aplicó: se completaron las 10 sesiones previstas |
 
 ### 10.10 Oportunidades de proyección
 
@@ -1273,7 +1282,7 @@ La proyección se deriva de lo que se aprende al validar. No es una lista de des
 
 | Etapa | Alcance | Condición para avanzar | Qué se necesita | Hallazgo de validación que la respalda |
 |---|---|---|---|---|
-| 1. Prototipo validado (hasta el 17 de dic. de 2026) | Lo construido: vista de carrera, comparación, simulación del puntaje ponderado, meta con alternativas, calendario de admisión y beneficios, preguntas frecuentes; además, el explorador de ocupaciones, el mapa de carreras y la página del Formulario Único de Acreditación Socioeconómica (FUAS), ya construidos y fuera de las cuatro tareas centrales. El espacio publicitario sin anunciante está en el sitio desde el 26 de noviembre de 2026 (pull request 344). Madurez TRL 4 (*Technology Readiness Level*, nivel de madurez tecnológica; Parte I, 4.5) | H1 a H4 en meta o con un plan de corrección escrito, y los problemas graves corregidos | Registro de la medición, ramas de corrección, informe de la medición | `[COMPLETAR: resultado de H1 a H4]` |
+| 1. Prototipo validado (hasta el 17 de dic. de 2026) | Lo construido: vista de carrera, comparación, simulación del puntaje ponderado, meta con alternativas, calendario de admisión y beneficios, preguntas frecuentes; además, el explorador de ocupaciones, el mapa de carreras y la página del Formulario Único de Acreditación Socioeconómica (FUAS), ya construidos y fuera de las cuatro tareas centrales. El espacio publicitario sin anunciante está en el sitio desde el 26 de noviembre de 2026 (pull request 344). Madurez TRL 4 (*Technology Readiness Level*, nivel de madurez tecnológica; Parte I, 4.5) | H1 a H4 en meta o con un plan de corrección escrito, y los problemas graves corregidos | Registro de la medición, ramas de corrección, informe de la medición | En P6 a P10, H1, H3 y H4 cumplieron los umbrales proporcionales. H2 fue parcial: ambos grupos superaron la reducción de tiempo, pero el primero no siguió los pares del protocolo |
 | 2. Consolidación (enero y febrero de 2027) | Mismo alcance, con las correcciones; si H3 o H4 no alcanzaron, rediseño del texto de «qué mide» o de la meta y una nueva medición antes de abrir | Operación estable sin acompañamiento permanente: vigencia de los datos (K4) en 100 % y defectos por versión (K2) en 3 o menos durante `[COMPLETAR: meses o versiones]` | Plan de pago de la base de datos y del alojamiento, manual de despliegue y manual de usuario (capítulo 13) | El consumo de la base de datos superó el plan gratuito en noviembre de 2026 (riesgo R3): el exceso se atribuyó a compilaciones que exportaban datos y desde el arreglo del 24 de noviembre no hubo exportaciones. La capacidad del plan gratuito con público real no se ha medido: es un supuesto. `[COMPLETAR: corrección que aplicó la medición]` |
 | 3. Apertura pública y medición de uso (2027, dos meses; TRL 6 y 7) | Sitio abierto, con dos análisis publicados y un primer informe de muestra; sociedad por acciones constituida | Uso espontáneo de personas que el equipo no invitó, medido con las mismas tareas; contenidos de orientación revisados por un profesional de psicología o psicopedagogía antes de publicarse; estatutos y política de datos validados por un abogado | Constitución de la sociedad, honorarios del profesional y asesoría legal (sin monto, por cotizar; Parte I, 10), recursos propios de los socios | La medición fue con personas invitadas y en laboratorio: no demuestra uso espontáneo. `[COMPLETAR: qué dudas dejó]` |
 | 4. Funciones diseñadas y escalamiento comercial (desde la segunda mitad de 2027) | Cuenta con correo, cuestionario de intereses vocacionales, simulación de beneficios, asistente conversacional, noticias y tablero de transparencia; informes y avisos como ingresos | Modelo de negocio comprobado con clientes reales: una organización que acepte alcance y precio de un informe y confirme que recibió lo acordado; un anunciante que compre un espacio; y, para la cuenta, la vigencia de la Ley 21.719 desde el 15 de octubre de 2027 (Ley 21.855, 2026) | Equilibrio de 8 informes al año con el escenario medio de avisos, o un fondo público de emprendimiento (Parte I, 9.1.4 y 8.4) | H5 se contrastó solo con datos secundarios; la demanda de informes y avisos es una hipótesis (Tabla 10.9) |
@@ -1317,7 +1326,7 @@ El Elevator Pitch defiende la propuesta de valor de la Parte I (5.8) en un máxi
 | 2. Problema | 20 s | «No sabemos cuántas se quedan fuera por falta de información: ninguna encuesta oficial lo pregunta. Sí sabemos que los datos de cada carrera están repartidos en tres portales del Estado, cada uno con su propio formato. Reunirlos y compararlos exige saber dónde buscar y qué mide cada cifra.» | Tres portales | `[COMPLETAR]` |
 | 3. Solución | 25 s | «Construimos un sitio gratuito, sin cuenta. Eliges una carrera y ves sus cuatro datos clave: empleabilidad, duración, arancel y requisitos de ingreso. Cada dato trae su fuente, su fecha y qué mide. La comparas con otra institución. Y fijas una meta, con su próximo plazo y alternativas.» | Cuatro datos | `[COMPLETAR]` |
 | 4. Propuesta de valor | 20 s | «A diferencia de recorrer los portales uno por uno, lo resuelves en un solo recorrido y sin entregar datos personales. Y es independiente: nadie compra un resultado. Ni una institución ni un anunciante paga por salir mejor posicionado, y cada cifra dice de dónde viene.» | Un solo recorrido | `[COMPLETAR]` |
-| 5. Evidencia | 20 s | «Lo probamos en una prueba pequeña, con personas que egresaron de 4.º medio, con tareas y cronómetro. `[COMPLETAR: cifra de la medición: % en que bajó la mediana del tiempo para reunir y comparar los datos de una carrera, frente a los sitios oficiales]`. Es una primera medida, no una cifra del país.» | Reducción de la mediana (H2) | `[COMPLETAR]` |
+| 5. Evidencia | 20 s | «Lo probamos con 10 personas que egresaron de 4.º medio, con tareas y cronómetro. En los dos grupos, la mediana bajó entre 50,7 % y 72,6 %. Es una primera medida, no una cifra del país.» | Reducción de la mediana (H2) | Resultados por grupo; ver Tabla 10.7 |
 | 6. Proyección y cierre | 20 s | «En 2027 queremos abrirlo a todo el país, con la gratuidad y la independencia escritas en los estatutos. Hoy les pedimos algo simple: compartan el sitio con alguien que egresa este año y pídanle que compare una carrera en dos instituciones. Si lo logra sin ayuda, el sitio cumple su promesa.» | 2027 | `[COMPLETAR]` |
 | **Total** | **120 s** | Máximo estricto. Apuntar a 105 o 110 s | | `[COMPLETAR]` |
 
@@ -1331,7 +1340,7 @@ El Elevator Pitch defiende la propuesta de valor de la Parte I (5.8) en un máxi
 >
 > A diferencia de recorrer los portales uno por uno, lo resuelves en un solo recorrido y sin entregar datos personales. Y es independiente: nadie compra un resultado. Ni una institución ni un anunciante paga por salir mejor posicionado, y cada cifra dice de dónde viene.
 >
-> Lo probamos en una prueba pequeña, con personas que egresaron de 4.º medio, con tareas y cronómetro. `[COMPLETAR: cifra de la medición: % en que bajó la mediana del tiempo para reunir y comparar los datos de una carrera, frente a los sitios oficiales]`. Es una primera medida, no una cifra del país.
+> Lo probamos con 10 personas que egresaron de 4.º medio, con tareas y cronómetro. En los dos grupos, la mediana bajó entre 50,7 % y 72,6 %. Es una primera medida, no una cifra del país.
 >
 > En 2027 queremos abrirlo a todo el país, con la gratuidad y la independencia escritas en los estatutos. Hoy les pedimos algo simple: compartan el sitio con alguien que egresa este año y pídanle que compare una carrera en dos instituciones. Si lo logra sin ayuda, el sitio cumple su promesa.
 
@@ -1395,7 +1404,7 @@ Durante la tarea no se corrige ni se señala dónde mirar. Si la persona se bloq
 
 Este capítulo responde la última pregunta del proyecto: qué cambió porque existió, y no qué hizo el equipo. Tiene dos miradas distintas. La primera es el impacto hacia afuera: qué cambió para las personas que egresan, para la economía y para el ambiente (11.1 a 11.5). La segunda es el cambio hacia adentro: qué cambió en la organización que opera el servicio (11.6). Después viene la evaluación del proyecto (11.7), el plan de socialización y de sostenibilidad (11.8 a 11.10) y la preparación del Resumen Ejecutivo (11.11).
 
-**Estado de la evidencia.** El proyecto es un prototipo. La prueba de usabilidad con 10 personas está planificada entre el 30 de noviembre y el 4 de diciembre de 2026 y, al 26 de noviembre, aún no se aplica. No hay piloto en operación real, ni clientes, ni ingresos. El sitio ya tiene construidos el explorador de ocupaciones, el mapa de carreras y la página del FUAS, que no forman parte de las cuatro tareas centrales de la prueba y por eso no se evalúan aquí; el espacio publicitario sin anunciante está en el sitio desde el 26 de noviembre de 2026 (pull request 344). Por eso el impacto «observado» se limitará a lo que esa prueba, cuando se aplique, y el registro del equipo puedan mostrar, y el resto se escribe como esperado o como proyección. Lo que depende de la medición queda como `[COMPLETAR]`. Este capítulo no afirma ningún impacto que los datos no sostengan.
+**Estado de la evidencia.** El proyecto es un prototipo. La prueba de usabilidad con 10 personas se completó entre el 25 de noviembre y el 3 de diciembre de 2026. No hay piloto en operación real, ni clientes, ni ingresos. El sitio ya tiene construidos el explorador de ocupaciones, el mapa de carreras y la página del FUAS, que no forman parte de las cuatro tareas centrales de la prueba y por eso no se evalúan aquí; el espacio publicitario sin anunciante está en el sitio desde el 26 de noviembre de 2026 (pull request 344). El impacto «observado» se limita a los resultados agregados disponibles de esa prueba y al registro del equipo; el resto se escribe como esperado o como proyección. Este capítulo no afirma ningún impacto que los datos no sostengan.
 
 ### 11.1 Impacto esperado contra impacto observado
 
@@ -1405,8 +1414,8 @@ En la Parte I (puntos 3.3 y 3.5) se declaró el impacto esperado: una proyecció
 
 | Dimensión | Impacto esperado (Parte I) | Impacto observado | Fuente del dato | Diferencia y explicación |
 |---|---|---|---|---|
-| Social: comprensión y uso | Al menos 32 de 40 tareas centrales completadas sin ayuda (I-OG); al menos 8 de 10 personas identifican los cuatro datos de una carrera y explican qué mide su empleabilidad (I-OE1b); al menos 8 de 10 identifican su próximo plazo y una alternativa (I-OE3a) | `[COMPLETAR: n de 40; n de 10; n de 10]` | Registro de la medición (Tablas A, B y C), capítulo 10 | `[COMPLETAR: mayor, menor o igual; por qué]` |
-| Económica: tiempo ahorrado | Reducción de al menos 50 % en la mediana del tiempo para reunir y comparar los datos de una carrera (I-OE2) | `[COMPLETAR: mediana en sitios oficiales, mediana con el sitio, % de reducción]` | Registro de tiempos con cronómetro, capítulo 10 | `[COMPLETAR]` |
+| Social: comprensión y uso | Al menos 32 de 40 tareas centrales completadas sin ayuda (I-OG); al menos 8 de 10 personas identifican los cuatro datos de una carrera y explican qué mide su empleabilidad (I-OE1b); al menos 8 de 10 identifican su próximo plazo y una alternativa (I-OE3a) | P6 a P10: 19 de 20; 5 de 5; 4 de 5 | Registro de la medición, capítulo 10 | Cumple los umbrales proporcionales en P6 a P10; faltan los conteos de P1 a P5 para una conclusión de las diez sesiones |
+| Económica: tiempo ahorrado | Reducción de al menos 50 % en la mediana del tiempo para reunir y comparar los datos de una carrera (I-OE2) | P1 a P5: 7:06 a 3:30 (50,7 %). P6 a P10: 9:12 a 2:31 (72,6 %) | Registro de tiempos con cronómetro, capítulo 10 | H2 parcial: ambos grupos alcanzan la meta, con limitaciones de protocolo y sin mediana única de las diez sesiones |
 | Económica: costo y ingresos | Costo en dinero de $0 durante el prototipo (planes gratuitos) y de $29.491 al mes desde la puesta en marcha; ningún ingreso supuesto en el período (Parte I, 9.1 y 10) | `[COMPLETAR: gasto real y ventas; ver 11.4]` | Facturación de los proveedores | `[COMPLETAR]` |
 | Ambiental | Páginas livianas: primera carga de menos de 1 MB, que se mide con Lighthouse y «aún no es un logro» (Parte I, 3.5). Menos desplazamientos y papel para informarse: hipótesis cualitativa, sin medir | Primera carga de 365 kB en la portada y 254 kB en la ficha | Medición propia: medido el 28 de noviembre de 2026 en producción (versión `83b57fd`), a 360 px de ancho y sin caché, con Playwright y Chromium; no se usó Lighthouse (capítulo 12, RNF-05) | Se cumple la meta de menos de 1 MB. La reducción de desplazamientos y papel sigue sin medir |
 | Fin (Objetivos de Desarrollo Sostenible, ODS 4.3 y 8.6) | Acceso inmediato y acumulado a la educación superior, y proporción de jóvenes que no estudian ni trabajan (SIES, 2026a; Organización para la Cooperación y el Desarrollo Económicos [OCDE], s. f.) | No se mide en este período | — | Son cifras nacionales de referencia. El proyecto no puede atribuirse sus cambios (Parte I, 3.3) |
@@ -1603,7 +1612,7 @@ Socializar es dar a conocer el proyecto y sus resultados a quienes se ven afecta
 |---|---|
 | Forma elegida | **Piloto y expansión**, con marcha blanca implícita: el sitio no reemplaza a los portales oficiales, que siguen disponibles como fuente y alternativa |
 | Por qué se eligió | El sitio es nuevo y su efecto no está probado en uso real. Un cambio directo no tiene sentido porque no hay un método anterior que reemplazar: los portales siguen funcionando. El piloto permite medir antes de ampliar, con criterios de éxito fijados de antemano (H1 a H4). Se evitó la implementación por etapas funcionales porque el valor está en el recorrido completo (carrera, comparación, meta y plazo), no en cada función suelta |
-| Qué se hizo y qué es plan | **Plan inmediato (30 de noviembre al 4 de diciembre de 2026):** una prueba de usabilidad con 10 personas en un entorno controlado (TRL 4); aún no se aplica y no será un piloto de uso real. **Plan posterior:** piloto abierto con dos meses de operación en 2027 (TRL 6 y 7, etapa 3), y expansión con las funciones diseñadas (etapa 4) |
+| Qué se hizo y qué es plan | **Hecho (25 de noviembre al 3 de diciembre de 2026):** una prueba de usabilidad con 10 personas en un entorno controlado (TRL 4); no fue un piloto de uso real. **Plan posterior:** piloto abierto con dos meses de operación en 2027 (TRL 6 y 7, etapa 3), y expansión con las funciones diseñadas (etapa 4) |
 | Riesgo asociado | Que la apertura pública revele problemas que la prueba no vio, y que el consumo supere el plan contratado (R3) o un dato quede desactualizado (R2). Doble trabajo temporal del equipo: mantener los datos al día mientras se miden los resultados |
 | Cómo se maneja | Medición de uso con las mismas tareas; registro mensual de vigencia (K4) y de defectos por versión (K2); plan de pago antes de atender público real; ampliar solo si se cumple la condición de la etapa |
 
@@ -1672,7 +1681,7 @@ Convenciones del capítulo:
 
 - **P-I** es el Entregable Parte I (noviembre de 2026). «P-I 3.7» remite a su punto 3.7.
 - **Sistema real.** Los diagramas y tablas salen del código, las migraciones de la base de datos y la configuración de despliegue del repositorio (https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil). El sitio desplegado está en https://agencia-de-enlace.rafajaqued.workers.dev/.
-- **Lo que depende de la medición** con 10 personas (30 de noviembre al 4 de diciembre de 2026) se deja como `[COMPLETAR: …]`. Lo que es un supuesto del equipo se dice «supuesto del equipo».
+- **Lo que depende de un indicador no consolidado de la medición** con 10 personas se deja como `[COMPLETAR: …]`. La medición se realizó entre el 25 de noviembre y el 3 de diciembre de 2026. Lo que es un supuesto del equipo se dice «supuesto del equipo».
 - Los códigos de requerimiento son RU (de usuario), RF (funcionales), RNF (no funcionales) y RL (legales). Los casos de uso son CU y los casos de prueba CP. Los CP se definen y ejecutan en el capítulo 13 con estos mismos códigos.
 - Siglas de este capítulo: MER (modelo entidad-relación), UML (lenguaje unificado de modelado), API (interfaz de programación de aplicaciones), RLS (seguridad a nivel de fila de la base de datos), CNED (Consejo Nacional de Educación) y MoSCoW (técnica de priorización: debe, debería, podría y no tendrá).
 
@@ -3050,7 +3059,7 @@ flowchart LR
 
 Contrastada el 28 de noviembre de 2026 con la Tabla 8.9 y con los valores de diseño del sitio: los colores y las tipografías coinciden, y la verificación automática del proyecto da 44 de 44 pares de color que cumplen el contraste mínimo.
 
-Un prototipo navegable con personas externas no se hizo: la validación con personas es la medición del 30 de noviembre al 4 de diciembre, sobre el sitio ya construido (capítulo 10).
+Un prototipo navegable separado con personas externas no se hizo: la validación fue la medición ya completada entre el 25 de noviembre y el 3 de diciembre, sobre el sitio construido (capítulo 10).
 
 ### 12.15 Seguridad en el diseño
 
@@ -3136,7 +3145,7 @@ La lista de Won't (cuenta con correo, cuestionario de intereses vocacionales, si
 
 ## 13. Construcción, pruebas y despliegue
 
-Este capítulo lleva el sistema diseñado en el capítulo 12 hasta estar construido, probado, desplegado y documentado. La evidencia es el repositorio público del proyecto (https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil), su historial, sus pull requests, sus pruebas automáticas y el sitio desplegado (https://agencia-de-enlace.rafajaqued.workers.dev/). Los cortes de datos de este capítulo son del 26 de noviembre de 2026, a las 15:30 horas de Chile. Lo que depende de la medición con 10 personas (30 de noviembre a 4 de diciembre), de una firma o de una prueba que aún no se hace queda como `[COMPLETAR]`, con el dato, su origen y quién lo trae.
+Este capítulo lleva el sistema diseñado en el capítulo 12 hasta estar construido, probado, desplegado y documentado. La evidencia es el repositorio público del proyecto (https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil), su historial, sus pull requests, sus pruebas automáticas y el sitio desplegado (https://agencia-de-enlace.rafajaqued.workers.dev/). Los cortes de datos de este capítulo son del 26 de noviembre de 2026, a las 15:30 horas de Chile. La medición con 10 personas se completó entre el 25 de noviembre y el 3 de diciembre; lo que depende de un indicador agregado, de una firma o de una prueba aún no hecha queda como `[COMPLETAR]`, con el dato, su origen y quién lo trae.
 
 **Problema primero.** Las personas que egresan de 4.º medio deciden con información dispersa y difícil de comparar. Si el sitio que se les ofrece muestra una cifra mal calculada, un plazo vencido o un dato sin fuente, el sitio repite el problema que quiere resolver. Por eso este capítulo trata las pruebas y el control de cambios como parte del producto: la verificación evita que un error de construcción llegue a una persona que decide su estudio con esa cifra.
 
@@ -3770,7 +3779,7 @@ flowchart LR
 |---|---|---|---|
 | Manual de despliegue e instalación | Quien administre el sistema | El README tiene requisitos (Node.js 24), instalación y comandos (`npm ci`, `dev`, `build`, `start`, `lint`, `test`, `test:a11y`); hay un procedimiento escrito de carga de lotes que explica paso a paso cómo generar, probar y cargar la oferta (siete pasos con verificación); un README en `supabase/` explica qué protege el esquema y cómo se prueba; el despliegue está descrito en 13.16 | Un manual único que una todo en orden (crear proyecto de Supabase, aplicar migraciones, cargar lotes, configurar Cloudflare, variables, verificación); corregir `.env.example`; **la prueba del manual: que una persona que no lo escribió lo siga sin preguntar** `[COMPLETAR: Alejandro lo intenta en un computador limpio y anota dónde se detiene]` |
 | Manual de usuario | La persona que egresa | El propio sitio es el manual: preguntas frecuentes y glosario con fuente y fecha, guía del FUAS, explicaciones «qué mide» junto a cada cifra y la página «Quiénes somos» | Un manual con capturas por tarea (T1 a T4) para quien lo necesite impreso. `[COMPLETAR: Alejandro, con las capturas de 13.16]` |
-| Manual de administración | Quien gestione datos y parámetros | Procedimientos de carga y de actualización de datos (siete pasos de carga de lotes); registro de descargas oficiales con fuente, fecha y huella | Procedimiento de actualización mensual de datos (K4), de revisión de alertas de crisis y de respaldo/restauración (13.17). No hay usuarios ni roles de administración en la aplicación hoy: la administración se hace en los paneles de Supabase y Cloudflare |
+| Manual de administración | Quien gestione datos y parámetros | Procedimientos de carga y de actualización de datos (siete pasos de carga de lotes); registro de descargas oficiales con fuente, fecha y huella | El [procedimiento mensual de datos y K4](../datos/actualizacion-mensual.md) está propuesto; falta ejecutarlo y registrar su revisión independiente. Siguen pendientes los procedimientos de revisión de alertas de crisis y de respaldo/restauración (13.17). No hay usuarios ni roles de administración en la aplicación hoy: la administración se hace en los paneles de Supabase y Cloudflare |
 | Documentación del código | Quien lo mantenga | README, descripción de la arquitectura con diagramas, más de 30 decisiones de arquitectura, datos y diseño escritas con su contexto, opciones y justificación en la carpeta de documentación, la página `/componentes` del sitio que muestra los elementos de la interfaz, comentarios que explican el porqué | Mantener actualizada la descripción de la arquitectura al 26 de noviembre; `[COMPLETAR: Rafael]` |
 | Diccionario de datos | Quien trabaje con la base | Existe un diccionario de las tablas y campos de la oferta | Se incorpora por referencia desde el capítulo 12 (diccionario de datos del diseño) |
 
@@ -3784,7 +3793,7 @@ Se ejecutaron 372 pruebas automáticas de TypeScript y 257 de Python sobre la ve
 
 **Qué quedó verificado.** El espacio publicitario sin anunciante en producción (verificado el 26 de noviembre en la portada, `/beneficios` y `/preguntas`), las reglas de cálculo del puntaje con sus fronteras, el comportamiento de las comparaciones sin datos suficientes, la meta y las preferencias en el dispositivo, las alternativas cercanas sin influencia de clientes, los calendarios con vigencia y el aislamiento por persona en la base.
 
-**Qué no.** El acceso por HTTPS en el 100 % de las solicitudes (`http://` no redirige), el consumo de la base dentro del 80 % del plan, la integración de extremo a extremo con los datos reales de producción en cada ficha (se verifica por muestra), la compatibilidad en lector de pantalla y en teléfono físico, el rendimiento con muchas personas a la vez, la restauración de un respaldo, el uso real por personas (la medición no se ha hecho) y la firma del acta.
+**Qué no.** El acceso por HTTPS en el 100 % de las solicitudes (`http://` no redirige), el consumo de la base dentro del 80 % del plan, la integración de extremo a extremo con los datos reales de producción en cada ficha (se verifica por muestra), la compatibilidad en lector de pantalla y en teléfono físico, el rendimiento con muchas personas a la vez, la restauración de un respaldo, el uso espontáneo por personas fuera de una medición invitada y la firma del acta.
 
 **Riesgo residual (alimenta el capítulo 9).**
 
@@ -3828,9 +3837,9 @@ Se ejecutaron 372 pruebas automáticas de TypeScript y 257 de Python sobre la ve
 
 **Las cuatro preguntas de cierre.**
 
-1. **¿Hay algún requerimiento sin caso de prueba?** No: la matriz del capítulo 12 asigna un caso (CP-01 a CP-91) a cada requerimiento que no es «Won't». Distinto es el resultado: no cumplen RF-47, RF-49, RF-50, RL-02, RL-04, RL-12, RNF-09 en el ciclo actual, RNF-11 por `http://` y RNF-14; no se han medido RNF-06, RNF-07, RNF-08, RNF-18 y RNF-20 (Tabla 13.18 y Tabla 13.19). Los resultados de la medición con personas siguen pendientes. Además, la matriz se armó después de construir, no durante, y puede esconder huecos.
+1. **¿Hay algún requerimiento sin caso de prueba?** No: la matriz del capítulo 12 asigna un caso (CP-01 a CP-91) a cada requerimiento que no es «Won't». Distinto es el resultado: no cumplen RF-47, RF-49, RF-50, RL-02, RL-04, RL-12, RNF-09 en el ciclo actual, RNF-11 por `http://` y RNF-14; no se han medido RNF-06, RNF-07, RNF-08, RNF-18 y RNF-20 (Tabla 13.18 y Tabla 13.19). La medición con personas se completó, pero faltan los conteos agregados para concluir H1, H3 y H4. Además, la matriz se armó después de construir, no durante, y puede esconder huecos.
 2. **¿El historial del repositorio respalda la metodología declarada en el capítulo 12?** En parte. Respalda el trabajo sostenido y por tareas pequeñas (23 de 24 días con cambios, ramas por tarea, pull request por cambio, mediana de tamaño de 53 líneas para la jefatura, 212 para Cristóbal y 47 para Alejandro (Tabla 13.6), 99,7 % de mensajes con convención) y la revisión con lista de verificación escrita antes de fusionar. No respalda un reparto equilibrado del trabajo de construcción: el 84 % de los pull requests y el 82 % de las líneas están en la cuenta de la jefatura, con apoyo de herramientas de IA declaradas, y la contribución de los otros dos integrantes está sobre todo en datos, verificación y medición. Si el capítulo 12 dice «tres integrantes que construyen en partes iguales», no es lo que muestra el historial, y conviene corregir la redacción. Contrastado el 28 de noviembre de 2026: el capítulo 12 no dice que se construya en partes iguales; la Tabla 12.18 describe tres roles distintos (jefatura y arquitectura, datos oficiales y calidad de datos, experiencia de uso y medición), que es lo que muestra el historial..
-3. **¿Las pruebas de aceptación están citadas en el reporte de validación del capítulo 10?** Están definidas aquí (Tablas 13.21 a 13.23) con los mismos criterios de las hipótesis H1 a H4, fijados antes de medir. Los resultados no existen todavía; el capítulo 10 debe citar la Tabla 13.22 y esta acta como la misma evidencia, `[COMPLETAR: se completa el 4 de diciembre con la hoja de registro]`.
+3. **¿Las pruebas de aceptación están citadas en el reporte de validación del capítulo 10?** Están definidas aquí (Tablas 13.21 a 13.23) con los mismos criterios de las hipótesis H1 a H4, fijados antes de medir. El capítulo 10 incorpora los resultados de P6 a P10: H1, H3 y H4 cumplen sus umbrales proporcionales. Los conteos de P1 a P5 siguen pendientes para una conclusión única de las diez sesiones; la Tabla 13.22 y esta acta deben usar la misma evidencia cuando estén disponibles.
 4. **¿Podría otra persona instalar y operar el sistema solo con lo que entregamos?** Todavía no con certeza. Una persona con experiencia en Node.js puede levantar el sitio en local con el README y correr las pruebas (se hizo el 26 de noviembre sin consultar al equipo). Para desplegar necesita el panel de Cloudflare, el proyecto de Supabase y las claves, y el procedimiento está repartido entre el README, el procedimiento de carga de lotes y este capítulo; además, el archivo de ejemplo tiene los nombres de variables desalineados y no se ensayaron la reversa ni la restauración. Mientras no se pruebe el manual con alguien que no lo escribió, la transferencia (capítulo 10) y la sostenibilidad (capítulo 11) son declaraciones con respaldo parcial.
 
 ---

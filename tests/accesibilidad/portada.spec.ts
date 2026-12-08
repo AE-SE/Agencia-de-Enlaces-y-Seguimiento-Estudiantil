@@ -64,25 +64,25 @@ test("las estaciones desplazan suavemente y el contenido vuelve a aparecer al re
   await expect(page.locator("[data-pendiente]")).toHaveCount(0);
 });
 
-test("la portada ofrece cuatro diapositivas con destinos reales y controles de teclado", async ({ page }) => {
+test("la portada ofrece diez diapositivas con destinos reales y controles de teclado", async ({ page }) => {
   await page.goto("/");
   const carrusel = page.getByRole("region", { name: "Encuentra tu próximo paso" });
   await expect(carrusel).toBeVisible();
-  await expect(carrusel.getByRole("group", { name: "1 de 4" })).toBeVisible();
+  await expect(carrusel.getByRole("group", { name: "1 de 10" })).toBeVisible();
   await expect(carrusel.getByRole("link", { name: "Encontrar una carrera" })).toHaveAttribute("href", "/carreras");
   await carrusel.getByRole("button", { name: "Diapositiva siguiente" }).click();
-  await expect(carrusel.getByRole("button", { name: "Ir a diapositiva 2" })).toHaveAttribute("aria-pressed", "true");
+  await expect(carrusel.getByRole("status")).toContainText("Diapositiva 2 de 10");
   await expect(carrusel.getByRole("link", { name: "Comparar carreras" })).toHaveAttribute("href", "/comparador");
   await carrusel.getByRole("button", { name: "Diapositiva siguiente" }).press("End");
-  await expect(carrusel.getByRole("button", { name: "Ir a diapositiva 4" })).toHaveAttribute("aria-pressed", "true");
+  await expect(carrusel.getByRole("status")).toContainText("Diapositiva 10 de 10");
   await expect(carrusel.getByRole("link", { name: "Consultar las fuentes" })).toHaveAttribute("href", "#fuentes");
   await carrusel.getByRole("button", { name: "Diapositiva anterior" }).press("Home");
-  await expect(carrusel.getByRole("button", { name: "Ir a diapositiva 1" })).toHaveAttribute("aria-pressed", "true");
+  await expect(carrusel.getByRole("status")).toContainText("Diapositiva 1 de 10");
   const enlace = carrusel.getByRole("link", { name: "Encontrar una carrera" });
   await enlace.focus();
   await enlace.press("ArrowRight");
   await expect(enlace).toBeFocused();
-  await expect(carrusel.getByRole("button", { name: "Ir a diapositiva 1" })).toHaveAttribute("aria-pressed", "true");
+  await expect(carrusel.getByRole("status")).toContainText("Diapositiva 1 de 10");
   const pista = carrusel.getByLabel("Diapositivas. Usa las flechas para avanzar o retroceder.", { exact: true });
   await pista.focus();
   const foco = await pista.evaluate(elemento => ({ estilo: getComputedStyle(elemento).outlineStyle, desplazamiento: parseFloat(getComputedStyle(elemento).outlineOffset) }));
@@ -112,7 +112,7 @@ test("todo el contenido está disponible sin JavaScript", async ({ browser }) =>
   await pagina.goto(test.info().project.use.baseURL!);
   await expect(pagina.locator("main section[data-estacion]")).toHaveCount(4);
   await expect(pagina.locator("[data-pendiente]")).toHaveCount(0);
-  await expect(pagina.locator("[aria-roledescription=diapositiva]")).toHaveCount(4);
+  await expect(pagina.locator("[aria-roledescription=diapositiva]")).toHaveCount(10);
   await expect(pagina.getByRole("heading", { name: "Tu camino a la educación superior" })).toBeVisible();
   expect(await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await contexto.close();
@@ -133,7 +133,7 @@ test.describe("carrusel táctil", () => {
       await page.waitForTimeout(30);
     }
     await sesion.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-    await expect(page.getByRole("button", { name: "Ir a diapositiva 2" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("region", { name: "Encuentra tu próximo paso" }).getByRole("status")).toContainText("Diapositiva 2 de 10");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 });
