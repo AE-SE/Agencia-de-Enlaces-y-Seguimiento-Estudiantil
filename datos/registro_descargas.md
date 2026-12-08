@@ -23,7 +23,7 @@ Control parcial del 1 de diciembre de 2026. Las huellas identifican las copias c
 
 | Archivo | Período | SHA-256 | Evidencia y alcance |
 |---|---|---|---|
-| Buscador de Empleabilidad e Ingresos, SIES | 2025–2026 | `d55d54ebf7c2cc471ec9d3bd370b4219d0dfa0558771058746cef20ec4a5b474` | El contraste de la muestra con el archivo está registrado en el [PR #379](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/pull/379). |
+| Buscador de Empleabilidad e Ingresos, SIES | 2025–2026 | `d55d54ebf7c2cc471ec9d3bd370b4219d0dfa0558771058746cef20ec4a5b474` | El contraste de la muestra con el archivo está registrado en el [registro de trazabilidad C12](../docs/datos/revision-trazabilidad-2026-12-01.md). |
 | Oferta Académica, SIES | 2026 | `6fd87f38d53747752d46ebb1f1bfda532c157297b1f1bc23b267887e46e87d56` | [Mi Futuro](https://www.mifuturo.cl/bases-de-datos-de-oferta-academica/) lista la edición 2026. Esta base sirve de contraste y su publicación no acredita la versión de Matrícula 2026 cargada en el sitio. |
 | Oferta Definitiva de Carreras, Vacantes y Ponderaciones, DEMRE | Admisión 2027 | `cb272c0bdad3b352278a89e107f3f8eec712e7740cd0cbf7d005830f42d4b355` | PDF descargado del enlace de la [publicación oficial](https://demre.cl/publicaciones/2027/2027-26-09-24-oferta-carreras-vacantes-ponderaciones-p2027). La huella coincide con el prefijo y el sufijo anotados el 24 de noviembre. Falta contrastar con la carga activa. |
 
