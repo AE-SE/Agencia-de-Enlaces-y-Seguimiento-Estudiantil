@@ -30,7 +30,7 @@ Estos resultados se refieren solo a los campos, fechas y muestra indicados; no d
 
 ## Revisión complementaria del 1 de diciembre
 
-La siguiente evidencia procede del [registro de C12 propuesto en el PR #379](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/pull/379). Se consultó el [Buscador SIES 2025–2026](https://mifuturo.cl/wp-content/uploads/2025/12/Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx) y las 30 fichas de la primera muestra. La revisión independiente y las correcciones propuestas siguen pendientes.
+La siguiente evidencia procede del [registro de trazabilidad C12](revision-trazabilidad-2026-12-01.md). Se consultó el [Buscador SIES 2025–2026](https://mifuturo.cl/wp-content/uploads/2025/12/Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx) y las 30 fichas de la primera muestra. La revisión independiente y las correcciones propuestas siguen pendientes.
 
 | Control | Resultado registrado | Alcance |
 |---|---|---|
@@ -46,7 +46,7 @@ La [revisión complementaria C12](revision-c12-2026-12-04.md) vuelve a leer las 
 
 El resultado no acredita la exactitud global: faltan otros indicadores, nueva comprobación de las comparaciones, revisión independiente y segunda pasada. Tampoco permite inferir el resultado de la medición con personas. El informe distingue tres evidencias: presencia de trazabilidad, coincidencia con la fuente y ejecución con personas; ninguna sustituye a las demás.
 
-Se detectó que el enlace al Buscador sin `www` entrega HTML de fuera de servicio pese al HTTP 200; con `www` se obtiene el XLSX original. Falta corregir el enlace publicado. Permanece pendiente la aclaración de nivel SIES junto a los indicadores, propuesta en el PR #379. El aviso de la variante USACH V1 ya explica que no recibió estudiantes nuevos en 2026.
+Se detectó que el enlace al Buscador sin `www` entrega HTML de fuera de servicio pese al HTTP 200; con `www` se obtiene el XLSX original. El PR #407 corrigió los enlaces en el código y el PR #379 incorporó la aclaración de nivel SIES. Falta comprobar la versión publicada. El aviso de la variante USACH V1 ya explica que no recibió estudiantes nuevos en 2026.
 
 ## Segunda muestra adelantada
 
@@ -70,7 +70,7 @@ En el conjunto de 2.147 carreras con seleccionados oficiales, la combinación de
 
 Una ausencia o supresión se presenta sin convertirla en cero y con el motivo correspondiente. La interpretación de las cifras debe respetar su nivel de origen, período y definición. Las comparaciones calculadas por el equipo requieren rótulo de elaboración propia y método.
 
-La primera muestra no incluyó las 14 fichas de la última página y no cubrió todos los indicadores ni sus comparaciones. La revisión complementaria comprobó el contexto y la trazabilidad visible, pero no acredita por sí sola la coincidencia de todos los indicadores con sus fuentes. El [PR #379](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/pull/379) contiene una revisión complementaria y correcciones propuestas; mientras no se fusione y publique, no se consideran incorporadas al sitio.
+La primera muestra no incluyó las 14 fichas de la última página y no cubrió todos los indicadores ni sus comparaciones. La revisión complementaria comprobó el contexto y la trazabilidad visible, pero no acredita por sí sola la coincidencia de todos los indicadores con sus fuentes. El [registro de trazabilidad](revision-trazabilidad-2026-12-01.md) y las correcciones del PR #379 están fusionados. Su presencia en el sitio publicado requiere comprobación.
 
 ## Pendientes para el cierre
 
