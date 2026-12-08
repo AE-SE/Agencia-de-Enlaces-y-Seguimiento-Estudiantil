@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-07 (revisión de los PR de Ale y Cris)
+
+**Hecho**: revisión `revisar-pr` con ciclo completo de los PR que no están en borrador. Fusionados el 394 (`docs/medicion-usuarios.md`, resultados de las diez sesiones) y después el 395 (entregable y `pruebas-usuarios.md` con la medición), como pidió Ale. Los dos Altos del 4-dic quedaron corregidos: la frase de las tareas en secuencia y la de las respuestas de IA de Google se limitan a P1 a P5, y el registro dice dónde se guardan las hojas y quién contrastó los conteos. Claude agregó un commit al 395 (`28f0938`): `pruebas-usuarios.md` seguía en «0 de 10» y con I-OG, I-OE1b e I-OE3a «Pendiente». Un solo comentario en el 395 para los dos.
+**Contrastado**: 50,7 % (426 → 210 s) y 72,6 % (552 → 151 s); 19 de 20, 5 de 5 y 4 de 5 frente al 80 % proporcional; el 395 ya no choca con el 387 (fusión de prueba). Los conteos de P6 a P10 no se pudieron contrastar: el registro está fuera del repositorio; se pidió a Cris confirmar su contraste del 6-dic.
+**Sin fusionar**: el 386 (cobertura de las becas): `portal.beneficiosestudiantiles.cl` sigue en mantenimiento el 7-dic; no se volvió a comentar. Borradores sin tocar: 380, 382, 384, 385, 387 y 409.
+**Siguiente**: contrastar el 386 cuando vuelva el portal; conteos de P1 a P5 para cerrar H1, H3 y H4 de las diez sesiones; revisión del martes 8-dic.
+
 ## 2026-12-06 (revisión de los PR de Cris y Ale)
 
 **Hecho**: revisión `revisar-pr` con ciclo completo de los PR de Cris que no están en borrador. Fusionados: 381 (hoja de registro de la medición, con Tabla C), 388 (fronteras de puntajes en los archivos de prueba existentes), 410 (página inexistente del comparador), 411 (revisión del Entregable II contra la plantilla), 412 (actualización mensual y control K4), 413 (manual de instalación y despliegue) y 379 (avisos de admisión y nivel de las cifras SIES). El 379 se actualizó con `main` antes de fusionar y pasó toda la CI. Claude agregó un commit al 413 (`e276a59`): equivalentes en PowerShell de `cp -n` y `OFERTA_LOCAL=1 npm run test:a11y`, porque la prueba independiente del manual la hará Ale en Windows.
