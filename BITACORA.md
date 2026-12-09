@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-09 (noche: pendientes de Rafael en el Entregable II)
+
+**Hecho**: `/privacidad` v1 publicada y enlazada en el pie (PR 429; responde 200). Regla «Proteger main»: exige los siete checks, no solo el contraste. Etiquetas `v0.1.0` a `v0.8.0` creadas por la API sobre los commits de la Tabla 13.4: 0.7.0 es `446c771`, el último antes de la medición, y 0.8.0 es `57857c1`. Etiquetas `severidad: crítica/alta/media/baja` y plantilla `.github/ISSUE_TEMPLATE/defecto.md`. `docs/despliegues.md` se reconstruye desde el check «Workers Builds» de cada commit: 79 fusiones desde el 27-nov, 66 publicadas, 3 fallidas el 30-nov y 10 sin compilación propia. RNF-06: 10 cargas de la ficha en Slow 4G con Playwright, mediana de contenido visible 1,81 s y de carga completa 3,57 s; la primera, con el Worker frío, 6,2 s. Entregable: quedan 176 marcas.
+**Bloqueado**: el ensayo de reversa necesita sesión en Cloudflare (el panel pide la clave de GitHub y `wrangler` no tiene sesión). La restauración necesita `SUPABASE_DB_URL`, que no está en `.env.local`, y herramientas de Postgres, que no están instaladas.
+**Ojo**: el check de Workers Builds trae `started_at` igual a `completed_at`, así que la duración no sirve. La causa de las 3 fallas del 30-nov solo está en el panel.
+**Siguiente**: cuando el líder inicie sesión en Cloudflare, ensayar `wrangler rollback` y medir el tiempo. Al fusionar, agregar una fila a `docs/despliegues.md`.
+
 ## 2026-12-09 (noche: revisión de los PR de Ale y Cris)
 
 **Hecho**: el 419 de Ale (comparador en dos columnas en teléfono y tres en escritorio, vuelve a bloques al 200 %) revisado con `revisar-pr`, comentado, aprobado y fusionado. Claude agregó `7b33668`: las opciones del selector nombran la institución (antes «Enfermería y Enfermería»), la prueba cuenta las columnas visibles y `docs/diseno.md` justifica el cambio. La rama se puso al día con `main`; los 7 checks pasaron.
