@@ -5,9 +5,10 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 ## 2026-12-09 (noche: causa de la pausa de Supabase, HTTPS y vigilancia)
 
 **Hecho**: el sitio volvió a las 18:30 tras reanudar Supabase. RNF-11 cerrado como «cumple en navegadores» (PR 424): `.dev` está en la precarga HSTS con `force-https` y subdominios; `curl` no la usa. Flujo `vigilar-sitio.yml` (PR 425): cada 6 horas busca una carrera; mantiene activa la base y falla si el sitio no carga carreras.
-**Causa de la pausa (acotada)**: las subsolicitudes del Worker a Supabase (`workersSubrequestsAdaptiveGroups`) responden 200 hasta el 5-dic ~03:00 de Chile, ninguna del 5 al 9-dic y 530 el 9-dic. La organización tiene un solo miembro (el líder). Hipótesis: inactividad (Supabase dice una semana; fueron cuatro días) o política de uso justo por el exceso de noviembre (la FAQ de facturación incluye pausar). Los registros de auditoría no están en el plan Free.
+**Causa confirmada (correo de Supabase)**: pausa automática por inactividad. Supabase no cuenta 7 días desde la última consulta: pide «a few user requests to the database each day over the previous week» (docs/guides/platform/free-project-pausing), y del 6 al 8-dic no hubo ninguna. Avisa por correo una semana antes. El flujo de cada 6 horas cubre esa condición.
+**Datos de la investigación**: las subsolicitudes del Worker a Supabase (`workersSubrequestsAdaptiveGroups`) responden 200 hasta el 5-dic ~03:00 de Chile, ninguna del 5 al 9-dic y 530 el 9-dic. La organización tiene un solo miembro (el líder). Hipótesis: inactividad (Supabase dice una semana; fueron cuatro días) o política de uso justo por el exceso de noviembre (la FAQ de facturación incluye pausar). Los registros de auditoría no están en el plan Free.
 **Callejón**: el token de sesión del panel de Supabase no está en `localStorage`; no se insistió.
-**Siguiente**: el líder busca el correo de Supabase del 5 al 9-dic con «paused» para confirmar la causa; ejecutar el flujo a mano una vez fusionado.
+**Siguiente**: nada pendiente de la pausa; primera ejecución manual del flujo, 9-dic, aprobada.
 
 ## 2026-12-09 (revisión de los entregables y encargos a Ale y Cris)
 
