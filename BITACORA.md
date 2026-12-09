@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-09 (noche: revisión de los PR de Ale y Cris)
+
+**Hecho**: el 419 de Ale (comparador en dos columnas en teléfono y tres en escritorio, vuelve a bloques al 200 %) revisado con `revisar-pr`, comentado, aprobado y fusionado. Claude agregó `7b33668`: las opciones del selector nombran la institución (antes «Enfermería y Enfermería»), la prueba cuenta las columnas visibles y `docs/diseno.md` justifica el cambio. La rama se puso al día con `main`; los 7 checks pasaron.
+**Queda para Ale (menor)**: simplificar en `comparador.module.css` las reglas que ocultan columnas, que hoy se anulan en escritorio con selectores repetidos.
+**Sin revisar**: los PR de Cris (380, 382, 384, 385, 387, 409, 416) siguen en borrador y sin cambios desde el 8-dic.
+**Siguiente**: los PR del Entregable II de Ale y Cris (issues 421 y 422), hasta el lunes 14-dic.
+
 ## 2026-12-09 (noche: causa de la pausa de Supabase, HTTPS y vigilancia)
 
 **Hecho**: el sitio volvió a las 18:30 tras reanudar Supabase. RNF-11 cerrado como «cumple en navegadores» (PR 424): `.dev` está en la precarga HSTS con `force-https` y subdominios; `curl` no la usa. Flujo `vigilar-sitio.yml` (PR 425): cada 6 horas busca una carrera; mantiene activa la base y falla si el sitio no carga carreras.
