@@ -7,7 +7,8 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 **Hecho**: el 419 de Ale (comparador en dos columnas en teléfono y tres en escritorio, vuelve a bloques al 200 %) revisado con `revisar-pr`, comentado, aprobado y fusionado. Claude agregó `7b33668`: las opciones del selector nombran la institución (antes «Enfermería y Enfermería»), la prueba cuenta las columnas visibles y `docs/diseno.md` justifica el cambio. La rama se puso al día con `main`; los 7 checks pasaron.
 **Queda para Ale (menor)**: simplificar en `comparador.module.css` las reglas que ocultan columnas, que hoy se anulan en escritorio con selectores repetidos.
 **Sin revisar**: los PR de Cris (380, 382, 384, 385, 387, 409, 416) siguen en borrador y sin cambios desde el 8-dic.
-**Siguiente**: los PR del Entregable II de Ale y Cris (issues 421 y 422), hasta el lunes 14-dic.
+**Avisos (a pedido del líder)**: a Cris en el issue 389: sacar de borrador sus 7 PR, con lo que necesita cada uno antes y el orden sugerido 416 → 387 → 385 → 380 → 384 → 409 → 382. El 409 se arregla antes (carpeta `(explorador)`) o se cierra. Se le pide marcar «Allow edits by maintainers». A Ale en el issue 421: el 419 está fusionado, y debe abrir ya el PR del entregable empezando por los conteos P1-P5, sin borrador y avisando lo que no alcance.
+**Siguiente**: revisar los PR de Cris a medida que salgan de borrador y los del Entregable II de Ale y Cris (issues 421 y 422), hasta el lunes 14-dic.
 
 ## 2026-12-09 (noche: causa de la pausa de Supabase, HTTPS y vigilancia)
 
