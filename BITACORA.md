@@ -2,6 +2,17 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-09 (noche: más marcas del Entregable II que Claude podía cerrar)
+
+**Hecho (167 marcas)**:
+- **Supabase**, ciclo anterior. El panel tiene el desglose diario al pasar el cursor; las unidades son MiB y la suma da los 7,688 GB del total. Todo el tráfico es de PostgREST. Los días mayores fueron el 14-nov (1,44 GB) y el 23-nov (1.017 MB). Desde el 25-nov, menos de 15 MB por día.
+- **0.7.0**: la integración continua de `85199a2` (ejecución 46545229602) aprobó 396 pruebas de TypeScript, 259 de Python más 11 omitidas, 154 y 17 de Playwright, y 109 de RLS.
+- **Incidencias al 4-dic**: ninguna de defecto. Cinco PR `fix`, con severidad asignada después.
+- **Red**: la portada, `/beneficios` y `/preguntas` no tienen solicitudes a terceros ni cookies.
+- **Incidentes**: borrador del procedimiento en la tabla de seguridad del capítulo 12, a validar con la asesoría legal.
+**Sesiones**: Supabase se reabrió con «Continue with GitHub»; Cloudflare, con el inicio de sesión del líder.
+**Pendiente del líder**: el tiempo objetivo de recuperación, la política de respaldos y R4; el permiso para instalar Lighthouse.
+
 ## 2026-12-09 (noche: pendientes de Rafael en el Entregable II)
 
 **Hecho**: `/privacidad` v1 publicada y enlazada en el pie (PR 429; responde 200). Regla «Proteger main»: exige los siete checks, no solo el contraste. Etiquetas `v0.1.0` a `v0.8.0` creadas por la API sobre los commits de la Tabla 13.4: 0.7.0 es `446c771`, el último antes de la medición, y 0.8.0 es `57857c1`. Etiquetas `severidad: crítica/alta/media/baja` y plantilla `.github/ISSUE_TEMPLATE/defecto.md`. `docs/despliegues.md` se reconstruye desde el check «Workers Builds» de cada commit: 79 fusiones desde el 27-nov, 66 publicadas, 3 fallidas el 30-nov y 10 sin compilación propia. RNF-06: 10 cargas de la ficha en Slow 4G con Playwright, mediana de contenido visible 1,81 s y de carga completa 3,57 s; la primera, con el Worker frío, 6,2 s. Entregable: quedan 176 marcas.
