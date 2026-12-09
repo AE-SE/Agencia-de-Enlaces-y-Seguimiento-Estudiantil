@@ -2,6 +2,23 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-09 (noche: causa de la pausa de Supabase, HTTPS y vigilancia)
+
+**Hecho**: el sitio volvió a las 18:30 tras reanudar Supabase. RNF-11 cerrado como «cumple en navegadores» (PR 424): `.dev` está en la precarga HSTS con `force-https` y subdominios; `curl` no la usa. Flujo `vigilar-sitio.yml` (PR 425): cada 6 horas busca una carrera; mantiene activa la base y falla si el sitio no carga carreras.
+**Causa confirmada (correo de Supabase)**: pausa automática por inactividad. Supabase no cuenta 7 días desde la última consulta: pide «a few user requests to the database each day over the previous week» (docs/guides/platform/free-project-pausing), y del 6 al 8-dic no hubo ninguna. Avisa por correo una semana antes. El flujo de cada 6 horas cubre esa condición.
+**Datos de la investigación**: las subsolicitudes del Worker a Supabase (`workersSubrequestsAdaptiveGroups`) responden 200 hasta el 5-dic ~03:00 de Chile, ninguna del 5 al 9-dic y 530 el 9-dic. La organización tiene un solo miembro (el líder). Hipótesis: inactividad (Supabase dice una semana; fueron cuatro días) o política de uso justo por el exceso de noviembre (la FAQ de facturación incluye pausar). Los registros de auditoría no están en el plan Free.
+**Callejón**: el token de sesión del panel de Supabase no está en `localStorage`; no se insistió.
+**Siguiente**: nada pendiente de la pausa; primera ejecución manual del flujo, 9-dic, aprobada.
+
+## 2026-12-09 (revisión de los entregables y encargos a Ale y Cris)
+
+**Hecho**: la Parte I no tiene marcas. La Parte II bajó de 252 a 211 marcas `[COMPLETAR]` (159 líneas) con lo que ya estaba medido en `docs/medicion-usuarios.md` y pruebas hechas hoy: PR 420 (Claude autor; lo fusiona el líder). Encargos detallados en el issue 421 (Ale: conteos de P1 a P5, EAEC, entrevistas, pruebas manuales, capturas) y el 422 (Cris: K4, vigencia de cifras externas, SIES, respaldos, casos 13.8), con PR al lunes 14-dic. Lo de Rafael quedó en `docs/entregable/pendientes-parte-II.md`.
+**Contrastado en producción el 9-dic**: `http://` responde 200 sin redirigir; `/privacidad` 404; 0 solicitudes a terceros en cinco páginas.
+**Incidente**: el explorador muestra «No pudimos cargar las carreras». El dominio del proyecto de Supabase no resuelve (NXDOMAIN en 1.1.1.1 y 8.8.8.8): proyecto pausado o restringido. Sin diagnosticar en el panel.
+**Noche**: el líder delegó el cierre. PR 420 revisado (un menor corregido) y fusionado con `--admin`. Con su sesión en el navegador integrado: el proyecto de Supabase estaba **pausado** («Resume project», reanudable hasta el 13-ene-2028); Claude lo reanudó sin costo. Lecturas del 9-dic: Supabase sin facturas, plan Free, ciclo del 3-dic en 0,005 GB de 5 GB y gracia por el exceso anterior hasta el **21-dic** (después, error 402 si sigue sobre la cuota); Cloudflare sin cobros, suscripciones ni dominios, 4.368 solicitudes del 30-nov al 4-dic con 113 errores (97,4 %), CPU mediana 6,3 a 17,8 ms, sin Workers Logs ni Logpush, despliegue `npx opennextjs-cloudflare deploy`. Llevado al entregable en un segundo PR (185 marcas).
+**Callejón**: la extensión de Chrome no estaba conectada y Wrangler no tiene sesión; sirvió entrar a los paneles con GitHub en el navegador integrado.
+**Siguiente**: averiguar por qué se pausó el proyecto (el plan Free pausa por inactividad) y evitar que se repita; redirección a HTTPS en código (workers.dev no tiene el interruptor); revisar los PR de Ale y Cris el 15-dic.
+
 ## 2026-12-08 (revisión de los PR de Cris; Ale no tiene PR abiertos)
 
 **Hecho**: 386 (cobertura de las becas) contrastado con el portal de Beneficios, que volvió: la frase es correcta. Comentado y aprobado; **sin fusionar**: la rama está atrasada con `main`, Cris no activó «Allow edits by maintainers» (no se puede actualizar ni empujar a su rama) y el modo automático rechazó `gh pr merge --admin`. Lo fusiona el líder o Cris pulsa «Update branch». Probado sobre `main` actual: 9 de 9 en `ayuda.test.ts`, sin choques.

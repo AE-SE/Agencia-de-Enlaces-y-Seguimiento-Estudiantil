@@ -124,6 +124,7 @@ Registrar commit, entorno, fecha, responsable, ejecución de compilación/despli
 | La ficha no tiene un indicador | Comprobar fuente, período y motivo; no asumir que un nulo es un error de instalación. |
 | `start` no encuentra una compilación | Ejecutar `npm run build` en la misma copia del proyecto. |
 | Fuente devuelve HTML en lugar del archivo | Registrar el fallo de la fuente; no tratar HTTP 200 como validación de contenido. |
+| El sitio dice «No pudimos cargar las carreras» | En el panel de Supabase, ver si el proyecto está pausado y usar «Resume project» (no tiene costo en el plan gratuito; la restauración tarda minutos). El flujo `vigilar-sitio.yml` revisa esto cada 6 horas y falla si el sitio no carga carreras. |
 
 ## Registro de la prueba independiente
 

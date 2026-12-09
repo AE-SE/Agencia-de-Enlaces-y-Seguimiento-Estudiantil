@@ -1,0 +1,39 @@
+name: Vigilar el sitio publicado
+
+# Cada 6 horas busca una carrera en el sitio publicado. Sirve para dos cosas:
+# 1. La búsqueda consulta Supabase (la caché de consultas vive en la memoria del
+#    Worker y dura como máximo 1 hora), y eso cuenta como actividad: el plan
+#    gratuito pausa los proyectos tras una semana sin actividad. El 9-dic-2026
+#    el proyecto se encontró pausado después de cuatro días sin consultas.
+# 2. Si el sitio no carga carreras, el flujo falla y GitHub avisa por correo a
+#    quien editó por última vez el horario de este archivo.
+# No usa secretos: solo pide páginas públicas, igual que cualquier visita.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sitio:
+    name: El sitio carga carreras
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITIO: https://agencia-de-enlace.rafajaqued.workers.dev
+    steps:
+      - name: Buscar una carrera
+        run: |
+          # Tres intentos: un fallo aislado de la red no debe dar una falsa alarma.
+          for intento in 1 2 3; do
+            codigo=$(curl -s -o pagina.html -w '%{http_code}' --max-time 30 "$SITIO/carreras?q=enfermeria") || codigo=000
+            if [ "$codigo" = "200" ] && grep -q "carreras encontradas" pagina.html && ! grep -q "No pudimos cargar las carreras" pagina.html; then
+              echo "El explorador carga carreras (intento $intento)."
+              exit 0
+            fi
+            echo "Intento $intento: código $codigo, sin resultados de carreras."
+            sleep 30
+          done
+          echo "::error::El sitio no carga carreras. Revisa el estado del proyecto en el panel de Supabase (¿pausado?) y las métricas del Worker en Cloudflare."
+          exit 1
