@@ -65,19 +65,45 @@ test('agregar una carrera desde la búsqueda funciona sin JavaScript', async ({ 
   await contexto.close();
 });
 
-test('en teléfono hay un bloque por carrera, sin desborde ni con texto ampliado', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 900 });
+test('en teléfono compara dos carreras lado a lado, sin desborde', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 900 });
   await abrirComparacion(page);
-  const bloques = page.getByRole('region', { name: 'Datos comparados por carrera' });
-  await expect(bloques.getByRole('article')).toHaveCount(3);
-  await expect(page.getByRole('region', { name: 'Datos comparados', exact: true })).toBeHidden();
-  await page.locator('html').evaluate(elemento => { elemento.style.fontSize = '200%'; });
-  const fuente = bloques.getByRole('link').first();
+  const tabla = page.getByRole('region', { name: 'Datos comparados', exact: true });
+  await expect(tabla).toBeVisible();
+  // Hay tres carreras en el DOM, pero en teléfono se ven solo las dos elegidas.
+  await expect(tabla.locator('[class*="columnas"] > p:visible')).toHaveCount(2);
+  await page.getByRole('group', { name: 'Elige dos carreras para comparar' }).getByRole('radio').nth(2).check();
+  await expect(tabla.locator('[class*="columnas"] > p:visible')).toHaveCount(2);
+  await expect(page.getByRole('region', { name: 'Datos comparados por carrera' })).toBeHidden();
+  const fuente = tabla.getByRole('link').first();
   await fuente.focus();
   await expect.poll(() => fuente.evaluate(enlace => {
     const caja = enlace.getBoundingClientRect();
     return caja.top >= 0 && caja.bottom <= innerHeight;
   })).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('con 200 % de zoom el comparador vuelve a bloques', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 900 });
+  await abrirComparacion(page);
+  await page.locator('html').evaluate(elemento => { elemento.style.fontSize = '200%'; });
+  const bloques = page.getByRole('region', { name: 'Datos comparados por carrera' });
+  await expect(bloques).toBeVisible();
+  await expect(bloques.getByRole('article')).toHaveCount(3);
+  await expect(page.getByRole('region', { name: 'Datos comparados', exact: true })).toBeHidden();
+  const tarjeta = page.locator('[class*="seleccionadas"] > li').first();
+  const quitar = tarjeta.getByRole('link', { name: 'Quitar carrera', exact: true });
+  const fijar = tarjeta.getByRole('button', { name: 'Fijar como mi meta', exact: true });
+  await expect(tarjeta.locator('strong')).toHaveCSS('font-size', '28px');
+  await expect(bloques.getByRole('heading', { level: 2 }).first()).toHaveCSS('font-size', '28px');
+  await expect(fijar).toBeVisible();
+  for (const accion of [quitar, fijar]) {
+    expect(await accion.evaluate(elemento => {
+      const caja = elemento.getBoundingClientRect();
+      return caja.left >= 0 && caja.right <= innerWidth;
+    })).toBe(true);
+  }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

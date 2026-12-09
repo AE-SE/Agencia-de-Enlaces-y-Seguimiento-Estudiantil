@@ -97,12 +97,15 @@
 }
 
 .tabla {
-  display: none;
   margin-block-start: var(--espacio-8);
 }
 
 .bloquesMoviles {
-  margin-block-start: var(--espacio-8);
+  display: none;
+}
+
+.selectorColumnas {
+  display: none;
 }
 
 .bloqueCarrera {
@@ -144,6 +147,14 @@
   min-inline-size: 0;
   overflow-wrap: normal;
   word-break: normal;
+}
+
+/* El nombre, institución y sede son líneas distintas. Sin esta cuadrícula,
+   sus textos se concatenan en los dos encabezados de teléfono. */
+.columnas p {
+  display: grid;
+  align-content: start;
+  gap: var(--espacio-1);
 }
 
 .tituloDeGrupo {
@@ -209,13 +220,102 @@
   }
 }
 
+/* Bajo 20em del contenedor —por ejemplo, un teléfono de 360 px con el texto
+   al 200 %— dos columnas ya no conservan ancho útil. La comparación vuelve a
+   bloques para el reflujo. */
+@container (max-width: 20em) {
+  .tabla {
+    display: none;
+  }
+
+  .bloquesMoviles {
+    display: grid;
+    margin-block-start: var(--espacio-8);
+  }
+
+  /* Las acciones de una carrera seleccionada conservan una línea útil cuando
+     el texto ampliado reduce el ancho disponible. */
+  .seleccionadas a {
+    inline-size: 100%;
+    justify-content: center;
+  }
+
+  .seleccionadas button {
+    font-size: var(--texto-m1);
+    padding-inline: var(--espacio-3);
+  }
+
+  /* Igual que las tarjetas del explorador (PR 286): con menos de 320 px
+     efectivos, los títulos conservan palabras completas sin salir del borde. */
+  .seleccionadas strong,
+  .bloqueCarrera h2,
+  .bloqueCarrera .tituloDeGrupo,
+  .bloqueCarrera .etiqueta h4,
+  .bloqueCarrera .valor {
+    font-size: var(--texto-m1);
+  }
+}
+
+@container (min-width: 20.01em) {
+  .selectorColumnas {
+    display: grid;
+    gap: var(--espacio-2);
+    margin: var(--espacio-8) 0 0;
+    padding: var(--espacio-3);
+    border: var(--borde) solid var(--color-borde);
+    border-radius: var(--radio);
+  }
+
+  .selectorColumnas legend {
+    font-weight: var(--peso-titulo);
+  }
+
+  .selectorColumnas label {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    min-block-size: var(--objetivo-tactil);
+  }
+
+  .vistaComparacion:has(.parejaDos:checked) .columnas p:nth-child(2),
+  .vistaComparacion:has(.parejaDos:checked) .celdas .celda:nth-child(2),
+  .vistaComparacion:has(.parejaTres:checked) .columnas p:nth-child(1),
+  .vistaComparacion:has(.parejaTres:checked) .celdas .celda:nth-child(1),
+  .vistaComparacion:has(.parejaUno:checked) .columnas p:nth-child(3),
+  .vistaComparacion:has(.parejaUno:checked) .celdas .celda:nth-child(3) {
+    display: none;
+  }
+}
+
 @media (min-width: 64rem) {
+  .selectorColumnas {
+    display: none;
+  }
   .tabla {
     display: grid;
   }
 
-  .bloquesMoviles {
-    display: none;
+  .columnas p,
+  .celdas .celda {
+    display: grid;
+  }
+
+  .vistaComparacion:has(.parejaUno:checked) .columnas p,
+  .vistaComparacion:has(.parejaUno:checked) .celdas .celda,
+  .vistaComparacion:has(.parejaDos:checked) .columnas p,
+  .vistaComparacion:has(.parejaDos:checked) .celdas .celda,
+  .vistaComparacion:has(.parejaTres:checked) .columnas p,
+  .vistaComparacion:has(.parejaTres:checked) .celdas .celda {
+    display: grid;
+  }
+
+  .vistaComparacion:has(.parejaUno:checked) .columnas p:nth-child(3),
+  .vistaComparacion:has(.parejaUno:checked) .celdas .celda:nth-child(3),
+  .vistaComparacion:has(.parejaDos:checked) .columnas p:nth-child(2),
+  .vistaComparacion:has(.parejaDos:checked) .celdas .celda:nth-child(2),
+  .vistaComparacion:has(.parejaTres:checked) .columnas p:nth-child(1),
+  .vistaComparacion:has(.parejaTres:checked) .celdas .celda:nth-child(1) {
+    display: grid;
   }
 
   .columnas,
@@ -385,6 +485,7 @@
 /* Página interior: la cabecera compartida trae el título; el contenido va en una columna centrada. */
 .contenido {
   display: grid;
+  container-type: inline-size;
   gap: var(--espacio-6);
   max-inline-size: var(--ancho-sitio);
   margin-inline: auto;
@@ -511,7 +612,7 @@
   }
 
   .seleccionadas {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--medida)), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--espacio-6);
   }
 

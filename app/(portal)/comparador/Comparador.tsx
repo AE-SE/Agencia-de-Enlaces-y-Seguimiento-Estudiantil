@@ -125,6 +125,26 @@ function BloqueCarrera({ carrera, repetidos }: { carrera: Carrera; repetidos: Re
   );
 }
 
+// La institución va junto al nombre: el uso principal es comparar la misma
+// carrera en dos instituciones, y sin ella las opciones se leerían iguales.
+function nombreConInstitucion(carrera: Carrera) {
+  return `${textoParaLectura(carrera.carrera)} (${textoParaLectura(carrera.institucion.nombre)})`;
+}
+
+function SelectorDeColumnas({ carreras }: { carreras: Carrera[] }) {
+  if (carreras.length !== 3) return null;
+  const [a, b, c] = carreras.map(nombreConInstitucion);
+
+  return (
+    <fieldset className={estilos.selectorColumnas}>
+      <legend>Elige dos carreras para comparar</legend>
+      <label><input className={estilos.parejaUno} type="radio" name="carreras-visibles" defaultChecked />{a} y {b}</label>
+      <label><input className={estilos.parejaDos} type="radio" name="carreras-visibles" />{a} y {c}</label>
+      <label><input className={estilos.parejaTres} type="radio" name="carreras-visibles" />{b} y {c}</label>
+    </fieldset>
+  );
+}
+
 export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, hayBusqueda, totalResultados, quitarFiltrosHref, carrerasActuales, textoSugerido, error, pagina = 1, paginas = 1, anteriorHref, siguienteHref, instituciones = [] }: Props) {
   // Elegidas y resultados juntos: un resultado gemelo de una carrera ya elegida también debe distinguirse.
   const repetidos = codigosRepetidos([...seleccionadas, ...resultados.map(({ carrera }) => carrera)]);
@@ -201,6 +221,8 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
           {seleccionadas.length ? <div className={estilos.accionesComparacion}><a className={estilos.accionComparar} href="#datos-comparados">Ver comparación de carreras</a></div> : null}
           <div id="datos-comparados" tabIndex={-1}>
           {seleccionadas.length ? (
+            <div className={estilos.vistaComparacion}>
+              <SelectorDeColumnas carreras={seleccionadas} />
             <section className={estilos.tabla} aria-label="Datos comparados">
               <div className={estilos.columnas}>
                 {seleccionadas.map((carrera) => (
@@ -219,11 +241,10 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
                 </section>
               ))}
             </section>
-          ) : null}
-          {seleccionadas.length ? (
             <section className={estilos.bloquesMoviles} aria-label="Datos comparados por carrera">
               {seleccionadas.map((carrera) => <BloqueCarrera key={carrera.codigo_sies} carrera={carrera} repetidos={repetidos} />)}
             </section>
+            </div>
           ) : null}
           </div>
         </div>
