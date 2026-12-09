@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-09 (noche: causa de la pausa de Supabase, HTTPS y vigilancia)
+
+**Hecho**: el sitio volvió a las 18:30 tras reanudar Supabase. RNF-11 cerrado como «cumple en navegadores» (PR 424): `.dev` está en la precarga HSTS con `force-https` y subdominios; `curl` no la usa. Flujo `vigilar-sitio.yml` (PR 425): cada 6 horas busca una carrera; mantiene activa la base y falla si el sitio no carga carreras.
+**Causa de la pausa (acotada)**: las subsolicitudes del Worker a Supabase (`workersSubrequestsAdaptiveGroups`) responden 200 hasta el 5-dic ~03:00 de Chile, ninguna del 5 al 9-dic y 530 el 9-dic. La organización tiene un solo miembro (el líder). Hipótesis: inactividad (Supabase dice una semana; fueron cuatro días) o política de uso justo por el exceso de noviembre (la FAQ de facturación incluye pausar). Los registros de auditoría no están en el plan Free.
+**Callejón**: el token de sesión del panel de Supabase no está en `localStorage`; no se insistió.
+**Siguiente**: el líder busca el correo de Supabase del 5 al 9-dic con «paused» para confirmar la causa; ejecutar el flujo a mano una vez fusionado.
+
 ## 2026-12-09 (revisión de los entregables y encargos a Ale y Cris)
 
 **Hecho**: la Parte I no tiene marcas. La Parte II bajó de 252 a 211 marcas `[COMPLETAR]` (159 líneas) con lo que ya estaba medido en `docs/medicion-usuarios.md` y pruebas hechas hoy: PR 420 (Claude autor; lo fusiona el líder). Encargos detallados en el issue 421 (Ale: conteos de P1 a P5, EAEC, entrevistas, pruebas manuales, capturas) y el 422 (Cris: K4, vigencia de cifras externas, SIES, respaldos, casos 13.8), con PR al lunes 14-dic. Lo de Rafael quedó en `docs/entregable/pendientes-parte-II.md`.
