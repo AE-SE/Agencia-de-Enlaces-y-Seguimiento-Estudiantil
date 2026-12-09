@@ -12,7 +12,8 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 - **Incidentes**: borrador del procedimiento en la tabla de seguridad del capítulo 12, a validar con la asesoría legal.
 **Sesiones**: Supabase se reabrió con «Continue with GitHub»; Cloudflare, con el inicio de sesión del líder.
 **Decidido por el líder**: recuperación en 24 h; copia manual semanal de la base fuera del repositorio, conservando las cuatro más recientes, hasta el plan de pago; R4 sin encargos al 9-dic. Quedan 164 marcas.
-**Pendiente**: el permiso para instalar Lighthouse, la restauración de prueba (13.17) y la primera copia semanal, que necesita la conexión a la base.
+**Lighthouse en la ficha**: el líder dio permiso. Se instaló 13.8.0 en el scratchpad, fuera del proyecto. Su lanzador de Chrome falla en Windows con `spawn UNKNOWN`, así que se usó la API con Chromium de Playwright en `--remote-debugging-port`. Resultados: rendimiento 93/100/100 y 100 en accesibilidad, buenas prácticas y SEO. Quedan 163 marcas.
+**Pendiente**: la restauración de prueba (13.17) y la primera copia semanal, que necesita la conexión a la base.
 
 ## 2026-12-09 (noche: pendientes de Rafael en el Entregable II)
 
