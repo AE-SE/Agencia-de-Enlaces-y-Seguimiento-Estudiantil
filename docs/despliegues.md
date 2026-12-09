@@ -4,12 +4,15 @@ Cada fusión a `main` dispara una compilación en Cloudflare (Workers Builds) qu
 
 **De dónde sale.** Reconstruido el 9 de diciembre de 2026 desde el historial de `main` y la verificación «Workers Builds: agencia-de-enlace» que Cloudflare deja en cada commit de GitHub (API de *check runs*). Hora de Chile. Las etiquetas de versión están en el repositorio (`git tag`); la numeración se explica en el Entregable II, 13.4.
 
-**Resumen al 9-dic (desde el 27-nov):** 79 fusiones; 66 publicadas, 3 con compilación fallida y 10 sin compilación propia. Una compilación fallida no cambia el sitio: Cloudflare mantiene la versión anterior. Las tres fallas son del 30-nov entre las 20:13 y las 21:14, y la causa solo se ve en el panel de Cloudflare (no está en GitHub). Las fusiones «sin compilación propia» llegaron seguidas de otra y quedaron incluidas en la compilación siguiente.
+**Resumen al 9-dic (desde el 27-nov):** 79 fusiones; 66 publicadas, 3 con compilación fallida y 10 sin compilación propia. Una compilación fallida no cambia el sitio: Cloudflare mantiene la versión anterior. Las tres fallas son del 30-nov entre las 20:13 y las 21:14 (registro de compilación en el panel de Cloudflare, leído el 9-dic): en `96f11a2` y `4a6a66a`, la API de Cloudflare rechazó la subida de la versión con un error desconocido (código 10002), después de compilar bien; en `35b2812`, el token de compilación pertenecía a una cuenta que ya no estaba en la organización. Ninguna fue un defecto del código, y las compilaciones siguientes funcionaron con el token actual. Las fusiones «sin compilación propia» llegaron seguidas de otra y quedaron incluidas en la compilación siguiente.
 
 **Verificación posterior.** Antes del 9-dic no se anotó por despliegue. Desde el 9-dic, el flujo `.github/workflows/vigilar-sitio.yml` comprueba cada 6 horas que el sitio publicado cargue carreras. **Desde ahora:** al fusionar, agregar la fila arriba de la tabla con el resultado de la compilación y de la verificación.
 
-| Fecha y hora | PR | Commit | Tipo | Autor | Resultado | Versión |
+| Fecha y hora | PR | Commit o versión de Cloudflare | Tipo | Autor | Resultado | Versión |
 |---|---|---|---|---|---|---|
+| 2026-12-09 20:40 | — | `8ec15d89` | ensayo | Claude (pedido del líder) | Vuelta a la versión actual con «Promote version» en 6,4 s; portada, búsqueda y `/privacidad` en 200 | |
+| 2026-12-09 20:40 | — | `f3764548` | ensayo | Claude (pedido del líder) | **Ensayo de reversa** (13.16) a la versión del #429 en 7,6 s; portada, búsqueda y `/privacidad` en 200 | |
+| 2026-12-09 20:35 | #430 | `02d66f5` | docs | rafajaque | Publicada | |
 | 2026-12-09 20:27 | #429 | `57857c1` | feat | rafajaque | Publicada | 0.8.0 |
 | 2026-12-09 20:16 | #428 | `e276e2b` | docs | rafajaque | Publicada |  |
 | 2026-12-09 19:27 | #427 | `2932257` | docs | rafajaque | Publicada |  |
