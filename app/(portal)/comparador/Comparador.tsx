@@ -125,15 +125,22 @@ function BloqueCarrera({ carrera, repetidos }: { carrera: Carrera; repetidos: Re
   );
 }
 
+// La institución va junto al nombre: el uso principal es comparar la misma
+// carrera en dos instituciones, y sin ella las opciones se leerían iguales.
+function nombreConInstitucion(carrera: Carrera) {
+  return `${textoParaLectura(carrera.carrera)} (${textoParaLectura(carrera.institucion.nombre)})`;
+}
+
 function SelectorDeColumnas({ carreras }: { carreras: Carrera[] }) {
   if (carreras.length !== 3) return null;
+  const [a, b, c] = carreras.map(nombreConInstitucion);
 
   return (
     <fieldset className={estilos.selectorColumnas}>
       <legend>Elige dos carreras para comparar</legend>
-      <label><input className={estilos.parejaUno} type="radio" name="carreras-visibles" defaultChecked />{textoParaLectura(carreras[0].carrera)} y {textoParaLectura(carreras[1].carrera)}</label>
-      <label><input className={estilos.parejaDos} type="radio" name="carreras-visibles" />{textoParaLectura(carreras[0].carrera)} y {textoParaLectura(carreras[2].carrera)}</label>
-      <label><input className={estilos.parejaTres} type="radio" name="carreras-visibles" />{textoParaLectura(carreras[1].carrera)} y {textoParaLectura(carreras[2].carrera)}</label>
+      <label><input className={estilos.parejaUno} type="radio" name="carreras-visibles" defaultChecked />{a} y {b}</label>
+      <label><input className={estilos.parejaDos} type="radio" name="carreras-visibles" />{a} y {c}</label>
+      <label><input className={estilos.parejaTres} type="radio" name="carreras-visibles" />{b} y {c}</label>
     </fieldset>
   );
 }

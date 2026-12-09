@@ -70,7 +70,10 @@ test('en teléfono compara dos carreras lado a lado, sin desborde', async ({ pag
   await abrirComparacion(page);
   const tabla = page.getByRole('region', { name: 'Datos comparados', exact: true });
   await expect(tabla).toBeVisible();
-  await expect(tabla.locator('[class*="columnas"] > p')).toHaveCount(3);
+  // Hay tres carreras en el DOM, pero en teléfono se ven solo las dos elegidas.
+  await expect(tabla.locator('[class*="columnas"] > p:visible')).toHaveCount(2);
+  await page.getByRole('group', { name: 'Elige dos carreras para comparar' }).getByRole('radio').nth(2).check();
+  await expect(tabla.locator('[class*="columnas"] > p:visible')).toHaveCount(2);
   await expect(page.getByRole('region', { name: 'Datos comparados por carrera' })).toBeHidden();
   const fuente = tabla.getByRole('link').first();
   await fuente.focus();
