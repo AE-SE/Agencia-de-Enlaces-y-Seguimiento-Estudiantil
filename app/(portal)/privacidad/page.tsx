@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 // hace hoy, sin cuenta; docs/privacidad.md es el diseño interno y no se publica tal cual.
 // Pendiente de revisión legal: la valida la asesoría legal antes de abrir cuentas.
 const VERSION = "1";
-const FECHA_VERSION = "2026-11-30";
+const FECHA_VERSION = "2026-12-09";
 const URL_LEY = "https://www.bcn.cl/leychile/navegar?idNorma=1209272";
 
 export default function Privacidad() {
@@ -62,7 +62,8 @@ export default function Privacidad() {
               <strong>Las páginas que abres.</strong> Cuando abres una ficha, comparas carreras o armas tu hoja de decisión, la dirección de la página lleva los códigos de esas carreras, como en cualquier sitio. Lo que escribes en la hoja no viaja en la dirección: queda en tu navegador.
             </li>
             <li>
-              {/* TODO(cloudflare): confirmar en el panel si los registros del Worker guardan la IP y por cuántos días; según eso, decir aquí el plazo o apagar los registros. */}
+              {/* Comprobado en el panel de Cloudflare el 9-dic-2026: el Worker no tiene Workers Logs ni Logpush activos.
+                  Si se activan, esta página debe decir qué se guarda y por cuántos días. */}
               <strong>Tu dirección IP.</strong> Como en cualquier sitio web, tu navegador la envía al pedir una página. La recibe Cloudflare, la empresa que entrega el sitio, solo para hacerlo llegar a tu pantalla. No la guardamos en registros nuestros.
             </li>
           </ul>
