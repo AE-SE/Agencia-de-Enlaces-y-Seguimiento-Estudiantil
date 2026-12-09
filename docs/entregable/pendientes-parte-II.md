@@ -1,5 +1,9 @@
 # Pendientes del Entregable Parte II
 
+> **Estado al 9 de diciembre de 2026.** Quedan 211 marcas en 159 líneas. La lista vigente por persona está en el issue 421 (Alejandro) y el issue 422 (Cristóbal), con plazo al lunes 14 de diciembre. Lo de Rafael, abajo. Las tablas que siguen son del 30 de noviembre y sus números de línea ya no coinciden.
+>
+> **Rafael:** horas y captura fechada del tablero (8.2, 9.3, 12.7, 12.9); facturas de Cloudflare, Supabase y dominio de noviembre y diciembre (K5, 9.5, 11.4, 11.7); lectura de Usage de Supabase al 4-dic y desglose del 24-nov (9.2, 9.6, 13.13); panel de Cloudflare: disponibilidad, CPU, registros del Worker, comando de despliegue y redirección a HTTPS (12.4, 13.13, 13.16, 13.19); publicar `/privacidad` (RL-02); etiquetas de versión e incidencias, registro de despliegues y ensayo de reversa (13.4, 13.5, 13.16); verificaciones obligatorias de la rama (RNF-16); restauración de prueba y tiempo objetivo (13.17); consentimientos (Anexo 10.A); docente tutor, fecha y medio de envío del guion, reparto y ensayo del pitch y del resumen ejecutivo (10.10, 10.11, 11.11); aporte de cada socio (11.10); acta de aceptación (13.23). Con asesoría legal: 12.16.
+
 Actualizado el 30 de noviembre de 2026 sobre la rama `test/rf18-aviso-admision-directa`, a partir del registro de `claude/completar-parte-ii-7fbdc3`. Documento interno del equipo: no se entrega.
 
 Quedan **211 líneas** con marca `[COMPLETAR]` en `Entregable_Parte_II.md` (303 marcas; antes de esta corrección eran 212 líneas y 304 marcas). Ninguna se puede cerrar sin un dato o una decisión que no está en el repositorio ni en una fuente pública:

@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-09 (revisión de los entregables y encargos a Ale y Cris)
+
+**Hecho**: la Parte I no tiene marcas. La Parte II bajó de 252 a 211 marcas `[COMPLETAR]` (159 líneas) con lo que ya estaba medido en `docs/medicion-usuarios.md` y pruebas hechas hoy: PR 420 (Claude autor; lo fusiona el líder). Encargos detallados en el issue 421 (Ale: conteos de P1 a P5, EAEC, entrevistas, pruebas manuales, capturas) y el 422 (Cris: K4, vigencia de cifras externas, SIES, respaldos, casos 13.8), con PR al lunes 14-dic. Lo de Rafael quedó en `docs/entregable/pendientes-parte-II.md`.
+**Contrastado en producción el 9-dic**: `http://` responde 200 sin redirigir; `/privacidad` 404; 0 solicitudes a terceros en cinco páginas.
+**Incidente**: el explorador muestra «No pudimos cargar las carreras». El dominio del proyecto de Supabase no resuelve (NXDOMAIN en 1.1.1.1 y 8.8.8.8): proyecto pausado o restringido. Sin diagnosticar en el panel.
+**Siguiente**: el líder revisa el panel de Supabase y restaura el proyecto; fusionar el PR 420; revisar los PR de Ale y Cris el 15-dic.
+
 ## 2026-12-08 (revisión de los PR de Cris; Ale no tiene PR abiertos)
 
 **Hecho**: 386 (cobertura de las becas) contrastado con el portal de Beneficios, que volvió: la frase es correcta. Comentado y aprobado; **sin fusionar**: la rama está atrasada con `main`, Cris no activó «Allow edits by maintainers» (no se puede actualizar ni empujar a su rama) y el modo automático rechazó `gh pr merge --admin`. Lo fusiona el líder o Cris pulsa «Update branch». Probado sobre `main` actual: 9 de 9 en `ayuda.test.ts`, sin choques.
