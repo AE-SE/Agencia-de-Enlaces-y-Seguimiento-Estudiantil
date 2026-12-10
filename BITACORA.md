@@ -12,7 +12,8 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
   - Capítulo 10: el tablero sale de la etapa 4 y pasa a la etapa 1.
   - Capítulo 13: los casos van de CP-01 a CP-92 y la matriz 13.17 tiene una fila nueva.
 - También se actualizaron AGENTS.md y `docs/arquitectura.md`.
-- **Orden de fusión**: primero el PR 436 (código del tablero) y después este, porque este cita el PR 436.
+- **Orden de fusión**: primero el PR 436 (código del tablero) y después este, porque este cita el PR 436 (fusionado).
+
 ## 2026-12-09 (tarde: tablero de transparencia sobre main)
 
 - La rama `feat/tablero-transparencia` del 30-nov se reaplicó sobre `main` como `feat/transparencia-v1`. Los choques con `/privacidad` (pie y `CabeceraInterior`) se resolvieron conservando las dos páginas.
