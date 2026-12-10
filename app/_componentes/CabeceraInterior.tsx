@@ -6,7 +6,7 @@ import { Tren, ComparacionIlustrada, CalendarioIlustrado, FuentesIlustradas } fr
 import { IndicadorEstacion } from "./IndicadorEstacion";
 import estilos from "./CabeceraInterior.module.css";
 
-type Pagina = "carreras" | "comparador" | "beneficios" | "ficha" | "simulador" | "fuas" | "preguntas" | "quienes" | "privacidad" | "hoja" | "ocupaciones" | "mapa" | "meta";
+type Pagina = "carreras" | "comparador" | "beneficios" | "ficha" | "simulador" | "fuas" | "preguntas" | "quienes" | "transparencia" | "privacidad" | "hoja" | "ocupaciones" | "mapa" | "meta";
 const PARADAS = [
   { href: "/", nombre: "Inicio" },
   { href: "/carreras", nombre: "Carreras" },
@@ -28,6 +28,7 @@ const PARADA_DE: Record<Pagina, { href: string; exacta: boolean } | null> = {
   fuas: { href: "/beneficios", exacta: false },
   preguntas: null,
   quienes: null,
+  transparencia: null,
   privacidad: null,
 };
 // Estación del recorrido; preguntas no es parte de la trayectoria y no lleva indicador.
@@ -36,6 +37,7 @@ const ESTACION: Record<Pagina, 1 | 2 | null> = {
   beneficios: 2, simulador: 2, fuas: 2,
   preguntas: null,
   quienes: null,
+  transparencia: null,
   privacidad: null,
 };
 const ILUSTRACIONES = {
@@ -44,6 +46,7 @@ const ILUSTRACIONES = {
   beneficios: CalendarioIlustrado, fuas: CalendarioIlustrado,
   preguntas: FuentesIlustradas,
   quienes: FuentesIlustradas,
+  transparencia: FuentesIlustradas,
   privacidad: FuentesIlustradas,
 };
 

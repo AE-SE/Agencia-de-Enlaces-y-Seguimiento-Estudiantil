@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-09 (tarde: tablero de transparencia sobre main)
+
+- La rama `feat/tablero-transparencia` del 30-nov se reaplicó sobre `main` como `feat/transparencia-v1`. Los choques con `/privacidad` (pie y `CabeceraInterior`) se resolvieron conservando las dos páginas.
+- El exportador cuenta del lote 16 (ADR 0041) las carreras sin estudiantes nuevos: 2.702 ocultas y 20 que se muestran porque otra fuente las incluye. `/transparencia` lo dice en «Límites».
+- El exportador lee la nueva redacción del README de verificación, así que vuelve el «12 %» de la muestra del DEMRE. Se agregaron las pruebas `tests/datos/test_exportar_transparencia.py`.
+- **Pendiente del líder**: el Entregable II clasifica el tablero como RF-64 «Won't» (diseñado, sin construir). Hay que decidir si se reclasifica antes de fusionar.
+
 ## 2026-12-09 (cierre del día)
 
 **Estado**:
