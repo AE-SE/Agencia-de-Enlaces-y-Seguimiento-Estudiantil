@@ -5,7 +5,7 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 ## 2026-12-09 (cierre del día)
 
 **Estado**:
-- El Entregable II tiene 163 marcas; empezó el día con unas 225.
+- El Entregable II tiene 163 marcas; después del PR 424 eran 184.
 - Del 9-dic se fusionaron los PR 420 y 423 a 434.
 - El sitio está en la versión 0.8.0 (`v0.8.0`), con `/privacidad` publicada, y `vigilar-sitio.yml` lo revisa cada 6 horas.
 - La regla de `main` exige los siete checks. Los PR de solo documentación pasan porque los checks omitidos cuentan como aprobados; la aprobación sigue siendo obligatoria.
