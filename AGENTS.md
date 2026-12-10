@@ -36,7 +36,7 @@ Nuestro sello: **independencia**. Nadie compra un resultado ni un lugar en el si
 |---|---|---|
 | **Persona que egresa (gratis, siempre, sin cuenta)** | Vista de carrera con sus datos oficiales y sus comparaciones (empleabilidad frente a la misma carrera en otras instituciones y a su área, duración formal frente a real, vacantes, arancel), comparador, simulación del puntaje ponderado, meta y hasta dos preferencias (tres carreras en total) y alternativas cercanas, calendario de admisión y beneficios, preguntas frecuentes | Núcleo (19 de diciembre de 2026) |
 | **Persona que egresa** | Cuenta con correo, cuestionario de intereses vocacionales, simulación de beneficios, asistente conversacional, noticias de educación superior | Diseñado; se construye en 2027 |
-| **Cualquier persona u organización** | Tablero público de transparencia: cómo se procesa cada dato (fuente, pasos, fecha), legible para todo público | Diseñado; ver [propuesta](docs/propuesta-portal-de-transparencia.md) |
+| **Cualquier persona u organización** | Tablero público de transparencia: cómo se procesa cada dato (fuente, pasos, fecha), legible para todo público | Versión 1 publicada en `/transparencia` (diciembre de 2026); ver [propuesta](docs/propuesta-portal-de-transparencia.md) |
 | **Organizaciones que lo encarguen** | Informes de datos y asesorías, con método y fuentes a la vista | Hipótesis comercial sin validar: nadie ha encargado uno |
 | **Escalabilidad** (fuera del alcance actual) | Avisos de plazos por correo, seguimiento de la postulación, permanencia en la educación superior | Proyección; ver [ADR 0010](docs/decisiones/archivo/0010-modulo-de-permanencia.md) |
 
@@ -152,7 +152,7 @@ Cambiar cualquier elemento del stack requiere un registro de decisión (sección
 │   ├── tokens.json          ← ÚNICA fuente de colores, tipografía y medidas
 │   └── tokens.css           ← generado por scripts/tokens.py (no editar a mano)
 ├── scripts/tokens.py        ← genera tokens.css y verifica contraste WCAG
-├── app/                     ← Next.js (sitio público y, a futuro, tablero de transparencia)
+├── app/                     ← Next.js (sitio público y tablero de transparencia)
 ├── lib/                     ← lógica compartida (cálculos, IA, acceso a datos)
 │   ├── calculos/            ← puntaje ponderado, ranking (con pruebas)
 │   └── ia/                  ← interfaz del asistente y protocolo de crisis
