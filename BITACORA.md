@@ -12,7 +12,10 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
   - Capítulo 10: el tablero sale de la etapa 4 y pasa a la etapa 1.
   - Capítulo 13: los casos van de CP-01 a CP-92 y la matriz 13.17 tiene una fila nueva.
 - También se actualizaron AGENTS.md y `docs/arquitectura.md`.
-- **Orden de fusión**: primero el PR 436 (código del tablero) y después este, porque este cita el PR 436 (fusionado).
+- **Fusionados el 9-dic**, en este orden: PR 436 (código del tablero) y PR 437 (reclasificación).
+- Cloudflare publicó el 436. En producción, `/transparencia` responde 200 y muestra el límite de las 2.702 carreras sin estudiantes nuevos.
+- **Pendiente**: agregar a `docs/despliegues.md` las filas de los PR 431 a 437.
+- **Para regenerar el tablero tras una carga nueva**: correr `python datos/exportar_transparencia.py` y versionar `lib/datos/transparencia.json`. Lee los reportes de `datos/procesados/`, que no se versionan.
 
 ## 2026-12-09 (tarde: tablero de transparencia sobre main)
 
