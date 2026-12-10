@@ -248,12 +248,32 @@ def exportar_procesos() -> tuple[list[dict], dict]:
         ]},
     ]
     limites = {
+        **vigencia(),
         "carreras_de_oferta": carga["carreras_de_oferta"],
         "sin_cruce_sies": valor(rc, r"sin cruce SIES"),
         "sin_cruce_demre": valor(rc, r"sin cruce DEMRE"),
         "codigos_demre_fuera_del_pdf": cruce_d["codigos_demre_de_la_oferta_que_no_estan_en_el_pdf"],
     }
     return procesos, limites
+
+
+def vigencia() -> dict:
+    """Cuenta del lote 16 (ADR 0041) cuántas variantes no recibieron estudiantes nuevos en 2026.
+
+    El lote es un SQL generado, no versionado: se cuentan los códigos de cada «set ... = valor».
+    """
+    ruta = PROCESADOS / "lotes" / "16_vigencia.sql"
+    if not ruta.exists():
+        return {}
+    texto = ruta.read_text(encoding="utf-8")
+    cuentas = {"true": 0, "false": 0, "null": 0}
+    for valor_sql, codigos in re.findall(r"set recibe_estudiantes_nuevos = (true|false|null) where codigo_sies in \(([^)]*)\)", texto):
+        cuentas[valor_sql] += len(re.findall(r"'[^']+'", codigos))
+    return {"sin_estudiantes_nuevos": {
+        "ocultas": cuentas["false"],
+        "sin_dato": cuentas["null"],
+        "corrida": date.fromtimestamp(ruta.stat().st_mtime).isoformat(),
+    }}
 
 
 # --- verificación y correcciones ---------------------------------------------------------
@@ -281,9 +301,9 @@ def exportar_verificacion() -> dict:
         "correcciones_con_respaldo": len(leer_csv(cor / "demre_2027.csv")),
         "correcciones_filas_partidas": len(leer_csv(cor / "demre_2027_filas_partidas.csv")),
     }
-    m = re.search(r"equivalentes al \d+ % de las ([\d.]+) filas", " ".join((ver / "README.md").read_text(encoding="utf-8").split()))
+    m = re.search(r"% de las ([\d.]+) filas procesadas", " ".join((ver / "README.md").read_text(encoding="utf-8").split()))
     if m:
-        # El porcentaje se calcula aquí: el README redondea a «10 %» y 258 de 2.159 es 11,95 %.
+        # El porcentaje se calcula aquí con las filas de la muestra, sin copiar el del README.
         salida["muestra_demre"]["filas_procesadas"] = int(m.group(1).replace(".", ""))
         salida["muestra_demre"]["porcentaje"] = round(100 * salida["muestra_demre"]["filas"] / salida["muestra_demre"]["filas_procesadas"])
     return salida

@@ -192,6 +192,17 @@ export default function Transparencia() {
             </p>
             <p>En esas fichas decimos «Sin datos suficientes» y por qué. No mostramos un 0.</p>
           </article>
+          {limites.sin_estudiantes_nuevos ? (
+            <article className={estilos.ficha}>
+              <h3>Carreras sin estudiantes nuevos</h3>
+              <p>
+                Según la matrícula 2026 de <ConSiglas texto="Mineduc" />, {numero(limites.sin_estudiantes_nuevos.ocultas)} carreras de la oferta siguen vigentes pero no recibieron estudiantes nuevos en 2026. No aparecen en la búsqueda ni en las alternativas, y su ficha lo avisa arriba (carga del {fecha(limites.sin_estudiantes_nuevos.corrida)}).
+              </p>
+              <p>
+                Otras {numero(limites.sin_estudiantes_nuevos.sin_dato)} se siguen mostrando, porque otra fuente oficial, como la oferta de la Admisión 2027 del <ConSiglas texto="DEMRE" />, las incluye: cuando las fuentes no coinciden, no ocultamos la carrera.
+              </p>
+            </article>
+          ) : null}
           <article className={estilos.ficha}>
             <h3>Sin pronósticos</h3>
             <p>
