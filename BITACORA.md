@@ -2,6 +2,35 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-09 (cierre del día)
+
+**Estado**:
+- El Entregable II tiene 163 marcas; empezó el día con unas 225.
+- Del 9-dic se fusionaron los PR 420 y 423 a 434.
+- El sitio está en la versión 0.8.0 (`v0.8.0`), con `/privacidad` publicada, y `vigilar-sitio.yml` lo revisa cada 6 horas.
+- La regla de `main` exige los siete checks. Los PR de solo documentación pasan porque los checks omitidos cuentan como aprobados; la aprobación sigue siendo obligatoria.
+
+**Lo que queda de Rafael**:
+- horas y captura del tablero;
+- dominio .cl;
+- canal de contacto y validación legal de `/privacidad`;
+- consentimientos;
+- docente tutor, pitch y resumen ejecutivo;
+- aporte de cada socio;
+- acta;
+- 12.16 (legal);
+- restauración de prueba y copia semanal.
+
+**Lo que queda de Ale y Cris**: issues 421 y 422, hasta el lunes 14-dic. A Cris se le pidió sacar de borrador sus 7 PR (issue 389).
+
+**Siguiente (10-dic, con el líder)**:
+1. El líder pone `SUPABASE_DB_URL` en `.env.local`.
+2. Pedir permiso para instalar las herramientas de Postgres.
+3. Hacer la restauración de prueba (13.17) en un proyecto nuevo o en un Postgres local, nunca en `fexzzwyhawawrmvchepd`, y medirla contra el objetivo de 24 h.
+4. Hacer la primera copia semanal fuera del repositorio.
+
+**Fechas**: la gracia de Supabase vence el 21-dic. El ciclo actual va en 0,005 GB.
+
 ## 2026-12-09 (noche: más marcas del Entregable II que Claude podía cerrar)
 
 **Hecho (167 marcas)**:
