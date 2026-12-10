@@ -2,12 +2,24 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-09 (tarde: el tablero de transparencia pasa a construido)
+
+- El líder decidió reclasificar RF-64 (tablero de transparencia) de Won't a **Could construido**.
+- El Entregable II quedó así:
+  - Tabla 12.8: 5 Could y 9 Won't.
+  - Tabla 12.9 sin la fila del tablero, con una nota que explica el cambio.
+  - Tabla 12.10: RF-64 lleva CP-92.
+  - Capítulo 10: el tablero sale de la etapa 4 y pasa a la etapa 1.
+  - Capítulo 13: los casos van de CP-01 a CP-92 y la matriz 13.17 tiene una fila nueva.
+- También se actualizaron AGENTS.md y `docs/arquitectura.md`.
+- **Orden de fusión**: primero el PR 436 (código del tablero) y después este, porque este cita el PR 436 (fusionado).
+
 ## 2026-12-09 (tarde: tablero de transparencia sobre main)
 
 - La rama `feat/tablero-transparencia` del 30-nov se reaplicó sobre `main` como `feat/transparencia-v1`. Los choques con `/privacidad` (pie y `CabeceraInterior`) se resolvieron conservando las dos páginas.
 - El exportador cuenta del lote 16 (ADR 0041) las carreras sin estudiantes nuevos: 2.702 ocultas y 20 que se muestran porque otra fuente las incluye. `/transparencia` lo dice en «Límites».
 - El exportador lee la nueva redacción del README de verificación, así que vuelve el «12 %» de la muestra del DEMRE. Se agregaron las pruebas `tests/datos/test_exportar_transparencia.py`.
-- **Pendiente del líder**: el Entregable II clasifica el tablero como RF-64 «Won't» (diseñado, sin construir). Hay que decidir si se reclasifica antes de fusionar.
+- El Entregable II lo clasificaba como RF-64 «Won't». El líder decidió reclasificarlo (entrada de arriba).
 
 ## 2026-12-09 (cierre del día)
 
