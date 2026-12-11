@@ -860,7 +860,7 @@ La gestión sigue el ciclo de identificar, calificar y responder a cada riesgo (
 | R2 | Un organismo cambia la estructura o el calendario de sus archivos abiertos y un dato queda desactualizado | Amenaza A2 y suposición crítica | **4** (antes 3) | 5 | **20** (antes 15) (alta) | **P sube de 3 a 4.** Ya ocurrió en pequeño: 974 de 1.447 variantes de un instituto no tenían datos del SIES por un traspaso de institución (19-nov); 4.065 de 11.364 variantes no tenían datos del SIES al 19-nov, y bajarían a 3.416 al cargar las cifras de la institución anterior, ya decididas; esa carga ya está en producción (28 de noviembre de 2026: 140 indicadores con la nota del traspaso en la base); el sitio toma el primer dato sin mirar el período (25-nov) |
 | R3 | El consumo de la base de datos supera el plan contratado | Operación | 3 | 4 | 12 (media) | **Sin cambio.** Ocurrió (5,61, 7,13 y 7,63 GB entre el 22 y el 24-nov) y se corrigió el 24-nov; el 25-nov el consumo diario ya no mostraba exportaciones. Sigue en 3 porque el ciclo del 3-nov al 3-dic ya superó los 5 GB y no se revierte; cuenta si el ciclo que parte el 3-dic queda en 4 GB o menos (80 % de 5 GB, la meta de RNF-09) Lectura del 9 de diciembre (no se tomó la del 4-dic): el ciclo del 3-dic al 3-ene va en 0,005 GB de 5 GB (menos de 1 %). La cifra es baja también porque el proyecto se encontró **pausado** el 9-dic y se reanudó ese día. La pausa fue automática por inactividad: el plan gratuito pide unas pocas consultas a la base cada día de la semana anterior, y del 6 al 8-dic no hubo ninguna (correo de Supabase y https://supabase.com/docs/guides/platform/free-project-pausing, consultada el 9 de diciembre de 2026). Desde el 9-dic, un flujo de GitHub Actions busca una carrera cada 6 horas para mantener esa actividad. Supabase avisa que, por el exceso del ciclo anterior, hay plazo de gracia hasta el 21 de diciembre de 2026; después aplica su política de uso justo, que puede responder con error 402 |
 | R4 | Ninguna organización encarga un informe ni ningún anunciante compra un espacio | Amenaza A5 | 4 | 3 | 12 (media) | Sin cambio. No se midió disposición a pagar (hipótesis H5, Capítulo 10) |
-| R5 | Un aviso se confunde con contenido del sitio o un anunciante presiona por un trato distinto | Decisión de admitir avisos | 2 | 5 | 10 (media) | Sin cambio. El prototipo no tiene anunciante: muestra solo el espacio rotulado «Publicidad» y ningún aviso. La confusión con contenido se observa en la medición: al cierre de cada sesión se pregunta, sin decir «publicidad», qué es el recuadro y quién lo puso `[COMPLETAR: cuántas de las 10 personas lo tomaron como contenido del sitio]`; la presión de un anunciante no se puede observar sin anunciante |
+| R5 | Un aviso se confunde con contenido del sitio o un anunciante presiona por un trato distinto | Decisión de admitir avisos | 2 | 5 | 10 (media) | Sin cambio. El prototipo no tiene anunciante: muestra solo el espacio rotulado «Publicidad» y ningún aviso. 0 de 10 personas lo tomaron como contenido del sitio: P1 a P5 no lo vieron durante la sesión y P6 a P10 lo reconocieron como publicidad o espacio para avisos. La presión de un anunciante no se puede observar sin anunciante |
 | R6 | La revisión y la fusión dependen de una sola persona | Hallazgo del registro de supervisión | 3 | 5 | **15** (alta) | **Nuevo.** La jefatura fue autora de 253 de 301 cambios (84 %) y es quien confirma y fusiona todos. Si falta una semana, se detiene la fusión y el sitio queda sin correcciones |
 | R7 | La fuente oficial no está disponible cuando se contrasta un dato | Hallazgo del registro de supervisión | 4 | 3 | 12 (media) | **Nuevo.** Acceso Mineduc caído el 16, el 20 y el 22-nov, mifuturo.cl el 22-nov y el portal de beneficios el 22 y 23-nov; el contraste de las cuatro respuestas de beneficios se aplazó |
 | R8 | Se publica un dato distinto de su fuente oficial | Hallazgo del registro de supervisión | 3 | 5 | **15** (alta) | **Nuevo.** Ya ocurrió una vez en un pull request propio (17-nov, ponderaciones de otra universidad) y se detectó solo por contraste con una tercera página. Contradice la regla de la agencia: nada sin fuente verificada |
@@ -1110,12 +1110,12 @@ Los participantes se identifican por rol, no por nombre.
 
 | Rol | Cuántos | Perfil | Cómo se seleccionaron | Qué hacen |
 |---|---|---|---|---|
-| Personas que egresaron de 4.º medio (actor 1 de la Parte I) | Meta 10; mínimo 6 con el plan B. **Final: 10** | 18 años o más; egresaron en los últimos cinco años; hayan ingresado o no a la educación superior | Por conveniencia, por invitación del equipo, entre quienes aceptan. Canal: `[COMPLETAR: totales por canal; nunca datos individuales]` | Hacen la tarea cronometrada en las dos condiciones y las tareas T1 a T4 |
+| Personas que egresaron de 4.º medio (actor 1 de la Parte I) | Meta 10; mínimo 6 con el plan B. **Final: 10** | 18 años o más; egresaron en los últimos cinco años; hayan ingresado o no a la educación superior | Por conveniencia, por invitación del equipo, entre quienes aceptan. Canal: 10 por contacto directo | Hacen la tarea cronometrada en las dos condiciones y las tareas T1 a T4 |
 | Aplicación de la prueba | 2 | Alejandro Tapia (experiencia de uso y medición) y Cristóbal Rojas (datos oficiales y calidad de datos) | Roles del equipo | Aplican, cronometran, anotan sin ayudar y comparan cada dato con la clave. Una segunda persona revisa la comparación |
 | Aprobación y riesgo | 1 | Rafael Jaque (jefatura de proyecto y arquitectura) | Rol del equipo | Aprueba el protocolo y la convocatoria (A; la ejecuta Alejandro Tapia, R) y atiende cualquier señal de riesgo |
 | Contraparte académica | 1 | Docente tutor | Asignado por AIEP | Es consultado sobre el protocolo |
 
-**Perfil de la muestra.** Han ingresado a la educación superior: `[COMPLETAR: n]`; no han ingresado: `[COMPLETAR: n]`; sesiones con señal de riesgo: `[COMPLETAR: total]`. Solo se publican totales, nunca ligados a un código.
+**Perfil de la muestra.** Han ingresado a la educación superior: 10; no han ingresado: 0; sesiones con señal de riesgo: 0. Solo se publican totales, nunca ligados a un código.
 
 ### 10.4 Instrumentos
 
@@ -1132,16 +1132,16 @@ Para H5, el instrumento es la tabla de evidencia secundaria de la sección 10.5.
 
 ### 10.5 Resultados
 
-Los datos se presentan sin interpretar. La tarea cronometrada se consolidó en dos grupos de cinco sesiones, porque las cinco primeras no usaron los pares A y B del protocolo y las cinco siguientes sí. Los conteos agregados de datos correctos y de las tareas centrales de P1 a P5 no están disponibles en el registro consolidado; por eso no se reemplazan por estimaciones.
+Los datos se presentan sin interpretar. La tarea cronometrada se consolidó en dos grupos de cinco sesiones, porque las cinco primeras no usaron los pares A y B del protocolo y las cinco siguientes sí. El registro de P1 a P5 se consolidó en totales: sus tareas centrales y sus datos correctos se informan sin identificar a ninguna persona.
 
-**Tabla 10.6.** Resultados por hipótesis (plantilla lista para llenar).
+**Tabla 10.6.** Resultados por hipótesis.
 
 | N.º | Criterio de éxito | Resultado obtenido | Conclusión | Decisión tomada |
 |---|---|---|---|---|
-| H1 | ≥ 32 de 40 tareas sin ayuda | P6 a P10: 19 de 20 tareas sin ayuda | Cumplida en P6 a P10: supera el umbral proporcional de 16 de 20 | Mantener la meta y el recorrido; revisar el paso después de fijar la meta que P6 no encontró |
+| H1 | ≥ 32 de 40 tareas sin ayuda | P1 a P10: 39 de 40 (P1 a P5: 20 de 20; P6 a P10: 19 de 20) | Cumplida: supera la meta de 32 de 40 | Mantener la meta y el recorrido; revisar el paso después de fijar la meta que una persona no encontró |
 | H2 | Mediana baja ≥ 50 % frente a los sitios oficiales | P1 a P5: 7:06 en sitios oficiales y 3:30 en el sitio, reducción de 50,7 %. P6 a P10: 9:12 y 2:31, reducción de 72,6 % | Parcial: ambas medianas por grupo superan el umbral, con limitaciones de protocolo | Mantener el hallazgo como evidencia de tiempo y no generalizarlo a la población |
-| H3 | ≥ 8 de 10 identifican los cuatro datos y explican la empleabilidad | P6 a P10: 5 de 5 completan T2 sin ayuda | Cumplida en P6 a P10: supera el umbral proporcional de 4 de 5 | Mantener el texto actual y no declarar un resultado único para las diez sesiones sin el conteo de P1 a P5 |
-| H4 | ≥ 8 de 10 identifican su próximo plazo y una alternativa | P6 a P10: 4 de 5 completan T4 sin ayuda | Cumplida en P6 a P10: alcanza el umbral proporcional de 4 de 5 | Mantener el recorrido y no declarar un resultado único para las diez sesiones sin el conteo de P1 a P5 |
+| H3 | ≥ 8 de 10 identifican los cuatro datos y explican la empleabilidad | P1 a P10: 10 de 10 (P1 a P5: 5 de 5; P6 a P10: 5 de 5) | Cumplida: supera la meta de 8 de 10 | Mantener el texto actual |
+| H4 | ≥ 8 de 10 identifican su próximo plazo y una alternativa | P1 a P10: 9 de 10 (P1 a P5: 5 de 5; P6 a P10: 4 de 5) | Cumplida: supera la meta de 8 de 10 | Mantener el recorrido; revisar el paso después de fijar la meta que una persona no encontró |
 | H5 | Evidencia secundaria, declarada como limitación | Ver Tabla 10.9 | Ver sección 10.7 | Ver sección 10.8 |
 
 **Tabla 10.7.** Tarea cronometrada, por condición.
@@ -1154,9 +1154,9 @@ Los datos se presentan sin interpretar. La tarea cronometrada se consolidó en d
 | Mediana del tiempo (min:s), P6 a P10 | 9:12 | 2:31 |
 | Mínimo y máximo, P6 a P10 (min:s) | 3:42 a 15:32 | 1:31 a 4:50 |
 | Personas que terminan dentro de 20 minutos, P6 a P10 | 5 de 5 | 5 de 5 |
-| Datos correctos (de 40) | `[COMPLETAR]` | `[COMPLETAR]` |
-| Mediana del tiempo, solo personas con los cuatro datos correctos en ambas condiciones, y cuántas son | `[COMPLETAR]` | `[COMPLETAR]` |
-| Sitios oficiales visitados (mediana) | `[COMPLETAR]` | No aplica |
+| Datos correctos (de 40), P1 a P10 | 28 de 40 (P1 a P5: 20 de 20; P6 a P10: 8 de 20) | 40 de 40 (P1 a P5: 20 de 20; P6 a P10: 20 de 20) |
+| Mediana del tiempo, solo personas con los cuatro datos correctos en ambas condiciones, y cuántas son | 7:06 (5 personas) | 3:30 (5 personas) |
+| Sitios oficiales visitados (mediana), P1 a P10 | 3 | No aplica |
 
 Quien llega al máximo de 20 minutos queda registrado con 20 y «no completó». Esto acorta el tiempo real de los sitios oficiales y se declara en las limitaciones.
 
@@ -1164,12 +1164,12 @@ Quien llega al máximo de 20 minutos queda registrado con 20 y «no completó».
 
 | Tarea | Personas que la completaron sin ayuda | Tiempo mediano | Dificultad más frecuente |
 |---|---|---|---|
-| T1 Encontrar una carrera y leer la fuente y la fecha de un dato | P6 a P10: 5 de 5 | 0:18 | Sin dificultades registradas |
-| T2 Cuatro datos y qué mide la empleabilidad | P6 a P10: 5 de 5 | 0:44 | Sin dificultades registradas |
-| T3 Comparar con otra institución | P6 a P10: 5 de 5 | 0:24 | Sin dificultades registradas |
-| T4 Meta, próximo plazo y alternativa | P6 a P10: 4 de 5 | 0:32 | P6 no encontró cómo avanzar después de fijar la meta |
+| T1 Encontrar una carrera y leer la fuente y la fecha de un dato | P1 a P10: 10 de 10 (P1 a P5: 5 de 5; P6 a P10: 5 de 5) | P1 a P5: 0:25; P6 a P10: 0:18 | En P1 a P5, dificultad para encontrar carreras entre varias opciones |
+| T2 Cuatro datos y qué mide la empleabilidad | P1 a P10: 10 de 10 (P1 a P5: 5 de 5; P6 a P10: 5 de 5) | P1 a P5: 1:36; P6 a P10: 0:44 | En P1 a P5, una dificultad para encontrar la empleabilidad |
+| T3 Comparar con otra institución | P1 a P10: 10 de 10 (P1 a P5: 5 de 5; P6 a P10: 5 de 5) | P1 a P5: 1:32; P6 a P10: 0:24 | En P1 a P5, el botón de comparar fue poco claro en una sesión |
+| T4 Meta, próximo plazo y alternativa | P1 a P10: 9 de 10 (P1 a P5: 5 de 5; P6 a P10: 4 de 5) | P1 a P5: 0:30; P6 a P10: 0:32 | Una persona no encontró cómo avanzar después de fijar la meta |
 
-Al cierre: personas que identificaron una alternativa compatible `[COMPLETAR]`; que mostraron la fuente de un dato `[COMPLETAR]`; que dijeron un próximo paso concreto `[COMPLETAR]`. Problemas observados, por gravedad (grave: impide completar, muestra un dato incorrecto o expone datos personales; moderada: se completa solo con ayuda o con un dato equivocado; leve: se completa sin ayuda, pero con confusión): `[COMPLETAR: lista con evidencia anónima].`
+Al cierre, 10 de 10 personas identificaron una alternativa compatible, mostraron la fuente de un dato y dijeron un próximo paso concreto. Problemas observados: graves, ninguno registrado; moderados, ninguno registrado; leves, dificultad para encontrar una carrera entre varias opciones, dificultad para encontrar la empleabilidad, un botón de comparar poco claro y no encontrar cómo avanzar después de fijar la meta. En P1 a P5 todas las tareas se completaron sin ayuda; en P6 a P10, una persona no completó T4 sin ayuda.
 
 **Observaciones disponibles.** Se registraron dificultades para encontrar una carrera cuando había varias opciones y para identificar el botón de comparar. También se sugirió un tutorial en video o asistente conversacional, una explicación breve de las carreras y una comparación que permita agregar carreras de manera continua y verla lado a lado. Son observaciones cualitativas: el registro agregado no permite asignarles frecuencia ni gravedad.
 
@@ -1220,11 +1220,11 @@ Se leen los datos hipótesis por hipótesis, con estas reglas fijadas antes de m
 - **T4 (H4).** El criterio, fijado en el protocolo de la medición el 13 de noviembre de 2026, antes de medir, es identificar al menos una alternativa; si ninguna alternativa cumple lo que la persona necesita (por ejemplo, la región), decirlo correctamente cuenta como completada, porque exigir una alternativa que no calza castigaría una respuesta correcta. Un dato que el sitio no tiene se anota como pregunta abierta, no como error de la persona.
 - **Con 10 personas en un diseño pareado solo se detectan diferencias grandes** (tamaño del efecto cercano a 1,0, con α = 0,05 y potencia de 0,80; Cohen, 1988). Un 8 de 10 contra un 7 de 10 no distingue entre dos situaciones distintas. El criterio de éxito es una regla de decisión del equipo, no una prueba estadística.
 
-**Análisis por hipótesis.** En P6 a P10, H1 cumple 19 de 20 tareas sin ayuda; H3, 5 de 5 T2; y H4, 4 de 5 T4. Los tres alcanzan el umbral proporcional de 80 % definido para ese grupo. H2 alcanza el umbral de reducción de tiempo en los dos grupos disponibles: 50,7 % en P1 a P5 y 72,6 % en P6 a P10. Estas conclusiones no se convierten en una cifra única de diez sesiones: P1 a P5 no usó los pares A y B definidos en el protocolo, y no hay conteos agregados de sus tareas centrales, comprensión ni T4.
+**Análisis por hipótesis.** H1 cumple 39 de 40 tareas sin ayuda; H3, 10 de 10 T2; y H4, 9 de 10 T4. Los tres superan sus metas fijadas para las diez sesiones. H2 alcanza el umbral de reducción de tiempo en los dos grupos disponibles: 50,7 % en P1 a P5 y 72,6 % en P6 a P10. P1 a P5 no usó los pares A y B definidos en el protocolo y algunas búsquedas oficiales incluyeron respuestas de Google generadas con inteligencia artificial; por eso las medianas se informan por grupo y no se calcula una mediana única de las diez sesiones.
 
 ### 10.7 Conclusión por hipótesis
 
-**H1:** cumplida en P6 a P10: 19 de 20 tareas sin ayuda; sin resultado único para las diez sesiones. **H2:** parcial: los dos grupos alcanzan el umbral de reducción de tiempo, pero el primero no siguió los pares definidos en el protocolo. **H3:** cumplida en P6 a P10: 5 de 5 completan T2 sin ayuda; sin resultado único para las diez sesiones. **H4:** cumplida en P6 a P10: 4 de 5 completan T4 sin ayuda; sin resultado único para las diez sesiones.
+**H1:** cumplida: 39 de 40 tareas sin ayuda. **H2:** parcial: los dos grupos alcanzan el umbral de reducción de tiempo, pero el primero no siguió los pares definidos en el protocolo. **H3:** cumplida: 10 de 10 completan T2 sin ayuda. **H4:** cumplida: 9 de 10 completan T4 sin ayuda.
 
 **H5, con la evidencia disponible.** La conclusión que admite la evidencia es **parcial**. Hay gasto comprobable de organizaciones públicas en estudios y de personas en preparación para la PAES. Pero ninguna organización ha encargado un informe ni ningún anunciante ha comprado un espacio, y el método más fuerte para esta hipótesis (el pitch con compromisos medidos) no se aplicó. La hipótesis no se declara confirmada.
 
@@ -1236,11 +1236,11 @@ Una validación que no cambia nada no sirvió. Antes de medir (26 de noviembre d
 
 | Si el resultado es… | Entonces… | Decisión tomada |
 |---|---|---|
-| H1 por debajo de 32 de 40 | Se identifican las tareas con más fallas y se corrigen en la ventana del 7 al 11 de diciembre. Si el problema no cabe en una mejora leve, la etapa siguiente es rediseñar y volver a medir, no abrir al público | No se aplica en P6 a P10: 19 de 20, sobre el umbral proporcional. Sin el conteo de P1 a P5 no hay resultado sobre 40 tareas; la regla se vuelve a leer cuando llegue. La única falla registrada (P6 no encontró cómo seguir después de fijar la meta) se revisa como mejora leve |
-| H2 por debajo del 50 %, o más rápido pero con datos incorrectos | No se usa como argumento. Se corrigen etiquetas, unidades y alcance, y se vuelve a medir | No se aplica la primera condición: los dos grupos superan el 50 % (50,7 % y 72,6 %). La segunda (datos incorrectos) no se puede descartar hasta tener los datos correctos de la Tabla 10.7; mientras tanto, la reducción se presenta con esa reserva |
-| H3 por debajo de 8 de 10 | Se reescriben junto a cada cifra los textos de «qué mide» en lenguaje claro y se prueban con personas de reserva | No se aplica en P6 a P10 (5 de 5). Queda abierta para las diez sesiones hasta tener el conteo de P1 a P5 |
-| H4 por debajo de 8 de 10 | Se rediseña cómo se muestran el próximo plazo y las alternativas en la meta | No se aplica en P6 a P10 (4 de 5, justo en el umbral). Queda abierta para las diez sesiones hasta tener el conteo de P1 a P5 |
-| Cualquier meta cumplida | Se confirma el diseño y se sigue a la etapa 2 de la estrategia de evolución (10.10) | Se aplica con reserva: el diseño se confirma con lo medido en P6 a P10 y con H2 en los dos grupos, y se sigue a la etapa 2. La confirmación de las diez sesiones depende de los conteos de P1 a P5 |
+| H1 por debajo de 32 de 40 | Se identifican las tareas con más fallas y se corrigen en la ventana del 7 al 11 de diciembre. Si el problema no cabe en una mejora leve, la etapa siguiente es rediseñar y volver a medir, no abrir al público | No se aplica: 39 de 40 supera la meta. La única falla registrada, no encontrar cómo avanzar después de fijar la meta, se revisa como mejora leve |
+| H2 por debajo del 50 %, o más rápido pero con datos incorrectos | No se usa como argumento. Se corrigen etiquetas, unidades y alcance, y se vuelve a medir | No se aplica: los dos grupos superan el 50 % (50,7 % y 72,6 %) y, en la tarea cronometrada, el sitio de la Agencia tuvo 40 de 40 datos correctos frente a 28 de 40 en sitios oficiales |
+| H3 por debajo de 8 de 10 | Se reescriben junto a cada cifra los textos de «qué mide» en lenguaje claro y se prueban con personas de reserva | No se aplica: 10 de 10 supera la meta |
+| H4 por debajo de 8 de 10 | Se rediseña cómo se muestran el próximo plazo y las alternativas en la meta | No se aplica: 9 de 10 supera la meta |
+| Cualquier meta cumplida | Se confirma el diseño y se sigue a la etapa 2 de la estrategia de evolución (10.10) | Se aplica con reserva: H1, H3 y H4 se cumplen; H2 se informa por grupo por la desviación de P1 a P5 |
 | H5 sin compromisos de clientes | No se afirma demanda. Se publica el método y un primer informe de muestra, y se mide con organizaciones que lleguen por iniciativa propia | Se aplica: al 9 de diciembre de 2026 no hay encargos ni anunciantes. No se afirma demanda; el informe de muestra queda para la etapa 3 (2027) |
 
 **Límite de las correcciones.** Del 7 al 11 de diciembre (con reserva hasta el 17) solo se hacen mejoras leves: no agregan pantallas, tablas ni dependencias y caben en un cambio de menos de 150 líneas. Lo que no cumpla pasa a la proyección. Un dato incorrecto, o un texto que lleva a un dato equivocado, se corrige siempre.
@@ -1263,8 +1263,7 @@ Una validación que no cambia nada no sirvió. Antes de medir (26 de noviembre d
 | Pocos pares carrera–institución (A y B) | No representa el conjunto de carreras: los resultados pueden cambiar con otra carrera |
 | Clave de respuestas hecha por el equipo | Un error en la clave cambiaría el conteo de datos correctos; por eso una segunda persona la verifica contra la fuente oficial |
 | P1 a P5 usó carreras distintas de los pares A y B del protocolo | No permite tratar las diez sesiones como un único diseño contrabalanceado ni calcular una mediana general a partir de las medianas de ambos grupos |
-| P1 a P5 hizo las tareas en secuencia y algunas búsquedas incluyeron respuestas de Google generadas con inteligencia artificial | No permite atribuir con certeza cada resultado de tareas centrales a una tarea separada ni el tiempo de sitios oficiales solo a los portales consultados |
-| Registro agregado incompleto de P1 a P5 para tareas centrales y exactitud | No permite calcular H1, H3 ni H4 para las diez sesiones, ni la mediana solo entre quienes dieron los cuatro datos correctos en ambas condiciones |
+| P1 a P5 hizo las tareas en secuencia y algunas búsquedas incluyeron respuestas de Google generadas con inteligencia artificial | Reduce la comparabilidad con P6 a P10 y no permite atribuir el tiempo de sitios oficiales solo a los portales consultados. Las cinco personas que acertaron los cuatro datos en ambas condiciones pertenecen a este grupo, por lo que la mediana restringida se informa solo para ellas |
 | Las sesiones del 25 de noviembre ocurrieron antes del ensayo del 26 | No permite afirmar que el protocolo se ensayó antes de iniciar la medición |
 | H5 con datos secundarios | No mide disposición a pagar. No distingue entre gasto que existe y gasto que este proyecto podría captar |
 | No se valida el supuesto causal del proyecto | Que informarse mejor aumente el ingreso a la educación superior queda como proyección |
@@ -1395,7 +1394,92 @@ Durante la tarea no se corrige ni se señala dónde mirar. Si la persona se bloq
 
 **Cierre.** (1) ¿Qué fue lo más difícil? (2) ¿Hubo alguna palabra o dato que no entendieras? (3) ¿Qué esperabas encontrar y no encontraste? (4) Si pudieras cambiar una cosa, ¿cuál sería? (5) ¿Qué alternativa mantienes abierta y qué dato influyó? (6) ¿Qué vas a hacer después? (un paso concreto). Con las respuestas 5 y 6 se marcan, con sí o no: identificó una alternativa compatible con lo que necesita; pudo mostrar la fuente de un dato; dijo un próximo paso concreto. No haber elegido una carrera no es un fracaso: avanzar es saber qué falta y dónde confirmarlo.
 
-**Hoja de registro.** Tres tablas, una fila por persona y condición o tarea, sin datos personales: (A) tarea cronometrada: código, condición, par, tiempo, datos encontrados y correctos, sitios visitados, si terminó en 20 minutos, dónde dudó; (B) tareas centrales: código, tarea, si fue sin ayuda, tiempo, observación; (C) entrada y cierre: qué le faltaba averiguar, alternativa compatible, fuente mostrada, próximo paso concreto, búsquedas sin resultado. Las hojas completas se anexan: `[COMPLETAR: hojas A, B y C con los datos de las sesiones, sin datos identificables].`
+**Hoja de registro.** Tres tablas, una fila por persona y condición o tarea, sin datos personales: (A) tarea cronometrada: código, condición, par, tiempo, datos encontrados y correctos, sitios visitados, si terminó en 20 minutos, dónde dudó; (B) tareas centrales: código, tarea, si fue sin ayuda, tiempo, observación; (C) entrada y cierre: qué le faltaba averiguar, alternativa compatible, fuente mostrada, próximo paso concreto, búsquedas sin resultado. A continuación se incluyen los registros de las diez sesiones; los códigos no se relacionan con consentimientos ni otros datos personales.
+
+**Tabla A. Tarea cronometrada (P1 a P10).**
+
+| Código | Condición | Par | Tiempo | Encontrados /4 | Correctos /4 | Sitios visitados | Terminó | Dónde dudó |
+|---|---|---|---:|---:|---:|---:|---|---|
+| P1 | Sitios oficiales | A | 5:26 | 4 | 4 | 2 | Sí | Páginas oficiales |
+| P1 | Sitio de la Agencia | B | 2:22 | 4 | 4 | No aplica | Sí | Sin registro |
+| P2 | Sitio de la Agencia | A | 4:42 | 4 | 4 | No aplica | Sí | Sin registro |
+| P2 | Sitios oficiales | B | 7:06 | 4 | 4 | 3 | Sí | Comparación de empleabilidad; usó respuesta de IA del buscador |
+| P3 | Sitios oficiales | B | 8:10 | 4 | 4 | 3 | Sí | Sin registro |
+| P3 | Sitio de la Agencia | A | 6:11 | 4 | 4 | No aplica | Sí | Sin registro |
+| P4 | Sitio de la Agencia | B | 3:30 | 4 | 4 | No aplica | Sí | Sin registro |
+| P4 | Sitios oficiales | A | 4:20 | 4 | 4 | 2 | Sí | Comparación de empleabilidad; usó respuesta de IA del buscador |
+| P5 | Sitios oficiales | A | 7:42 | 4 | 4 | 4 | Sí | Empleabilidad |
+| P5 | Sitio de la Agencia | B | 2:59 | 4 | 4 | No aplica | Sí | Sin registro |
+| P6 | Sitios oficiales | A | 15:32 | 4 | 2 | 5 | Sí | Duración real |
+| P6 | Sitio de la Agencia | B | 4:50 | 4 | 4 | No aplica | Sí | Sin registro |
+| P7 | Sitios oficiales | B | 7:43 | 4 | 2 | 3 | Sí | Empleabilidad al primer año |
+| P7 | Sitio de la Agencia | A | 2:15 | 4 | 4 | No aplica | Sí | Sin registro |
+| P8 | Sitios oficiales | B | 9:12 | 4 | 1 | 3 | Sí | Empleabilidad al primer año |
+| P8 | Sitio de la Agencia | A | 2:31 | 4 | 4 | No aplica | Sí | Sin registro |
+| P9 | Sitios oficiales | A | 12:00 | 4 | 1 | 4 | Sí | Empleabilidad al primer año |
+| P9 | Sitio de la Agencia | B | 4:05 | 4 | 4 | No aplica | Sí | Sin registro |
+| P10 | Sitios oficiales | A | 3:42 | 4 | 2 | 3 | Sí | Algunos datos encontrados con resultados de Gemini |
+| P10 | Sitio de la Agencia | B | 1:31 | 4 | 4 | No aplica | Sí | Sin registro |
+
+**Tabla B. Tareas centrales (P1 a P10).**
+
+| Código | Tarea | Sin ayuda | Tiempo | Punto de duda u observación |
+|---|---|---|---:|---|
+| P1 | T1 | Sí | 0:47 | Le costó encontrar carreras entre varias opciones |
+| P1 | T2 | Sí | 3:51 | Se pierde al haber muchas páginas |
+| P1 | T3 | Sí | 0:32 | Sin registro |
+| P1 | T4 | Sí | 0:16 | Sin registro |
+| P2 | T1 | Sí | 0:25 | Sin registro |
+| P2 | T2 | Sí | 1:01 | Sin registro |
+| P2 | T3 | Sí | 1:20 | Sin registro |
+| P2 | T4 | Sí | 1:46 | Sin registro |
+| P3 | T1 | Sí | 0:10 | Sin registro |
+| P3 | T2 | Sí | 1:48 | Sin registro |
+| P3 | T3 | Sí | 3:31 | Sin registro |
+| P3 | T4 | Sí | 0:42 | Sin registro |
+| P4 | T1 | Sí | 0:20 | Sin registro |
+| P4 | T2 | Sí | 1:20 | Sin registro |
+| P4 | T3 | Sí | 1:32 | El botón de comparar fue poco intuitivo |
+| P4 | T4 | Sí | 0:18 | Sin registro |
+| P5 | T1 | Sí | 0:55 | Sin registro |
+| P5 | T2 | Sí | 1:36 | Sin registro |
+| P5 | T3 | Sí | 2:40 | Sin registro |
+| P5 | T4 | Sí | 0:30 | Sin registro |
+| P6 | T1 | Sí | 1:14 | Ninguna |
+| P6 | T2 | Sí | 2:11 | Ninguna |
+| P6 | T3 | Sí | 3:58 | Ninguna |
+| P6 | T4 | No | 5:00 | No encontró cómo avanzar después de fijar meta |
+| P7 | T1 | Sí | 0:29 | Ninguna |
+| P7 | T2 | Sí | 0:46 | Ninguna |
+| P7 | T3 | Sí | 0:26 | Ninguna |
+| P7 | T4 | Sí | 0:37 | Ninguna |
+| P8 | T1 | Sí | 0:18 | Ninguna |
+| P8 | T2 | Sí | 0:44 | Ninguna |
+| P8 | T3 | Sí | 0:24 | Ninguna |
+| P8 | T4 | Sí | 0:29 | Ninguna |
+| P9 | T1 | Sí | 0:16 | Ninguna |
+| P9 | T2 | Sí | 0:33 | Ninguna |
+| P9 | T3 | Sí | 0:21 | Ninguna |
+| P9 | T4 | Sí | 0:27 | Ninguna |
+| P10 | T1 | Sí | 0:18 | Ninguna |
+| P10 | T2 | Sí | 0:15 | Ninguna |
+| P10 | T3 | Sí | 0:22 | Ninguna |
+| P10 | T4 | Sí | 0:32 | Ninguna |
+
+**Tabla C. Entrada y cierre (P1 a P10).**
+
+| Código | Qué le faltaba averiguar | Alternativa compatible | Mostró la fuente | Próximo paso concreto | Búsqueda sin resultado o hallazgo |
+|---|---|---|---|---|---|
+| P1 | Sin registro | Sí | Sí | Sí | Encontrar carreras entre varias opciones |
+| P2 | Sin registro | Sí | Sí | Sí | Sin registro |
+| P3 | Sin registro | Sí | Sí | Sí | Sin registro |
+| P4 | Sin registro | Sí | Sí | Sí | Botón de comparar poco claro |
+| P5 | Sin registro | Sí | Sí | Sí | Dificultad para encontrar empleabilidad |
+| P6 | Sin registro | Sí | Sí | Sí | Duda sobre duración real en sitios oficiales |
+| P7 | Sin registro | Sí | Sí | Sí | Duda sobre empleabilidad al primer año en sitios oficiales |
+| P8 | Sin registro | Sí | Sí | Sí | Duda sobre empleabilidad al primer año en sitios oficiales |
+| P9 | Sin registro | Sí | Sí | Sí | Duda sobre empleabilidad al primer año en sitios oficiales |
+| P10 | Sin registro | Sí | Sí | Sí | Algunos datos encontrados con resultados de Gemini |
 
 ---
 
@@ -1413,7 +1497,7 @@ En la Parte I (puntos 3.3 y 3.5) se declaró el impacto esperado: una proyecció
 
 | Dimensión | Impacto esperado (Parte I) | Impacto observado | Fuente del dato | Diferencia y explicación |
 |---|---|---|---|---|
-| Social: comprensión y uso | Al menos 32 de 40 tareas centrales completadas sin ayuda (I-OG); al menos 8 de 10 personas identifican los cuatro datos de una carrera y explican qué mide su empleabilidad (I-OE1b); al menos 8 de 10 identifican su próximo plazo y una alternativa (I-OE3a) | P6 a P10: 19 de 20; 5 de 5; 4 de 5 | Registro de la medición, capítulo 10 | Cumple los umbrales proporcionales en P6 a P10; faltan los conteos de P1 a P5 para una conclusión de las diez sesiones |
+| Social: comprensión y uso | Al menos 32 de 40 tareas centrales completadas sin ayuda (I-OG); al menos 8 de 10 personas identifican los cuatro datos de una carrera y explican qué mide su empleabilidad (I-OE1b); al menos 8 de 10 identifican su próximo plazo y una alternativa (I-OE3a) | P1 a P10: 39 de 40; 10 de 10; 9 de 10 | Registro de la medición, capítulo 10 | Cumple las tres metas en las diez sesiones |
 | Económica: tiempo ahorrado | Reducción de al menos 50 % en la mediana del tiempo para reunir y comparar los datos de una carrera (I-OE2) | P1 a P5: 7:06 a 3:30 (50,7 %). P6 a P10: 9:12 a 2:31 (72,6 %) | Registro de tiempos con cronómetro, capítulo 10 | H2 parcial: ambos grupos alcanzan la meta, con limitaciones de protocolo y sin mediana única de las diez sesiones |
 | Económica: costo y ingresos | Costo en dinero de $0 durante el prototipo (planes gratuitos) y de $29.491 al mes desde la puesta en marcha; ningún ingreso supuesto en el período (Parte I, 9.1 y 10) | Gasto en proveedores de $0 y ventas de $0 en 2026 (11.4) | Facturación de los proveedores (paneles de Supabase y Cloudflare revisados el 9 de diciembre de 2026) | Cumple en dinero; las horas reales siguen pendientes (11.4) |
 | Ambiental | Páginas livianas: primera carga de menos de 1 MB, que se mide con Lighthouse y «aún no es un logro» (Parte I, 3.5). Menos desplazamientos y papel para informarse: hipótesis cualitativa, sin medir | Primera carga de 365 kB en la portada y 254 kB en la ficha | Medición propia: medido el 28 de noviembre de 2026 en producción (versión `83b57fd`), a 360 px de ancho y sin caché, con Playwright y Chromium; no se usó Lighthouse (capítulo 12, RNF-05) | Se cumple la meta de menos de 1 MB. La reducción de desplazamientos y papel sigue sin medir |
@@ -1432,9 +1516,9 @@ En la Parte I (puntos 3.3 y 3.5) se declaró el impacto esperado: una proyecció
 | Pregunta | Evidencia | Estado |
 |---|---|---|
 | ¿A cuántas personas alcanzó efectivamente? | 10 personas de 18 años o más en la prueba (mínimo de 6 con el plan B). Sin uso público todavía: el sitio no está abierto | 10, con las diez sesiones completas (25 de noviembre a 3 de diciembre) |
-| ¿Qué mejoró en su situación? | Tiempo para reunir y comparar los datos (comparación entre las dos condiciones dentro de la misma sesión), comprensión de qué mide cada cifra, y conocimiento del próximo plazo y una alternativa (medidos solo con el prototipo, contra el criterio fijado de antemano; no hay medición de comprensión antes y después) | H2: mediana de 7:06 a 3:30 (50,7 %) en P1 a P5 y de 9:12 a 2:31 (72,6 %) en P6 a P10. H3: 5 de 5 y H4: 4 de 5, en P6 a P10. P1 a P5 sin conteo de H3 ni H4 (Tabla 10.6) |
+| ¿Qué mejoró en su situación? | Tiempo para reunir y comparar los datos (comparación entre las dos condiciones dentro de la misma sesión), comprensión de qué mide cada cifra, y conocimiento del próximo plazo y una alternativa (medidos solo con el prototipo, contra el criterio fijado de antemano; no hay medición de comprensión antes y después) | H2: mediana de 7:06 a 3:30 (50,7 %) en P1 a P5 y de 9:12 a 2:31 (72,6 %) en P6 a P10. H3: 10 de 10; H4: 9 de 10 (Tabla 10.6) |
 | ¿Hubo acceso para quienes antes no lo tenían? | La información oficial ya era pública. Lo que cambia es el recorrido: lo que estaba repartido en tres portales se consulta en uno, con fuente y explicación. No se afirma acceso a información que antes no existía | Descripción, sin cifra |
-| ¿Qué dicen los propios beneficiarios? | Respuestas del cierre de la sesión: lo más difícil, palabras no entendidas, lo que esperaban encontrar | `[COMPLETAR: citas anónimas del tipo «Persona egresada en 2023, Región del Maule»]` |
+| ¿Qué dicen los propios beneficiarios? | Respuestas anónimas del cierre de la sesión: «Las comparaciones me costaron»; «Me confundí navegando por la página, hubo cosas que no encontraba»; «Las carreras podrían tener una breve explicación» | Las citas muestran dificultades de navegación, comparación y comprensión del contenido. No se vinculan a un código ni a datos personales |
 | ¿Alguien quedó fuera? | Personas menores de 18 años y quienes aún cursan 4.º medio: no participaron de la prueba, aunque son parte del segmento (Parte I, 1.1). Personas sin teléfono, sin datos móviles o sin conexión estable (ver 11.5) | Declarado |
 
 #### 11.2.2 Impacto económico
@@ -1577,13 +1661,13 @@ Evaluar es emitir un juicio fundado, no describir de nuevo. Se usan los cinco cr
 
 | Criterio | Juicio | Evidencia que lo respalda |
 |---|---|---|
-| Pertinencia: ¿respondía a una necesidad real? | **Parcial.** La dispersión de la información oficial está verificada, y una de cada dos personas que egresan no ingresa al año siguiente (49,6 %; SIES, 2026a). Pero que la falta de información sea una de las causas del no ingreso es una hipótesis: la encuesta oficial de hogares registra sobre todo razones personales (60,7 %) y económicas (34,1 %) (Ministerio de Desarrollo Social y Familia, 2026). En P6 a P10 las cinco personas explicaron qué mide la empleabilidad con el prototipo (H3, 5 de 5) `[COMPLETAR: conteo de P1 a P5; lo trae Alejandro Tapia]` | Diagnóstico de la Parte I (punto 2) y validación de H3 (capítulo 10) |
-| Eficacia: ¿logró los objetivos que se propuso? | **Parcial.** I-OE2: logrado en los dos grupos (50,7 % y 72,6 %, meta 50 %). I-OG, I-OE1b e I-OE3a: logrados en P6 a P10 (19 de 20, 5 de 5 y 4 de 5, sobre el umbral proporcional), sin resultado de las diez sesiones porque faltan los conteos de P1 a P5. I-OE1a e I-OE3b: `[COMPLETAR: los trae Cristóbal Rojas con el control K4]` | Indicadores I-OG, I-OE1a, I-OE1b, I-OE2, I-OE3a e I-OE3b, medidos (capítulo 10 y Tabla 11.1) |
+| Pertinencia: ¿respondía a una necesidad real? | **Parcial.** La dispersión de la información oficial está verificada, y una de cada dos personas que egresan no ingresa al año siguiente (49,6 %; SIES, 2026a). Pero que la falta de información sea una de las causas del no ingreso es una hipótesis: la encuesta oficial de hogares registra sobre todo razones personales (60,7 %) y económicas (34,1 %) (Ministerio de Desarrollo Social y Familia, 2026). Las 10 personas explicaron qué mide la empleabilidad con el prototipo (H3, 10 de 10). | Diagnóstico de la Parte I (punto 2) y validación de H3 (capítulo 10) |
+| Eficacia: ¿logró los objetivos que se propuso? | **Parcial.** I-OE2: logrado en los dos grupos (50,7 % y 72,6 %, meta 50 %). I-OG, I-OE1b e I-OE3a: logrados en las diez sesiones (39 de 40, 10 de 10 y 9 de 10). I-OE1a e I-OE3b: `[COMPLETAR: los trae Cristóbal Rojas con el control K4]` | Indicadores I-OG, I-OE1a, I-OE1b, I-OE2, I-OE3a e I-OE3b, medidos (capítulo 10 y Tabla 11.1) |
 | Eficiencia: ¿lo logró con un uso razonable de recursos? | **Por confirmar.** Si se confirma que no hubo gasto en proveedores, la eficiencia en dinero es alta; en horas se confirma con el registro. El prototipo no exigió gasto en proveedores: $0 al 9 de diciembre según los paneles de Supabase y Cloudflare; el recurso principal fueron las horas del equipo, que son 98 % del costo de la puesta en marcha. `[COMPLETAR: horas reales]` | Tabla 11.7 y registro de horas |
-| Impacto: ¿qué cambió como consecuencia? | **Acotado a 10 personas y a una sesión.** En la prueba, la mediana del tiempo para reunir y comparar los datos de una carrera bajó 50,7 % y 72,6 % en los dos grupos, y en P6 a P10 se completaron sin ayuda 19 de 20 tareas centrales (Tabla 11.1). No se afirma impacto sobre el ingreso a la educación superior ni sobre la salud mental | Secciones 11.1 a 11.6 |
+| Impacto: ¿qué cambió como consecuencia? | **Acotado a 10 personas y a una sesión.** En la prueba, la mediana del tiempo para reunir y comparar los datos de una carrera bajó 50,7 % y 72,6 % en los dos grupos, y se completaron sin ayuda 39 de 40 tareas centrales (Tabla 11.1). No se afirma impacto sobre el ingreso a la educación superior ni sobre la salud mental | Secciones 11.1 a 11.6 |
 | Sostenibilidad: ¿puede mantenerse sin el equipo original? | **Frágil hoy.** El servicio depende de las horas de tres personas y de planes de proveedores que ya mostraron límites (riesgo R3). El costo en dinero es bajo ($29.491 al mes), pero ninguna fuente de ingresos está comprometida | Plan de sostenibilidad (11.10) y estrategia de transferencia (capítulo 10) |
 
-**Lo que no funcionó, hasta ahora.** El consumo de la base de datos superó el plan gratuito antes de abrir el sitio al público (riesgo R3): el exceso se atribuyó a compilaciones que exportaban datos, y desde el arreglo del 24 de noviembre no hubo exportaciones. Cuánto resiste el plan gratuito con público real no se ha medido: es un supuesto. Y el modelo de ingresos no tiene respaldo de clientes. `[COMPLETAR: lo que la medición mostró que no funcionó].`
+**Lo que no funcionó, hasta ahora.** El consumo de la base de datos superó el plan gratuito antes de abrir el sitio al público (riesgo R3): el exceso se atribuyó a compilaciones que exportaban datos, y desde el arreglo del 24 de noviembre no hubo exportaciones. Cuánto resiste el plan gratuito con público real no se ha medido: es un supuesto. Y el modelo de ingresos no tiene respaldo de clientes. En la medición, una persona no encontró cómo avanzar después de fijar una meta; además se registraron dificultades leves para encontrar una carrera entre varias opciones, identificar la empleabilidad y reconocer el botón de comparar. Todas las demás tareas centrales se completaron sin ayuda (39 de 40).
 
 ### 11.8 Plan de socialización
 
@@ -1713,7 +1797,7 @@ Levantar requerimientos es averiguar qué necesita realmente quien usará el sis
 | Estudio de sistemas similares | Revisión de Mi Futuro, Acceso, Beneficios Estudiantiles, Elige Carrera (beta), Por Una Carrera y los informes del SIES (P-I 4.7) | Lo esperable en el rubro (buscador, simulador de puntajes, calendario) y el vacío: un recorrido único con la fuente y qué mide cada cifra | 6 al 13 de nov. | Hecho |
 | Prototipo evolutivo | Sitio desplegado desde el 5 de noviembre y ampliado en cada pull request; revisado por el equipo con una lista de verificación escrita | Correcciones tempranas que no estaban en el diagnóstico: separar sede y jornada de una misma carrera, mostrar la versión del plan cuando dos fichas se ven idénticas, explicar por qué una carrera no tiene puntaje de corte | 2 al 25 de nov. | Hecho, con el equipo. Aún sin personas externas |
 | Entrevistas semiestructuradas (5) | Personas de 18 años o más y dos profesionales de organizaciones (P-I 2.3.4) | Requerimientos de usuario en palabras de la persona | 23 nov. al 4 dic. | `[COMPLETAR: requerimientos nuevos o cambiados que surjan de las 5 entrevistas; los trae Alejandro Tapia el 4 de diciembre]` |
-| Observación con tarea cronometrada | Cuatro tareas centrales con 10 personas, primero en los sitios oficiales y después con el prototipo (P-I 2.3.2 y Anexo 3.A) | Pasos que hoy estorban, y datos para los requerimientos de usabilidad | 25 nov. al 3 dic. | Resultados en el capítulo 10 (Tablas 10.7 y 10.8): medianas por grupo, tareas de P6 a P10 y observaciones cualitativas. `[COMPLETAR: tareas centrales de P1 a P5; las trae Alejandro Tapia]` |
+| Observación con tarea cronometrada | Cuatro tareas centrales con 10 personas, primero en los sitios oficiales y después con el prototipo (P-I 2.3.2 y Anexo 3.A) | Pasos que hoy estorban, y datos para los requerimientos de usabilidad | 25 nov. al 3 dic. | Resultados en el capítulo 10 (Tablas 10.7 y 10.8): H1, H3 y H4 cumplen con 39 de 40, 10 de 10 y 9 de 10; las medianas se informan por grupo |
 | Encuesta (EAEC) | Escala de autoeficacia para la elección de carrera (P-I 2.3.3) | Línea base de la confianza para obtener información | 23 nov. al 4 dic. | `[COMPLETAR: número de respuestas y subescala de información ocupacional; los traen Alejandro Tapia y Cristóbal Rojas, si los autores dieron el permiso]` |
 | Taller con usuarios | No se aplicó | — | — | El segmento son personas individuales, sin organización con la que negociar. El único conflicto entre interesados (un anunciante frente a la independencia del sitio) se resolvió con reglas escritas el 25 de noviembre, a partir de una observación del docente tutor a la Parte I |
 
@@ -1835,7 +1919,7 @@ Todo requerimiento no funcional lleva un número o un criterio comprobable. La T
 | Portabilidad | RNF-15 | Esquema reproducible desde 14 migraciones; datos públicos desde archivos registrados | Transferencia (P-I 4.1) | Reconstruir la base en un PostgreSQL local, lo que ya hace la integración continua |
 | Mantenibilidad | RNF-16 | Siete trabajos de integración continua en verde (la detección de cambios y seis verificaciones) y confirmación del jefe de proyecto antes de fusionar | Control de versiones (P-I 3.6) | Reglas de la rama principal, que hoy exigen solo el contraste de colores y una aprobación (13.13), e historial de pull requests |
 | Mantenibilidad | RNF-17 | 0 datos cambiantes dentro de la lógica | Los plazos y montos cambian cada año (P-I 2.4, causa 4) | Revisión de código con la lista de verificación del pull request |
-| Usabilidad | RNF-18 | ≥ 32 de 40 tareas sin ayuda, ≤ 5 min por tarea | Indicador I-OG (P-I 3.3 y Anexo 3.A) | Medición del 25 nov. al 3 dic.: en P6 a P10, 19 de 20 tareas sin ayuda, con medianas por tarea de 0:18 a 0:44. `[COMPLETAR: P1 a P5; lo trae Alejandro Tapia]` |
+| Usabilidad | RNF-18 | ≥ 32 de 40 tareas sin ayuda, ≤ 5 min por tarea | Indicador I-OG (P-I 3.3 y Anexo 3.A) | Medición del 25 nov. al 3 dic.: 39 de 40 tareas sin ayuda. Las medianas por tarea fueron de 0:25 a 1:36 en P1 a P5 y de 0:18 a 0:44 en P6 a P10. |
 | Usabilidad | RNF-19 | 100 % de siglas explicadas en su primera aparición por página | Lenguaje claro (P-I 1.4, necesidad 5) | Revisión por muestra de las páginas, buscando siglas sin explicar |
 | Compatibilidad | RNF-20 | Dos últimas versiones de Chrome, Edge, Firefox y Safari | Supuesto del equipo | Las pruebas automáticas corren solo en Chromium. `[COMPLETAR: prueba manual en Firefox y Safari; la hace Alejandro Tapia]` |
 | Contenido | RNF-21 | 0 textos que atribuyan el no ingreso a la desinformación o que digan que quedar fuera causa problemas de salud mental | Límites de P-I 2.1 y 2.2 | Revisión de textos antes de cada fusión |
@@ -3540,7 +3624,7 @@ La matriz usa los códigos del capítulo 12: requerimientos funcionales (RF-01 a
 | RF-36 a RF-38 y RF-41 (calendarios, beneficios y FUAS) | CU-06 | CP-36 a CP-38, CP-41 | #69, #284, #304, #335 | `beneficios.test.ts` (13), `proximo-plazo.test.ts` (5), `accesibilidad/beneficios.spec.ts` (5) | Aprobado | T4: 4 de 5 (P6 a P10) |
 | RF-39, RF-40 (preguntas frecuentes y «Quiénes somos») | CU-07 | CP-39, CP-40 | #249, #291, #298 | `ayuda.test.ts` (9) cubre RF-39; «Quiénes somos» no tiene prueba propia | Aprobado RF-39; parcial RF-40 | — |
 | RF-42 (mapa y ocupaciones) | CU-08 | CP-42 | #185, #220, #228 | `mapa-carreras.test.ts` (10), `datos-publicados.test.ts` (3), `calculos/ocupaciones.test.ts` (5), `accesibilidad/mapa-zoom.spec.ts` (1) | Aprobado | — |
-| RF-43 a RF-46 y RF-48 (espacio publicitario: páginas, rótulo, sin terceros, sin anunciante) | CU-09 | CP-43 a CP-46, CP-48 | Pull request 344, fusionado a main el 26 de noviembre | `tests/accesibilidad/publicidad.spec.ts` (12 ejecuciones aprobadas el 25 nov: 3 páginas permitidas, 8 prohibidas y el enlace «Cómo elegimos los avisos») | Aprobado el 25 de noviembre en la rama y visible en el sitio desde el 26 de noviembre (portada, `/beneficios` y `/preguntas`). RF-46 y RNF-07 (sin solicitudes a terceros): revisión manual del 9 de diciembre, 0 solicitudes a otros dominios en las tres páginas con el espacio (13.13); no hay prueba automática de red. RF-48: el espacio dice para qué sirve y cómo se eligen los avisos; no dice literalmente «Espacio disponible» (diferencia con el texto del capítulo 12) | `[COMPLETAR: medición, si alguien lo confunde con contenido, R5]` |
+| RF-43 a RF-46 y RF-48 (espacio publicitario: páginas, rótulo, sin terceros, sin anunciante) | CU-09 | CP-43 a CP-46, CP-48 | Pull request 344, fusionado a main el 26 de noviembre | `tests/accesibilidad/publicidad.spec.ts` (12 ejecuciones aprobadas el 25 nov: 3 páginas permitidas, 8 prohibidas y el enlace «Cómo elegimos los avisos») | Aprobado el 25 de noviembre en la rama y visible en el sitio desde el 26 de noviembre (portada, `/beneficios` y `/preguntas`). RF-46 y RNF-07 (sin solicitudes a terceros): revisión manual del 9 de diciembre, 0 solicitudes a otros dominios en las tres páginas con el espacio (13.13); no hay prueba automática de red. RF-48: el espacio dice para qué sirve y cómo se eligen los avisos; no dice literalmente «Espacio disponible» (diferencia con el texto del capítulo 12) | Medición con 10 personas: 0 de 10 tomó el espacio como contenido del sitio; P1 a P5 no lo vieron durante la sesión y P6 a P10 lo reconocieron como publicidad o espacio para avisos (R5, Tabla 9.16) |
 | RF-47, RF-49, RF-50 (enlace sin datos, conteo agregado, registro del anunciante) | CU-09, CU-10 | CP-47, CP-49, CP-50 | No construidos | Ninguna | No cumple: no hay anunciante, el espacio no tiene enlace ni conteo, y el registro es un documento externo `[COMPLETAR: Rafael, Tabla 13.18]` | — |
 | RF-51 a RF-53 (validación de cargas, fuente por fila, un período vigente) | CU-11 | CP-51 a CP-53 | #271, #329 y los de datos (27 `datos:`) | 268 pruebas de Python (257 aprobadas, 11 omitidas): entre otras `test_cargar_*`, `test_generar_lotes*` y la prueba del freno de períodos | RF-51 y RF-52 aprobados; RF-53 parcial (el freno en la carga, no la regla definitiva en la base) | — |
 | RF-54 (registro de cada archivo con SHA-256) | CU-12 | CP-54 | Registro de descargas | Ninguna prueba automática | Parcial: huella en 1 de 12 entradas, según el capítulo 12 | — |
@@ -3594,7 +3678,7 @@ La matriz usa los códigos del capítulo 12: requerimientos funcionales (RF-01 a
 | RNF-15 (CP-73) reproducibilidad | Esquema desde migraciones y datos desde archivos registrados | La integración continua aplica las 14 migraciones en un PostgreSQL vacío en cada pull request | Esquema: aprobado. Datos: parcial por la huella SHA-256 (RF-54) | Parcial |
 | RNF-16 (CP-74) fusión con verificaciones | 7 trabajos en verde (la detección de cambios y seis verificaciones) y confirmación | Regla de la rama principal consultada el 26 de noviembre | La integración continua corre siete trabajos (la detección de cambios y seis verificaciones), y desde el 9 de diciembre de 2026 **la regla de la rama principal exige los siete** como obligatorios, además de una aprobación (hasta esa fecha exigía solo el contraste de colores). El rol de administración puede omitir la regla al fusionar, y lo usa el jefe de proyecto | Cumple en la regla; la omisión por administración queda como excepción declarada |
 | RNF-17 (CP-75) datos fuera de la lógica | 0 datos cambiantes en el código | Revisión del código en cada pull request (la ponderación y los plazos vienen de los datos); comentarios del código | Sin prueba automática | Cumple por revisión |
-| RNF-18 (CP-76) usabilidad | ≥ 32 de 40 tareas sin ayuda | Medición con 10 personas | P6 a P10: 19 de 20 tareas sin ayuda; medianas por tarea de 0:18 a 0:44 | Cumple el umbral proporcional en P6 a P10. `[COMPLETAR: P1 a P5; Alejandro]` |
+| RNF-18 (CP-76) usabilidad | ≥ 32 de 40 tareas sin ayuda | Medición con 10 personas | P1 a P10: 39 de 40 tareas sin ayuda; P1 a P5: medianas de 0:25 a 1:36; P6 a P10: de 0:18 a 0:44 | Cumple: 39 de 40 supera el umbral |
 | RNF-19 (CP-77) siglas | 100 % explicadas en su primera aparición | `ayuda.test.ts` («cada sigla se explica con su nombre completo la primera vez»), que cubre preguntas y glosario | Aprobado para esas páginas; el resto, por revisión | Parcial |
 | RNF-20 (CP-78) navegadores | Dos últimas versiones de cuatro navegadores | Solo Chromium | — | Parcial. `[COMPLETAR: Alejandro, Firefox y Safari]` |
 | RNF-21 (CP-79) contenido | 0 afirmaciones de causa | `ayuda.test.ts` («ningún texto usa el vocabulario que el proyecto prohíbe») y revisión en cada pull request | Aprobado en preguntas y glosario; el resto, por revisión | Cumple por revisión |
@@ -3637,10 +3721,10 @@ La aceptación es la medición con 10 personas de 18 años o más que egresaron 
 
 | Criterio | Ejecutor (código) | ¿Completó? | Tiempo | Observaciones | Resultado |
 |---|---|---|---|---|---|
-| T1 | P1 a P10 | P6 a P10: 5 de 5 sin ayuda. P1 a P5: `[COMPLETAR: hoja de registro, Alejandro]` | 0:18 (mediana, P6 a P10) | Sin dificultades registradas | Aprobado en P6 a P10 |
-| T2 | P1 a P10 | P6 a P10: 5 de 5 sin ayuda. P1 a P5: `[COMPLETAR]` | 0:44 (mediana, P6 a P10) | Sin dificultades registradas | Aprobado en P6 a P10 |
-| T3 | P1 a P10 | P6 a P10: 5 de 5 sin ayuda. P1 a P5: `[COMPLETAR]` | 0:24 (mediana, P6 a P10) | Sin dificultades registradas | Aprobado en P6 a P10 |
-| T4 | P1 a P10 | P6 a P10: 4 de 5 sin ayuda. P1 a P5: `[COMPLETAR]` | 0:32 (mediana, P6 a P10) | P6 no encontró cómo avanzar después de fijar la meta | Aprobado en P6 a P10 (umbral de 4 de 5) |
+| T1 | P1 a P10 | 10 de 10 sin ayuda (P1 a P5: 5 de 5; P6 a P10: 5 de 5) | P1 a P5: 0:25; P6 a P10: 0:18 | Dificultad para encontrar carreras entre varias opciones | Aprobado |
+| T2 | P1 a P10 | 10 de 10 sin ayuda (P1 a P5: 5 de 5; P6 a P10: 5 de 5) | P1 a P5: 1:36; P6 a P10: 0:44 | Una dificultad para encontrar la empleabilidad | Aprobado |
+| T3 | P1 a P10 | 10 de 10 sin ayuda (P1 a P5: 5 de 5; P6 a P10: 5 de 5) | P1 a P5: 1:32; P6 a P10: 0:24 | Botón de comparar poco claro en una sesión | Aprobado |
+| T4 | P1 a P10 | 9 de 10 sin ayuda (P1 a P5: 5 de 5; P6 a P10: 4 de 5) | P1 a P5: 0:30; P6 a P10: 0:32 | Una persona no encontró cómo avanzar después de fijar la meta | Aprobado |
 
 La suma de «completó sin ayuda» se compara con el criterio de H1 (32 de 40 tareas); H2 no se mide con los tiempos de T3, sino con la tarea cronometrada de 10.2.3 (dos pares carrera-institución, máximo 20 minutos), cuya mediana en el sitio se compara con la de los sitios oficiales. Esos resultados se informan en el capítulo 10 y no se repiten aquí: es el mismo trabajo, documentado una vez.
 
@@ -3652,7 +3736,7 @@ La suma de «completó sin ayuda» se compara con el criterio de H1 (32 de 40 ta
 |---|---|
 | Fecha y lugar | `[COMPLETAR: fecha de la sesión de cierre y sede]` |
 | Participantes (rol) | Jefe de proyecto; integrantes del equipo; contraparte académica (docente tutor, AIEP). Las personas que participaron en la medición no firman: su participación consta en el registro con códigos P1 a P10 y su consentimiento queda fuera del repositorio |
-| Versión probada | 0.7.0, commit `446c771` (etiqueta `v0.7.0`), el último fusionado antes de la medición. Las sesiones del 2 y 3 de diciembre pueden haber visto además los cambios de los pull requests 391 a 393 (fusionados el 2-dic desde las 20:21); cada sesión anotó su commit |
+| Versión probada | P1 a P5: commit `d0174cf`. P6: `83b57fd`; P7 a P9: `446c771` (etiqueta `v0.7.0`); P10: `7a67459`. |
 | Criterios evaluados | T1 a T4 (Tabla 13.21) y los criterios de datos (100 % de datos con fuente, enlace y fecha; 100 % de plazos con respaldo) |
 | Resultado por criterio | `[COMPLETAR: remitir a la Tabla 13.22]` |
 | Observaciones | `[COMPLETAR]` |
@@ -3836,9 +3920,9 @@ Se ejecutaron 372 pruebas automáticas de TypeScript y 257 de Python sobre la ve
 
 **Las cuatro preguntas de cierre.**
 
-1. **¿Hay algún requerimiento sin caso de prueba?** No: la matriz del capítulo 12 asigna un caso (CP-01 a CP-92) a cada requerimiento que no es «Won't». Distinto es el resultado: no cumplen RF-47, RF-49, RF-50, RL-04, RL-12, RNF-09 en el ciclo del 3 de noviembre y RNF-14 (RL-02 cumple en parte: política publicada, sin canal de contacto ni validación legal); no se ha medido RNF-20, RNF-06 cumple solo si se mide el contenido visible, y RNF-07, RNF-08 y RNF-18 se midieron en parte (Tabla 13.18 y Tabla 13.19). La medición con personas se completó, pero faltan los conteos agregados para concluir H1, H3 y H4. Además, la matriz se armó después de construir, no durante, y puede esconder huecos.
+1. **¿Hay algún requerimiento sin caso de prueba?** No: la matriz del capítulo 12 asigna un caso (CP-01 a CP-92) a cada requerimiento que no es «Won't». Distinto es el resultado: no cumplen RF-47, RF-49, RF-50, RL-04, RL-12, RNF-09 en el ciclo del 3 de noviembre y RNF-14 (RL-02 cumple en parte: política publicada, sin canal de contacto ni validación legal); no se ha medido RNF-20, RNF-06 cumple solo si se mide el contenido visible, y RNF-07 y RNF-08 se midieron en parte (Tabla 13.18 y Tabla 13.19). RNF-18 cumple con 39 de 40 tareas sin ayuda. Además, la matriz se armó después de construir, no durante, y puede esconder huecos.
 2. **¿El historial del repositorio respalda la metodología declarada en el capítulo 12?** En parte. Respalda el trabajo sostenido y por tareas pequeñas (23 de 24 días con cambios, ramas por tarea, pull request por cambio, mediana de tamaño de 53 líneas para la jefatura, 212 para Cristóbal y 47 para Alejandro (Tabla 13.6), 99,7 % de mensajes con convención) y la revisión con lista de verificación escrita antes de fusionar. No respalda un reparto equilibrado del trabajo de construcción: el 84 % de los pull requests y el 82 % de las líneas están en la cuenta de la jefatura, con apoyo de herramientas de IA declaradas, y la contribución de los otros dos integrantes está sobre todo en datos, verificación y medición. Si el capítulo 12 dice «tres integrantes que construyen en partes iguales», no es lo que muestra el historial, y conviene corregir la redacción. Contrastado el 28 de noviembre de 2026: el capítulo 12 no dice que se construya en partes iguales; la Tabla 12.18 describe tres roles distintos (jefatura y arquitectura, datos oficiales y calidad de datos, experiencia de uso y medición), que es lo que muestra el historial..
-3. **¿Las pruebas de aceptación están citadas en el reporte de validación del capítulo 10?** Están definidas aquí (Tablas 13.21 a 13.23) con los mismos criterios de las hipótesis H1 a H4, fijados antes de medir. El capítulo 10 incorpora los resultados de P6 a P10: H1, H3 y H4 cumplen sus umbrales proporcionales. Los conteos de P1 a P5 siguen pendientes para una conclusión única de las diez sesiones; la Tabla 13.22 y esta acta deben usar la misma evidencia cuando estén disponibles.
+3. **¿Las pruebas de aceptación están citadas en el reporte de validación del capítulo 10?** Sí. Las Tablas 13.21 a 13.23 usan los mismos criterios de H1 a H4 fijados antes de medir. El capítulo 10 informa H1: 39 de 40; H3: 10 de 10; y H4: 9 de 10. La Tabla 13.22 usa la misma evidencia agregada.
 4. **¿Podría otra persona instalar y operar el sistema solo con lo que entregamos?** Todavía no con certeza. Una persona con experiencia en Node.js puede levantar el sitio en local con el README y correr las pruebas (se hizo el 26 de noviembre sin consultar al equipo). Para desplegar necesita el panel de Cloudflare, el proyecto de Supabase y las claves, y el procedimiento está repartido entre el README, el procedimiento de carga de lotes y este capítulo; además, el archivo de ejemplo tiene los nombres de variables desalineados y no se ensayaron la reversa ni la restauración. Mientras no se pruebe el manual con alguien que no lo escribió, la transferencia (capítulo 10) y la sostenibilidad (capítulo 11) son declaraciones con respaldo parcial.
 
 ---
