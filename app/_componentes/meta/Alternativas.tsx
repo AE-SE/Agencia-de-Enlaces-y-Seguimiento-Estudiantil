@@ -79,11 +79,12 @@ export function Alternativas({ meta, codigos }: { meta: Preferencia; codigos: re
         <>
           <p>
             Buscamos carreras de la misma área del Servicio de Información de Educación Superior (SIES), {area}, y de la misma región ({nombreDeRegion(region)}).{' '}
+            La admisión centralizada es el proceso de postulación universitaria que considera, entre otros antecedentes, la Prueba de Acceso a la Educación Superior (PAES).{' '}
             {hayCorte ? (
               // La cifra solo aparece cuando ya llegó su fuente, que va en el párrafo siguiente (AGENTS.md 2.1).
               <>El año anterior pidieron un puntaje igual o menor que el de tu meta{corte ? <> (<span className={estilos.cifra}>{puntos(meta.puntaje_corte)}</span> puntos)</> : null}. Eso no asegura que te alcance: el corte cambia cada año y cada carrera pondera las pruebas de forma distinta.</>
             ) : meta.admision_centralizada === false ? (
-              <>No tenemos datos de admisión centralizada para tu meta, así que no podemos comparar su puntaje de corte. Te mostramos carreras sin datos de admisión centralizada.</>
+              <>No tenemos datos de admisión centralizada para tu meta, así que no podemos comparar su puntaje de corte. Te mostramos carreras sin esos datos.</>
             ) : (
               <>No tenemos el puntaje de corte de tu meta, así que no podemos compararlo. Te mostramos carreras sin datos de admisión centralizada.</>
             )}
@@ -108,7 +109,7 @@ export function Alternativas({ meta, codigos }: { meta: Preferencia; codigos: re
           {resultado && resultado.sinPuntajeCentralizado.length > 0 ? (
             <>
               <h3>Sin datos de admisión centralizada</h3>
-              <p>No tenemos datos de admisión centralizada para estas carreras. Confirma en cada institución sus requisitos y plazos. Mostramos una carrera por institución.</p>
+              <p>Confirma en cada institución los requisitos y plazos de estas carreras. Mostramos una carrera por institución.</p>
               <ul className={estilos.items}>{resultado.sinPuntajeCentralizado.map((c) => <Tarjeta key={c.codigo_sies} c={c} conCorte={false} />)}</ul>
             </>
           ) : null}
