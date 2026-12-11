@@ -2,6 +2,8 @@
 
 **Avance de la primera pasada, 26 de noviembre de 2026.** Se revisaron 30 fichas del [sitio publicado](https://agencia-de-enlace.rafajaqued.workers.dev/carreras). El contraste de esta pasada cubre duración formal, arancel anual, costo de matrícula y costo del primer año.
 
+La [revisión complementaria del 4 de diciembre](revision-c12-2026-12-04.md) registra una nueva lectura de esta muestra y 210 controles acotados contra las planillas oficiales. No reemplaza la segunda pasada ni cierra I-OE1a.
+
 ## Método y resultado
 
 - Se sortearon 30 posiciones distintas con semilla `20261126`, entre las 11.350 posiciones de las primeras 454 páginas completas del explorador. El listado tenía 455 páginas y mostraba 25 fichas por página completa.

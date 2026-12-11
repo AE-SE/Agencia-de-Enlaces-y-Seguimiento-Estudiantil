@@ -1,0 +1,121 @@
+variante,fila_oferta,indicador,valor_original,esperado,observado,coincide_presentacion,vigencia_oferta
+I456S1C17J2V1,27421,Duración de la carrera: plan y realidad,5,5,5,True,Vigente con estudiantes nuevos
+I456S1C17J2V1,27421,Costo del arancel anual,2373718,2373718,2373718,True,Vigente con estudiantes nuevos
+I456S1C17J2V1,27421,Costo de matrícula,181796,181796,181796,True,Vigente con estudiantes nuevos
+I456S1C17J2V1,27421,Costo del primer año,2555514,2555514,2555514,True,Vigente con estudiantes nuevos
+I913S1C2J1V1,28323,Duración de la carrera: plan y realidad,5,5,5,True,Vigente con estudiantes nuevos
+I913S1C2J1V1,28323,Costo del arancel anual,1148239,1148239,1148239,True,Vigente con estudiantes nuevos
+I913S1C2J1V1,28323,Costo de matrícula,0,Sin cifra,Sin cifra,True,Vigente con estudiantes nuevos
+I913S1C2J1V1,28323,Costo del primer año,0,Sin cifra,Sin cifra,True,Vigente con estudiantes nuevos
+I143S12C15J2V2,16254,Duración de la carrera: plan y realidad,8,8,8,True,Vigente con estudiantes nuevos
+I143S12C15J2V2,16254,Costo del arancel anual,2180000,2180000,2180000,True,Vigente con estudiantes nuevos
+I143S12C15J2V2,16254,Costo de matrícula,240000,240000,240000,True,Vigente con estudiantes nuevos
+I143S12C15J2V2,16254,Costo del primer año,2420000,2420000,2420000,True,Vigente con estudiantes nuevos
+I218S1C176J1V1,27734,Duración de la carrera: plan y realidad,5,5,5,True,Vigente con estudiantes nuevos
+I218S1C176J1V1,27734,Costo del arancel anual,1888000,1888000,1888000,True,Vigente con estudiantes nuevos
+I218S1C176J1V1,27734,Costo de matrícula,63000,63000,63000,True,Vigente con estudiantes nuevos
+I218S1C176J1V1,27734,Costo del primer año,1951000,1951000,1951000,True,Vigente con estudiantes nuevos
+I111S6C67J2V1,22635,Duración de la carrera: plan y realidad,5,5,5,True,Vigente sin estudiantes nuevos
+I111S6C67J2V1,22635,Costo del arancel anual,3080000,3080000,3080000,True,Vigente sin estudiantes nuevos
+I111S6C67J2V1,22635,Costo de matrícula,264000,264000,264000,True,Vigente sin estudiantes nuevos
+I111S6C67J2V1,22635,Costo del primer año,3344000,3344000,3344000,True,Vigente sin estudiantes nuevos
+I902S1C26J2V1,27826,Duración de la carrera: plan y realidad,5,5,5,True,Vigente con estudiantes nuevos
+I902S1C26J2V1,27826,Costo del arancel anual,1929232,1929232,1929232,True,Vigente con estudiantes nuevos
+I902S1C26J2V1,27826,Costo de matrícula,0,Sin cifra,Sin cifra,True,Vigente con estudiantes nuevos
+I902S1C26J2V1,27826,Costo del primer año,0,Sin cifra,Sin cifra,True,Vigente con estudiantes nuevos
+I84S2C383J1V1,3785,Duración de la carrera: plan y realidad,5,5,5,True,Vigente con estudiantes nuevos
+I84S2C383J1V1,3785,Costo del arancel anual,2529000,2529000,2529000,True,Vigente con estudiantes nuevos
+I84S2C383J1V1,3785,Costo de matrícula,140000,140000,140000,True,Vigente con estudiantes nuevos
+I84S2C383J1V1,3785,Costo del primer año,2669000,2669000,2669000,True,Vigente con estudiantes nuevos
+I71S1C20J1V1,4231,Duración de la carrera: plan y realidad,12,12,12,True,Vigente sin estudiantes nuevos
+I71S1C20J1V1,4231,Costo del arancel anual,6782000,6782000,6782000,True,Vigente sin estudiantes nuevos
+I71S1C20J1V1,4231,Costo de matrícula,212000,212000,212000,True,Vigente sin estudiantes nuevos
+I71S1C20J1V1,4231,Costo del primer año,6994000,6994000,6994000,True,Vigente sin estudiantes nuevos
+I116S39C22J2V1,27055,Duración de la carrera: plan y realidad,5,5,5,True,Vigente con estudiantes nuevos
+I116S39C22J2V1,27055,Costo del arancel anual,2801000,2801000,2801000,True,Vigente con estudiantes nuevos
+I116S39C22J2V1,27055,Costo de matrícula,94000,94000,94000,True,Vigente con estudiantes nuevos
+I116S39C22J2V1,27055,Costo del primer año,2895000,2895000,2895000,True,Vigente con estudiantes nuevos
+I143S26C114J2V2,17902,Duración de la carrera: plan y realidad,5,5,5,True,Vigente sin estudiantes nuevos
+I143S26C114J2V2,17902,Costo del arancel anual,2590000,2590000,2590000,True,Vigente sin estudiantes nuevos
+I143S26C114J2V2,17902,Costo de matrícula,240000,240000,240000,True,Vigente sin estudiantes nuevos
+I143S26C114J2V2,17902,Costo del primer año,2830000,2830000,2830000,True,Vigente sin estudiantes nuevos
+I39S6C180J4V1,5622,Duración de la carrera: plan y realidad,5,5,5,True,Vigente con estudiantes nuevos
+I39S6C180J4V1,5622,Costo del arancel anual,4982800,4982800,4982800,True,Vigente con estudiantes nuevos
+I39S6C180J4V1,5622,Costo de matrícula,265500,265500,265500,True,Vigente con estudiantes nuevos
+I39S6C180J4V1,5622,Costo del primer año,5248300,5248300,5248300,True,Vigente con estudiantes nuevos
+I72S1C819J1V1,4608,Duración de la carrera: plan y realidad,8,8,8,True,Vigente con estudiantes nuevos
+I72S1C819J1V1,4608,Costo del arancel anual,5024000,5024000,5024000,True,Vigente con estudiantes nuevos
+I72S1C819J1V1,4608,Costo de matrícula,226000,226000,226000,True,Vigente con estudiantes nuevos
+I72S1C819J1V1,4608,Costo del primer año,5250000,5250000,5250000,True,Vigente con estudiantes nuevos
+I94S1C207J1V1,1767,Duración de la carrera: plan y realidad,10,10,10,True,Vigente sin estudiantes nuevos
+I94S1C207J1V1,1767,Costo del arancel anual,5504000,5504000,5504000,True,Vigente sin estudiantes nuevos
+I94S1C207J1V1,1767,Costo de matrícula,238000,238000,238000,True,Vigente sin estudiantes nuevos
+I94S1C207J1V1,1767,Costo del primer año,5742000,5742000,5742000,True,Vigente sin estudiantes nuevos
+I906S1C20J1V1,28150,Duración de la carrera: plan y realidad,5,5,5,True,Vigente con estudiantes nuevos
+I906S1C20J1V1,28150,Costo del arancel anual,2126000,2126000,2126000,True,Vigente con estudiantes nuevos
+I906S1C20J1V1,28150,Costo de matrícula,68000,68000,68000,True,Vigente con estudiantes nuevos
+I906S1C20J1V1,28150,Costo del primer año,2194000,2194000,2194000,True,Vigente con estudiantes nuevos
+I10S7C31J1V1,5384,Duración de la carrera: plan y realidad,10,10,10,True,Vigente con estudiantes nuevos
+I10S7C31J1V1,5384,Costo del arancel anual,7682056,7682056,7682056,True,Vigente con estudiantes nuevos
+I10S7C31J1V1,5384,Costo de matrícula,679700,679700,679700,True,Vigente con estudiantes nuevos
+I10S7C31J1V1,5384,Costo del primer año,8361756,8361756,8361756,True,Vigente con estudiantes nuevos
+I895S1C9J1V1,3996,Duración de la carrera: plan y realidad,10,10,10,True,Vigente con estudiantes nuevos
+I895S1C9J1V1,3996,Costo del arancel anual,3905000,3905000,3905000,True,Vigente con estudiantes nuevos
+I895S1C9J1V1,3996,Costo de matrícula,294000,294000,294000,True,Vigente con estudiantes nuevos
+I895S1C9J1V1,3996,Costo del primer año,4199000,4199000,4199000,True,Vigente con estudiantes nuevos
+I86S5C62J1V1,131,Duración de la carrera: plan y realidad,9,9,9,True,Vigente con estudiantes nuevos
+I86S5C62J1V1,131,Costo del arancel anual,6560000,6560000,6560000,True,Vigente con estudiantes nuevos
+I86S5C62J1V1,131,Costo de matrícula,195000,195000,195000,True,Vigente con estudiantes nuevos
+I86S5C62J1V1,131,Costo del primer año,6755000,6755000,6755000,True,Vigente con estudiantes nuevos
+I143S15C42J1V2,16751,Duración de la carrera: plan y realidad,4,4,4,True,Vigente con estudiantes nuevos
+I143S15C42J1V2,16751,Costo del arancel anual,2450000,2450000,2450000,True,Vigente con estudiantes nuevos
+I143S15C42J1V2,16751,Costo de matrícula,240000,240000,240000,True,Vigente con estudiantes nuevos
+I143S15C42J1V2,16751,Costo del primer año,2690000,2690000,2690000,True,Vigente con estudiantes nuevos
+I143S6C42J2V2,19363,Duración de la carrera: plan y realidad,4,4,4,True,Vigente con estudiantes nuevos
+I143S6C42J2V2,19363,Costo del arancel anual,2440000,2440000,2440000,True,Vigente con estudiantes nuevos
+I143S6C42J2V2,19363,Costo de matrícula,240000,240000,240000,True,Vigente con estudiantes nuevos
+I143S6C42J2V2,19363,Costo del primer año,2680000,2680000,2680000,True,Vigente con estudiantes nuevos
+I84S1C485J1V1,3734,Duración de la carrera: plan y realidad,5,5,5,True,Vigente con estudiantes nuevos
+I84S1C485J1V1,3734,Costo del arancel anual,2974000,2974000,2974000,True,Vigente con estudiantes nuevos
+I84S1C485J1V1,3734,Costo de matrícula,140000,140000,140000,True,Vigente con estudiantes nuevos
+I84S1C485J1V1,3734,Costo del primer año,3114000,3114000,3114000,True,Vigente con estudiantes nuevos
+I39S2C6J2V1,5593,Duración de la carrera: plan y realidad,5,5,5,True,Vigente sin estudiantes nuevos
+I39S2C6J2V1,5593,Costo del arancel anual,3805200,3805200,3805200,True,Vigente sin estudiantes nuevos
+I39S2C6J2V1,5593,Costo de matrícula,264000,264000,264000,True,Vigente sin estudiantes nuevos
+I39S2C6J2V1,5593,Costo del primer año,4069200,4069200,4069200,True,Vigente sin estudiantes nuevos
+I91S2C106J1V1,2054,Duración de la carrera: plan y realidad,10,10,10,True,Vigente con estudiantes nuevos
+I91S2C106J1V1,2054,Costo del arancel anual,5542000,5542000,5542000,True,Vigente con estudiantes nuevos
+I91S2C106J1V1,2054,Costo de matrícula,195000,195000,195000,True,Vigente con estudiantes nuevos
+I91S2C106J1V1,2054,Costo del primer año,5737000,5737000,5737000,True,Vigente con estudiantes nuevos
+I100S29C21J1V1,24024,Duración de la carrera: plan y realidad,8,8,8,True,Vigente con estudiantes nuevos
+I100S29C21J1V1,24024,Costo del arancel anual,3419000,3419000,3419000,True,Vigente con estudiantes nuevos
+I100S29C21J1V1,24024,Costo de matrícula,310000,310000,310000,True,Vigente con estudiantes nuevos
+I100S29C21J1V1,24024,Costo del primer año,3729000,3729000,3729000,True,Vigente con estudiantes nuevos
+I100S9C366J1V1,25309,Duración de la carrera: plan y realidad,4,4,4,True,Vigente con estudiantes nuevos
+I100S9C366J1V1,25309,Costo del arancel anual,2897000,2897000,2897000,True,Vigente con estudiantes nuevos
+I100S9C366J1V1,25309,Costo de matrícula,310000,310000,310000,True,Vigente con estudiantes nuevos
+I100S9C366J1V1,25309,Costo del primer año,3207000,3207000,3207000,True,Vigente con estudiantes nuevos
+I100S33C272J1V1,24411,Duración de la carrera: plan y realidad,8,8,8,True,Vigente sin estudiantes nuevos
+I100S33C272J1V1,24411,Costo del arancel anual,2903296,2903296,2903296,True,Vigente sin estudiantes nuevos
+I100S33C272J1V1,24411,Costo de matrícula,310000,310000,310000,True,Vigente sin estudiantes nuevos
+I100S33C272J1V1,24411,Costo del primer año,3213296,3213296,3213296,True,Vigente sin estudiantes nuevos
+I171S1C26J1V1,22821,Duración de la carrera: plan y realidad,8,8,8,True,Vigente sin estudiantes nuevos
+I171S1C26J1V1,22821,Costo del arancel anual,1984500,1984500,1984500,True,Vigente sin estudiantes nuevos
+I171S1C26J1V1,22821,Costo de matrícula,168000,168000,168000,True,Vigente sin estudiantes nuevos
+I171S1C26J1V1,22821,Costo del primer año,2152500,2152500,2152500,True,Vigente sin estudiantes nuevos
+I117S1C45J4V1,23003,Duración de la carrera: plan y realidad,5,5,5,True,Vigente sin estudiantes nuevos
+I117S1C45J4V1,23003,Costo del arancel anual,1850000,1850000,1850000,True,Vigente sin estudiantes nuevos
+I117S1C45J4V1,23003,Costo de matrícula,100000,100000,100000,True,Vigente sin estudiantes nuevos
+I117S1C45J4V1,23003,Costo del primer año,1950000,1950000,1950000,True,Vigente sin estudiantes nuevos
+I123S2C50J1V1,20243,Duración de la carrera: plan y realidad,8,8,8,True,Vigente con estudiantes nuevos
+I123S2C50J1V1,20243,Costo del arancel anual,2072000,2072000,2072000,True,Vigente con estudiantes nuevos
+I123S2C50J1V1,20243,Costo de matrícula,156000,156000,156000,True,Vigente con estudiantes nuevos
+I123S2C50J1V1,20243,Costo del primer año,2228000,2228000,2228000,True,Vigente con estudiantes nuevos
+I100S41C364J1V1,25026,Duración de la carrera: plan y realidad,4,4,4,True,Vigente con estudiantes nuevos
+I100S41C364J1V1,25026,Costo del arancel anual,3050000,3050000,3050000,True,Vigente con estudiantes nuevos
+I100S41C364J1V1,25026,Costo de matrícula,310000,310000,310000,True,Vigente con estudiantes nuevos
+I100S41C364J1V1,25026,Costo del primer año,3360000,3360000,3360000,True,Vigente con estudiantes nuevos
+I77S1C76J1V1,3948,Duración de la carrera: plan y realidad,10,10,10,True,Vigente con estudiantes nuevos
+I77S1C76J1V1,3948,Costo del arancel anual,4834000,4834000,4834000,True,Vigente con estudiantes nuevos
+I77S1C76J1V1,3948,Costo de matrícula,166000,166000,166000,True,Vigente con estudiantes nuevos
+I77S1C76J1V1,3948,Costo del primer año,5000000,5000000,5000000,True,Vigente con estudiantes nuevos

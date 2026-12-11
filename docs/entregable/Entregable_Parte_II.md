@@ -3571,6 +3571,8 @@ La matriz usa los códigos del capítulo 12: requerimientos funcionales (RF-01 a
 | RNF-20 | Solo Chromium | Parcial | `[COMPLETAR: Alejandro, prueba manual en Firefox y Safari]` |
 | RL-02, RL-09, RL-12 | No son pruebas de código | No cumplen o esperan respuesta | `[COMPLETAR: Rafael y Cristóbal, según la Tabla 12.12]` |
 
+**Avance de verificación de datos, 4 de diciembre de 2026.** La revisión complementaria C12 consultó las 30 fichas de la muestra inicial y conservó evidencia por bloque. Se registraron 275 bloques con enlace oficial, período y fecha, y 131 sin cifra con explicación. Coincidieron los 120 controles de duración formal y costos contra Oferta Académica 2026 y los 90 controles de cinco indicadores SIES en las 18 variantes asociadas al Buscador 2025–2026. Los controles incluyen ausencias y valores compartidos entre sedes: no equivalen a 210 cifras independientes ni al cumplimiento global de I-OE1a. Quedan pendientes otros indicadores, la revisión humana independiente y la segunda pasada del 11 de diciembre. Se detectaron enlaces SIES sin `www` que devuelven HTML de fuera de servicio y la falta de aclaración de nivel junto a los datos SIES. El [registro C12](../datos/revision-c12-2026-12-04.md) contiene resultados, archivos de evidencia, huellas y límites; el [informe C13](../datos/informe-datos-c13.md) los consolida. Este avance no modifica los resultados de las sesiones con personas ni las cifras históricas del 26 de noviembre.
+
 ### 13.13 Pruebas no funcionales
 
 **Tabla 13.19.** Pruebas no funcionales con los códigos del capítulo 12: valor exigido, medición y resultado.
