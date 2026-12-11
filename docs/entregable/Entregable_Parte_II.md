@@ -3390,7 +3390,7 @@ Cada caso del capítulo 12 se ejecuta con uno o más subcasos. Aquí se aplican 
 | Límite inferior (100) | 99 | 100 | 101 | Rechaza; acepta; acepta | CP-26.6, CP-26.7, CP-26.8 |
 | Límite superior (1.000) | 999 | 1.000 | 1.001 | Acepta; acepta; rechaza | CP-26.9, CP-26.10, CP-26.11 |
 
-**Cobertura por las pruebas ya incluidas en el repositorio** (archivo `tests/calculos/2027/puntaje-ranking.test.ts`, 3 pruebas): cubren CP-26.1 (con 824, el ejemplo de Mineduc, y con 700), CP-26.4, CP-26.5, CP-26.6 (99), CP-26.7 (100), CP-26.10 (1.000) y CP-26.11 (1.001): 7 de 11. **No cubren** CP-26.8 (101), CP-26.9 (999) ni los valores alejados de las clases inválidas, 50 y 1.200 (CP-26.2 y CP-26.3), ni un número negativo.
+**Cobertura en el repositorio** (archivo `tests/calculos/2027/puntaje-ranking.test.ts`, revisado el 11 de diciembre de 2026): las tres pruebas incluyen los valores de CP-26.1 a CP-26.11, entre ellos 50, 1.200, 101 y 999, incorporados en el PR #388. La presencia de los casos en el archivo no acredita por sí sola una ejecución independiente.
 
 **Función 2: cálculo del puntaje ponderado** (`calcularPuntajePonderado`, archivo `lib/calculos/2027/puntaje-ponderado.ts`). Suma los factores de selección de una carrera (cada factor es un puntaje y una ponderación). **Reglas (DEMRE, s. f.-b):** cada puntaje está entre 100 y 1.000; cada ponderación es un porcentaje entero de 0 a 100; las ponderaciones de la carrera suman exactamente 100; hay al menos un factor. Requerimiento verificado: RF-25 (caso CP-25 del capítulo 12). Los subcasos se numeran CP-25.1 a CP-25.19.
 
@@ -3416,7 +3416,7 @@ Cada caso del capítulo 12 se ejecuta con uno o más subcasos. Aquí se aplican 
 | Puntaje, inferior (100) | 99 | 100 | — | Rechaza; acepta | CP-25.12, CP-25.13 |
 | Puntaje, superior (1.000) | — | 1.000 | 1.001 | Acepta; rechaza (CP-25.7) | CP-25.14, CP-25.7 |
 
-**Cobertura por las pruebas ya incluidas en el repositorio** (archivo `tests/calculos/2027/puntaje-ponderado.test.ts`, 4 pruebas): cubren CP-25.1 (el ejemplo oficial) y CP-25.2 (suma 99, con un solo factor `(700, 99 %)`). **No cubren** ninguna otra clase ni frontera de las Tablas 13.11 y 13.12. El mismo archivo prueba además los mínimos de postulación en su frontera (puntaje ponderado 649 contra 650, `cumpleRequisitosMinimos`) que se incluye abajo como CP-25.15 y CP-25.16.
+**Cobertura en el repositorio** (archivo `tests/calculos/2027/puntaje-ponderado.test.ts`, revisado el 11 de diciembre de 2026): incluye el ejemplo oficial y pruebas de suma, ausencia de factores, ponderaciones inválidas, puntajes y fronteras de las Tablas 13.11 y 13.12. También comprueba por separado los mínimos de CP-25.17 a CP-25.19. En CP-25.5 y CP-25.6 prueba cada ponderación inválida por separado, con un único factor; no reproduce literalmente las listas de factores de la Tabla 13.11. Las pruebas se incorporaron en el PR #388; su presencia no acredita una ejecución independiente.
 
 **Tabla 13.12b.** Frontera de los mínimos de postulación (misma función `cumpleRequisitosMinimos`; regla: se cumple si el puntaje es igual o mayor que el mínimo publicado): con promedio de Competencia Lectora y Matemática 1 de 600.
 
@@ -3424,11 +3424,11 @@ Cada caso del capítulo 12 se ejecuta con uno o más subcasos. Aquí se aplican 
 |---|---|---|---|---|
 | CP-25.15 | Mínimo ponderado 650; puntaje 649 | No cumple | Valor frontera (justo antes) | Cubierto por `puntaje-ponderado.test.ts`, prueba «evalúa los mínimos ponderado y promedio…» |
 | CP-25.16 | Mínimo ponderado 650; puntaje 650 | Cumple | Valor frontera (exacto): detecta el error de usar `>` en vez de `>=` | Cubierto por la misma prueba |
-| CP-25.17 | Mínimo ponderado 650; puntaje 651 | Cumple | Valor frontera (justo después) | No cubierto |
-| CP-25.18 | Mínimo promedio 600; Competencia Lectora 600 y Matemática 1 599 (promedio 599,5) | No cumple | Valor frontera del promedio | No cubierto |
-| CP-25.19 | Mínimo promedio 600; promedio exacto 600 | Cumple | Valor frontera exacto | No cubierto (la prueba existente usa 600 con mínimo ponderado 650, no aísla el promedio) |
+| CP-25.17 | Mínimo ponderado 650; puntaje 651 | Cumple | Valor frontera (justo después) | Cubierto en `puntaje-ponderado.test.ts` (PR #388) |
+| CP-25.18 | Mínimo promedio 600; Competencia Lectora 600 y Matemática 1 599 (promedio 599,5) | No cumple | Valor frontera del promedio | Cubierto en `puntaje-ponderado.test.ts` (PR #388) |
+| CP-25.19 | Mínimo promedio 600; promedio exacto 600 | Cumple | Valor frontera exacto | Cubierto de forma aislada en `puntaje-ponderado.test.ts` (PR #388) |
 
-**Estado de los casos no cubiertos.** Los resultados esperados de las Tablas 13.9 a 13.12 y de los casos CP-25.17 a CP-25.19 se derivaron de las reglas de cada función. El 26 de noviembre de 2026 la persona que redactó este capítulo los ejecutó con un script del equipo que aún no está en el repositorio y que importa las funciones reales: los 30 casos dieron el resultado esperado (13.9). **Limitación:** esos casos no están incorporados como pruebas automáticas del repositorio y los ejecutó quien redactó el capítulo, no un tercero. `[COMPLETAR: incorporar los casos al repositorio y reejecutarlos con otra persona]`. `[COMPLETAR: Cristóbal incorpora los casos CP-26.2, CP-26.3, CP-26.8, CP-26.9, CP-25.3 a CP-25.14 y CP-25.17 a CP-25.19 como pruebas en tests/calculos/2027/ en un pull request (su pull request abierto #336 ya propone cinco casos de puntaje ponderado y puede ampliarse), y los reejecuta Alejandro o Cristóbal para que la ejecución no sea del autor]`.
+**Estado de los casos.** Los resultados esperados de las Tablas 13.9 a 13.12 y CP-25.17 a CP-25.19 se derivaron de las reglas de cada función. El 26 de noviembre de 2026, quien redactó este capítulo ejecutó los 30 casos con un script del equipo fuera del repositorio: todos dieron el resultado esperado (13.9). El PR #388 incorporó posteriormente las clases y fronteras indicadas arriba a las pruebas de `main`; el PR #336, ya fusionado, agregó ejemplos del simulador con carreras reales. La revisión de los archivos el 11 de diciembre confirma su presencia, no una nueva ejecución ni quién la realizó. `[COMPLETAR: registrar la ejecución de npm test por una persona distinta de quien escribió las pruebas, con fecha, commit y resultado]`.
 
 ---
 
