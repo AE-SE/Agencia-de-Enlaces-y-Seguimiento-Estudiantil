@@ -764,6 +764,7 @@ El Capítulo 8 pidió revisar que cada KPI tuviera su dato. El resultado de la r
 
 - **K3 y K1 (parcial)** sí tienen su dato en el sistema: la plataforma guarda las fechas de apertura y fusión de cada pull request.
 - **K2 no tuvo sistema de registro.** El repositorio tiene dos incidencias abiertas (dos), ambas son encargos de trabajo, ninguna es un defecto etiquetado como defecto. Los defectos se corrigieron por pull request, sin incidencia previa. Esto significa que, para K2, el dato primario no existe.
+- **Comprobación parcial de huella (1 de diciembre):** el archivo local de trabajo del Buscador SIES 2025–2026 tiene SHA-256 `d55d54ebf7c2cc471ec9d3bd370b4219d0dfa0558771058746cef20ec4a5b474`, igual a la huella registrada en la [auditoría complementaria de C12](../datos/revision-trazabilidad-2026-12-01.md). Esto identifica esa copia; no demuestra que sea el archivo utilizado en la carga ni que la publicación siga vigente. La auditoría se fusionó en el PR #379.
 - **K4 no tuvo cuadro de cargas con la lectura de vigencia.** Existe el registro de cargas, pero la huella SHA-256 figura solo en 1 de sus 12 entradas, y nadie comparó cada conjunto con la publicación oficial vigente en una fecha fija.
 - **K5 no se midió.** Faltan las facturas. Además, el presupuesto pecuniario de este período fue cero (ver 9.5).
 
@@ -1321,7 +1322,7 @@ El Elevator Pitch defiende la propuesta de valor de la Parte I (5.8) en un máxi
 
 | Bloque | Tiempo objetivo | Texto | Número del bloque | Tiempo real en ensayo |
 |---|---|---|---|---|
-| 1. Gancho | 15 s | «El 49,6 % de las personas que terminaron 4.º medio en 2025 no entró a la educación superior al año siguiente. Una de cada dos. Y después de egresar, nadie las acompaña: quien decide, decide sola.» | 49,6 % (SIES, 2026a) | `[COMPLETAR]` |
+| 1. Gancho | 15 s | «El 49,6 % de las personas que terminaron 4.º medio en 2025 no entró a la educación superior al año siguiente. Una de cada dos. Para decidir qué estudiar y dónde, necesitan encontrar y comparar información de distintas fuentes.» | 49,6 % (SIES, 2026a) | `[COMPLETAR]` |
 | 2. Problema | 20 s | «No sabemos cuántas se quedan fuera por falta de información: ninguna encuesta oficial lo pregunta. Sí sabemos que los datos de cada carrera están repartidos en tres portales del Estado, cada uno con su propio formato. Reunirlos y compararlos exige saber dónde buscar y qué mide cada cifra.» | Tres portales | `[COMPLETAR]` |
 | 3. Solución | 25 s | «Construimos un sitio gratuito, sin cuenta. Eliges una carrera y ves sus cuatro datos clave: empleabilidad, duración, arancel y requisitos de ingreso. Cada dato trae su fuente, su fecha y qué mide. La comparas con otra institución. Y fijas una meta, con su próximo plazo y alternativas.» | Cuatro datos | `[COMPLETAR]` |
 | 4. Propuesta de valor | 20 s | «A diferencia de recorrer los portales uno por uno, lo resuelves en un solo recorrido y sin entregar datos personales. Y es independiente: nadie compra un resultado. Ni una institución ni un anunciante paga por salir mejor posicionado, y cada cifra dice de dónde viene.» | Un solo recorrido | `[COMPLETAR]` |
@@ -1331,7 +1332,7 @@ El Elevator Pitch defiende la propuesta de valor de la Parte I (5.8) en un máxi
 
 **Guion continuo (para leer y cronometrar).**
 
-> El 49,6 % de las personas que terminaron 4.º medio en 2025 no entró a la educación superior al año siguiente. Una de cada dos. Y después de egresar, nadie las acompaña: quien decide, decide sola.
+> El 49,6 % de las personas que terminaron 4.º medio en 2025 no entró a la educación superior al año siguiente. Una de cada dos. Para decidir qué estudiar y dónde, necesitan encontrar y comparar información de distintas fuentes.
 >
 > No sabemos cuántas se quedan fuera por falta de información: ninguna encuesta oficial lo pregunta. Sí sabemos que los datos de cada carrera están repartidos en tres portales del Estado, cada uno con su propio formato. Reunirlos y compararlos exige saber dónde buscar y qué mide cada cifra.
 >
@@ -3363,7 +3364,7 @@ Los 10 commits del 2 de noviembre son anteriores a la semana 1; entre ellos est�
 
 **Criterios de salida (para fusionar y para desplegar la versión de la medición).** Los 7 trabajos de la integración continua en verde; 100 % de las pruebas unitarias aprobadas; cero incidencias críticas abiertas; los cálculos con casos verificados contra la fuente oficial aprobados; todo dato nuevo con fuente, URL y fecha.
 
-**Equipo de pruebas y sesgo del que construye.** Los cálculos del puntaje ponderado y del ranking los programó Cristóbal Rojas (pull request 61); el simulador, Alejandro Tapia (pull request 169); el criterio de alternativas cercanas, la jefatura con apoyo de Claude (pull request 276). Un segundo lector (Codex, en solo lectura) y la integración continua los revisan. Para reducir el sesgo de quien programa, la jefatura revisa y contrasta los cálculos de Cristóbal con la fuente oficial; el pull request abierto #336 de Cristóbal, «verifica cinco casos de puntaje ponderado», no está fusionado y no se cuenta como ejecutado, y su revisión independiente corresponde a otra persona. La medición con personas la aplican Alejandro y Cristóbal.
+**Equipo de pruebas y sesgo del que construye.** Los cálculos del puntaje ponderado y del ranking los programó Cristóbal Rojas (pull request 61); el simulador, Alejandro Tapia (pull request 169); el criterio de alternativas cercanas, la jefatura con apoyo de Claude (pull request 276). Un segundo lector (Codex, en solo lectura) y la integración continua los revisan. Para reducir el sesgo de quien programa, la jefatura revisa y contrasta los cálculos de Cristóbal con la fuente oficial; el pull request #336 de Cristóbal, «verifica cinco casos de puntaje ponderado», fue fusionado el 30 de noviembre de 2026; la fusión no sustituye el registro concreto de ejecución ni la revisión independiente de cada resultado. La medición con personas la aplican Alejandro y Cristóbal.
 
 ---
 
@@ -3431,6 +3432,8 @@ Cada caso del capítulo 12 se ejecuta con uno o más subcasos. Aquí se aplican 
 **Estado de los casos no cubiertos.** Los resultados esperados de las Tablas 13.9 a 13.12 y de los casos CP-25.17 a CP-25.19 se derivaron de las reglas de cada función. El 26 de noviembre de 2026 la persona que redactó este capítulo los ejecutó con un script del equipo que aún no está en el repositorio y que importa las funciones reales: los 30 casos dieron el resultado esperado (13.9). **Limitación:** esos casos no están incorporados como pruebas automáticas del repositorio y los ejecutó quien redactó el capítulo, no un tercero. `[COMPLETAR: incorporar los casos al repositorio y reejecutarlos con otra persona]`. `[COMPLETAR: Cristóbal incorpora los casos CP-26.2, CP-26.3, CP-26.8, CP-26.9, CP-25.3 a CP-25.14 y CP-25.17 a CP-25.19 como pruebas en tests/calculos/2027/ en un pull request (su pull request abierto #336 ya propone cinco casos de puntaje ponderado y puede ampliarse), y los reejecuta Alejandro o Cristóbal para que la ejecución no sea del autor]`.
 
 ---
+
+**Actualización de cobertura propuesta:** el [PR #388](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/pull/388) incorpora pruebas para los casos pendientes de frontera de CP-25 y CP-26. La ejecución automática [1323](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/actions/runs/47415299029) aprobó para el commit `8ff2225e`; otra ejecución del mismo commit estaba en curso al revisar. El PR #388 se fusionó el 6 de diciembre de 2026; la revisión independiente de los resultados sigue pendiente.
 
 ### 13.9 Casos de prueba y su ejecución
 
