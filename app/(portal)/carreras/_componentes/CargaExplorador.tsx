@@ -19,29 +19,35 @@ export function CargaExplorador({ children }: { children: ReactNode }) {
     }}>
       {children}
       <p role="status" className={estilos.estadoCarga}>{cargando ? 'Buscando carreras…' : ''}</p>
-      <div hidden={!cargando} aria-hidden="true" className={estilos.carga} data-espera-resultados>
-        {/* Tres tarjetas ilustran la espera; no representan la cantidad de resultados. */}
-        {[0, 1, 2].map((indice) => (
-          <div className={estilos.tarjeta} key={indice}>
-            <div className={estilos.identidad}>
-              <span className={`${estilos.esqueleto} ${estilos.esqueletoTitulo}`} />
-              <span className={estilos.esqueleto} /><span className={estilos.esqueleto} />
-            </div>
-            <div className={estilos.datos}>
-              {[0, 1].map((dato) => (
-                <div className={estilos.dato} key={dato}>
-                  <span className={estilos.esqueleto} />
-                  <span className={`${estilos.esqueleto} ${estilos.esqueletoCifra}`} />
-                  <div className={estilos.esqueletoTexto}>
-                    <span className={estilos.esqueleto} /><span className={estilos.esqueleto} /><span className={estilos.esqueleto} />
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className={estilos.enlace}><span className={estilos.esqueleto} /></div>
+      <TarjetasDeEspera oculto={!cargando} />
+    </div>
+  );
+}
+
+export function TarjetasDeEspera({ oculto = false }: { oculto?: boolean }) {
+  return (
+    <div hidden={oculto} aria-hidden="true" className={estilos.carga} data-espera-resultados>
+      {/* Tres tarjetas ilustran la espera; no representan la cantidad de resultados. */}
+      {[0, 1, 2].map((indice) => (
+        <div className={estilos.tarjeta} key={indice}>
+          <div className={estilos.identidad}>
+            <span className={`${estilos.esqueleto} ${estilos.esqueletoTitulo}`} />
+            <span className={estilos.esqueleto} /><span className={estilos.esqueleto} />
           </div>
-        ))}
-      </div>
+          <div className={estilos.datos}>
+            {[0, 1].map((dato) => (
+              <div className={estilos.dato} key={dato}>
+                <span className={estilos.esqueleto} />
+                <span className={`${estilos.esqueleto} ${estilos.esqueletoCifra}`} />
+                <div className={estilos.esqueletoTexto}>
+                  <span className={estilos.esqueleto} /><span className={estilos.esqueleto} /><span className={estilos.esqueleto} />
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className={estilos.enlace}><span className={estilos.esqueleto} /></div>
+        </div>
+      ))}
     </div>
   );
 }
