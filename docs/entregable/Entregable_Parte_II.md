@@ -1401,16 +1401,16 @@ Durante la tarea no se corrige ni se señala dónde mirar. Si la persona se bloq
 
 | Código | Condición | Par | Tiempo | Encontrados /4 | Correctos /4 | Sitios visitados | Terminó | Dónde dudó |
 |---|---|---|---:|---:|---:|---:|---|---|
-| P1 | Sitios oficiales | A | 5:26 | 4 | 4 | 2 | Sí | Páginas oficiales |
-| P1 | Sitio de la Agencia | B | 2:22 | 4 | 4 | No aplica | Sí | Sin registro |
-| P2 | Sitio de la Agencia | A | 4:42 | 4 | 4 | No aplica | Sí | Sin registro |
-| P2 | Sitios oficiales | B | 7:06 | 4 | 4 | 3 | Sí | Comparación de empleabilidad; usó respuesta de IA del buscador |
-| P3 | Sitios oficiales | B | 8:10 | 4 | 4 | 3 | Sí | Sin registro |
-| P3 | Sitio de la Agencia | A | 6:11 | 4 | 4 | No aplica | Sí | Sin registro |
-| P4 | Sitio de la Agencia | B | 3:30 | 4 | 4 | No aplica | Sí | Sin registro |
-| P4 | Sitios oficiales | A | 4:20 | 4 | 4 | 2 | Sí | Comparación de empleabilidad; usó respuesta de IA del buscador |
-| P5 | Sitios oficiales | A | 7:42 | 4 | 4 | 4 | Sí | Empleabilidad |
-| P5 | Sitio de la Agencia | B | 2:59 | 4 | 4 | No aplica | Sí | Sin registro |
+| P1 | Sitios oficiales | Otra carrera | 5:26 | 4 | 4 | 2 | Sí | Páginas oficiales |
+| P1 | Sitio de la Agencia | Otra carrera | 2:22 | 4 | 4 | No aplica | Sí | Sin registro |
+| P2 | Sitio de la Agencia | Otra carrera | 4:42 | 4 | 4 | No aplica | Sí | Sin registro |
+| P2 | Sitios oficiales | Otra carrera | 7:06 | 4 | 4 | 3 | Sí | Comparación de empleabilidad; usó respuesta de IA del buscador |
+| P3 | Sitios oficiales | Otra carrera | 8:10 | 4 | 4 | 3 | Sí | Sin registro |
+| P3 | Sitio de la Agencia | Otra carrera | 6:11 | 4 | 4 | No aplica | Sí | Sin registro |
+| P4 | Sitio de la Agencia | Otra carrera | 3:30 | 4 | 4 | No aplica | Sí | Sin registro |
+| P4 | Sitios oficiales | Otra carrera | 4:20 | 4 | 4 | 2 | Sí | Comparación de empleabilidad; usó respuesta de IA del buscador |
+| P5 | Sitios oficiales | Otra carrera | 7:42 | 4 | 4 | 4 | Sí | Empleabilidad |
+| P5 | Sitio de la Agencia | Otra carrera | 2:59 | 4 | 4 | No aplica | Sí | Sin registro |
 | P6 | Sitios oficiales | A | 15:32 | 4 | 2 | 5 | Sí | Duración real |
 | P6 | Sitio de la Agencia | B | 4:50 | 4 | 4 | No aplica | Sí | Sin registro |
 | P7 | Sitios oficiales | B | 7:43 | 4 | 2 | 3 | Sí | Empleabilidad al primer año |
@@ -3737,7 +3737,7 @@ La suma de «completó sin ayuda» se compara con el criterio de H1 (32 de 40 ta
 |---|---|
 | Fecha y lugar | `[COMPLETAR: fecha de la sesión de cierre y sede]` |
 | Participantes (rol) | Jefe de proyecto; integrantes del equipo; contraparte académica (docente tutor, AIEP). Las personas que participaron en la medición no firman: su participación consta en el registro con códigos P1 a P10 y su consentimiento queda fuera del repositorio |
-| Versión probada | P1 a P5: commit `d0174cf`. P6: `83b57fd`; P7 a P9: `446c771` (etiqueta `v0.7.0`); P10: `7a67459`. |
+| Versión probada | P1 (25-nov, 08:40), P2 (25-nov, 09:11) y P3 (25-nov, 09:51): por fecha corresponde a `926f9d2`. P4 (26-nov, 13:45): `275093b`. P5 (27-nov, 00:14): `90d7c40`. P6 (30-nov, 15:41): `d0174cf`. P7 (1-dic, 13:50), P8 (2-dic, 14:20) y P9 (2-dic, 18:40): `446c771` (etiqueta `v0.7.0`). P10 (3-dic, 21:10): `7a67459`. |
 | Criterios evaluados | T1 a T4 (Tabla 13.21) y los criterios de datos (100 % de datos con fuente, enlace y fecha; 100 % de plazos con respaldo) |
 | Resultado por criterio | `[COMPLETAR: remitir a la Tabla 13.22]` |
 | Observaciones | `[COMPLETAR]` |
