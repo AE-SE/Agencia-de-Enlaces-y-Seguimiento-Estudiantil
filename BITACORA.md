@@ -2,6 +2,28 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-12 (tarde: restauración de prueba, despliegues y crisis)
+
+**Hecho**:
+- **Restauración de prueba (13.17), PR 444.** Se hizo en un PostgreSQL 17 local, con los binarios en zip y sin servicio de Windows, usando `_simular_supabase.sql` y las 15 migraciones. Tardó 17 min 11 s (unos 6 de máquina). Conteos y contenido fila a fila iguales a producción. Quedan 159 marcas.
+- **Despliegues 431 a 443**, registrados en este PR: todos publicados.
+- **PR 445**: `fix/crisis-ahorcar` rebasada sobre `main`, 424 de 424 pruebas. El autor es Claude, así que la fusiona el líder.
+
+**Callejones y hallazgos**:
+- El DEMRE reeditó el PDF de la oferta 2027 el 13-nov con la misma dirección, y `cargar_demre.py` ya no lo lee (2.165 filas «partidas»). No es por pypdf: se probaron las versiones 4.3.1 a 6.21.4 y todas dan lo mismo.
+- Con el `demre.csv` del 10-nov, `generar_lotes_demre.py` se detiene: las 9 filas manuales del PR 144 suman 0.
+- Producción no tiene la migración `20261110160000`, así que el lote 11 nunca se cargó.
+- El portal de datos abiertos del DEMRE exige reCAPTCHA.
+- Error propio: `preparar_carga.py` escribe su reporte en `datos/procesados/carga_reporte.json` aunque se le dé otra salida. Se pisó y se reconstruyó: `/transparencia` quedó igual.
+- `vigilar-sitio.yml` corrió 4 veces en 3 días, no cada 6 horas (el cron de GitHub se atrasa).
+
+**Pendiente**:
+- Copia semanal de la base: falta que el líder ponga `SUPABASE_DB_URL` (Session pooler) en `.env.local`. `pg_dump` 17 ya está instalado fuera del repositorio.
+- Decisión del líder: aplicar `20261110160000` en producción y revisar si el PDF reeditado cambió cifras.
+- La #436 (`/transparencia`) no tiene etiqueta de versión.
+
+**Siguiente**: con la conexión puesta, `pg_dump` de la base a una carpeta fuera del repositorio, conservando las cuatro más recientes, y anotarlo en la 13.17.
+
 ## 2026-12-12 (revisión de los PR de Ale y Cris)
 
 - **Fusionado el 439 de Cris** (`cf10bb5`): cobertura de pruebas de puntaje en 13.8 y contraste parcial de fuentes en `docs/datos/contraste-parcial-issue-422.md`. Se verificaron todas sus afirmaciones. Se fusionó aunque la casilla «Leí y entiendo» quedó sin marcar (mismo criterio que con los PR 396 a 400).
