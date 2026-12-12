@@ -6,10 +6,24 @@ Cada fusión a `main` dispara una compilación en Cloudflare (Workers Builds) qu
 
 **Resumen al 9-dic (desde el 27-nov):** 79 fusiones; 66 publicadas, 3 con compilación fallida y 10 sin compilación propia. Una compilación fallida no cambia el sitio: Cloudflare mantiene la versión anterior. Las tres fallas son del 30-nov entre las 20:13 y las 21:14 (registro de compilación en el panel de Cloudflare, leído el 9-dic): en `96f11a2` y `4a6a66a`, la API de Cloudflare rechazó la subida de la versión con un error desconocido (código 10002), después de compilar bien; en `35b2812`, el token de compilación pertenecía a una cuenta que ya no estaba en la organización. Ninguna fue un defecto del código, y las compilaciones siguientes funcionaron con el token actual. Las fusiones «sin compilación propia» llegaron seguidas de otra y quedaron incluidas en la compilación siguiente.
 
+**Del 9-dic (20:43) al 12-dic:** 12 fusiones más (#431 a #439 y #441 a #443), todas publicadas, según la misma verificación leída el 12-dic. La única con código es la #436 (`/transparencia`); no tiene etiqueta de versión propia.
+
 **Verificación posterior.** Antes del 9-dic no se anotó por despliegue. Desde el 9-dic, el flujo `.github/workflows/vigilar-sitio.yml` comprueba cada 6 horas que el sitio publicado cargue carreras. **Desde ahora:** al fusionar, agregar la fila arriba de la tabla con el resultado de la compilación y de la verificación.
 
 | Fecha y hora | PR | Commit o versión de Cloudflare | Tipo | Autor | Resultado | Versión |
 |---|---|---|---|---|---|---|
+| 2026-12-12 20:03 | #441 | `9609415` | docs | Alejandro Tapia | Publicada |  |
+| 2026-12-12 17:03 | #443 | `479df52` | docs | rafajaque | Publicada |  |
+| 2026-12-12 16:58 | #442 | `8db3b14` | docs | rafajaque | Publicada |  |
+| 2026-12-12 16:50 | #439 | `cf10bb5` | docs | Cristobal Rojas Perez | Publicada |  |
+| 2026-12-09 21:41 | #438 | `633df7e` | docs | rafajaque | Publicada |  |
+| 2026-12-09 21:37 | #437 | `cc030c6` | docs | rafajaque | Publicada |  |
+| 2026-12-09 21:35 | #436 | `3e21ab8` | feat | rafajaque | Publicada; `/transparencia` respondió 200 en producción (bitácora del 9-dic) |  |
+| 2026-12-09 21:16 | #435 | `92e6742` | docs | rafajaque | Publicada |  |
+| 2026-12-09 20:57 | #434 | `594b07d` | docs | rafajaque | Publicada |  |
+| 2026-12-09 20:53 | #433 | `84c2079` | docs | rafajaque | Publicada |  |
+| 2026-12-09 20:50 | #432 | `d18e51a` | docs | rafajaque | Publicada |  |
+| 2026-12-09 20:43 | #431 | `ebe6598` | docs | rafajaque | Publicada |  |
 | 2026-12-09 20:40 | — | `8ec15d89` | ensayo | Claude (pedido del líder) | Vuelta a la versión actual con «Promote version» en 6,4 s; portada, búsqueda y `/privacidad` en 200 | |
 | 2026-12-09 20:40 | — | `f3764548` | ensayo | Claude (pedido del líder) | **Ensayo de reversa** (13.16) a la versión del #429 en 7,6 s; portada, búsqueda y `/privacidad` en 200 | |
 | 2026-12-09 20:35 | #430 | `02d66f5` | docs | rafajaque | Publicada | |
