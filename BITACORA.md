@@ -8,6 +8,7 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 - **Restauración de prueba (13.17), PR 444.** Se hizo en un PostgreSQL 17 local, con los binarios en zip y sin servicio de Windows, usando `_simular_supabase.sql` y las 15 migraciones. Tardó 17 min 11 s (unos 6 de máquina). Conteos y contenido fila a fila iguales a producción. Quedan 159 marcas.
 - **Despliegues 431 a 443**, registrados en este PR: todos publicados.
 - **PR 445**: `fix/crisis-ahorcar` rebasada sobre `main`, 424 de 424 pruebas. El autor es Claude, así que la fusiona el líder.
+- **Primera copia semanal de producción**, a las 20:00, con `scripts/copia_base.py` (PR 444): 4.017.887 bytes, 25 tablas, 11.364 variantes, 11 s, en `~/copias-agencia`. Se restauró en la base local sobre `_simular_supabase.sql` con los mismos conteos que producción. Sin la simulación da 23 errores por `auth.users` y los roles. El líder puso `SUPABASE_DB_URL` en `.env.local`; quedaron los corchetes de `[YOUR-PASSWORD]` y faltaba el nombre de la variable. Claude arregló las dos cosas sin leer la clave, y ahora el script explica el error de los corchetes.
 
 **Callejones y hallazgos**:
 - El DEMRE reeditó el PDF de la oferta 2027 el 13-nov con la misma dirección, y `cargar_demre.py` ya no lo lee (2.165 filas «partidas»). No es por pypdf: se probaron las versiones 4.3.1 a 6.21.4 y todas dan lo mismo.
@@ -18,11 +19,10 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 - `vigilar-sitio.yml` corrió 4 veces en 3 días, no cada 6 horas (el cron de GitHub se atrasa).
 
 **Pendiente**:
-- Copia semanal de la base: `scripts/copia_base.py` quedó en el PR 444, ensayado contra la base local (4 MB, se restaura en 2 s). Falta que el líder ponga `SUPABASE_DB_URL` (Session pooler) en `.env.local`: la línea está comentada al final del archivo. Claude no escribe la contraseña, y la sesión de GitHub del panel también expiró.
 - Decisión del líder: aplicar `20261110160000` en producción y revisar si el PDF reeditado cambió cifras.
 - La #436 (`/transparencia`) no tiene etiqueta de versión.
 
-**Siguiente**: con la conexión puesta, `python scripts/copia_base.py --bin <carpeta de PostgreSQL 17>/bin` y anotar la primera copia en la 13.17. Ojo: Supabase avisa un mantenimiento el 15-dic de 11:15 a 12:15.
+**Siguiente**: el líder fusiona los PR 444, 445 y 446. La próxima copia es el 19-dic, con `python scripts/copia_base.py --bin <carpeta de PostgreSQL 17>/bin`. Ojo: Supabase avisa un mantenimiento el 15-dic de 11:15 a 12:15.
 
 ## 2026-12-12 (revisión de los PR de Ale y Cris)
 
