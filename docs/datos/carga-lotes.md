@@ -223,6 +223,8 @@ delete from indicador where fuente_id = (select id from fuente where organismo =
 
 Se carga después de los lotes 1 a 8.
 
+> **Aviso (12-dic-2026, restauración de prueba).** Hoy este lote no se rehace desde el PDF publicado. El DEMRE volvió a publicar la oferta 2027 el 13-nov con la misma dirección, y en la nueva edición cada fila llega en un solo trozo de texto: `cargar_demre.py` carga 9 filas y deja 2.165 para revisar a mano. Con el `demre.csv` del 10-nov, `generar_lotes_demre.py` se detiene en las 9 filas partidas leídas a mano (PR 144). Los lotes 9 y 10 de producción son del 9-nov, y el 11 nunca se cargó (falta la migración `20261110160000`, ver `supabase/README.md`). Detalle en `docs/datos/restauracion-prueba-2026-12-12.md`.
+
 **Generar:**
 
 ```bash
