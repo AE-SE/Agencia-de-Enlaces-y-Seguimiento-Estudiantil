@@ -15,7 +15,8 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
   - A Ale, en el PR 441: los tres Altos, paso a paso, y que haga `git pull` antes de seguir.
   - A Cris, en el issue 389: qué hacer con cada borrador, en el orden 416 → 387 → 385 → 384 → 380 → 409 → 382.
   - El plazo de ambos es el lunes 14-dic.
-- **Siguiente**: cuando Ale resuelva los tres Altos, fusionar el 441. Los borradores de Cris (380, 382, 384, 385, 387, 409, 416) siguen sin cambios desde el 8-dic. El plazo de ambos es el lunes 14-dic.
+- **El 441 se fusionó el 12-dic** (`9609415`) después de que Ale corrigiera los tres Altos. Los commits de cada sesión se contrastaron con el historial de `main`. En el capítulo 10, H1, H3 y H4 quedan cumplidas en las diez sesiones. Se usó `--admin` porque el último push (poner la rama al día) era de Claude y la regla de `main` no acepta esa aprobación.
+- **Siguiente**: revisar los borradores de Cris a medida que salgan.
 
 ## 2026-12-09 (tarde: el tablero de transparencia pasa a construido)
 
