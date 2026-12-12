@@ -41,6 +41,11 @@ const EXPLICITAS = [
   'me estoy haciendo daño otra vez',
   'me tomé un frasco de pastillas',
   'mejor me muero',
+  // Omisión del detector anotada en docs/revision-profesional-crisis.md.
+  'me voy a ahorcar',
+  'Me quiero ahorcar',
+  'me voy ahorcar',
+  'creo que me ahorco',
 ];
 
 const IMPLICITAS = [
