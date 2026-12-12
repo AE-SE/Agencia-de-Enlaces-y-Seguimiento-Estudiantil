@@ -2,6 +2,17 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-12 (revisión de los PR de Ale y Cris)
+
+- **Fusionado el 439 de Cris** (`cf10bb5`): cobertura de pruebas de puntaje en 13.8 y contraste parcial de fuentes en `docs/datos/contraste-parcial-issue-422.md`. Se verificaron todas sus afirmaciones. Se fusionó aunque la casilla «Leí y entiendo» quedó sin marcar (mismo criterio que con los PR 396 a 400).
+- **FUAS**: el 12-dic el portal oficial dice preselección el **14-ene-2027**. `plazos_2027.json` la mantiene como «fecha pendiente» (PR 339) porque otra fuente decía 15. No se cambió.
+- **El 441 de Ale tiene tres hallazgos Altos**, comentados en el PR:
+  1. Las versiones probadas no calzan con las fechas: a P1 a P5 (25 al 27-nov) se les asigna `d0174cf`, del 30-nov.
+  2. La Tabla A marca los pares A y B en P1 a P5, que usaron otras carreras.
+  3. Se quitó la limitación «tareas en secuencia» sin dejar escrito quién lo comprobó.
+- Claude agregó en su rama (`ed5c9e2`) que las 10 personas ya habían ingresado y que solo 5 vieron el espacio publicitario. Con esa limitación, H1/H3/H4 dicen cómo le fue a quien ya ingresó, no al público principal.
+- **Siguiente**: cuando Ale resuelva los tres Altos, fusionar el 441. Los borradores de Cris (380, 382, 384, 385, 387, 409, 416) siguen sin cambios desde el 8-dic. El plazo de ambos es el lunes 14-dic.
+
 ## 2026-12-09 (tarde: el tablero de transparencia pasa a construido)
 
 - El líder decidió reclasificar RF-64 (tablero de transparencia) de Won't a **Could construido**.
