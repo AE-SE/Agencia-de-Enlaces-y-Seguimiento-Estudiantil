@@ -18,11 +18,11 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 - `vigilar-sitio.yml` corrió 4 veces en 3 días, no cada 6 horas (el cron de GitHub se atrasa).
 
 **Pendiente**:
-- Copia semanal de la base: falta que el líder ponga `SUPABASE_DB_URL` (Session pooler) en `.env.local`. `pg_dump` 17 ya está instalado fuera del repositorio.
+- Copia semanal de la base: `scripts/copia_base.py` quedó en el PR 444, ensayado contra la base local (4 MB, se restaura en 2 s). Falta que el líder ponga `SUPABASE_DB_URL` (Session pooler) en `.env.local`: la línea está comentada al final del archivo. Claude no escribe la contraseña, y la sesión de GitHub del panel también expiró.
 - Decisión del líder: aplicar `20261110160000` en producción y revisar si el PDF reeditado cambió cifras.
 - La #436 (`/transparencia`) no tiene etiqueta de versión.
 
-**Siguiente**: con la conexión puesta, `pg_dump` de la base a una carpeta fuera del repositorio, conservando las cuatro más recientes, y anotarlo en la 13.17.
+**Siguiente**: con la conexión puesta, `python scripts/copia_base.py --bin <carpeta de PostgreSQL 17>/bin` y anotar la primera copia en la 13.17. Ojo: Supabase avisa un mantenimiento el 15-dic de 11:15 a 12:15.
 
 ## 2026-12-12 (revisión de los PR de Ale y Cris)
 
