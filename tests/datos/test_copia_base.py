@@ -64,6 +64,13 @@ class EnvLocal(unittest.TestCase):
             ruta.write_text("SUPABASE_DB_URL=postgresql://h/db\n", encoding="utf-8-sig")
             self.assertIn("SUPABASE_DB_URL", c.leer_env_local(ruta))
 
+    def test_avisa_los_corchetes_sin_mostrar_la_clave(self):
+        with self.assertRaises(ValueError) as e:
+            c.separar_clave("postgresql://postgres.ref:[secreta]@h.pooler.supabase.com:5432/postgres")
+        self.assertIn("corchetes", str(e.exception))
+        self.assertNotIn("secreta", str(e.exception))
+        self.assertTrue(e.exception.__suppress_context__)
+
 
 if __name__ == "__main__":
     unittest.main()

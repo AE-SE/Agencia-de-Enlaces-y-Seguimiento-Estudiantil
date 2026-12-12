@@ -76,7 +76,14 @@ def sobrantes(nombres: list, conservar: int) -> list:
 def separar_clave(url: str) -> tuple:
     """Quita la contraseña de la cadena: viaja aparte en PGPASSWORD, no en la línea de comandos,
     donde otros procesos del equipo la podrían ver."""
-    partes = urlsplit(url)
+    try:
+        partes = urlsplit(url)
+    except ValueError:
+        # urlsplit lee «:[clave]@» como una dirección IPv6 y falla. Pasa cuando quedan los
+        # corchetes de [YOUR-PASSWORD] (ocurrió en la primera copia). «from None» evita que el
+        # error original, que podría traer parte de la cadena, llegue a la pantalla.
+        raise ValueError("SUPABASE_DB_URL no se pudo leer. Si la contraseña quedó entre "
+                         "corchetes, como en [YOUR-PASSWORD], quítalos.") from None
     if partes.password is None:
         return url, ""
     usuario = partes.netloc.rsplit("@", 1)[0].split(":", 1)[0]
@@ -134,7 +141,10 @@ def main(argv=None) -> int:
     for resto in destino.glob(f"{PREFIJO}*{EXTENSION}.parcial"):
         resto.unlink()
 
-    sin_clave, clave = separar_clave(url)
+    try:
+        sin_clave, clave = separar_clave(url)
+    except ValueError as e:
+        sys.exit(f"Error: {e}")
     entorno = {**os.environ, "PGPASSWORD": clave} if clave else dict(os.environ)
     inicio = datetime.now()
 
