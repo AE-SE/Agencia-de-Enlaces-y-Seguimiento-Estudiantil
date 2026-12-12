@@ -66,6 +66,10 @@ Comparación fila a fila con producción: las 11.364 variantes (código SIES, c�
 3. **Producción no tiene la migración `20261110160000_nombres_verificados_programa.sql`**: la API responde que `programa.nombre_oficial` y `programa.nombre_verificado` no existen. Por eso el lote 11 (tildes de los nombres de carrera) nunca se cargó. El sitio no usa esas columnas, así que no falla nada. Las migraciones `20261119120000`, `20261120200000` y `20261120210000` sí están aplicadas (la API muestra sus columnas), pero el registro de `supabase/README.md` no las anotaba. Se corrigió el registro. Aplicar la que falta en producción lo decide la jefatura.
 4. **Los productos intermedios del DEMRE solo existen en el computador del jefe de proyecto** (`datos/procesados/`, fuera de git): `demre.csv` del 10-nov y los lotes 9, 10 y 13. Con el PDF reeditado y el «Archivo D» detrás de un reCAPTCHA, hoy no se pueden rehacer solo desde los archivos públicos. La copia semanal de la base (decisión del 9-dic) es lo que cubre ese hueco.
 
+## Copia semanal
+
+`scripts/copia_base.py` hace la copia decidida el 9-dic: `pg_dump` del esquema `public` a `~/copias-agencia` (o `--destino`, nunca dentro del repositorio), comprobación con `pg_restore --list`, huella SHA-256 y retención de las cuatro más recientes. Lee `SUPABASE_DB_URL` de `.env.local` y no la imprime. Ensayado el 12-dic contra la base restaurada: cinco copias seguidas (la quinta borró la más antigua), archivo de 4.004.605 bytes con 25 tablas, restaurado en 2 s con 11.364 variantes. **La primera copia de producción queda pendiente** de que el jefe de proyecto ponga la cadena de conexión en `.env.local`.
+
 ## Cómo repetirla
 
 ```powershell
