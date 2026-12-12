@@ -21,9 +21,12 @@ Qué copia: solo el esquema `public`, que es donde están todas las tablas del p
 realtime) no tienen datos del proyecto (no hay cuentas) y chocarían al restaurar.
 
 Restaurar una copia (nunca sobre la base del sitio sin decisión de la jefatura):
+      psql --dbname <cadena de la base destino> -f scripts/antes_de_restaurar_copia.sql
       pg_restore --dbname <cadena de la base destino> --no-owner base-AAAA-MM-DD_HHMMSS.dump
-En un PostgreSQL común, antes aplicar supabase/tests/_simular_supabase.sql. El aviso
-«schema "public" already exists» es esperable. Ensayado el 12-dic-2026: 2 s, 11.364 variantes.
+El primer paso no es opcional: sin él, anon queda con todos los permisos sobre todas las
+tablas (ver ese archivo). En un PostgreSQL común, antes de los dos aplicar
+supabase/tests/_simular_supabase.sql. El aviso «schema "public" already exists» es esperable.
+Ensayado el 12-dic-2026: 2 s, 11.364 variantes, y permisos, RLS y políticas iguales al original.
 """
 import argparse
 import hashlib
@@ -162,7 +165,9 @@ def main(argv=None) -> int:
     final = destino / nombre
     parcial = destino / (nombre + ".parcial")
     r = subprocess.run(
-        [pg_dump, "--format=custom", "--schema=public", "--no-owner", "--no-privileges",
+        # Sin --no-privileges: los grant y revoke de las migraciones son parte de la seguridad
+        # (quién puede leer qué tabla) y se tienen que restaurar con los datos.
+        [pg_dump, "--format=custom", "--schema=public", "--no-owner",
          "--file", str(parcial), "--dbname", sin_clave],
         capture_output=True, text=True, encoding="utf-8", errors="replace", env=entorno)
     if r.returncode != 0:
