@@ -12,7 +12,7 @@ Cada fusión a `main` dispara una compilación en Cloudflare (Workers Builds) qu
 
 | Fecha y hora | PR | Commit o versión de Cloudflare | Tipo | Autor | Resultado | Versión |
 |---|---|---|---|---|---|---|
-| 2026-12-12 20:03 | #441 | `9609415` | docs | JovenGit | Publicada |  |
+| 2026-12-12 20:03 | #441 | `9609415` | docs | Alejandro Tapia | Publicada |  |
 | 2026-12-12 17:03 | #443 | `479df52` | docs | rafajaque | Publicada |  |
 | 2026-12-12 16:58 | #442 | `8db3b14` | docs | rafajaque | Publicada |  |
 | 2026-12-12 16:50 | #439 | `cf10bb5` | docs | Cristobal Rojas Perez | Publicada |  |
