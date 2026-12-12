@@ -7,9 +7,10 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 **Hecho**:
 - **Restauración de prueba (13.17), PR 444.** Se hizo en un PostgreSQL 17 local, con los binarios en zip y sin servicio de Windows, usando `_simular_supabase.sql` y las 15 migraciones. Tardó 17 min 11 s (unos 6 de máquina). Conteos y contenido fila a fila iguales a producción. Quedan 159 marcas.
 - **Despliegues 431 a 443**, registrados en este PR: todos publicados.
-- **PR 445**: `fix/crisis-ahorcar` rebasada sobre `main`, 424 de 424 pruebas. El autor es Claude, así que la fusiona el líder.
+- **PR 445**: `fix/crisis-ahorcar` rebasada sobre `main`, 424 de 424 pruebas.
 - **Primera copia semanal de producción**, a las 20:06, con `scripts/copia_base.py` (PR 444): 4.036.832 bytes, 25 tablas, 11.364 variantes, 11 s, en `~/copias-agencia`. Se restauró en local con los mismos conteos, permisos, RLS y políticas. El líder puso `SUPABASE_DB_URL` en `.env.local`. Quedaron los corchetes de `[YOUR-PASSWORD]` y faltaba el nombre de la variable; Claude arregló las dos cosas sin leer la clave.
 - **Revisión de los PR 444 y 446** (a pedido del líder). Hallazgo Alto, arreglado: la primera copia, de las 20:00, usaba `--no-privileges`. Al restaurarla en Supabase, los permisos por defecto dejaban a `anon` con todo sobre todas las tablas, también `alerta_crisis`. RLS seguía activo, pero se perdía la capa de la migración `20261104010000`. Ahora la copia guarda los permisos, y restaurar tiene un paso previo, `scripts/antes_de_restaurar_copia.sql`. La copia de las 20:00 se borró. También se arreglaron tres cosas: la 13.17 decía que la copia estaba fuera del computador del líder, quedaban «14 migraciones» en cuatro lugares, y el conteo de marcas pasó a 133 tras el #441.
+- **Fusionados a pedido del líder**, con un solo commit cada uno y todos los checks en verde: #446 (20:10), #444 (20:12) y #445 (20:18, rebasado otra vez y con las 424 pruebas pasando). Cloudflare publicó los tres. Los despliegues #444 a #447 quedan en `docs/despliegues.md`.
 
 **Callejones y hallazgos**:
 - El DEMRE reeditó el PDF de la oferta 2027 el 13-nov con la misma dirección, y `cargar_demre.py` ya no lo lee (2.165 filas «partidas»). No es por pypdf: se probaron las versiones 4.3.1 a 6.21.4 y todas dan lo mismo.
@@ -21,9 +22,9 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
 **Pendiente**:
 - Decisión del líder: aplicar `20261110160000` en producción y revisar si el PDF reeditado cambió cifras.
-- La #436 (`/transparencia`) no tiene etiqueta de versión.
+- La #436 (`/transparencia`) y la #445 (crisis) no tienen etiqueta de versión.
 
-**Siguiente**: el líder fusiona los PR 444, 445 y 446, y decide si la copia se guarda también en un segundo lugar (hoy queda en el mismo computador que `datos/procesados/`). La próxima copia es el 19-dic, con `python scripts/copia_base.py --bin <carpeta de PostgreSQL 17>/bin`. Ojo: Supabase avisa un mantenimiento el 15-dic de 11:15 a 12:15.
+**Siguiente**: el líder decide si la copia se guarda también en un segundo lugar (hoy queda en el mismo computador que `datos/procesados/`). La próxima copia es el 19-dic, con `python scripts/copia_base.py --bin <carpeta de PostgreSQL 17>/bin`. Ojo: Supabase avisa un mantenimiento el 15-dic de 11:15 a 12:15.
 
 ## 2026-12-12 (revisión de los PR de Ale y Cris)
 
