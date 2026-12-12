@@ -66,6 +66,15 @@ Más adelante, cuando haya más migraciones, conviene usar la línea de comandos
 | `20261109200000_rendimiento_politicas_e_indices.sql` | 2026-11-09 | Líder (@rafajaque), con asistencia de Claude | 15 políticas nuevas, 0 con `auth.uid()` sin envolver; misma prueba de RLS contra producción (revertida) con los mismos resultados que antes. Asesor de rendimiento: 0 errores y 0 avisos (antes 12). Quedan 36 sugerencias: "índice sin uso" (base vacía, incluye los nuevos) y claves foráneas sin índice que antes no se mostraban (`seguimiento`, `solicitud_derecho`, `requisito_admision`, `tramo_ingreso_sies`, `vacante_admision`). Aplicada desde el editor SQL, con el hash del texto cargado igual al del archivo de `main` (`a591c823b04fcbcf`) |
 | `20261202120000_vigencia_variante.sql` | 2026-12-02 | Claude, a pedido del líder (@rafajaque) | Antes: la API respondía 42703 (columna inexistente). Después: `programa_variante.recibe_estudiantes_nuevos` existe y la vista `variante_busqueda` la expone a `anon`. Aplicada desde el editor SQL dentro de `begin`/`commit`, ya fusionada en `main` (PR 391). Luego se cargó el lote 16 (ver `docs/datos/carga-lotes.md`, 16 bis) |
 
+**Comprobado el 2026-12-12** por la API pública, en la restauración de prueba (`docs/datos/restauracion-prueba-2026-12-12.md`):
+
+| Migración | Estado en producción | Cómo se comprobó |
+|---|---|---|
+| `20261110160000_nombres_verificados_programa.sql` | **No aplicada.** Por eso nunca se cargó el lote 11 (tildes de los nombres de carrera). El sitio no usa estas columnas | `programa.nombre_oficial` y `programa.nombre_verificado` responden 42703 (columna inexistente). Aplicarla lo decide el líder |
+| `20261119120000_nota_de_indicador.sql` | Aplicada; fecha y autor sin registro | `indicador.nota` existe |
+| `20261120200000_vista_busqueda_variantes.sql` | Aplicada; fecha y autor sin registro | La vista `variante_busqueda` responde |
+| `20261120210000_vista_busqueda_largo_institucion.sql` | Aplicada; fecha y autor sin registro | `variante_busqueda.largo_institucion` existe |
+
 ### Revisión de la base en producción (2026-11-09)
 
 Hecha desde el panel, solo lectura, después de aplicar las migraciones hasta `20261109100000`.
