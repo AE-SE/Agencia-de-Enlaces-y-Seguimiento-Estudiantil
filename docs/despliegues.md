@@ -6,12 +6,16 @@ Cada fusión a `main` dispara una compilación en Cloudflare (Workers Builds) qu
 
 **Resumen al 9-dic (desde el 27-nov):** 79 fusiones; 66 publicadas, 3 con compilación fallida y 10 sin compilación propia. Una compilación fallida no cambia el sitio: Cloudflare mantiene la versión anterior. Las tres fallas son del 30-nov entre las 20:13 y las 21:14 (registro de compilación en el panel de Cloudflare, leído el 9-dic): en `96f11a2` y `4a6a66a`, la API de Cloudflare rechazó la subida de la versión con un error desconocido (código 10002), después de compilar bien; en `35b2812`, el token de compilación pertenecía a una cuenta que ya no estaba en la organización. Ninguna fue un defecto del código, y las compilaciones siguientes funcionaron con el token actual. Las fusiones «sin compilación propia» llegaron seguidas de otra y quedaron incluidas en la compilación siguiente.
 
-**Del 9-dic (20:43) al 12-dic:** 12 fusiones más (#431 a #439 y #441 a #443), todas publicadas, según la misma verificación leída el 12-dic. La única con código es la #436 (`/transparencia`); no tiene etiqueta de versión propia.
+**Del 9-dic (20:43) al 12-dic:** 16 fusiones más (#431 a #439 y #441 a #447), todas publicadas, según la misma verificación leída el 12-dic. Dos traen código: la #436 (`/transparencia`) y la #445 (detector de crisis, `lib/ia/crisis.ts`). Ninguna de las dos tiene etiqueta de versión propia.
 
 **Verificación posterior.** Antes del 9-dic no se anotó por despliegue. Desde el 9-dic, el flujo `.github/workflows/vigilar-sitio.yml` comprueba cada 6 horas que el sitio publicado cargue carreras. **Desde ahora:** al fusionar, agregar la fila arriba de la tabla con el resultado de la compilación y de la verificación.
 
 | Fecha y hora | PR | Commit o versión de Cloudflare | Tipo | Autor | Resultado | Versión |
 |---|---|---|---|---|---|---|
+| 2026-12-12 20:18 | #445 | `71e86ce` | fix | rafajaque | Publicada |  |
+| 2026-12-12 20:12 | #444 | `c2b0b32` | docs | rafajaque | Publicada |  |
+| 2026-12-12 20:10 | #446 | `52f6668` | docs | rafajaque | Publicada |  |
+| 2026-12-12 20:03 | #447 | `d736f65` | docs | rafajaque | Publicada |  |
 | 2026-12-12 20:03 | #441 | `9609415` | docs | Alejandro Tapia | Publicada |  |
 | 2026-12-12 17:03 | #443 | `479df52` | docs | rafajaque | Publicada |  |
 | 2026-12-12 16:58 | #442 | `8db3b14` | docs | rafajaque | Publicada |  |
