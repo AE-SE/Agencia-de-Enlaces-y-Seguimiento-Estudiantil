@@ -11,6 +11,10 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
   2. La Tabla A marca los pares A y B en P1 a P5, que usaron otras carreras.
   3. Se quitó la limitación «tareas en secuencia» sin dejar escrito quién lo comprobó.
 - Claude agregó en su rama (`ed5c9e2`) que las 10 personas ya habían ingresado y que solo 5 vieron el espacio publicitario. Con esa limitación, H1/H3/H4 dicen cómo le fue a quien ya ingresó, no al público principal.
+- **Mensajes enviados el 12-dic**:
+  - A Ale, en el PR 441: los tres Altos, paso a paso, y que haga `git pull` antes de seguir.
+  - A Cris, en el issue 389: qué hacer con cada borrador, en el orden 416 → 387 → 385 → 384 → 380 → 409 → 382.
+  - El plazo de ambos es el lunes 14-dic.
 - **Siguiente**: cuando Ale resuelva los tres Altos, fusionar el 441. Los borradores de Cris (380, 382, 384, 385, 387, 409, 416) siguen sin cambios desde el 8-dic. El plazo de ambos es el lunes 14-dic.
 
 ## 2026-12-09 (tarde: el tablero de transparencia pasa a construido)
