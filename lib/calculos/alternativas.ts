@@ -16,6 +16,10 @@
 //   (decisión del líder, 23-nov): en orden de código, las primeras eran todas de la misma institución, y
 //   eso se leía como una recomendación de esa institución.
 // - Una carrera del sistema centralizado sin corte publicado no entra: no se puede decir si es alcanzable.
+// - Si la meta no tiene corte (una de cada cuatro del sistema centralizado: los datos abiertos del DEMRE no alcanzan para calcularlo),
+//   no hay con qué comparar. Antes solo quedaban las de fuera del sistema centralizado, y a quien apunta a la
+//   universidad se le mostraban solo CFT e IP. Ahora van también las del sistema centralizado, sin comparar puntaje,
+//   con la misma regla neutral de la lista sin puntaje: una por institución, en orden de código (líder, 13-dic).
 // - Sin puntaje único: no se mezclan empleabilidad, duración ni arancel en una nota con pesos que la
 //   persona no eligió. Y el tipo no tiene ningún campo de cliente: la condición de cliente no puede
 //   influir (AGENTS.md, 1).
@@ -36,6 +40,8 @@ export type CarreraComparable = {
 export type Alternativas<T extends CarreraComparable> = {
   // Del sistema centralizado, con corte igual o menor al de la meta, de la más cercana a la más lejana.
   conCorte: T[];
+  // Del sistema centralizado, cuando la meta no tiene corte: sin comparar puntaje, una por institución.
+  centralizadasSinComparar: T[];
   // Fuera del sistema centralizado: no piden ese puntaje.
   sinPuntajeCentralizado: T[];
 };
@@ -62,12 +68,24 @@ export function aComparable(carrera: Pick<Carrera, 'codigo_sies' | 'region' | 'i
 
 const porCodigo = (a: CarreraComparable, b: CarreraComparable) => a.codigo_sies.localeCompare(b.codigo_sies);
 
+// En orden de código y una por institución: en orden de código, las primeras eran todas de la misma institución,
+// y eso se leía como una recomendación de esa institución. Sin nombre de institución no se puede agrupar y entra.
+function unaPorInstitucion<T extends CarreraComparable>(carreras: readonly T[]): T[] {
+  const vistas = new Set<string>();
+  return [...carreras].sort(porCodigo).filter((c) => {
+    if (c.institucion === undefined) return true;
+    if (vistas.has(c.institucion)) return false;
+    vistas.add(c.institucion);
+    return true;
+  });
+}
+
 export function alternativasCercanas<T extends CarreraComparable>(
   meta: CarreraComparable,
   carreras: readonly T[],
   { excluir = [], limite }: OpcionesAlternativas = {},
 ): Alternativas<T> {
-  const vacio: Alternativas<T> = { conCorte: [], sinPuntajeCentralizado: [] };
+  const vacio: Alternativas<T> = { conCorte: [], centralizadasSinComparar: [], sinPuntajeCentralizado: [] };
   if (meta.area === null) return vacio;
 
   const fuera = new Set([meta.codigo_sies, ...excluir]);
@@ -83,21 +101,19 @@ export function alternativasCercanas<T extends CarreraComparable>(
           .filter((c) => c.admision_centralizada !== false && c.puntaje_corte !== null && c.puntaje_corte <= corteMeta)
           .sort((a, b) => corteMeta - a.puntaje_corte! - (corteMeta - b.puntaje_corte!) || porCodigo(a, b));
 
-  const vistas = new Set<string>();
-  const sinPuntajeCentralizado = cercanas
-    .filter((c) => c.admision_centralizada === false)
-    .sort(porCodigo)
-    .filter((c) => {
-      if (c.institucion === undefined) return true;
-      if (vistas.has(c.institucion)) return false;
-      vistas.add(c.institucion);
-      return true;
-    });
+  // Solo si la meta es (o puede ser) del sistema centralizado: a una meta de fuera no se le compara con él.
+  const centralizadasSinComparar =
+    corteMeta === null && meta.admision_centralizada !== false
+      ? unaPorInstitucion(cercanas.filter((c) => c.admision_centralizada !== false))
+      : [];
+
+  const sinPuntajeCentralizado = unaPorInstitucion(cercanas.filter((c) => c.admision_centralizada === false));
 
   // Un límite negativo no debe cortar desde el final (slice lo haría): se trata como cero.
   const tope = limite === undefined ? undefined : Math.max(0, limite);
   return {
     conCorte: conCorte.slice(0, tope),
+    centralizadasSinComparar: centralizadasSinComparar.slice(0, tope),
     sinPuntajeCentralizado: sinPuntajeCentralizado.slice(0, tope),
   };
 }

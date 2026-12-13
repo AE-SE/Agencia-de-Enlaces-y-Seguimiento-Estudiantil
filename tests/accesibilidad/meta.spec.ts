@@ -193,6 +193,26 @@ test('alternativas cercanas: pide solo área y región, muestra las candidatas y
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test('alternativas cercanas: si la meta no tiene corte, muestra las del sistema centralizado sin comparar', async ({ page }) => {
+  // Una de cada cuatro carreras del sistema centralizado no tiene corte. Antes solo se mostraban CFT e IP.
+  const metaSinCorte = { codigo_sies: 'I97S1C1J1V1', carrera: 'Obstetricia', institucion: 'Universidad Otra', sede: 'Santiago', region: 'Metropolitana', href: '/carreras/universidad-otra/obstetricia-santiago-i97s1c1j1v1', area: 'Salud', puntaje_corte: null, admision_centralizada: true };
+  await page.addInitScript((valor) => localStorage.setItem('agencia:preferencias:v1', valor), JSON.stringify([metaSinCorte]));
+  await page.route('**/api/alternativas*', (ruta) => ruta.fulfill({ json: CANDIDATAS }));
+  await ir(page, '/meta');
+  const seccion = page.getByRole('region', { name: 'Alternativas cercanas a tu meta' });
+  await expect(seccion.getByText('No tenemos el puntaje de corte de tu meta, así que no podemos compararlo', { exact: false })).toBeVisible();
+  await expect(seccion.getByRole('link', { name: 'ficha', exact: true })).toHaveAttribute('href', metaSinCorte.href);
+  await expect(seccion.getByRole('heading', { name: 'Del sistema centralizado, sin comparar puntajes' })).toBeVisible();
+  await expect(seccion.getByRole('link', { name: 'Kinesiología' })).toBeVisible();
+  // Sin comparar: no se muestra el corte de la alternativa como si se pudiera contrastar con la meta.
+  await expect(seccion.getByText('Puntaje de corte del año anterior')).toHaveCount(0);
+  await expect(seccion.getByRole('link', { name: 'Técnico en Enfermería' })).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).withTags(ETIQUETAS_WCAG).analyze();
+  expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+  await page.setViewportSize({ width: 360, height: 900 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test('alternativas cercanas: si falla, lo dice sin culpa y deja intentar de nuevo', async ({ page }) => {
   let llamadas = 0;
   await page.route('**/api/alternativas*', async (ruta) => {
