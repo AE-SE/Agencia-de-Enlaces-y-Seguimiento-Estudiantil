@@ -2,6 +2,11 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-13 (noche: Parte I y Parte II unificadas)
+
+**Hecho**: contraste de las dos partes por tema (cifras, objetivos, dinero, producto), con 4 agentes lector y verificación en el texto. El líder eligió no tocar la Parte I y agregar a la Parte II la Tabla C.1 «Qué cambió desde la Parte I» (14 filas: fechas de la medición, EAEC, entrevistas, hipótesis, I-OE2, Lighthouse, comparador, asistente, tablero, TRL, Ley 21.855, planes gratuitos, SIES 2026–2027 y aporte de $30.000). Arreglos en la Parte II: fechas reales de la medición (25-nov al 3-dic) donde quedaba el plan, RF-17 rotulado «elaboración propia», «variantes de carrera», horas «reconstruidas» en 11.4, dos limitaciones nuevas en 10.9 (EAEC y 3 de 5 entrevistas), cambio de cálculo de I-OE2 declarado, H1 a H5 sin atribuirle la numeración a la Parte I, Tailwind en 12.10.2, causas citadas a 2.4, sin menciones a ADR y siglas EAEC, INE y Minsal. Las marcas `[COMPLETAR]` siguen en 54.
+**Pendiente, decisión del líder**: (1) RACI de comparación y meta: la Parte II (Tabla 8.14 y Gantt) pone a Alejandro como R y la nota del 22-nov de la Parte I dice Cristóbal y Rafael; (2) base de mercado 557 (Parte I, 6–11 informes) o 431 (Parte II 8.3.1, 4–9); (3) unas 37 menciones a «repositorio» y «pull request» en los caps. 8 a 12.
+
 ## 2026-12-13 (noche: empleabilidad SIES 2026–2027)
 
 **Hecho**: el líder eligió cargar la base 2026–2027 «borrando y cargando» (excepción al ADR 0039 opción B, no implementada). Rama `datos/sies-empleabilidad-2026-2027`: cargador adaptado (hoja, encabezado «Código Institucional», tipos en singular, períodos de la metodología 2026–2027), lotes 07 y 08 que borran solo las filas de la fuente SIES dentro de su transacción, comparaciones y áreas regeneradas, ayuda (glosario y preguntas) y tablero de transparencia al día. Cruce: 8.195 de 11.364 carreras de la oferta con indicadores SIES (antes 7.948 con traspasos), 1.668 filas que cruzan, 155 carreras genéricas con comparación. Los lotes 1 a 6 generados desde el `carga.csv` nuevo son idénticos a los cargados: en producción solo van el 07 y el 08. Cuatro filas contrastadas con el buscador web de mifuturo.cl (Santo Tomás Téc. en Enfermería, UC Ing. Civil Industrial, U. de Chile Psicología y Derecho).
