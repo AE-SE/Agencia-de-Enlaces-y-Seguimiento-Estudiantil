@@ -1187,17 +1187,17 @@ Al cierre, 10 de 10 personas identificaron una alternativa compatible, mostraron
 
 #### Encuesta (EAEC) y entrevistas
 
-Complementan la prueba de usabilidad y no validan H1 a H5. Se aplican del 23 de noviembre al 4 de diciembre de 2026 (Parte I, 2.3.3 y 2.3.4) y sus celdas se llenan con el registro de la medición, que traen Alejandro Tapia y Cristóbal Rojas. Si los autores de la escala no dan el permiso, la encuesta no se aplica y se declara.
+Complementan la prueba de usabilidad y no validan H1 a H5. Se aplican del 23 de noviembre al 4 de diciembre de 2026 (Parte I, 2.3.3 y 2.3.4) y sus celdas se llenan con el registro de la medición, que traen Alejandro Tapia y Cristóbal Rojas. Si los autores de la escala no dan el permiso, la encuesta no se aplica y se declara. **La encuesta no se aplicó**: la solicitud de permiso quedó en borrador y no se envió (confirmado por la jefatura el 13 de diciembre de 2026), por lo que la Tabla 10.9a queda sin cifras. Las entrevistas sí se informan en la Tabla 10.9b.
 
 **Tabla 10.9a.** Encuesta de autoeficacia para la elección de carrera (EAEC).
 
 | Medida | Quienes no han ingresado | Quienes han ingresado | Total |
 |---|---|---|---|
-| Respuestas válidas (meta: al menos 96) | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| Promedio de la subescala Información ocupacional (0 a 9) e intervalo de confianza de 95 % | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| Promedio de las otras cuatro subescalas | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| Personas que declaran no haber recibido orientación después de egresar | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| Permiso de los autores de la escala | — | — | `[COMPLETAR: obtenido o no; si no, la encuesta no se aplicó]` |
+| Respuestas válidas (meta: al menos 96) | — | — | — |
+| Promedio de la subescala Información ocupacional (0 a 9) e intervalo de confianza de 95 % | — | — | — |
+| Promedio de las otras cuatro subescalas | — | — | — |
+| Personas que declaran no haber recibido orientación después de egresar | — | — | — |
+| Permiso de los autores de la escala | — | — | No obtenido: la solicitud no se envió; la encuesta no se aplicó |
 
 **Tabla 10.9b.** Entrevistas semiestructuradas (meta: 5).
 
@@ -1799,7 +1799,7 @@ Levantar requerimientos es averiguar qué necesita realmente quien usará el sis
 | Prototipo evolutivo | Sitio desplegado desde el 5 de noviembre y ampliado en cada pull request; revisado por el equipo con una lista de verificación escrita | Correcciones tempranas que no estaban en el diagnóstico: separar sede y jornada de una misma carrera, mostrar la versión del plan cuando dos fichas se ven idénticas, explicar por qué una carrera no tiene puntaje de corte | 2 al 25 de nov. | Hecho, con el equipo. Aún sin personas externas |
 | Entrevistas semiestructuradas (5) | Personas de 18 años o más y dos profesionales de organizaciones (P-I 2.3.4) | Requerimientos de usuario en palabras de la persona | 23 nov. al 4 dic. | `[COMPLETAR: requerimientos nuevos o cambiados que surjan de las 5 entrevistas; los trae Alejandro Tapia el 4 de diciembre]` |
 | Observación con tarea cronometrada | Cuatro tareas centrales con 10 personas, primero en los sitios oficiales y después con el prototipo (P-I 2.3.2 y Anexo 3.A) | Pasos que hoy estorban, y datos para los requerimientos de usabilidad | 25 nov. al 3 dic. | Resultados en el capítulo 10 (Tablas 10.7 y 10.8): H1, H3 y H4 cumplen con 39 de 40, 10 de 10 y 9 de 10; las medianas se informan por grupo |
-| Encuesta (EAEC) | Escala de autoeficacia para la elección de carrera (P-I 2.3.3) | Línea base de la confianza para obtener información | 23 nov. al 4 dic. | `[COMPLETAR: número de respuestas y subescala de información ocupacional; los traen Alejandro Tapia y Cristóbal Rojas, si los autores dieron el permiso]` |
+| Encuesta (EAEC) | Escala de autoeficacia para la elección de carrera (P-I 2.3.3) | Línea base de la confianza para obtener información | No se aplicó | No obtenido: la solicitud de permiso a los autores no se envió, así que no hay respuestas (10.5, Tabla 10.9a) |
 | Taller con usuarios | No se aplicó | — | — | El segmento son personas individuales, sin organización con la que negociar. El único conflicto entre interesados (un anunciante frente a la independencia del sitio) se resolvió con reglas escritas el 25 de noviembre, a partir de una observación del docente tutor a la Parte I |
 
 **Lo que esto significa.** Al 26 de noviembre, los requerimientos salen del diagnóstico con datos secundarios, de los documentos oficiales y del prototipo; la voz de las personas usuarias llega con la medición. Por eso los requerimientos de usuario (12.2) son hipótesis de necesidad que el capítulo 10 contrasta con las personas. Si la medición contradice alguno, la matriz (12.7) se corrige como versión 2 y el cambio queda registrado en un pull request.

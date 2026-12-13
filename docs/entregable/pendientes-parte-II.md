@@ -1,21 +1,22 @@
 # Pendientes del Entregable Parte II
 
-Estado al 13 de diciembre de 2026 (noche), después de cerrar 18 marcas de Rafael. Documento interno del equipo: no se entrega.
+Estado al 13 de diciembre de 2026 (noche), después de cerrar 18 marcas de Rafael y las 14 de la encuesta. Documento interno del equipo: no se entrega.
 
-Quedan **88 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_II.md). El archivo tiene 92 marcas `[COMPLETAR]`, pero 4 solo explican qué significa la marca. Aquí no van números de línea, porque cambian con cada edición: para ubicar una marca, busca la sección y el texto de la columna «Qué falta».
+Quedan **74 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_II.md). El archivo tiene 78 marcas `[COMPLETAR]`, pero 4 solo explican qué significa la marca. Aquí no van números de línea, porque cambian con cada edición: para ubicar una marca, busca la sección y el texto de la columna «Qué falta».
 
 | Responsable | Marcas | Plazo y encargo |
 |---|---|---|
-| Alejandro Tapia | 40 | PR al lunes 14-dic, 18:00 ([issue 421](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/421)) |
+| Alejandro Tapia | 26 | PR al lunes 14-dic, 18:00 ([issue 421](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/421)) |
 | Cristóbal Rojas | 24 | PR al lunes 14-dic, 18:00 ([issue 422](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/422)) |
 | Alejandro y Cristóbal | 1 | Igual que arriba |
 | Rafael Jaque | 23 | Antes del jueves 17-dic, el último día en que se fusiona |
 
-## Alejandro Tapia (40)
+## Alejandro Tapia (26)
+
+Las 14 marcas de la encuesta EAEC (10.5, Tabla 10.9a, y 12.1.1) se cerraron el 13-dic con «no obtenido: la solicitud no se envió; la encuesta no se aplicó», por encargo del líder.
 
 | Sección | Qué falta | Marcas |
 |---|---|---|
-| 10.5, Tabla 10.9a, y 12.1.1 «Encuesta» | Encuesta EAEC. El permiso de los autores no se pidió (el correo no se envió, confirmado por el líder el 13-dic), así que se cierra con «no obtenido: la solicitud no se envió; la encuesta no se aplicó» y «—» | 14 |
 | 10.5, Tabla 10.9b, y 12.1.1 «Entrevistas» | Entrevistas hechas por perfil, temas que se repiten, hallazgo y requerimientos que cambiaron (o «ninguno») | 13 |
 | 10.8, «Cambios hechos a partir de los hallazgos» | Tabla con gravedad, problema observado, cambio, rama o PR y estado | 1 |
 | 12.4, 13.12 y 13.13 (RNF-20) | Prueba manual en Firefox y Safari | 3 |
@@ -62,7 +63,7 @@ El 13-dic se cerraron 18 con datos del repositorio y respuestas del líder: doce
 
 ## Prioridades
 
-1. **Lo que más rinde.** La encuesta (14 marcas) se cierra con una frase. Después vienen las horas reales: 9 marcas de Rafael, más la de cada integrante en 8.2.2, dependen de las horas de los tres.
+1. **Lo que más rinde.** Las horas reales: 9 marcas de Rafael, más la de cada integrante en 8.2.2, dependen de las horas de los tres.
 
 ## Cómo volver a contar
 
