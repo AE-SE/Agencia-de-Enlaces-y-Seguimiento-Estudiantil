@@ -1,6 +1,6 @@
 """Exporta el área del SIES de cada carrera genérica a lib/datos/areas-sies.json.
 
-Fuente: columna «área» del Buscador de Empleabilidad e Ingresos 2025-2026 del
+Fuente: columna «área» del Buscador de Empleabilidad e Ingresos 2026-2027 del
 SIES (datos/procesados/empleabilidad.csv, que arma cargar_empleabilidad.py).
 Es un dato oficial: el SIES asigna una sola área a cada carrera genérica. No
 se infiere ninguna área por el nombre: una carrera genérica que el SIES no
@@ -50,7 +50,7 @@ def main() -> None:
         filas = list(csv.DictReader(f))
     salida = {
         **fuente_unica(filas),
-        "que_es": "Área de conocimiento que el SIES asigna a cada carrera genérica en el Buscador de Empleabilidad e Ingresos 2025-2026.",
+        "que_es": "Área de conocimiento que el SIES asigna a cada carrera genérica en el Buscador de Empleabilidad e Ingresos 2026-2027.",
         "areas": areas_por_generica(filas),
     }
     with open(DESTINO, "w", encoding="utf-8") as f:

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Carga el «Buscador de Empleabilidad e Ingresos 2025-2026» (Mi Futuro, SIES) y lo cruza con la oferta.
+"""Carga el «Buscador de Empleabilidad e Ingresos 2026-2027» (Mi Futuro, SIES) y lo cruza con la oferta.
 
-Entrada: el XLSX oficial, hoja «Carreras e IES (2025-2026)» (1.690 filas: institución × CARRERA GENÉRICA).
+Entrada: el XLSX oficial, hoja «Carreras e IES (2026-2027)» (1.715 filas: institución × CARRERA GENÉRICA).
 Salidas (no se suben a git):
   datos/procesados/empleabilidad.csv          una fila por institución × carrera genérica, con cada indicador limpio
   datos/procesados/oferta_empleabilidad.csv   qué carreras de la oferta (oferta.csv) reciben cada fila del SIES
   datos/procesados/empleabilidad_reporte.json
 
 Uso:
-    python3 datos/cargar_empleabilidad.py datos/crudos/Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx \\
-      --oferta datos/procesados/oferta.csv --fecha-descarga 2026-11-03
+    python3 datos/cargar_empleabilidad.py datos/crudos/Buscador_Empleabilidad_Ingresos_2026_2027_SIES.xlsx \\
+      --oferta datos/procesados/oferta.csv --fecha-descarga 2026-12-13
 
 Por qué el cruce es por «institución + carrera genérica» y no por el nombre del título: la metodología
 oficial dice que «los datos de empleabilidad e ingresos se generan a partir de la combinación de carreras
@@ -17,10 +17,10 @@ genéricas (y no de nombres de carreras) e instituciones». Una fila del SIES va
 carreras de esa institución con esa carrera genérica (sedes, jornadas y versiones distintas).
 
 Lo que dice la metodología oficial y este script respeta (los períodos salen de ahí, no del archivo):
-https://mifuturo.cl/wp-content/uploads/2025/12/Metodologia-Buscador-Empleabilidad-e-Ingresos_2025-2026.pdf
+https://www.mifuturo.cl/wp-content/uploads/2026/11/Metodologia-Buscador-Empleabilidad-e-Ingresos_2026-2027.pdf
 - «Empleabilidad» es un indicador proxy: % de titulados que, teniendo información de ingresos, obtuvieron
   ingresos iguales o superiores al sueldo mínimo. NO mide «tener trabajo».
-- Ingreso al 4.º año: TRAMO del promedio de ingreso BRUTO MENSUAL, en pesos de septiembre de 2025.
+- Ingreso al 4.º año: TRAMO del promedio de ingreso BRUTO MENSUAL, en pesos de septiembre de 2026.
 - Excepción de Derecho: el SIES informa como «1.er año» el dato del 2.º año después de titularse (y así
   los demás), porque su titulación efectiva ocurre entre 6 meses y un año después del último trámite.
 - Mínimos de casos: 25 para retención y duración real; 11 por cohorte para ingreso (ver reporte del SIES).
@@ -40,7 +40,7 @@ from collections import Counter, defaultdict
 from decimal import ROUND_HALF_UP, Decimal
 from xml.etree import ElementTree as ET
 
-HOJA = "Carreras e IES (2025-2026)"
+HOJA = "Carreras e IES (2026-2027)"
 FUENTE = "Mi Futuro"
 
 # Traspasos de carreras entre instituciones (ADR 0038). El SIES publica las cifras con la institución donde se
@@ -51,12 +51,12 @@ TRASPASOS = {
     "100": ("430", "Cifra que el SIES publica para CFT INACAP: esta carrera pasó de CFT INACAP a IP INACAP. "
                    "La asociamos nosotros a IP INACAP (elaboración propia)."),
 }
-URL_ARCHIVO = "https://mifuturo.cl/wp-content/uploads/2025/12/Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx"
-URL_METODOLOGIA = "https://mifuturo.cl/wp-content/uploads/2025/12/Metodologia-Buscador-Empleabilidad-e-Ingresos_2025-2026.pdf"
+URL_ARCHIVO = "https://www.mifuturo.cl/wp-content/uploads/2026/11/Buscador_Empleabilidad_Ingresos_2026_2027_SIES.xlsx"
+URL_METODOLOGIA = "https://www.mifuturo.cl/wp-content/uploads/2026/11/Metodologia-Buscador-Empleabilidad-e-Ingresos_2026-2027.pdf"
 
 # Encabezados esperados (se comparan sin tildes ni espacios raros: el original trae un espacio duro en «1er año»).
 COLUMNAS = {
-    "codigo": "codigo",
+    "codigo": "codigo institucional",
     "tipo": "tipo de institucion",
     "institucion": "nombre de institucion",
     "area": "area",
@@ -70,21 +70,23 @@ COLUMNAS = {
     "ingreso": "ingreso promedio al 4 ano",
 }
 TIPOS = {
-    "universidades": "universidad",
-    "institutos profesionales": "instituto_profesional",
-    "insitutos profesionales": "instituto_profesional",  # errata del archivo original
-    "centros de formacion tecnica": "centro_formacion_tecnica",
+    "universidad": "universidad",
+    "instituto profesional": "instituto_profesional",
+    "centro de formacion tecnica": "centro_formacion_tecnica",
 }
 
 # Períodos según la metodología oficial. Derecho se desplaza un año (ver docstring).
+# Metodología 2026-2027, págs. 4 y 5 (duración real: pág. 4; la excepción de Derecho: págs. 4 y 5).
 PERIODOS = {
-    "continuidad": "titulados 2021 a 2023, matriculados al año siguiente de titularse",
-    "retencion": "estudiantes de primer año 2024 que siguen matriculados en 2025",
-    "duracion": "titulados 2024",
-    "emp1": ("titulados 2021 a 2023; años de ingreso 2022 a 2024", "titulados 2020 a 2022; años de ingreso 2022 a 2024"),
-    "emp2": ("titulados 2020 a 2022; años de ingreso 2022 a 2024", "titulados 2019 a 2021; años de ingreso 2022 a 2024"),
-    "ingreso": ("titulados 2018 a 2020; años de ingreso 2022 a 2024; pesos de septiembre de 2025",
-                "titulados 2017 a 2019; años de ingreso 2022 a 2024; pesos de septiembre de 2025"),
+    "continuidad": "titulados 2022 a 2024, matriculados al año siguiente de titularse",
+    "retencion": "estudiantes de primer año 2025 que siguen matriculados en 2026",
+    # TODO(fuente): la metodología dice literalmente «titulados del año 2026»; es raro (el año académico 2026 termina en
+    # febrero de 2027). Se deja el texto oficial hasta confirmarlo con el SIES.
+    "duracion": "titulados 2026",
+    "emp1": ("titulados 2022 a 2024; años de ingreso 2023 a 2025", "titulados 2021 a 2023; años de ingreso 2023 a 2025"),
+    "emp2": ("titulados 2021 a 2023; años de ingreso 2023 a 2025", "titulados 2020 a 2022; años de ingreso 2023 a 2025"),
+    "ingreso": ("titulados 2019 a 2021; años de ingreso 2023 a 2025; pesos de septiembre de 2026",
+                "titulados 2018 a 2020; años de ingreso 2023 a 2025; pesos de septiembre de 2026"),
 }
 NOTA_DERECHO = ("Para Derecho el SIES informa como «1.er año» el dato del 2.º año después de titularse "
                 "(y como «2.º año» el del 3.º), porque su titulación efectiva ocurre entre 6 meses y un año después del último trámite.")

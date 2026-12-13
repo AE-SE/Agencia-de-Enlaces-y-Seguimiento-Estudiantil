@@ -16,13 +16,13 @@ from xml.sax.saxutils import escape
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "datos"))
 import cargar_empleabilidad as c  # noqa: E402
 
-ENC = ["Código", "Tipo de institución", "Nombre de institución", "Acreditación institución (al 31 de octubre 2025)", "Área",
+ENC = ["Código Institucional", "Tipo de institución", "Nombre de institución", "Acreditación institución (al 31 de octubre 2026)", "Área",
        "Nombre carrera genérica", "Nombre carrera (del título)", "% titulados con continuidad de estudios",
        "Retención 1er\xa0año", "Duración Real (semestres)", "Empleabilidad 1er año", "Empleabilidad 2° año", "Ingreso Promedio al 4° año"]
 
 
 def fila(**kw):
-    b = dict(cod=Decimal(10), tipo="Universidades", inst="UNIVERSIDAD DE PRUEBA", acred="5 años", area="Salud",
+    b = dict(cod=Decimal(10), tipo="Universidad", inst="UNIVERSIDAD DE PRUEBA", acred="5 años", area="Salud",
              gen="Enfermería", titulo="Enfermería", cont=Decimal("0.1"), ret=Decimal("0.9"), dur=Decimal("11.5"),
              e1=Decimal("0.5979046242774566"), e2=Decimal("0.69"), ing="De $800 mil a $900 mil")
     b.update(kw)
@@ -120,16 +120,16 @@ class Carga(unittest.TestCase):
         self.assertEqual((r["empleabilidad_1er_anio_pct"], r["retencion_1er_anio_pct"], r["duracion_real_semestres"]),
                          (Decimal("59.79"), Decimal("90.00"), Decimal("11.50")))
         self.assertEqual((r["ingreso_4to_anio_desde_pesos"], r["ingreso_4to_anio_hasta_pesos"]), (800000, 900000))
-        self.assertIn("2021 a 2023", r["periodo_empleabilidad_1er_anio"])
-        self.assertIn("pesos de septiembre de 2025", r["periodo_ingreso"])
+        self.assertIn("2022 a 2024", r["periodo_empleabilidad_1er_anio"])
+        self.assertIn("pesos de septiembre de 2026", r["periodo_ingreso"])
         self.assertEqual(r["fuente"], "Mi Futuro")
 
     def test_derecho_desplaza_los_periodos_y_lo_explica(self):
         r = procesar(fila(gen="Derecho", titulo="Derecho"))[0][0]
         self.assertEqual(r["excepcion_derecho"], "si")
-        self.assertIn("2020 a 2022", r["periodo_empleabilidad_1er_anio"])
-        self.assertIn("2019 a 2021", r["periodo_empleabilidad_2do_anio"])
-        self.assertIn("2017 a 2019", r["periodo_ingreso"])
+        self.assertIn("2021 a 2023", r["periodo_empleabilidad_1er_anio"])
+        self.assertIn("2020 a 2022", r["periodo_empleabilidad_2do_anio"])
+        self.assertIn("2018 a 2020", r["periodo_ingreso"])
         self.assertIn("2.º año", r["nota_derecho"])
 
     def test_el_resto_de_las_carreras_no_tiene_la_excepcion(self):
@@ -143,8 +143,10 @@ class Carga(unittest.TestCase):
             self.assertEqual(r[col], "", col)
             self.assertTrue(r[motivo], motivo)
 
-    def test_la_errata_de_institutos_profesionales_se_acepta(self):
-        self.assertEqual(procesar(fila(tipo="Insitutos Profesionales"))[0][0]["institucion_tipo"], "instituto_profesional")
+    def test_los_tres_tipos_de_institucion_se_reconocen(self):
+        for texto, esperado in (("Universidad", "universidad"), ("Instituto Profesional", "instituto_profesional"),
+                                ("Centro de Formación Técnica", "centro_formacion_tecnica")):
+            self.assertEqual(procesar(fila(tipo=texto))[0][0]["institucion_tipo"], esperado)
 
     def test_tipo_desconocido_o_codigo_ilegible_se_descarta_y_se_cuenta(self):
         salida, rep = procesar(fila(tipo="Otro"), fila(cod="abc"))
@@ -212,34 +214,34 @@ class Traspaso(unittest.TestCase):
     ]
 
     def test_la_carrera_de_ip_recibe_la_fila_del_cft(self):
-        salida, _ = procesar(fila(cod=Decimal(430), tipo="Centros de Formación Técnica", inst="CFT INACAP", gen="Técnico en Enfermería"))
+        salida, _ = procesar(fila(cod=Decimal(430), tipo="Centro de Formación Técnica", inst="CFT INACAP", gen="Técnico en Enfermería"))
         pares, rep = c.cruzar(salida, self.OFERTA)
         self.assertEqual(pares, [{"codigo_sies": "I100S1C1J1V1", "sies_institucion_codigo": "430", "sies_carrera_generica": "Técnico en Enfermería"}])
         self.assertEqual((rep["carreras_por_traspaso"], rep["filas_sies_sin_cruce"]), (1, 0))
 
     def test_la_fila_propia_del_ip_gana_sobre_la_del_cft(self):
         salida, _ = procesar(
-            fila(cod=Decimal(100), tipo="Institutos Profesionales", inst="IP INACAP", gen="Contador Auditor"),
-            fila(cod=Decimal(430), tipo="Centros de Formación Técnica", inst="CFT INACAP", gen="Contador Auditor"),
+            fila(cod=Decimal(100), tipo="Instituto Profesional", inst="IP INACAP", gen="Contador Auditor"),
+            fila(cod=Decimal(430), tipo="Centro de Formación Técnica", inst="CFT INACAP", gen="Contador Auditor"),
         )
         pares, rep = c.cruzar(salida, self.OFERTA)
         self.assertEqual([(p["codigo_sies"], p["sies_institucion_codigo"]) for p in pares], [("I100S2C5J1V1", "100")])
         self.assertEqual(rep["carreras_por_traspaso"], 0)
 
     def test_otra_institucion_no_recibe_la_fila_del_cft(self):
-        salida, _ = procesar(fila(cod=Decimal(430), tipo="Centros de Formación Técnica", inst="CFT INACAP", gen="Técnico en Enfermería"))
+        salida, _ = procesar(fila(cod=Decimal(430), tipo="Centro de Formación Técnica", inst="CFT INACAP", gen="Técnico en Enfermería"))
         self.assertNotIn("I77S1C1J1V1", [p["codigo_sies"] for p in c.cruzar(salida, self.OFERTA)[0]])
 
 
 class LectorXlsx(unittest.TestCase):
-    FILA = [10, "Universidades", "U DE PRUEBA", "5 años", None, "Enfermería", "Enfermería", 0.1, "s/i", 11.5, 0.5979, 0.69, "De $800 mil a $900 mil"]
+    FILA = [10, "Universidad", "U DE PRUEBA", "5 años", None, "Enfermería", "Enfermería", 0.1, "s/i", 11.5, 0.5979, 0.69, "De $800 mil a $900 mil"]
 
     def test_lee_la_hoja_correcta_con_textos_numeros_y_celdas_vacias(self):
         with tempfile.TemporaryDirectory() as d:
             ruta = os.path.join(d, "prueba.xlsx")
             hacer_xlsx(ruta, [ENC, self.FILA])
             filas = c.leer_hoja(ruta, c.HOJA)
-        self.assertEqual(filas[0][0], "Código")
+        self.assertEqual(filas[0][0], "Código Institucional")
         self.assertEqual(filas[1][2], "U DE PRUEBA")
         self.assertIsNone(filas[1][4])
         self.assertEqual(filas[1][10], Decimal("0.5979"))
@@ -263,29 +265,38 @@ class LectorXlsx(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("SIES_XLSX"), "defina SIES_XLSX con la ruta del XLSX oficial del SIES")
 class ContraElArchivoOficial(unittest.TestCase):
-    """Valores verificados a mano el 2026-11-05 contra el archivo oficial (hoja «Carreras e IES (2025-2026)»).
-    Fuente: https://mifuturo.cl/wp-content/uploads/2025/12/Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx"""
+    """Valores leídos a mano el 2026-12-13 en el archivo oficial (hoja «Carreras e IES (2026-2027)»; el número de fila es el de la hoja).
+    Fuente: https://www.mifuturo.cl/wp-content/uploads/2026/11/Buscador_Empleabilidad_Ingresos_2026_2027_SIES.xlsx
+    Contrastados el mismo día con el buscador web oficial, que muestra las cifras redondeadas a un decimal
+    (https://www.mifuturo.cl/buscador-de-empleabilidad-e-ingresos/): Santo Tomás 51,0 % y 76,9 %; UC 96,2 %;
+    U. de Chile, Derecho, 92,5 % y 94,5 %; los tramos de ingreso coinciden."""
 
     @classmethod
     def setUpClass(cls):
-        salida, rep = c.procesar(c.leer_hoja(os.environ["SIES_XLSX"], c.HOJA), "2026-11-05")
+        salida, rep = c.procesar(c.leer_hoja(os.environ["SIES_XLSX"], c.HOJA), "2026-12-13")
         cls.salida = salida
         cls.por = {(r["sies_institucion_codigo"], c.clave(r["carrera_generica"])): r for r in salida}
         cls.rep = rep
 
-    def test_1690_filas(self):
-        self.assertEqual(self.rep["resumen"]["filas cargadas"], 1690)
+    def test_1715_filas(self):
+        self.assertEqual(self.rep["resumen"]["filas cargadas"], 1715)
 
     def test_tecnico_en_enfermeria_cft_santo_tomas_fila_97(self):
         r = self.por[("260", c.clave("Técnico en Enfermería"))]
         self.assertEqual((r["empleabilidad_1er_anio_pct"], r["retencion_1er_anio_pct"], r["duracion_real_semestres"]),
-                         (Decimal("59.79"), Decimal("79.07"), Decimal("6.48")))
+                         (Decimal("50.99"), Decimal("76.87"), Decimal("6.53")))
         self.assertEqual((r["ingreso_4to_anio_desde_pesos"], r["ingreso_4to_anio_hasta_pesos"]), (800000, 900000))
 
-    def test_derecho_u_de_antofagasta_fila_668(self):
-        r = next(v for v in self.salida if v["excepcion_derecho"] == "si" and v["institucion_nombre"] == "UNIVERSIDAD DE ANTOFAGASTA")
-        self.assertEqual((r["empleabilidad_1er_anio_pct"], r["empleabilidad_2do_anio_pct"]), (Decimal("83.33"), Decimal("91.84")))
-        self.assertEqual(r["ingreso_4to_anio_tramo"], "")
+    def test_ingenieria_civil_industrial_uc_fila_872(self):
+        r = self.por[("86", c.clave("Ingeniería Civil Industrial"))]
+        self.assertEqual((r["empleabilidad_1er_anio_pct"], r["duracion_real_semestres"]), (Decimal("96.25"), Decimal("13.75")))
+        self.assertEqual(r["ingreso_4to_anio_tramo"], "Desde $3 millones a $3 millones 500 mil")
+
+    def test_derecho_u_de_chile_fila_679(self):
+        r = self.por[("70", "derecho")]
+        self.assertEqual(r["excepcion_derecho"], "si")
+        self.assertEqual((r["empleabilidad_1er_anio_pct"], r["empleabilidad_2do_anio_pct"]), (Decimal("92.52"), Decimal("94.54")))
+        self.assertEqual(r["ingreso_4to_anio_tramo"], "Desde $2 millones 500 mil a $3 millones")
 
 
 if __name__ == "__main__":

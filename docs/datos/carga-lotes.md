@@ -188,7 +188,11 @@ python datos/generar_lotes_sies.py
 
 Salida en `datos/procesados/lotes/`: `07_indicadores_sies.sql` (fuente y cinco indicadores por carrera genérica) y `08_ingresos_sies.sql` (tramo de ingreso al 4.º año), más `informe_sies.json`.
 
-Resultado esperado del informe: 3.205 carreras genéricas, 1.590 con cruce SIES, 7.950 indicadores, 1.590 tramos y 1.615 sin cruce SIES (no se les asigna nada).
+Resultado esperado del informe (Buscador 2026-2027, descargado el 13-dic-2026): 3.205 carreras genéricas, 1.668 con cruce SIES (28 con nota de traspaso, ADR 0038), 8.340 indicadores (775 sin dato, con su motivo), 1.668 tramos (589 sin dato) y 1.537 sin cruce SIES (no se les asigna nada).
+
+`generar_lotes_sies.py` lee `carga.csv`. Si cambia `empleabilidad.csv`, regenera antes `carga.csv` con `datos/preparar_carga.py`.
+
+**Cada lote borra y carga.** Por decisión del líder del 13-dic-2026 («borrar y cargar»), `07_indicadores_sies.sql` y `08_ingresos_sies.sql` empiezan, dentro de su transacción y antes de los inserts, borrando solo las filas de la fuente `SIES, Mineduc` / `Buscador de Empleabilidad e Ingresos (Mi Futuro)` (en `indicador`, solo los cinco tipos del SIES). La fila de `fuente` se actualiza con la URL nueva. Es una excepción al [ADR 0039](../decisiones/0039-periodo-vigente-de-los-datos.md) opción B (`vigente_hasta`), que todavía no está implementado: el SIES 2026-2027 reemplaza entero al 2025-2026. Si algo falla (un insert o el freno de período), la transacción se deshace y la base queda como estaba. No hay que borrar nada a mano antes.
 
 **Cargar** (en orden, después del lote 6):
 
@@ -204,7 +208,7 @@ psql "$env:CADENA" -c "select tipo, count(*) from indicador group by tipo order 
 psql "$env:CADENA" -c "select count(*) from tramo_ingreso_sies;"
 ```
 
-Esperado: 1.590 de cada tipo de indicador y 1.590 tramos.
+Esperado: 1.668 de cada tipo de indicador y 1.668 tramos, todos con el período «titulados 2022 a 2024…» (o los de Derecho, desplazados un año) y «pesos de septiembre de 2026».
 
 **Reglas aplicadas:**
 - Una carrera genérica con varias sedes debe tener los mismos datos SIES en todas sus filas; si no, el generador se detiene.
@@ -212,7 +216,7 @@ Esperado: 1.590 de cada tipo de indicador y 1.590 tramos.
 - El ingreso al 4.º año es un tramo de pesos, no un promedio: va a `tramo_ingreso_sies`.
 - Un dato que la fuente no publica queda nulo con su motivo.
 
-**Deshacer** (solo si el líder lo confirma):
+**Deshacer** (solo si el líder lo confirma; es lo mismo que hace el lote al empezar):
 
 ```sql
 delete from tramo_ingreso_sies where fuente_id = (select id from fuente where organismo = 'SIES, Mineduc' and nombre = 'Buscador de Empleabilidad e Ingresos (Mi Futuro)');

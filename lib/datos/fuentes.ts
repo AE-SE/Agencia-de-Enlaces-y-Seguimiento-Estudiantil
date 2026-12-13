@@ -17,7 +17,7 @@ export function nombreDeFuente(sigla: string): string {
 // La ruta sin www devuelve una página de fuera de servicio; con www entrega
 // el mismo XLSX verificado en C12 el 4-dic-2026. No cambia el dato de origen.
 export function urlDeFuente(url: string): string {
-  const buscador = 'https://mifuturo.cl/wp-content/uploads/2025/12/Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx';
+  const buscador = 'https://mifuturo.cl/wp-content/uploads/2026/11/Buscador_Empleabilidad_Ingresos_2026_2027_SIES.xlsx';
   return url === buscador || url.startsWith(`${buscador}?`) || url.startsWith(`${buscador}#`)
     ? url.replace('https://mifuturo.cl/', 'https://www.mifuturo.cl/')
     : url;

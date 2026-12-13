@@ -29,7 +29,7 @@ const PROCESOS: Record<string, { titulo: string; pasos: string[] }> = {
   empleabilidad: {
     titulo: "Empleabilidad e ingresos",
     pasos: [
-      "Leemos la hoja «Carreras e IES (2025-2026)» del Buscador de Empleabilidad e Ingresos del SIES: una fila por institución y carrera genérica (la agrupación de carreras de nombre parecido que usa el SIES).",
+      "Leemos la hoja «Carreras e IES (2026-2027)» del Buscador de Empleabilidad e Ingresos del SIES: una fila por institución y carrera genérica (la agrupación de carreras de nombre parecido que usa el SIES).",
       "Validamos cada indicador: los porcentajes deben estar entre 0 y 100. Descartamos las filas sin código, carrera genérica o tipo de institución legibles.",
       "Cruzamos con la oferta por institución y carrera genérica, no por el nombre del título, porque así lo define la metodología del SIES. Una fila vale para todas las sedes y jornadas de esa carrera en esa institución: no es un dato de una sede.",
       "«Empleabilidad» es un indicador del SIES: el porcentaje de titulados con ingresos informados que ganó al menos el sueldo mínimo. No mide «tener trabajo».",

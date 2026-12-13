@@ -40,8 +40,8 @@ MOTIVOS = {
 ALIMENTA = {
     "db_31_0_text.zip": "El explorador de ocupaciones (/ocupaciones): el perfil de intereses de cada ocupación.",
     "spanish_taxonomy.zip": "El explorador de ocupaciones (/ocupaciones): los títulos en español de las ocupaciones.",
-    "Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx": "La ficha de carrera: empleabilidad, ingreso, retención y duración real, y las comparaciones de empleabilidad (elaboración propia).",
-    "Metodologia-Buscador-Empleabilidad-e-Ingresos_2025-2026.pdf": "Respaldo: define qué mide cada indicador de empleabilidad e ingresos de la ficha.",
+    "Buscador_Empleabilidad_Ingresos_2026_2027_SIES.xlsx": "La ficha de carrera: empleabilidad, ingreso, retención y duración real, y las comparaciones de empleabilidad (elaboración propia).",
+    "Metodologia-Buscador-Empleabilidad-e-Ingresos_2026-2027.pdf": "Respaldo: define qué mide cada indicador de empleabilidad e ingresos de la ficha.",
     "Metodologia-Estadisticas-por-Carrera_2025-2026.pdf": "Respaldo; ningún proceso lo usa directamente.",
     "Oferta_Academica_2026_SIES_05_06_2026_WEB_E.xlsx": "Consulta de respaldo: se usó para contrastar la duración formal de las carreras y para la muestra de verificación de la oferta.",
     "Glosario_Oferta_Academica_2010_al_2026_SIES_WEB_EE-1.pdf": "Consulta de respaldo: define «Duración Estudios», «Duración Titulación» y «Duración Total» de la oferta del SIES.",
@@ -56,8 +56,8 @@ ALIMENTA = {
 TERMINOS = {
     "db_31_0_text.zip": "O*NET 31.0 Database",
     "spanish_taxonomy.zip": "O*NET 31.0 Database",
-    "Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx": "Mi Futuro",
-    "Metodologia-Buscador-Empleabilidad-e-Ingresos_2025-2026.pdf": "Metodología del Buscador de Empleabilidad e Ingresos 2025-2026",
+    "Buscador_Empleabilidad_Ingresos_2026_2027_SIES.xlsx": "Mi Futuro",
+    "Metodologia-Buscador-Empleabilidad-e-Ingresos_2026-2027.pdf": "Metodología del Buscador de Empleabilidad e Ingresos 2026-2027",
     "Metodologia-Estadisticas-por-Carrera_2025-2026.pdf": "Mi Futuro",
     "Oferta_Academica_2026_SIES_05_06_2026_WEB_E.xlsx": "Bases de datos de oferta académica",
     "Glosario_Oferta_Academica_2010_al_2026_SIES_WEB_EE-1.pdf": "Glosario de Oferta Académica 2010-2026",
@@ -169,6 +169,10 @@ def exportar_registro() -> dict:
             continue
         # Insumo del tablero de pronóstico, retirado del repositorio (ADR 0028): el sitio no lo usa.
         if "datos/pronosticos" in obs:
+            continue
+        # Publicación reemplazada por una más nueva del mismo organismo: queda en el registro como historia, pero el
+        # tablero muestra solo lo que hoy alimenta el sitio.
+        if re.search(r"Reemplazada el \d{4}-\d{2}-\d{2}", obs):
             continue
         if elemento["archivo"] == "db_31_0_text.zip":
             elemento["organismo"] = "O*NET (red de información ocupacional de EE. UU.), del Departamento de Trabajo de EE. UU. (USDOL/ETA)"
