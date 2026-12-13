@@ -8,7 +8,8 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 **Por qué solo filas nuevas**: los lotes usan `on conflict do nothing`. Ninguno de los 16 códigos tenía filas, y ninguna fila existente cambia entre ediciones, así que no hubo `update`.
 **Callejón**: con el pooler de Supabase, `PGOPTIONS` no deja la sesión en solo lectura (sale `off`). Hay que hacer `set default_transaction_read_only = on` dentro de la misma sesión.
 **Pendiente**: la 12017 sigue con la ponderación de la edición anterior; por eso `/transparencia` dice 2.101 y producción tiene 2.102. Decidir tras confirmar con la UC. Lote 11 sin cargar (falta la migración `20261110160000`). Los procesados del 10-nov quedan en `datos/procesados/antes-2026-12-12/`.
-**Siguiente**: subir esta rama y abrir su PR (tablero, conteos de `carga-lotes.md` y etiqueta del motivo nuevo en `exportar_transparencia.py`).
+**Registro**: PR 454 fusionado como `95cdc1f` (tablero, conteos de `carga-lotes.md` y etiqueta del motivo nuevo en `exportar_transparencia.py`). Workers Builds lo publicó a las 22:53. En el sitio, `/transparencia` muestra 2.174 leídas, 2.173 cargadas, 1 sin cargar por ponderaciones y 2.101 con datos del DEMRE, y no quedan los conteos anteriores. Falta la fila del #454 en `docs/despliegues.md`; juntarla con las del #448 en adelante.
+**Siguiente**: confirmar con la UC la ponderación de la 12017 y decidir el lote 11.
 
 ## 2026-12-12 (noche: revisión del lector del DEMRE, PR 451 y 452)
 
