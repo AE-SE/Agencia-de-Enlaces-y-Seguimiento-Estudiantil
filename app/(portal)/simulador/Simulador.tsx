@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { FormEvent, useMemo, useState } from 'react';
 
 import { CabeceraInterior } from '@/app/_componentes/CabeceraInterior';
+import { Enlace } from '@/app/_componentes/Enlace';
 import { calcularSimulacion, type PuntajesSimulador } from '@/lib/calculos/2027/simulador';
 import type { Carrera, RequisitoAdmision } from '@/lib/datos/carreras';
 import { fechaLarga, periodoLegible } from '@/lib/datos/fechas';
@@ -136,6 +137,9 @@ export function Simulador({ carreras, busqueda, errorAlCargar }: { carreras: Car
           <input id="busqueda" name="q" defaultValue={busqueda} />
           <button className={estilos.secundario} type="submit">Buscar carrera</button>
         </form>
+
+        {/* El cálculo ocurre en el dispositivo: sin JavaScript el botón no hace nada, y la ficha sí muestra las ponderaciones. */}
+        <noscript><p>Tu navegador tiene JavaScript desactivado. Sin él no podemos calcular tu puntaje. Puedes ver las ponderaciones oficiales de cada carrera en su ficha, desde el <Enlace href="/carreras">explorador</Enlace>.</p></noscript>
 
         <form className={estilos.formulario} onSubmit={enviar} noValidate>
           <fieldset>

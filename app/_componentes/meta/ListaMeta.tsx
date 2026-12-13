@@ -6,6 +6,7 @@ import { useRef, useState } from 'react';
 
 import { Aviso } from '@/app/_componentes/Aviso';
 import { Boton } from '@/app/_componentes/Boton';
+import { Enlace } from '@/app/_componentes/Enlace';
 import { bajar, quitar, subir } from '@/lib/meta/preferencias';
 import { textoParaLectura } from '@/lib/datos/texto';
 
@@ -58,7 +59,11 @@ export function ListaMeta() {
       <section className={estilos.bloque} aria-labelledby="titulo-lista">
         <h2 id="titulo-lista" tabIndex={-1} ref={titulo}>Tu meta y tus preferencias</h2>
         {!listo ? (
-          <p>Cargando lo que guardaste en este dispositivo.</p>
+          <>
+            <p>Cargando lo que guardaste en este dispositivo.</p>
+            {/* Sin JavaScript no se puede leer lo guardado: sin este aviso, «Cargando» quedaría para siempre. */}
+            <noscript><p>Tu navegador tiene JavaScript desactivado. Sin él no podemos mostrar ni borrar tu meta, porque se guarda solo en este dispositivo. Puedes buscar y comparar carreras en el <Enlace href="/carreras">explorador</Enlace> y en el <Enlace href="/comparador">comparador</Enlace>, que funcionan sin JavaScript.</p></noscript>
+          </>
         ) : lista.length ? (
           <ol className={estilos.items}>
             {lista.map((item, i) => {
