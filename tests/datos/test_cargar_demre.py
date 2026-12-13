@@ -247,6 +247,22 @@ class EdicionDelTreceDeNoviembre(unittest.TestCase):
         # el encabezado de la tabla está separado de la primera fila por un borde y no tiene otra fila arriba
         self.assertIsNone(c.fila_de_celda(400.0, 110.0, [330.0], [(360.0, 60.0, 730.0)]))
 
+    def test_la_pagina_se_arma_por_celdas_si_cada_fila_tiene_codigo_y_borde(self):
+        horizontales = [(315.0, 60.0, 730.0), (285.0, 60.0, 730.0)]
+        self.assertTrue(c.celdas_confiables([330.0, 300.0, 270.0], [330.0, 300.0, 270.0], horizontales))
+
+    def test_sin_borde_entre_dos_filas_la_pagina_va_a_revision(self):
+        # entre 300 y 270 no hay borde: asignar por cercanía es el error que se corrige
+        self.assertFalse(c.celdas_confiables([330.0, 300.0, 270.0], [330.0, 300.0, 270.0], [(315.0, 60.0, 730.0)]))
+
+    def test_un_borde_que_no_cruza_la_columna_del_nombre_no_cuenta(self):
+        self.assertFalse(c.celdas_confiables([330.0, 300.0], [330.0, 300.0], [(315.0, 400.0, 730.0)]))
+
+    def test_si_pdfplumber_no_ve_el_codigo_de_una_fila_la_pagina_va_a_revision(self):
+        # pypdf trae una fila en y=240 que pdfplumber no ve: armando por celdas se perdería sin aviso
+        horizontales = [(315.0, 60.0, 730.0)]
+        self.assertFalse(c.celdas_confiables([330.0, 300.0], [330.0, 300.0, 240.0], horizontales))
+
     def test_una_linea_con_su_fila_decidida_se_une_al_nombre_aunque_este_lejos_o_sea_una_cifra(self):
         p = pagina([fila(cod="42002", nombre="CARRERAS O ESPECIALIDADES")])
         p["t"] += [[Y0 + 16, 103.0, "INGENIERÍA CIVIL (PLAN COMÚN) –", Y0], [Y0 + 16, 103.0, "7", Y0]]
