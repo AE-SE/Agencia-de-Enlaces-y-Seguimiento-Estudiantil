@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-13 (noche: bitácora condensada y pendientes por responsable)
+
+**Hecho**: la bitácora pasó de 53 entradas a 12. Lo del 23-nov al 9-dic quedó en Historia (PR 467); el texto completo está en `04205dd`. `docs/entregable/pendientes-parte-II.md` se reescribió sin números de línea (PR 468): quedan 106 datos (110 marcas menos 4 que solo explican la notación). Decisión del líder: la captura del tablero la trae Cris (PR 469), y con eso las ocho marcas que la pedían, antes repartidas entre Ale y Rafael, pasan a él. Reparto actual: Ale 39, Cris 20, los dos juntos 1, Rafael 41 y 5 sin responsable escrito. Issues 421 y 422 corregidos, y aviso a Cris en el 422.
+**Por qué**: la lista anterior, del 30-nov, usaba números de línea que ya no servían. Por eso el 12-dic se dio una cifra falsa.
+**Pendiente**: 11 marcas dependen de las horas reales de los tres. Las 5 sin responsable (Anexo 9.A, 11.8, el procedimiento de 12.16, 13.8 y RF-25 en 13.12) las asigna el líder.
+**Siguiente**: el lunes 14-dic a las 18:00, revisar los PR de Ale y Cris; volver a contar con el comando del final de `pendientes-parte-II.md`.
+
 ## 2026-12-13 (noche: prerrevisión de Ale y Cris)
 
 **Hecho**: se prerrevisaron contra `main` los 7 borradores de Cris y lo que le queda a Ale. Por pedido del líder se publicaron los avisos en los issues 389 (Cris) y 421 (Ale), y se corrigió el 422. Cris: el 416 está listo; al 384, al 385 y al 387 les falta un ajuste chico (con el gancho nuevo, el guion del 387 tiene 266 palabras); el 380 choca en `datos/registro_descargas.md`; el 382 está desactualizado y el 409 sigue con la CI en rojo. Ale no tiene PR ni ramas nuevas desde el #441, y le quedan unas 40 marcas.
