@@ -10,6 +10,7 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 - **PR 445**: `fix/crisis-ahorcar` rebasada sobre `main`, 424 de 424 pruebas.
 - **Primera copia semanal de producción**, a las 20:06, con `scripts/copia_base.py` (PR 444): 4.036.832 bytes, 25 tablas, 11.364 variantes, 11 s, en `~/copias-agencia`. Se restauró en local con los mismos conteos, permisos, RLS y políticas. El líder puso `SUPABASE_DB_URL` en `.env.local`. Quedaron los corchetes de `[YOUR-PASSWORD]` y faltaba el nombre de la variable; Claude arregló las dos cosas sin leer la clave.
 - **Revisión de los PR 444 y 446** (a pedido del líder). Hallazgo Alto, arreglado: la primera copia, de las 20:00, usaba `--no-privileges`. Al restaurarla en Supabase, los permisos por defecto dejaban a `anon` con todo sobre todas las tablas, también `alerta_crisis`. RLS seguía activo, pero se perdía la capa de la migración `20261104010000`. Ahora la copia guarda los permisos, y restaurar tiene un paso previo, `scripts/antes_de_restaurar_copia.sql`. La copia de las 20:00 se borró. También se arreglaron tres cosas: la 13.17 decía que la copia estaba fuera del computador del líder, quedaban «14 migraciones» en cuatro lugares, y el conteo de marcas pasó a 133 tras el #441.
+- **Lector del DEMRE adaptado al PDF del 13-nov (PR 451).** Separa nombre y lugar por los bordes de la tabla. Carga 2.173 filas y deja 1 a revisar. No cambia ninguna cifra frente a los datos del 10-nov; corrige 21 nombres; los lotes 9 y 10 vuelven a rehacerse desde el PDF público. Callejón: asignar líneas por distancia al código fallaba, porque el nombre va centrado en su fila; se usan los bordes horizontales.
 - **Fusionados a pedido del líder**, con un solo commit cada uno y todos los checks en verde: #446 (20:10), #444 (20:12) y #445 (20:18, rebasado otra vez y con las 424 pruebas pasando). Cloudflare publicó los tres. Los despliegues #444 a #447 quedan en `docs/despliegues.md`.
 
 **Callejones y hallazgos**:
@@ -21,7 +22,8 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 - `vigilar-sitio.yml` corrió 4 veces en 3 días, no cada 6 horas (el cron de GitHub se atrasa).
 
 **Pendiente**:
-- Decisión del líder: aplicar `20261110160000` en producción y revisar si el PDF reeditado cambió cifras.
+- Decisión del líder: aplicar `20261110160000` en producción, y cargar o no los cambios de los lotes 9 y 10 que trae el PDF reeditado (PR 451): sale 12017 y entran 16 códigos.
+- 12017 (Psicología, PUC): la edición del 13-nov no trae la «o» de historia o ciencias. Producción conserva la de la edición anterior; confirmarla con la universidad antes de recargar.
 - La #436 (`/transparencia`) y la #445 (crisis) no tienen etiqueta de versión.
 - La fila del #448 (y la de este PR) en `docs/despliegues.md`: cada PR que registra despliegues deja su propia fila para el siguiente registro, así que conviene juntarlas en vez de abrir un PR por fila.
 
