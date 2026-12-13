@@ -109,6 +109,21 @@ def fila_de_celda(y, x, filas_y, horizontales):
     return None
 
 
+def celdas_confiables(codigos_pdf, codigos_pypdf, horizontales, x_nombre=103.0):
+    """True si la página se puede armar por celdas sin adivinar, o False para dejarla en revisión a mano.
+
+    Pide dos cosas: que pdfplumber vea el código de cada fila que trae pypdf (si no, esa fila se perdería
+    sin aviso), y que haya un borde horizontal entre cada par de filas vecinas (sin él, fila_de_celda
+    volvería a asignar por cercanía, que es el error que corrige). y: línea base, de abajo hacia arriba."""
+    if not codigos_pdf:
+        return False
+    if any(not any(abs(y - c) <= 3 for c in codigos_pdf) for y in codigos_pypdf):
+        return False
+    ys = sorted(set(codigos_pdf))
+    return all(any(bajo < yh < alto and x0 <= x_nombre <= x1 for yh, x0, x1 in horizontales)
+               for bajo, alto in zip(ys, ys[1:]))
+
+
 def extraer_paginas(ruta):
     """Devuelve [{'p', 'w', 'h', 't': [[y, x, texto], ...]}] con la posición de cada trozo de texto.
 
@@ -153,7 +168,9 @@ def extraer_paginas(ruta):
             # o si un trozo de la zona de datos trae dos o más celdas juntas («SANTIAGO 10 35 25 ...», edición
             # del 13-nov): sus cifras no tienen posición propia
             filas_pegadas += [y for y, x, s in trozos if x > 95 and sum(bool(TOKEN.match(t)) for t in s.split()) >= 2]
-            if filas_pegadas and borde_lugar is not None and codigos_pdf:
+            horizontales = [(alto - e["top"], e["x0"], e["x1"]) for e in pl.edges if e["orientation"] == "h"]
+            codigos_pypdf_todos = codigos_pypdf + [y for y, x, s in trozos if 55 < x < 95 and PREFIJO_CODIGO_PEGADO.match(s)]
+            if filas_pegadas and borde_lugar is not None and celdas_confiables(codigos_pdf, codigos_pypdf_todos, horizontales):
                 # Con el borde entre nombre y lugar, toda la página se arma con las palabras de pdfplumber: cada
                 # palabra va a la fila cuya celda la contiene y a su columna según dónde empieza. El encabezado
                 # y el título (sin fila) conservan los trozos de pypdf, que es de donde columnas() los lee.
@@ -161,7 +178,6 @@ def extraer_paginas(ruta):
                 borde_datos = min((v for v in verticales if v > borde_lugar + 5), default=395.0)
                 # las palabras usan la línea base (alto - bottom + 2) y los bordes su altura exacta (alto - top):
                 # los 2 puntos de diferencia no cambian de lado ninguna palabra, que está a 6 o más de un borde
-                horizontales = [(alto - e["top"], e["x0"], e["x1"]) for e in pl.edges if e["orientation"] == "h"]
                 filas_y = codigos_pdf
                 trozos = [t for t in trozos if fila_de_celda(t[0], t[1], filas_y, horizontales) is None]
                 for y, x, w in palabras:
