@@ -6,13 +6,12 @@ Quedan **106 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_I
 
 | Responsable | Marcas | Plazo y encargo |
 |---|---|---|
-| Alejandro Tapia | 39 | PR al lunes 14-dic, 18:00 ([issue 421](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/421)) |
-| Cristóbal Rojas | 20 | PR al lunes 14-dic, 18:00 ([issue 422](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/422)) |
+| Alejandro Tapia | 40 | PR al lunes 14-dic, 18:00 ([issue 421](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/421)) |
+| Cristóbal Rojas | 24 | PR al lunes 14-dic, 18:00 ([issue 422](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/422)) |
 | Alejandro y Cristóbal | 1 | Igual que arriba |
 | Rafael Jaque | 41 | Antes del jueves 17-dic, el último día en que se fusiona |
-| Sin responsable escrito | 5 | Lo asigna el líder |
 
-## Alejandro Tapia (39)
+## Alejandro Tapia (40)
 
 | Sección | Qué falta | Marcas |
 |---|---|---|
@@ -26,8 +25,9 @@ Quedan **106 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_I
 | 13.18 | Manual de usuario con las capturas de 13.16; prueba del manual de instalación en un computador limpio | 2 |
 | 12.16 | Consentimiento de la medición: cuánto tiempo se guarda y qué datos tiene | 1 |
 | 8.2.2 | Sus horas reales | 1 |
+| 13.8 | Correr `npm test` y anotar la fecha, el commit y el resultado. Tiene que hacerlo una persona distinta de quien escribió las pruebas: Cristóbal escribió las del puntaje ponderado (PR 61, 336 y 388), y por eso se asignó a Alejandro (decisión del líder, 13-dic) | 1 |
 
-## Cristóbal Rojas (20)
+## Cristóbal Rojas (24)
 
 | Sección | Qué falta | Marcas |
 |---|---|---|
@@ -39,6 +39,10 @@ Quedan **106 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_I
 | 13.17, fila «Retención» | Dónde queda una copia compartida de los originales y por cuánto tiempo | 1 |
 | 8.2.2 | Sus horas reales | 1 |
 | 9.3.4 (K1, L1 y L2, y el párrafo de K1), Anexo 9.B, 12.7, 12.9 y 13.6 (K1) | Captura fechada del tablero Kanban con la fecha planificada y la de cierre de cada tarea, y del historial de pull requests. Una sola captura cierra las ocho marcas (decisión del líder, 13-dic) | 8 |
+| Anexo 9.A | Transcribir el registro de supervisión completo (la Tabla 9.5 trae un extracto de 12 entradas) | 1 |
+| 11.8 | Confirmar el acuerdo de difusión con quienes egresan | 1 |
+| 12.16 | Procedimiento para pedir los consentimientos | 1 |
+| 13.12 (RF-25) | El resultado de T2, si incluye el puntaje ponderado | 1 |
 
 **Alejandro y Cristóbal juntos (1):** la autoevaluación final (9.9).
 
@@ -58,16 +62,6 @@ Quedan **106 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_I
 | 12.5 (RL-02 y RL-12) | Canal de contacto y validación legal de `/privacidad`; contrato de cesión del software (se gestiona en 2027) | 2 |
 | 13.12 | Registro del anunciante (RF-47, RF-49 y RF-50); estado de RL-02, RL-09 y RL-12, este último junto con Cristóbal | 2 |
 | 13.18 | Documentación del código | 1 |
-
-## Sin responsable escrito (5)
-
-| Sección | Qué falta |
-|---|---|
-| Anexo 9.A | Transcribir el registro de supervisión completo (la Tabla 9.5 trae un extracto de 12 entradas) |
-| 11.8 | Confirmar el acuerdo de difusión con quienes egresan |
-| 12.16 | Procedimiento para pedir los consentimientos |
-| 13.8 | Que una persona distinta de quien escribió las pruebas corra `npm test` y anote la fecha, el commit y el resultado |
-| 13.12 (RF-25) | El resultado de T2, si incluye el puntaje ponderado |
 
 ## Prioridades
 
