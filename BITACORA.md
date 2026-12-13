@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-13 (noche: marcas de la Parte II)
+
+**Hecho**: la Parte II pasó de 133 marcas `[COMPLETAR]` en 102 líneas a 110 en 84. Con datos del líder (13-dic): gasto real en proveedores de noviembre y diciembre $0, sin dominio .cl y sin pagar Gemini todavía; presentan los tres; el tablero no tuvo límite de trabajo en curso. Con el propio informe: tres celdas de la proyección (10.10) a partir de 10.7 a 10.9, y el plazo de las copias frente a la Tabla 12.34 (13.17). Lo que depende de 2027 o de la asesoría legal pasó a pendiente explícito, con quién y cuándo, sin marca (decisión del líder).
+**Criterio propio, a revisar**: la etapa 2 exige K2 ≤ 3 «durante los dos meses de la etapa»; las copias apartadas de la rotación siguen el mismo plazo que una cuenta borrada.
+**Pendiente**: lo de Ale y Cris sigue en los issues 421 y 422 (sin aviso nuevo hasta el lunes). De Rafael: horas, captura fechada del tablero, docente tutor, fecha y medio de envío del guion, reparto y tiempos del ensayo, aporte de cada socio, canal de contacto de `/privacidad`, cesión del software y acta de aceptación.
+**Siguiente**: el lunes 14-dic, revisar los PR de Ale y Cris y pedirles sus marcas.
+
 ## 2026-12-13 (noche: sin JavaScript y alternativas sin corte)
 
 **Hecho**: los dos hallazgos de código que quedaban de la revisión del núcleo.
