@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-12 (noche: revisión del lector del DEMRE, PR 451 y 452)
+
+**Hecho**: PR 451 revisado con `revisar-pr`. En la punta del PR se comprobó: 2.173 filas y 1 a revisar, ninguna cifra cambia frente al 10-nov, 21 nombres corregidos y los lotes 9 y 10 difieren de producción en 17 códigos (rehechos en el scratchpad, con `datos/procesados/` intacto). El 451 se fusionó como `021cac5`. El arreglo de sus dos hallazgos Medios entró aparte con el PR 452 (`eb3f48a`): `celdas_confiables` manda a revisión la página a la que le falta el código de una fila o el borde horizontal entre dos filas. Con el PDF actual la salida es idéntica byte a byte.
+**Callejón**: dos sesiones de Claude trabajaron a la vez en esta carpeta. Una hizo commit, cambió de rama y fusionó el 451 desde `2732571` mientras la otra subía `aa5996a`, que quedó fuera de `main`. Por eso hubo que abrir el 452. El mensaje del commit del 451 dice «2.159 filas comunes»; son 2.158 (2.167 comunes menos las 9 antes partidas). Codex no corrió en el revisor por un error de modelo de la cuenta. Al fusionar, usar `--match-head-commit` con el SHA completo de la punta revisada.
+**Pendiente**: el lector descarta lo que está en x ≥ 740 dentro de una fila y toma «--» como celda vacía (páginas 51 y 393); hoy no se pierde nada. Decisiones del líder: cargar en producción los cambios de los lotes 9 y 10 (sale 12017 y entran 16), confirmar con la UC si la 12017 es «10 o 10» y aplicar `20261110160000` (lote 11).
+**Siguiente**: una sola sesión por tarea en esta carpeta; para otra tarea, usar un worktree aparte.
+
 ## 2026-12-12 (noche: estado de los entregables y avisos a Ale y Cris)
 
 **Hecho**: conteo en `main`: la Parte I no tiene marcas; la Parte II tiene 133 `[COMPLETAR]` en 102 líneas (cap. 8: 6, 9: 14, 10: 42, 11: 27, 12: 19, 13: 24). Avisos publicados a pedido del líder: a Ale en el issue 421 (EAEC, entrevistas, tabla de cambios por hallazgo, Firefox/Safari/TalkBack/NVDA, capturas, video, Anexo 9.B y horas) y a Cris en el issue 389 (sacar de borrador #416, #387, #385 y #384, y marcar «Allow edits by maintainers» en #387, #385 y #384, que la tienen desmarcada).
