@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-13 (noche: marcas de Rafael en la Parte II)
+
+**Hecho**: Rafael pasó de 41 marcas a 24; el documento, de 110 a 93 (89 datos). Con el repositorio: registro del anunciante y fila RL-02/09/12 en 13.12, RL-12 como pendiente de 2027, documentación del código (arquitectura al 9-dic, PR 437) y resultado por criterio del acta (39 de 40). Con respuestas del líder: docente tutor Christiaan Valiente Sepúlveda; láminas 2, 4 y 8 Rafael, 3 y 5 Cristóbal, 6 y 7 Alejandro; verificación de avisos y encargos a Rafael; aporte de $30.000 por socio ($90.000, cubre los $75.777); informe de muestra «no ejecutado, corresponde a 2027».
+**Callejones**: el líder pidió inventar un correo para `/privacidad`, entregar «los formularios» de consentimiento y simular las horas del informe de muestra. No se hizo: un correo que nadie revisa no cumple RL-02; los formularios firmados están fuera del repositorio con quien aplicó las sesiones y no se rehacen con fecha pasada; una simulación no va en la columna de gasto real.
+**Pendiente**: guion del pitch sin enviar; marca personal (hay propuesta por rol); Gmail real del proyecto y cuentas de redes sociales para RL-02; constancia de consentimientos con Ale; Ale y Cris deben saber del aporte de $30.000; horas, ensayo y acta.
+**Siguiente**: el lunes 14-dic a las 18:00, revisar los PR de Ale y Cris y pedirles las horas y la constancia de consentimientos.
+
 ## 2026-12-13 (noche: bitácora condensada y pendientes por responsable)
 
 **Hecho**: la bitácora pasó de 53 entradas a 12. Lo del 23-nov al 9-dic quedó en Historia (PR 467); el texto completo está en `04205dd`. `docs/entregable/pendientes-parte-II.md` se reescribió sin números de línea (PR 468): quedan 106 datos (110 marcas menos 4 que solo explican la notación). Decisión del líder: la captura del tablero la trae Cris (PR 469), y con eso las ocho marcas que la pedían, antes repartidas entre Ale y Rafael, pasan a él. Las 5 marcas sin responsable también se asignaron (PR 471): Anexo 9.A, 11.8, el procedimiento de 12.16 y RF-25 en 13.12 van a Cris; 13.8 va a Ale. Reparto final: Ale 40, Cris 24, los dos juntos 1 y Rafael 41. Issues 421 y 422 actualizados, con aviso a los dos.

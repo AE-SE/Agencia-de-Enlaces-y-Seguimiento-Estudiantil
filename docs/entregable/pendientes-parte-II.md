@@ -1,15 +1,15 @@
 # Pendientes del Entregable Parte II
 
-Estado al 13 de diciembre de 2026, contado sobre `main` (`34047d9`). Documento interno del equipo: no se entrega.
+Estado al 13 de diciembre de 2026 (noche), después de cerrar 17 marcas de Rafael. Documento interno del equipo: no se entrega.
 
-Quedan **106 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_II.md). El archivo tiene 110 marcas `[COMPLETAR]`, pero 4 solo explican qué significa la marca. Aquí no van números de línea, porque cambian con cada edición: para ubicar una marca, busca la sección y el texto de la columna «Qué falta».
+Quedan **89 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_II.md). El archivo tiene 93 marcas `[COMPLETAR]`, pero 4 solo explican qué significa la marca. Aquí no van números de línea, porque cambian con cada edición: para ubicar una marca, busca la sección y el texto de la columna «Qué falta».
 
 | Responsable | Marcas | Plazo y encargo |
 |---|---|---|
 | Alejandro Tapia | 40 | PR al lunes 14-dic, 18:00 ([issue 421](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/421)) |
 | Cristóbal Rojas | 24 | PR al lunes 14-dic, 18:00 ([issue 422](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/422)) |
 | Alejandro y Cristóbal | 1 | Igual que arriba |
-| Rafael Jaque | 41 | Antes del jueves 17-dic, el último día en que se fusiona |
+| Rafael Jaque | 24 | Antes del jueves 17-dic, el último día en que se fusiona |
 
 ## Alejandro Tapia (40)
 
@@ -46,26 +46,23 @@ Quedan **106 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_I
 
 **Alejandro y Cristóbal juntos (1):** la autoevaluación final (9.9).
 
-## Rafael Jaque (41)
+## Rafael Jaque (24)
+
+El 13-dic se cerraron 17 con datos del repositorio y respuestas del líder: docente tutor, quién presenta cada lámina, funciones nuevas, aporte de los socios ($30.000 cada uno), informe de muestra «no ejecutado», RL-12 como pendiente de 2027, la fila de RL-02, RL-09 y RL-12 en 13.12, el registro del anunciante, la documentación del código y el resultado por criterio del acta.
 
 | Sección | Qué falta | Marcas |
 |---|---|---|
-| 8.2.2, 8.5.1, 11.2.2, 11.4 y 11.7 («Eficiencia») | Horas reales: las suyas y las del total del equipo, su costo en pesos (× $13.120) y la eficiencia por participante. Necesitan también las horas de Alejandro y Cristóbal | 11 |
+| 8.2.2, 8.5.1, 11.2.2, 11.4 y 11.7 («Eficiencia») | Horas reales: las suyas y las del total del equipo, su costo en pesos (× $13.120) y la eficiencia por participante. Necesitan también las horas de Alejandro y Cristóbal | 9 |
 | 12.9 | Registro de reuniones (va en la misma marca que la captura del tablero de Cristóbal, que la cuenta) | — |
-| 10.11 | Pitch: fecha y medio de envío del guion, y tiempo real de cada bloque en el ensayo | 7 |
-| 11.11 | Resumen ejecutivo: escuela y marca personal, quién presenta cada lámina y tiempo ensayado por lámina | 9 |
-| 13.14 | Acta de aceptación: fecha y sede de la sesión de cierre, resultado por criterio, observaciones, declaración y firma de la contraparte | 5 |
-| 10.10.2 | Docente tutor: nombre y cargo | 1 |
-| Anexo 10.A | Consentimientos o constancia de ellos, sin datos que permitan relacionarlos con las sesiones | 1 |
-| 11.6, fila «Roles» | Asignación de cada función | 1 |
-| 11.10 | Compromiso de aporte de cada socio | 1 |
-| 12.5 (RL-02 y RL-12) | Canal de contacto y validación legal de `/privacidad`; contrato de cesión del software (se gestiona en 2027) | 2 |
-| 13.12 | Registro del anunciante (RF-47, RF-49 y RF-50); estado de RL-02, RL-09 y RL-12, este último junto con Cristóbal | 2 |
-| 13.18 | Documentación del código | 1 |
+| 10.11 | Pitch: fecha y medio de envío del guion (al 13-dic aún no se envía) y tiempo real de cada bloque en el ensayo | 7 |
+| 11.11 | Marca personal de cada integrante (hay una propuesta por rol) y tiempo ensayado por lámina | 2 |
+| 13.14 | Acta de aceptación: fecha y sede de la sesión de cierre, observaciones, declaración y firma de la contraparte | 4 |
+| Anexo 10.A | Constancia de los consentimientos: cuántos formularios firmados hay y dónde se guardan, sin datos que permitan relacionarlos con las sesiones. Los guarda quien aplicó las sesiones (Alejandro, con Cristóbal) | 1 |
+| 12.5 (RL-02) | Canal de contacto de `/privacidad`: tiene que ser un correo que alguien revise, no uno inventado; la validación legal es de 2027 | 1 |
 
 ## Prioridades
 
-1. **Lo que más rinde.** La encuesta (14 marcas) se cierra con una frase. Después vienen las horas reales: 11 marcas dependen de las horas de los tres.
+1. **Lo que más rinde.** La encuesta (14 marcas) se cierra con una frase. Después vienen las horas reales: 9 marcas de Rafael, más la de cada integrante en 8.2.2, dependen de las horas de los tres.
 
 ## Cómo volver a contar
 
