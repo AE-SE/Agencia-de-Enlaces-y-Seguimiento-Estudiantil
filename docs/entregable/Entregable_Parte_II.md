@@ -168,7 +168,7 @@ Hay un descriptor por cada cargo del organigrama. Los indicadores de desempeño 
 | Atribuciones | Suspender una sesión si falta el consentimiento; observar un texto de interfaz que no cumpla el lenguaje claro |
 | Competencias requeridas | Diseño centrado en el usuario, pruebas de usabilidad, accesibilidad (pautas WCAG, *Web Content Accessibility Guidelines*, versión 2.2 nivel AA), registro y análisis de datos de una medición (AIEP, s. f.) |
 | Indicadores de desempeño | K2 Defectos por versión (≤ 3) · sesiones de medición completas (10 de 10; mínimo 6, según la Tabla 3.12 de la Parte I) · G3 Horas registradas en la semana |
-| Dedicación semanal | 10 horas (supuesto del equipo); horas reales: `[COMPLETAR: horas registradas en el tablero, las trae Alejandro]` |
+| Dedicación semanal | 10 horas (supuesto del equipo); horas reales registradas: 93 horas en total. Desglose: 3 al 8 de noviembre, 16 horas; 9 al 15 de noviembre, 24 horas; 16 al 22 de noviembre, 21 horas; 23 al 29 de noviembre, 12 horas; 30 de noviembre al 6 de diciembre, 7 horas; 7 al 13 de diciembre, 13 horas. |
 
 **Tabla 8.6.** Contrapartes externas (línea punteada en el organigrama).
 
