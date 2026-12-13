@@ -63,23 +63,55 @@ test("una carrera del sistema centralizado sin corte publicado no entra: no se p
     carrera("SIN-DATO", "Salud", "Región de Valparaíso", null, true),
     carrera("NO-SE-SABE", "Salud", "Región de Valparaíso", null),
   ]);
-  assert.deepEqual(resultado, { conCorte: [], sinPuntajeCentralizado: [] });
+  assert.deepEqual(resultado, { conCorte: [], centralizadasSinComparar: [], sinPuntajeCentralizado: [] });
 });
 
-test("si la meta no tiene corte, no se compara puntaje y solo quedan las que no lo piden", () => {
+test("si la meta es de fuera del sistema centralizado, no se compara puntaje y solo quedan las que no lo piden", () => {
   const metaSinCorte = carrera("META", "Salud", "Región de Valparaíso", null, false);
   const resultado = alternativasCercanas(metaSinCorte, [
     carrera("A", "Salud", "Región de Valparaíso", 500, true),
     carrera("CFT", "Salud", "Región de Valparaíso", null, false),
   ]);
   assert.deepEqual(resultado.conCorte, []);
+  assert.deepEqual(resultado.centralizadasSinComparar, []);
   assert.deepEqual(resultado.sinPuntajeCentralizado.map((c) => c.codigo_sies), ["CFT"]);
+});
+
+test("si la meta del sistema centralizado no tiene corte, las del sistema centralizado van sin comparar puntaje", () => {
+  // Antes solo quedaban CFT e IP: a quien apunta a la universidad no se le mostraba ninguna universidad.
+  for (const admision of [true, undefined]) {
+    const metaSinCorte = carrera("META", "Salud", "Región de Valparaíso", null, admision);
+    const resultado = alternativasCercanas(metaSinCorte, [
+      carrera("B", "Salud", "Región de Valparaíso", 800, true),
+      carrera("A", "Salud", "Región de Valparaíso", 500, true),
+      carrera("OTRA-AREA", "Ingeniería", "Región de Valparaíso", 500, true),
+      carrera("CFT", "Salud", "Región de Valparaíso", null, false),
+    ]);
+    assert.deepEqual(resultado.conCorte, []);
+    // En orden de código, sin importar el corte: no se sabe si piden más o menos que la meta.
+    assert.deepEqual(resultado.centralizadasSinComparar.map((c) => c.codigo_sies), ["A", "B"]);
+    assert.deepEqual(resultado.sinPuntajeCentralizado.map((c) => c.codigo_sies), ["CFT"]);
+  }
+});
+
+test("si la meta tiene corte, no hay lista sin comparar", () => {
+  const resultado = alternativasCercanas(meta, [carrera("A", "Salud", "Región de Valparaíso", 650, true)]);
+  assert.deepEqual(resultado.centralizadasSinComparar, []);
+});
+
+test("la lista sin comparar deja una carrera por institución, excluye lo elegido y respeta el límite", () => {
+  const metaSinCorte = carrera("META", "Salud", "Región de Valparaíso", null, true);
+  const de = (codigo: string, institucion: string) => ({ ...carrera(codigo, "Salud", "Región de Valparaíso", 600, true), institucion });
+  const lista = [de("C", "U. A"), de("A", "U. A"), de("B", "U. B"), de("D", "U. C"), de("E", "U. D")];
+  assert.deepEqual(alternativasCercanas(metaSinCorte, lista).centralizadasSinComparar.map((c) => c.codigo_sies), ["A", "B", "D", "E"]);
+  assert.deepEqual(alternativasCercanas(metaSinCorte, lista, { excluir: ["A"] }).centralizadasSinComparar.map((c) => c.codigo_sies), ["B", "C", "D", "E"]);
+  assert.deepEqual(alternativasCercanas(metaSinCorte, lista, { limite: 2 }).centralizadasSinComparar.map((c) => c.codigo_sies), ["A", "B"]);
 });
 
 test("si la meta no tiene área, no hay alternativas: no se puede decir qué es cercano", () => {
   const metaSinArea = carrera("META", null, "Región de Valparaíso", 700, true);
   const resultado = alternativasCercanas(metaSinArea, [carrera("A", null, "Región de Valparaíso", 600, true)]);
-  assert.deepEqual(resultado, { conCorte: [], sinPuntajeCentralizado: [] });
+  assert.deepEqual(resultado, { conCorte: [], centralizadasSinComparar: [], sinPuntajeCentralizado: [] });
 });
 
 test("excluye la meta y las carreras que la persona ya eligió", () => {
@@ -131,7 +163,7 @@ test("no modifica la lista que recibe", () => {
 
 test("un límite negativo devuelve listas vacías, no corta desde el final", () => {
   const resultado = alternativasCercanas(meta, [carrera("A", "Salud", "Región de Valparaíso", 690, true)], { limite: -1 });
-  assert.deepEqual(resultado, { conCorte: [], sinPuntajeCentralizado: [] });
+  assert.deepEqual(resultado, { conCorte: [], centralizadasSinComparar: [], sinPuntajeCentralizado: [] });
 });
 
 test("aComparable toma el corte de los indicadores y deja null si falta el dato o el área", () => {
