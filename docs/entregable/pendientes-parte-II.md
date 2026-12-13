@@ -2,23 +2,22 @@
 
 Estado al 13 de diciembre de 2026 (noche), después de cerrar 18 marcas de Rafael y las 14 de la encuesta. Documento interno del equipo: no se entrega.
 
-Quedan **74 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_II.md). El archivo tiene 78 marcas `[COMPLETAR]`, pero 4 solo explican qué significa la marca. Aquí no van números de línea, porque cambian con cada edición: para ubicar una marca, busca la sección y el texto de la columna «Qué falta».
+Quedan **73 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_II.md). El archivo tiene 77 marcas `[COMPLETAR]`, pero 4 solo explican qué significa la marca. Aquí no van números de línea, porque cambian con cada edición: para ubicar una marca, busca la sección y el texto de la columna «Qué falta».
 
 | Responsable | Marcas | Plazo y encargo |
 |---|---|---|
-| Alejandro Tapia | 26 | PR al lunes 14-dic, 18:00 ([issue 421](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/421)) |
+| Alejandro Tapia | 25 | PR al lunes 14-dic, 18:00 ([issue 421](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/421)) |
 | Cristóbal Rojas | 24 | PR al lunes 14-dic, 18:00 ([issue 422](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/422)) |
 | Alejandro y Cristóbal | 1 | Igual que arriba |
 | Rafael Jaque | 23 | Antes del jueves 17-dic, el último día en que se fusiona |
 
-## Alejandro Tapia (26)
+## Alejandro Tapia (25)
 
-Las 14 marcas de la encuesta EAEC (10.5, Tabla 10.9a, y 12.1.1) se cerraron el 13-dic con «no obtenido: la solicitud no se envió; la encuesta no se aplicó», por encargo del líder.
+Las 14 marcas de la encuesta EAEC (10.5, Tabla 10.9a, y 12.1.1) se cerraron el 13-dic con «no obtenido: la solicitud no se envió; la encuesta no se aplicó», por encargo del líder. La tabla de cambios de 10.8 (Tabla 10.10a) la armó Claude el 13-dic con los hallazgos y los PR.
 
 | Sección | Qué falta | Marcas |
 |---|---|---|
 | 10.5, Tabla 10.9b, y 12.1.1 «Entrevistas» | Entrevistas hechas por perfil, temas que se repiten, hallazgo y requerimientos que cambiaron (o «ninguno») | 13 |
-| 10.8, «Cambios hechos a partir de los hallazgos» | Tabla con gravedad, problema observado, cambio, rama o PR y estado | 1 |
 | 12.4, 13.12 y 13.13 (RNF-20) | Prueba manual en Firefox y Safari | 3 |
 | 13.12 (RNF-02) | Lector de pantalla: TalkBack o NVDA | 1 |
 | 13.13 (RNF-01 y RNF-07) | Teléfono físico a 360 px, con el modelo; pestaña Red de Firefox en una ficha | 2 |
