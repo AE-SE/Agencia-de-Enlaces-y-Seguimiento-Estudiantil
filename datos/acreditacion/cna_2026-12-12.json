@@ -1,0 +1,33 @@
+{
+  "fuente": {
+    "organismo": "CNA",
+    "nombre": "Buscador de acreditaciones",
+    "url": "https://www.cnachile.cl/buscador-de-acreditaciones/"
+  },
+  "fecha_consulta": "2026-12-12",
+  "como_se_consulto": "A mano, en el buscador público de la CNA (pestaña Institucional), sin descargar archivos: el portal no publica términos de reutilización (docs/fuentes.md). Se consultaron solo las 21 instituciones cuya fecha de término en la matrícula 2026 de Mineduc ya había pasado al 12-dic-2026.",
+  "base_legal_en_proceso": "Ley 20.129, artículo 16 bis: si la institución inicia su proceso ante la CNA antes de que venza su acreditación, esta sigue vigente hasta la nueva decisión. Así lo explica la ficha «Ver información» del buscador.",
+  "instituciones": [
+    {"codigo_oficial": "86", "nombre_cna": "PONTIFICIA UNIVERSIDAD CATÓLICA DE CHILE", "en_proceso": false, "anios": 7, "desde": "2026-08-05", "hasta": "2033-08-05"},
+    {"codigo_oficial": "116", "nombre_cna": "INSTITUTO PROFESIONAL SANTO TOMÁS", "en_proceso": false, "anios": 7, "desde": "2026-09-23", "hasta": "2033-09-23"},
+    {"codigo_oficial": "38", "nombre_cna": "UNIVERSIDAD ADVENTISTA DE CHILE", "en_proceso": false, "anios": 4, "desde": "2026-11-11", "hasta": "2030-11-11"},
+    {"codigo_oficial": "42", "nombre_cna": "UNIVERSIDAD CATÓLICA SILVA HENRÍQUEZ", "en_proceso": false, "anios": 4, "desde": "2026-07-09", "hasta": "2030-07-09"},
+    {"codigo_oficial": "113", "nombre_cna": "INSTITUTO PROFESIONAL GALDAMES, IPG", "en_proceso": false, "anios": 4, "desde": "2026-09-02", "hasta": "2030-09-02"},
+    {"codigo_oficial": "92", "nombre_cna": "UNIVERSIDAD CATÓLICA DEL MAULE", "en_proceso": false, "anios": 6, "desde": "2026-10-07", "hasta": "2032-10-07"},
+    {"codigo_oficial": "78", "nombre_cna": "UNIVERSIDAD DE TALCA", "en_proceso": false, "anios": 7, "desde": "2026-06-11", "hasta": "2033-06-11"},
+    {"codigo_oficial": "93", "nombre_cna": "UNIVERSIDAD CATÓLICA DE LA SANTÍSIMA CONCEPCIÓN", "en_proceso": false, "anios": 6, "desde": "2026-09-09", "hasta": "2032-09-09"},
+    {"codigo_oficial": "9", "nombre_cna": "UNIVERSIDAD DEL ALBA", "en_proceso": false, "anios": 3, "desde": "2026-10-07", "hasta": "2029-10-07"},
+    {"codigo_oficial": "896", "nombre_cna": "UNIVERSIDAD DE AYSÉN", "en_proceso": false, "anios": 3, "desde": "2026-11-04", "hasta": "2029-11-04"},
+    {"codigo_oficial": "456", "nombre_cna": "CENTRO DE FORMACIÓN TÉCNICA CEDUC - UCN", "en_proceso": true},
+    {"codigo_oficial": "730", "nombre_cna": "CENTRO DE FORMACIÓN TÉCNICA ESCUELA CULINARIA FRANCESA", "en_proceso": true},
+    {"codigo_oficial": "171", "nombre_cna": "INSTITUTO PROFESIONAL ESCUELA DE COMERCIO DE SANTIAGO", "en_proceso": true},
+    {"codigo_oficial": "129", "nombre_cna": "INSTITUTO PROFESIONAL ESCUELA MODERNA DE MÚSICA", "en_proceso": true},
+    {"codigo_oficial": "117", "nombre_cna": "INSTITUTO SUPERIOR DE ARTES Y CIENCIAS DE LA COMUNICACIÓN IACC", "en_proceso": true},
+    {"codigo_oficial": "11", "nombre_cna": "UNIVERSIDAD ACADEMIA DE HUMANISMO CRISTIANO", "en_proceso": true},
+    {"codigo_oficial": "26", "nombre_cna": "UNIVERSIDAD DE ARTES, CIENCIAS Y COMUNICACIÓN UNIACC", "en_proceso": true},
+    {"codigo_oficial": "74", "nombre_cna": "UNIVERSIDAD DE LA SERENA", "en_proceso": true},
+    {"codigo_oficial": "84", "nombre_cna": "UNIVERSIDAD DE LOS LAGOS", "en_proceso": true},
+    {"codigo_oficial": "10", "nombre_cna": "UNIVERSIDAD MAYOR", "en_proceso": true},
+    {"codigo_oficial": "39", "nombre_cna": "UNIVERSIDAD SAN SEBASTIÁN", "en_proceso": true}
+  ]
+}

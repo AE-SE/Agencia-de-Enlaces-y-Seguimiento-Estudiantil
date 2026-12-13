@@ -110,6 +110,7 @@ export type DatosBase = {
   acreditaciones: {
     institucion_id: string;
     estado: AcreditacionInstitucion['estado'];
+    en_proceso: boolean;
     anios: number | null;
     desde: string | null;
     hasta: string | null;
@@ -128,6 +129,7 @@ export const SIGLA_POR_ORGANISMO: Record<string, string> = {
   Mineduc: 'Datos Abiertos Mineduc',
   DEMRE: 'DEMRE',
   'Datos abiertos DEMRE': 'Datos abiertos DEMRE',
+  CNA: 'CNA',
 };
 
 const TIPOS_SIES: TipoIndicador[] = [
@@ -272,6 +274,7 @@ export function construirOferta(datos: DatosBase): Carrera[] {
     const acreditada = acreditacionPorInstitucion.get(inst.id);
     const acreditacion: AcreditacionInstitucion | undefined = acreditada && {
       estado: acreditada.estado,
+      ...(acreditada.en_proceso ? { en_proceso: true } : {}),
       anios: acreditada.anios,
       desde: acreditada.desde,
       hasta: acreditada.hasta,

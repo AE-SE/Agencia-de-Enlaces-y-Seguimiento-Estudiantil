@@ -34,7 +34,7 @@
   overflow-wrap: anywhere;
 }
 
-/* La fuente de cifras solo va en valores con dígitos; «No acreditada» o «Terminada» usan la de texto. */
+/* La fuente de cifras solo va en valores con dígitos; «No acreditada» o «Por confirmar» usan la de texto. */
 .valor[data-cifra] {
   font-family: var(--fuente-cifras);
 }

@@ -7,6 +7,7 @@ const NOMBRES: Record<string, string> = {
   'Datos Abiertos Mineduc': 'Datos Abiertos del Ministerio de Educación (Mineduc)',
   // Así exigen citarla las condiciones de uso del DEMRE: «Datos abiertos DEMRE XXXXX».
   'Datos abiertos DEMRE': 'Datos abiertos DEMRE 2026',
+  CNA: 'Comisión Nacional de Acreditación (CNA)',
 };
 
 export function nombreDeFuente(sigla: string): string {

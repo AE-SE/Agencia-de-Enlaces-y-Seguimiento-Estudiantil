@@ -116,7 +116,7 @@ async function cargarCarreras(variantes: Fila[], conRequisitos: boolean): Promis
     consultar(
       'acreditacion_institucion',
       new URLSearchParams({
-        select: 'institucion_id,estado,anios,desde,hasta,situacion_al,periodo,fuente_id,url,fecha_consulta',
+        select: 'institucion_id,estado,en_proceso,anios,desde,hasta,situacion_al,periodo,fuente_id,url,fecha_consulta',
         institucion_id: listaPostgrest(idsInstituciones),
       }),
     ),
