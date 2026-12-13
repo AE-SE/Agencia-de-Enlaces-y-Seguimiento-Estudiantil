@@ -6,10 +6,11 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
 **Hecho**: los dos hallazgos de código que quedaban de la revisión del núcleo.
 - **PR 462** (`fix/avisos-sin-javascript`, fusionado como `3d91f52`, 7 checks en verde): sin JavaScript, `/meta` quedaba en «Cargando» para siempre, «Calcular mi puntaje» no hacía nada y en `/hoja` los botones no respondían y las anotaciones se imprimían como «(sin anotar)». Ahora cada página lo dice en un `<noscript>` y ofrece un camino que funciona. Prueba nueva: `tests/accesibilidad/sin-javascript.spec.ts`.
-- **PR de alternativas** (`fix/alternativas-sin-corte`): si la meta es del sistema centralizado y no tiene corte (533 de 2.102), `/meta` mostraba solo CFT e IP. Decisión del líder: agregar «Del sistema centralizado, sin comparar puntajes», con la misma regla neutral (una por institución, en orden de código), sin mostrar el corte de cada alternativa y enviando a la ficha de la meta para ver el motivo.
+- **PR 463** (`fix/alternativas-sin-corte`, fusionado como `41d4f2e`, 7 checks en verde): si la meta es del sistema centralizado y no tiene corte (533 de 2.102), `/meta` mostraba solo CFT e IP. Decisión del líder: agregar «Del sistema centralizado, sin comparar puntajes», con la misma regla neutral (una por institución, en orden de código), sin mostrar el corte de cada alternativa y enviando a la ficha de la meta para ver el motivo.
 **Por qué faltan cortes**: según `datos/procesados/lotes/informe_corte.json`, de 2.150 carreras en las estadísticas del DEMRE, 497 tienen datos abiertos que no cuadran con las estadísticas oficiales (el DEMRE quita registros para proteger a las personas), 47 tuvieron menos de 8 personas seleccionadas y 3 no tuvieron ninguna.
 **Callejón**: la consulta de solo lectura a producción para contar los motivos fue bloqueada por el modo automático; los números salen del informe del lote.
-**Pendiente**: en producción, la lista nueva solo trae carreras del sistema centralizado *con* corte, porque la consulta A de `candidatasAlternativas` filtra `indicador.valor not.is.null`. Traer también las que no tienen corte exige otra consulta a Supabase (la cuota se excedió en noviembre). Fila del #461 y de los PR de hoy en `docs/despliegues.md`.
+**Pendiente**: en producción, la lista nueva solo trae carreras del sistema centralizado *con* corte, porque la consulta A de `candidatasAlternativas` filtra `indicador.valor not.is.null`. Traer también las que no tienen corte exige otra consulta a Supabase (la cuota se excedió en noviembre). Los PR 461 a 463 quedaron en `docs/despliegues.md`.
+**Registro**: Workers Builds publicó el #462 a las 15:17 y el #463 a las 15:22. En el sitio, `/meta` y `/simulador` muestran el aviso sin JavaScript, y con una meta sin corte (respuesta simulada) aparece la lista nueva.
 **Siguiente**: el lunes 14-dic, revisar los PR de Ale y Cris. Quedan ADR 0034 y 0036 sin aceptar (los decide el líder).
 
 ## 2026-12-13 (tarde: despliegues 459-460 y UF en `/beneficios`)
@@ -17,7 +18,7 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 **Hecho**: los PR 459 y 460 quedaron en `docs/despliegues.md`, los dos publicados según Workers Builds. En `/beneficios`, el CAE explica la Unidad de Fomento (UF) y el FSCU la Unidad Tributaria Mensual (UTM), con la sigla desarrollada y quién publica su valor (el SII).
 **Callejón**: decir que la UF y la UTM se ajustan «según la inflación» no se pudo verificar: las páginas del SII solo traen las tablas de valores, la del Banco Central llegó vacía y otras dos dieron 404. El texto dice solo lo que muestran las tablas del SII.
 **Registro**: PR 461 fusionado como `a7eaf44` a pedido del líder, con los 7 checks en verde. Workers Builds lo publicó a las 14:14, y `/beneficios` en el sitio muestra los textos nuevos de la UF y la UTM.
-**Pendiente**: agregar la fila del #461 a `docs/despliegues.md` con el próximo registro.
+**Pendiente**: ninguno; la fila del #461 entró en `docs/despliegues.md` con las del #462 y el #463.
 **Siguiente**: el lunes 14-dic, revisar los PR de Ale y Cris. Hallazgo chico que sigue: el aviso sin JavaScript en `/meta`, el simulador y `/hoja`.
 
 ## 2026-12-13 (acreditación desde la CNA)
