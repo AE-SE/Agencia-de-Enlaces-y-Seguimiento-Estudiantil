@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09",
+ "generado": "2026-12-12",
  "fuentes": [
   {
    "archivo": "db_31_0_text.zip",
@@ -314,7 +314,7 @@
   },
   {
    "id": "demre",
-   "corrida": "2026-11-10",
+   "corrida": "2026-12-12",
    "conteos": [
     {
      "etiqueta": "Páginas de tabla del PDF",
@@ -326,11 +326,11 @@
     },
     {
      "etiqueta": "Filas cargadas",
-     "valor": 2168
+     "valor": 2173
     },
     {
-     "etiqueta": "No cargadas por fila partida en el PDF (quedan para revisión manual)",
-     "valor": 6
+     "etiqueta": "No cargadas porque sus ponderaciones no suman 100 (quedan para revisión manual)",
+     "valor": 1
     },
     {
      "etiqueta": "Carreras de la oferta con código DEMRE",
@@ -338,21 +338,21 @@
     },
     {
      "etiqueta": "Con ponderaciones y vacantes",
-     "valor": 2097
+     "valor": 2101
     },
     {
      "etiqueta": "Códigos DEMRE de la oferta que no están en el PDF",
-     "valor": 41
+     "valor": 37
     },
     {
      "etiqueta": "Filas del PDF que ninguna carrera de la oferta usa",
-     "valor": 71
+     "valor": 72
     }
    ]
   },
   {
    "id": "cruce",
-   "corrida": "2026-11-05",
+   "corrida": "2026-12-12",
    "conteos": [
     {
      "etiqueta": "Carreras de la oferta (una fila por carrera)",
@@ -368,11 +368,11 @@
     },
     {
      "etiqueta": "Con datos del DEMRE",
-     "valor": 2086
+     "valor": 2101
     },
     {
      "etiqueta": "Sin cruce con el DEMRE",
-     "valor": 9278
+     "valor": 9263
     }
    ]
   }
@@ -409,8 +409,8 @@
   },
   "carreras_de_oferta": 11364,
   "sin_cruce_sies": 4065,
-  "sin_cruce_demre": 9278,
-  "codigos_demre_fuera_del_pdf": 41,
+  "sin_cruce_demre": 9263,
+  "codigos_demre_fuera_del_pdf": 37,
   "retiradas": [
    {
     "archivo": "01_BaseINDICES_Pregrado.xlsx",

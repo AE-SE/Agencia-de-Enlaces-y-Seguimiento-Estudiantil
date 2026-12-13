@@ -31,6 +31,8 @@ MOTIVOS = {
     "fuera de alcance: no es pregrado (postgrado o postítulo)": "Descartadas por no ser de pregrado (postgrado o postítulo)",
     "fila con código, carrera genérica o tipo de institución ilegible": "Descartadas por tener ilegible el código, la carrera genérica o el tipo de institución",
     "nombre o lugar de fila partida en el PDF: revisar a mano": "No cargadas por fila partida en el PDF (quedan para revisión manual)",
+    # 12017 en la edición del 13-nov: «10 10» sin la «o» de historia o ciencias
+    "las ponderaciones suman 110, no 100": "No cargadas porque sus ponderaciones no suman 100 (quedan para revisión manual)",
 }
 
 # Qué parte del sitio alimenta cada archivo, en palabras de la persona. El registro no lo dice con este
