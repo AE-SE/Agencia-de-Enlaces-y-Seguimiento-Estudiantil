@@ -168,7 +168,7 @@ Hay un descriptor por cada cargo del organigrama. Los indicadores de desempeño 
 | Atribuciones | Suspender una sesión si falta el consentimiento; observar un texto de interfaz que no cumpla el lenguaje claro |
 | Competencias requeridas | Diseño centrado en el usuario, pruebas de usabilidad, accesibilidad (pautas WCAG, *Web Content Accessibility Guidelines*, versión 2.2 nivel AA), registro y análisis de datos de una medición (AIEP, s. f.) |
 | Indicadores de desempeño | K2 Defectos por versión (≤ 3) · sesiones de medición completas (10 de 10; mínimo 6, según la Tabla 3.12 de la Parte I) · G3 Horas registradas en la semana |
-| Dedicación semanal | 10 horas (supuesto del equipo); horas reales registradas: 93 horas en total. Desglose: 3 al 8 de noviembre, 16 horas; 9 al 15 de noviembre, 24 horas; 16 al 22 de noviembre, 21 horas; 23 al 29 de noviembre, 12 horas; 30 de noviembre al 6 de diciembre, 7 horas; 7 al 13 de diciembre, 13 horas. |
+| Dedicación semanal | 10 horas (supuesto del equipo); horas reales reconstruidas por el propio integrante, porque no hubo registro de horas durante el proyecto: 93 horas en total. Desglose: 3 al 8 de noviembre, 16 horas; 9 al 15 de noviembre, 24 horas; 16 al 22 de noviembre, 21 horas; 23 al 29 de noviembre, 12 horas; 30 de noviembre al 6 de diciembre, 7 horas; 7 al 13 de diciembre, 13 horas. |
 
 **Tabla 8.6.** Contrapartes externas (línea punteada en el organigrama).
 
@@ -1187,7 +1187,7 @@ Al cierre, 10 de 10 personas identificaron una alternativa compatible, mostraron
 
 #### Encuesta (EAEC) y entrevistas
 
-Complementan la prueba de usabilidad y no validan H1 a H5. Se aplican del 23 de noviembre al 4 de diciembre de 2026 (Parte I, 2.3.3 y 2.3.4) y sus celdas se llenan con el registro de la medición, que traen Alejandro Tapia y Cristóbal Rojas. Si los autores de la escala no dan el permiso, la encuesta no se aplica y se declara. **La encuesta no se aplicó**: la solicitud de permiso quedó en borrador y no se envió (confirmado por la jefatura el 13 de diciembre de 2026), por lo que la Tabla 10.9a queda sin cifras. Las entrevistas sí se informan en la Tabla 10.9b.
+Complementan la prueba de usabilidad y no validan H1 a H5. Se planificaron del 23 de noviembre al 4 de diciembre de 2026 (Parte I, 2.3.3 y 2.3.4). Las celdas de la Tabla 10.9b salen del registro de entrevistas que entregó Alejandro Tapia, en totales y sin datos que permitan reconocer a nadie. Si los autores de la escala no dan el permiso, la encuesta no se aplica y se declara. **La encuesta no se aplicó**: la solicitud de permiso quedó en borrador y no se envió (confirmado por la jefatura el 13 de diciembre de 2026), por lo que la Tabla 10.9a queda sin cifras. Las entrevistas sí se informan en la Tabla 10.9b.
 
 **Tabla 10.9a.** Encuesta de autoeficacia para la elección de carrera (EAEC).
 
@@ -1204,7 +1204,7 @@ Complementan la prueba de usabilidad y no validan H1 a H5. Se aplican del 23 de 
 | Perfil (actor de la Parte I) | Entrevistas hechas | Temas que se repiten | Hallazgo sobre las causas del problema |
 |---|---|---|---|
 | Personas que egresaron (1 a 3), una que no ingresó y otra que ingresó después | 2 de 2 | Temor de perder otro año sin estudiar; costos de la educación superior y cómo pagarlos | Los relatos describen incertidumbre al decidir si continuar estudios y preocupación por el impacto económico familiar. No permiten atribuir esas situaciones a una causa única. |
-| Familiar de una persona que egresó (5) | 1 de 1 | Información cambiante; tiempo acotado; desconocimiento de becas y oportunidades de educación superior | El relato describe dificultades para mantenerse al día con la información disponible y apoyarla en las decisiones. |
+| Familiar de una persona que egresó (5) | 1 de 1 | Información cambiante; tiempo acotado; desconocimiento de becas y oportunidades de educación superior | El relato describe dificultades para mantenerse al día con la información disponible y para apoyar a la persona en sus decisiones. |
 | Profesional de una organización que usa datos de educación superior (6) | 0 de 1 | — | No realizada: no se encontraron personas del perfil indicado. |
 | Profesional de una organización que informa u orienta (8) | 0 de 1 | — | No realizada: no se encontraron personas del perfil indicado. |
 
