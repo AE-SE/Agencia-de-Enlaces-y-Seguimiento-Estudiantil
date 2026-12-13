@@ -120,16 +120,16 @@
       "explicacion_simple": "Podrías financiar parte o todo el arancel de referencia con un crédito que luego tendrás que pagar.",
       "requisitos_simples": ["Podrías acceder si perteneces al 80 % de hogares de menores ingresos, alcanzas el puntaje exigido y estudias en una universidad del Consejo de Rectores elegible."],
       "requisitos_oficiales": ["Pertenecer al 80 % de la población de menores ingresos.", "Obtener al menos 485 puntos promedio en las pruebas obligatorias de la PAES.", "Matricularse en una universidad del Consejo de Rectores que cumpla las condiciones de acreditación."],
-      "cobertura": {"descripcion": "Crédito en unidades tributarias mensuales: hasta el 100 % del arancel de referencia para el 60 % de menores ingresos y entre 50 % y 100 % para el tramo siguiente.", "monto_maximo_pesos": null},
+      "cobertura": {"descripcion": "Crédito en Unidades Tributarias Mensuales (UTM), cuyo valor en pesos publica cada mes el Servicio de Impuestos Internos (SII): hasta el 100 % del arancel de referencia para el 60 % de menores ingresos y entre 50 % y 100 % para el tramo siguiente.", "monto_maximo_pesos": null},
       "tramo_socioeconomico_maximo": 80, "postulacion": "Formulario Único de Acreditación Socioeconómica (FUAS)",
       "fuente": "Beneficios Estudiantiles, Mineduc", "url": "https://portal.beneficiosestudiantiles.cl/becas-y-creditos/fondo-solidario-de-credito-universitario-fscu", "fecha_consulta": "2026-11-05"
     },
     {
       "codigo": "credito_garantia_estatal", "tipo": "credito", "nombre_oficial": "Crédito con Garantía Estatal (CAE)",
-      "explicacion_simple": "Podrías financiar hasta el arancel de referencia con un crédito en UF que luego tendrás que pagar.",
+      "explicacion_simple": "Podrías financiar hasta el arancel de referencia con un crédito que luego tendrás que pagar. La deuda se cuenta en Unidades de Fomento (UF): su valor en pesos cambia con el tiempo y el Servicio de Impuestos Internos (SII) lo publica cada día.",
       "requisitos_simples": ["Podrías acceder si cumples las condiciones académicas y te matriculas en una institución acreditada que participa del sistema."],
       "requisitos_oficiales": ["No tiene restricción socioeconómica.", "Para primer año universitario, obtener al menos 485 puntos promedio en las pruebas obligatorias de la PAES; para centros de formación técnica e institutos profesionales existen vías por notas o PAES.", "Para estudiantes antiguos, cumplir el avance académico exigido.", "Matricularse en una institución acreditada que participe del sistema de crédito."],
-      "cobertura": {"descripcion": "Crédito en unidades de fomento por un monto de hasta el arancel de referencia anual.", "monto_maximo_pesos": null},
+      "cobertura": {"descripcion": "Crédito en Unidades de Fomento (UF) por un monto de hasta el arancel de referencia anual.", "monto_maximo_pesos": null},
       "tramo_socioeconomico_maximo": null, "postulacion": "Formulario Único de Acreditación Socioeconómica (FUAS)",
       "fuente": "Beneficios Estudiantiles, Mineduc", "url": "https://portal.beneficiosestudiantiles.cl/becas-y-creditos/credito-con-garantia-estatal-cae", "fecha_consulta": "2026-11-05"
     },

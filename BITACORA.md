@@ -2,12 +2,21 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-13 (tarde: despliegues 459-460 y UF en `/beneficios`)
+
+**Hecho**: los PR 459 y 460 quedaron en `docs/despliegues.md`, los dos publicados según Workers Builds. En `/beneficios`, el CAE explica la Unidad de Fomento (UF) y el FSCU la Unidad Tributaria Mensual (UTM), con la sigla desarrollada y quién publica su valor (el SII).
+**Callejón**: decir que la UF y la UTM se ajustan «según la inflación» no se pudo verificar: las páginas del SII solo traen las tablas de valores, la del Banco Central llegó vacía y otras dos dieron 404. El texto dice solo lo que muestran las tablas del SII.
+**Pendiente**: fusionar el PR de esta rama (`fix/explica-uf-en-beneficios`). Sin revisar en el navegador: es un cambio de texto en el JSON y las 9 pruebas de beneficios pasan.
+**Siguiente**: el lunes 14-dic, revisar los PR de Ale y Cris. Hallazgo chico que sigue: el aviso sin JavaScript en `/meta`, el simulador y `/hoja`.
+
 ## 2026-12-13 (acreditación desde la CNA)
 
 **Hecho**: la revisión del núcleo encontró 21 instituciones con la acreditación «Terminada» en la ficha (entre ellas la PUC, la USS y la U. Mayor): la matrícula 2026 de Mineduc traía fechas de término ya pasadas. En el buscador de la CNA, consultado a mano el 12-dic, las 21 estaban acreditadas: 10 con período nuevo y 11 «en proceso». Se aplicaron en producción la migración `20261212120000` (`en_proceso`) y el lote 17, en una transacción, con ensayo previo y la copia `base-2026-12-13_170009.dump`. La ficha nueva dice «En renovación» o «Por confirmar», nunca «Terminada».
 **Por qué**: la Ley 20.129, artículo 16 bis (leído en LeyChile), prorroga la acreditación desde el inicio del proceso hasta la resolución final: una fecha pasada no prueba que terminó. La CNA no publica términos de reutilización, así que se consulta a mano y lo leído queda en `datos/acreditacion/`.
-**Pendiente**: fusionar la rama `datos/acreditacion-cna` (va después de la migración, ya aplicada). Las otras 95 instituciones siguen con Mineduc del 5-nov; las 11 en proceso conviene reconsultarlas cada mes. Otros hallazgos de la revisión del núcleo: alternativas de la meta sin corte (533 carreras), ADR 0034 y 0036 sin aceptar, `/meta`, simulador y `/hoja` sin aviso cuando no hay JavaScript, UF sin explicar en `/beneficios`.
-**Siguiente**: fusionar el PR de la acreditación y verificar la ficha de la USS en el sitio.
+**Registro**: PR 460 fusionado como `a39d4de` (7 checks en verde, incluido RLS con la migración nueva).
+**Publicado**: Cloudflare compiló `a39d4de` sin errores; en el sitio, la USS dice «En renovación» con la ley citada y la PUC, «7 años» (2026-2033).
+**Pendiente**: las otras 95 instituciones siguen con Mineduc del 5-nov; las 11 en proceso conviene reconsultarlas cada mes. Otros hallazgos de la revisión del núcleo: alternativas de la meta sin corte (533 carreras), ADR 0034 y 0036 sin aceptar, `/meta`, simulador y `/hoja` sin aviso cuando no hay JavaScript.
+**Siguiente**: el lunes 14-dic, revisar los PR de Ale y Cris; elegir cuál de los hallazgos de la revisión del núcleo se corrige antes del 19-dic.
 
 ## 2026-12-12 (noche: lote 11, nombres de carrera con tildes)
 

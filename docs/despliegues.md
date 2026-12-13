@@ -10,10 +10,14 @@ Cada fusión a `main` dispara una compilación en Cloudflare (Workers Builds) qu
 
 **Del 12-dic (20:20 a 23:12):** 11 fusiones más (#448 a #458), 10 publicadas y una sin compilación propia (#453), según la misma verificación leída el 12-dic. Ninguna cambia el código del sitio: la #451 y la #452 tocan el lector del DEMRE (`datos/`, Python) y la #454 actualiza los datos del tablero (`lib/datos/transparencia.json`). Las cargas en la base de producción de esa noche no pasan por esta tabla: están en `docs/datos/carga-lotes.md` y `supabase/README.md`.
 
+**Del 12-dic (23:15) al 13-dic:** 2 fusiones más (#459 y #460), las dos publicadas, según la misma verificación leída el 13-dic. La #460 sí cambia el código del sitio (`lib/datos/acreditacion.ts` y la ficha): la acreditación vencida pasa a «En renovación» o «Por confirmar». Su migración se aplicó en producción antes de fusionar (`supabase/README.md`). El 13-dic, la ficha publicada de Medicina de la USS (sede Santiago) dice «En renovación».
+
 **Verificación posterior.** Antes del 9-dic no se anotó por despliegue. Desde el 9-dic, el flujo `.github/workflows/vigilar-sitio.yml` comprueba cada 6 horas que el sitio publicado cargue carreras. **Desde ahora:** al fusionar, agregar la fila arriba de la tabla con el resultado de la compilación y de la verificación.
 
 | Fecha y hora | PR | Commit o versión de Cloudflare | Tipo | Autor | Resultado | Versión |
 |---|---|---|---|---|---|---|
+| 2026-12-13 14:05 | #460 | `a39d4de` | datos | rafajaque | Publicada; la ficha de la USS dice «En renovación» (13-dic) |  |
+| 2026-12-12 23:15 | #459 | `70e308c` | docs | rafajaque | Publicada |  |
 | 2026-12-12 23:12 | #458 | `0b95566` | docs | rafajaque | Publicada |  |
 | 2026-12-12 23:04 | #457 | `ea08fe9` | docs | rafajaque | Publicada |  |
 | 2026-12-12 23:03 | #456 | `4bce075` | docs | rafajaque | Publicada |  |
