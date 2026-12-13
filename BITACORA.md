@@ -8,6 +8,11 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 **Duda abierta**: la metodología 2026–2027 dice «duración real de los titulados del año 2026» (la 2025–2026 decía 2024). El líder decidió dejar el texto oficial, sin corregirlo.
 **Pendiente**: el líder carga 07 y 08 con `psql`; después regenerar `lib/datos/oferta-generada.json` y `lib/datos/tildes.json` (este arrastra una deriva de `demre.csv`), revisar fichas en el sitio y pasar K4 a 8 de 8 en el informe. Salen de la base Física y astronomía, Historia, Filosofía y Matemática (omitidas por el SIES este año).
 
+## 2026-12-13 (noche: PR 479 de Ale, entrevistas y horas)
+
+**Hecho**: revisado y fusionado el PR 479 de Ale (squash, con bypass porque el último push fue de Claude). Tabla 10.9b: 3 de 5 entrevistas (2 personas que egresaron, 1 familiar); las 2 de profesionales no se hicieron por falta de perfil; ningún requerimiento nuevo en 12.1. Ale: 93 horas en 8.2.2 (16, 24, 21, 12, 7 y 13 por semana). Arreglos de Claude en la rama: «registradas» pasó a «reconstruidas» (no hubo registro de horas), el párrafo previo a la 10.9a dejó el futuro y «apoyarla» quedó claro. Ale pasa de 25 a 11 marcas; el documento, de 68 a 54.
+**Pendiente**: las 11 de Ale son pruebas manuales, capturas, manuales, consentimiento y `npm test` (se le listaron en la revisión del PR). Faltan las horas de Rafael y Cristóbal.
+
 ## 2026-12-13 (noche: K4 y RF-25)
 
 **Hecho**: lectura de K4 del 13-dic, fuera de las lecturas del período: 7 de 8 conjuntos vigentes (88 %, rojo). Vigentes: O*NET 31.0 y taxonomía 2019, matrícula Mineduc 2026, oferta definitiva DEMRE 2027, bases de selección DEMRE 2026 (de 2027 solo hay percentiles PAES de invierno) y CNA (12-dic). **No vigente: el Buscador de Empleabilidad e Ingresos 2025–2026 del SIES**; la base 2026–2027 está en mifuturo.cl desde el 24-nov (Last-Modified del servidor; 201.254 bytes). Además, el 10-nov el SIES volvió a subir la 2025–2026 en `uploads/2026/11/` (198.044 bytes, distinta de la cargada, 297.026). L1 a L4 quedan «sin lectura en su fecha». I-OE1a (100 %, por las restricciones not null de la base y las pruebas de RF-12) e I-OE3b (17 de 17 plazos publicados con fuente, enlace y fecha) en 11.3 y 11.7. RF-25: T2 no simula el puntaje ponderado. Cris pasa de 24 a 15 marcas; el documento, a 68.
