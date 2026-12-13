@@ -2,13 +2,20 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-13 (acreditación desde la CNA)
+
+**Hecho**: la revisión del núcleo encontró 21 instituciones con la acreditación «Terminada» en la ficha (entre ellas la PUC, la USS y la U. Mayor): la matrícula 2026 de Mineduc traía fechas de término ya pasadas. En el buscador de la CNA, consultado a mano el 12-dic, las 21 estaban acreditadas: 10 con período nuevo y 11 «en proceso». Se aplicaron en producción la migración `20261212120000` (`en_proceso`) y el lote 17, en una transacción, con ensayo previo y la copia `base-2026-12-13_170009.dump`. La ficha nueva dice «En renovación» o «Por confirmar», nunca «Terminada».
+**Por qué**: la Ley 20.129, artículo 16 bis (leído en LeyChile), prorroga la acreditación desde el inicio del proceso hasta la resolución final: una fecha pasada no prueba que terminó. La CNA no publica términos de reutilización, así que se consulta a mano y lo leído queda en `datos/acreditacion/`.
+**Pendiente**: fusionar la rama `datos/acreditacion-cna` (va después de la migración, ya aplicada). Las otras 95 instituciones siguen con Mineduc del 5-nov; las 11 en proceso conviene reconsultarlas cada mes. Otros hallazgos de la revisión del núcleo: alternativas de la meta sin corte (533 carreras), ADR 0034 y 0036 sin aceptar, `/meta`, simulador y `/hoja` sin aviso cuando no hay JavaScript, UF sin explicar en `/beneficios`.
+**Siguiente**: fusionar el PR de la acreditación y verificar la ficha de la USS en el sitio.
+
 ## 2026-12-12 (noche: lote 11, nombres de carrera con tildes)
 
 **Hecho**: a pedido del líder se cargó en producción el lote 11 de la edición del 13-nov (`generar_lotes_demre.py`): 1.801 programas pasan a `nombre` con tildes y mayúscula inicial, con `nombre_verificado`, fuente DEMRE y fecha 2026-11-24. Quedan 2.173 pendientes, con el texto de Mineduc. Primero se ensayó con `rollback` (cada `update` tocó un programa); después se hizo la copia `base-2026-12-13_020811.dump` y se cargó en una transacción con comprobación. Fichas, búsqueda y comparador responden 200.
 **Por qué es seguro**: las direcciones de ficha salen de `slug(nombre)`, que quita tildes y mayúsculas; se comprobó que las 1.801 quedan iguales. La búsqueda y el orden usan `nombre_normalizado`, que no cambia. `textoParaLectura` ya ponía tildes al mostrar y no altera una palabra que ya la trae.
 **Pendiente**: la 12017 espera la respuesta de la UC.
 **Copias**: la semanal de las 20:06 (`base-2026-12-12_230638.dump`, huella comprobada) se movió a `~/copias-agencia/semanales/`, fuera de la rotación de 4, que solo mira la carpeta principal. `docs/despliegues.md` quedó al día hasta el PR 458.
-**Registro**: PR 458 fusionado como `0b95566`.
+**Registro**: PR 458 fusionado como `0b95566` y PR 459 (despliegues y copia semanal) como `70e308c`; la fila del 459 en `despliegues.md` entra con el próximo registro.
 **Siguiente**: el lunes 14-dic, revisar los PR de Ale y Cris.
 
 ## 2026-12-12 (noche: migración de nombres verificados en producción)
