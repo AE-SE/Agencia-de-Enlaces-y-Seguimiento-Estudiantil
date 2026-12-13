@@ -29,6 +29,7 @@ La Parte I se cerró el 27 de noviembre de 2026 y no se reescribe. Lo que cambi�
 | Ley 21.719 | Se cita como vigente (4.2) | La Ley 21.855 posterga su vigencia al 15 de octubre de 2027; hasta entonces rige la Ley 19.628. El diseño no cambia | 12.5 |
 | Planes gratuitos | Alcanzan para el prototipo (9.1.1) | El tráfico de Supabase superó el plan gratuito entre el 22 y el 24 de noviembre; se corrigió el 24 y el proyecto se encontró pausado el 9 de diciembre | 9.6 (R3) y 11.4 |
 | Empleabilidad e ingresos | Buscador del SIES 2025–2026 | Base 2026–2027, cargada el 13 de diciembre de 2026 | 9.3.4 y 9.7 |
+| Mercado de informes | 557 organizaciones, con las 126 instituciones de educación superior; 6 a 11 informes al año (9.1.2) | 431 organismos públicos, sin las instituciones de educación superior; 4 a 9 informes al año. El equilibrio del escenario medio (8 informes) sigue dentro del rango | 8.3.1 y 11.3 |
 | Aporte de los socios | Tres partes iguales de $25.259 (10) | $30.000 por socio, fijado por la jefatura el 13 de diciembre de 2026 | 11.10 |
 
 ### Siglas
@@ -295,7 +296,7 @@ No se rehace la segmentación de la Parte I (puntos 1.1 y 5). Se retoman sus tre
 | Segmento | Qué retoma de la Parte I | Tamaño | Cuál va primero y por qué | Criterio de entrada |
 |---|---|---|---|---|
 | Personas que egresan (usan gratis) | Tabla 5.1: egresaron de 4.º medio y no han ingresado, o están por egresar; alcance nacional | 276.509 egresaron en 2025; 137.237 (49,6 %) no ingresaron en 2026 (SIES, 2026a). 300.678 se inscribieron a la Prueba de Acceso a la Educación Superior (PAES) Regular 2026, y 26,1 % ya había egresado: 78.477 personas (Ministerio de Educación, 2026c; elaboración propia) | Primero, las personas de 18 años o más que egresaron en los últimos cinco años: es la ventana que sigue el SIES y quienes pueden dar un consentimiento propio en la medición | Para la medición: 18 años o más, haber egresado en los últimos cinco años, consentimiento informado. Para el sitio: ninguno, es abierto |
-| Organizaciones que encargan informes | Tabla 5.2: organizaciones que necesitan un análisis de datos de educación superior; llegan por iniciativa propia | 557: 345 municipalidades (Subsecretaría de Desarrollo Regional y Administrativo [SUBDERE], s. f.), 70 Servicios Locales de Educación Pública (Ley 21.040; 36 funcionaban al 1 de enero de 2026, Ministerio de Educación, 2026b), 16 gobiernos regionales (Ley 21.033, 2017) y 126 instituciones de educación superior (Fiscalía Nacional Económica, 2025). No hay dato de cuántas compran estudios cada año | Primero, los 431 organismos públicos (557 menos las 126 instituciones; elaboración propia), porque el informe de 10,4 Unidades Tributarias Mensuales (UTM) con impuesto al valor agregado (IVA) cabe en la Compra Ágil | Que el encargo se pueda hacer con datos oficiales públicos y que no pida posición ni mención en el sitio |
+| Organizaciones que encargan informes | Tabla 5.2: organizaciones que necesitan un análisis de datos de educación superior; llegan por iniciativa propia | 431 organismos públicos: 345 municipalidades (Subsecretaría de Desarrollo Regional y Administrativo [SUBDERE], s. f.), 70 Servicios Locales de Educación Pública (Ley 21.040; 36 funcionaban al 1 de enero de 2026, Ministerio de Educación, 2026b) y 16 gobiernos regionales (Ley 21.033, 2017). Las 126 instituciones de educación superior (Fiscalía Nacional Económica, 2025) que la Parte I sumaba (557) no se cuentan, por decisión de la jefatura del 13 de diciembre de 2026. No hay dato de cuántas compran estudios cada año | Los 431 organismos públicos, porque el informe de 10,4 Unidades Tributarias Mensuales (UTM) con impuesto al valor agregado (IVA) cabe en la Compra Ágil | Que el encargo se pueda hacer con datos oficiales públicos y que no pida posición ni mención en el sitio |
 | Anunciantes (servicios educativos que no son instituciones de educación superior) | Fichas 3 y 4.2 de la Parte I: preuniversitarios y afines; sin rastreo | 138 empresas en el rubro «Enseñanza preuniversitaria» en 2025; las 10 medianas y grandes concentran cerca del 81 % de sus ventas de 1.635.415 Unidades de Fomento (UF) (Servicio de Impuestos Internos [SII], 2026b; cifras preliminares; elaboración propia) | Primero, las que quieran llegar a quienes preparan la PAES: la temporada de preparación concentra los meses activos (Parte I, Tabla 9.1b). Hay solo tres espacios | No ser una institución de educación superior ni pertenecer a una; aceptar las reglas de avisos |
 
 El segmento prioritario de las organizaciones no significa salir a buscarlas. El equipo no vende: la agencia se da a conocer con lo que publica, y quien necesita un análisis llega por iniciativa propia. Tampoco hay un segmento «preferido» entre las instituciones de educación superior: a quien encargue un informe no se le da posición ni trato distinto en el sitio.
@@ -385,8 +386,8 @@ gantt
   axisFormat %d-%m
   section Actividades
   F1 Datos oficiales de cada carrera (Cristóbal)            :f1, 2026-11-03, 2026-11-24
-  F2 Comparación y explicación de cada cifra (Alejandro)    :f2, 2026-11-10, 2026-11-28
-  F3 Meta, alternativas, pasos y plazos (Rafael y Alejandro) :f3, 2026-11-17, 2026-11-28
+  F2 Comparación y explicación de cada cifra (Rafael y Cristóbal) :f2, 2026-11-10, 2026-11-28
+  F3 Meta, alternativas, pasos y plazos (Rafael y Cristóbal) :f3, 2026-11-17, 2026-11-28
   F4 Medición con 10 personas (Alejandro y Cristóbal)       :f4, 2026-11-24, 2026-12-05
   F5 Correcciones leves (los tres)                          :f5, 2026-12-07, 2026-12-17
   F6 Cierre del informe y presentación (Rafael)             :f6, 2026-12-18, 2026-12-19
@@ -428,8 +429,8 @@ Lo que se decide en cada hito:
 | Actividad | Responsable (A) y ejecutores (R) | Depende de | Horas | Costo | Hito |
 |---|---|---|---|---|---|
 | F1 Datos oficiales de cada carrera, con fuente | A Rafael; R Cristóbal | Ninguna | 45 | $590.400 | Datos de carrera con fuente y fecha |
-| F2 Comparación de carreras y explicación de cada cifra | A Rafael; R Alejandro; C Cristóbal | F1 | 40 | $524.800 | Comparación disponible |
-| F3 Meta, alternativas, pasos y plazos | A y R Rafael; R Alejandro | F1 y F2 | 35 | $459.200 | Calendario y alternativas disponibles, con congelamiento el 27 de noviembre |
+| F2 Comparación de carreras y explicación de cada cifra | A y R Rafael; R Cristóbal; C Alejandro | F1 | 40 | $524.800 | Comparación disponible |
+| F3 Meta, alternativas, pasos y plazos | A y R Rafael; R Cristóbal; C Alejandro | F1 y F2 | 35 | $459.200 | Calendario y alternativas disponibles, con congelamiento el 27 de noviembre |
 | F4 Medición con 10 personas: tareas, tiempos y entrevistas | A Rafael; R Alejandro y Cristóbal | Congelamiento del 27 de noviembre | 25 | $328.000 | Registro de la medición |
 | F5 Correcciones y mejoras leves, sin funciones nuevas | A Rafael; R los tres | F4 | 20 | $262.400 | Correcciones de los hallazgos |
 | F6 Informe y presentación | A y R Rafael; R Alejandro y Cristóbal | F5 | 35 | $459.200 | Entrega el 19 de diciembre |
@@ -1206,7 +1207,7 @@ Al cierre, 10 de 10 personas identificaron una alternativa compatible, mostraron
 | Evidencia | Dato | Fuente | Qué permite afirmar | Qué no permite afirmar |
 |---|---|---|---|---|
 | Estudios y análisis de datos adjudicados por organismos públicos en licitaciones de menos de 100 UTM, 2024 a 2026 | 8 casos, de $2.000.000 a $5.400.005; mediana $3.695.000 | ChileCompra (2026a); elaboración propia | Los organismos públicos pagan por estudios acotados | Que compren informes de educación superior como los de la agencia; solo uno de los ocho tiene alta comparabilidad con un informe del proyecto |
-| Organizaciones que podrían encargar un análisis | 557 (345 municipalidades, 70 Servicios Locales de Educación Pública, 16 gobiernos regionales, 126 instituciones de educación superior) | SUBDERE (s. f.); Ministerio de Educación (2026b); Ley 21.033 (2017); Fiscalía Nacional Económica (2025); elaboración propia | Quiénes serían los clientes posibles | Cuántas compran estudios cada año: no hay dato oficial |
+| Organizaciones que podrían encargar un análisis | 431 organismos públicos (345 municipalidades, 70 Servicios Locales de Educación Pública y 16 gobiernos regionales); no se cuentan las 126 instituciones de educación superior que sumaba la Parte I | SUBDERE (s. f.); Ministerio de Educación (2026b); Ley 21.033 (2017); elaboración propia | Quiénes serían los clientes posibles | Cuántas compran estudios cada año: no hay dato oficial |
 | Empresas del rubro «Enseñanza preuniversitaria» | 138 en 2025, con ventas por 1.635.415 UF; 10 empresas concentran cerca del 81 % | SII (2026b); elaboración propia; cifras preliminares | Que existe un mercado de preparación para la PAES | Que algún preuniversitario avisaría en este sitio |
 | Personas que preparan la PAES | 300.678 inscritas en la PAES Regular 2026; 26,1 % ya había egresado (unas 78.477) | Ministerio de Educación (2026c); elaboración propia | Que el aviso llegaría a un grupo grande de quien egresó | El tráfico del sitio: aún no tiene audiencia medida |
 | Precio de la preparación | Precio por estudiante en cinco compras públicas: $158.333 a $560.000, mediana $428.429; planes anuales 2027 de $783.780 y $799.992 | ChileCompra (2026c); Filadd (2026); Preuniversitario M30M (2026); elaboración propia | Que un preuniversitario valora cada persona que se matricula | Que su margen permita pagar $200.000 + IVA al mes: el margen no se conoce |
@@ -1602,15 +1603,15 @@ Evaluar es contrastar lo que costó con lo que produjo, incluido lo que no se ex
 
 **Cómo se valoriza el tiempo ahorrado.** Se usa la misma lógica del costo hora de la Parte I: beneficio por persona = (minutos ahorrados ÷ 60) × $13.120. Por cada 10 minutos ahorrados el valor de referencia es de $2.187 (elaboración propia). Hay un supuesto que se declara: $13.120 es el costo hora del equipo (Parte I, 9.1.1), usado como valor de referencia y no como el ingreso de las personas, que no se conoce. Por eso el beneficio también se informa en minutos, que es su unidad natural. Con la diferencia entre medianas de H2, el ahorro por persona es de 3,6 minutos en P1 a P5 y de 6,7 minutos en P6 a P10, que equivalen a $787 y $1.461 al valor de referencia (elaboración propia). Son valores de una tarea de laboratorio, no de una decisión completa.
 
-**Ingresos como potencial declarado.** Los ingresos dependen de la demanda de informes y de avisos, que es una hipótesis sin validar (H5). Se presentan los escenarios de la Parte I (9.1.3 y 9.1.4), combinando los de avisos con un volumen de informes dentro del mercado alcanzable que el equipo supone (6 a 11 al año).
+**Ingresos como potencial declarado.** Los ingresos dependen de la demanda de informes y de avisos, que es una hipótesis sin validar (H5). Se presentan los escenarios de la Parte I (9.1.3 y 9.1.4), combinando los de avisos con un volumen de informes dentro del mercado alcanzable que el equipo supone: entre 1 % y 2 % de los 431 organismos públicos (8.3.1), es decir, 4 a 9 al año. La Parte I (9.1.2) suponía 6 a 11 porque contaba 557 organizaciones; el equilibrio del escenario medio (8 informes) sigue dentro del rango.
 
 **Tabla 11.6.** Escenarios de ingresos potenciales y cobertura de los costos fijos anuales.
 
 | Escenario | Avisos | Informes al año | Ingreso bruto anual sin IVA | Aporte a los costos fijos | Cobertura de los costos fijos anuales ($5.077.092) |
 |---|---|---|---|---|---|
-| Bajo | 1 espacio × 6 meses: $1.200.000 | 6: $3.792.000 | $4.992.000 | $2.945.280 | No cubre: faltan $2.131.812 |
+| Bajo | 1 espacio × 6 meses: $1.200.000 | 4: $2.528.000 | $3.728.000 | $2.311.040 | No cubre: faltan $2.766.052 |
 | Medio | 2 espacios × 8 meses: $3.200.000 | 8: $5.056.000 | $8.256.000 | $5.317.120 | Cubre: sobran $240.028 |
-| Alto | 3 espacios × 10 meses: $6.000.000 | 11: $6.952.000 | $12.952.000 | $8.701.120 | Cubre: sobran $3.624.028 |
+| Alto | 3 espacios × 10 meses: $6.000.000 | 9: $5.688.000 | $11.688.000 | $8.066.880 | Cubre: sobran $2.989.788 |
 
 *Nota.* Escenarios de avisos de la Parte I (Tabla 9.1b). Aporte = $173.760 por espacio y mes + $317.120 por informe (Parte I, 9.1.4). Elaboración propia. Los volúmenes son supuestos del equipo, sin validar. Hasta que haya un cliente, el potencial no es un ingreso. Casi todo el costo fijo son horas valorizadas: el dinero que exige el sitio son $29.491 al mes.
 
