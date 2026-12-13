@@ -8,10 +8,23 @@ Cada fusión a `main` dispara una compilación en Cloudflare (Workers Builds) qu
 
 **Del 9-dic (20:43) al 12-dic:** 16 fusiones más (#431 a #439 y #441 a #447), todas publicadas, según la misma verificación leída el 12-dic. Dos traen código: la #436 (`/transparencia`) y la #445 (detector de crisis, `lib/ia/crisis.ts`). Ninguna de las dos tiene etiqueta de versión propia.
 
+**Del 12-dic (20:20 a 23:12):** 11 fusiones más (#448 a #458), 10 publicadas y una sin compilación propia (#453), según la misma verificación leída el 12-dic. Ninguna cambia el código del sitio: la #451 y la #452 tocan el lector del DEMRE (`datos/`, Python) y la #454 actualiza los datos del tablero (`lib/datos/transparencia.json`). Las cargas en la base de producción de esa noche no pasan por esta tabla: están en `docs/datos/carga-lotes.md` y `supabase/README.md`.
+
 **Verificación posterior.** Antes del 9-dic no se anotó por despliegue. Desde el 9-dic, el flujo `.github/workflows/vigilar-sitio.yml` comprueba cada 6 horas que el sitio publicado cargue carreras. **Desde ahora:** al fusionar, agregar la fila arriba de la tabla con el resultado de la compilación y de la verificación.
 
 | Fecha y hora | PR | Commit o versión de Cloudflare | Tipo | Autor | Resultado | Versión |
 |---|---|---|---|---|---|---|
+| 2026-12-12 23:12 | #458 | `0b95566` | docs | rafajaque | Publicada |  |
+| 2026-12-12 23:04 | #457 | `ea08fe9` | docs | rafajaque | Publicada |  |
+| 2026-12-12 23:03 | #456 | `4bce075` | docs | rafajaque | Publicada |  |
+| 2026-12-12 23:00 | #455 | `9c4ad10` | docs | rafajaque | Publicada |  |
+| 2026-12-12 22:51 | #454 | `95cdc1f` | datos | rafajaque | Publicada; `/transparencia` mostró las cifras nuevas (bitácora del 12-dic) |  |
+| 2026-12-12 22:42 | #453 | `8b44c6e` | docs | rafajaque | Sin compilación propia (la incluyó la fusión siguiente) |  |
+| 2026-12-12 22:40 | #452 | `eb3f48a` | fix | rafajaque | Publicada |  |
+| 2026-12-12 22:24 | #451 | `021cac5` | datos | rafajaque | Publicada |  |
+| 2026-12-12 20:50 | #450 | `e52070c` | docs | rafajaque | Publicada |  |
+| 2026-12-12 20:22 | #449 | `6de5242` | docs | rafajaque | Publicada |  |
+| 2026-12-12 20:20 | #448 | `c6e6b16` | docs | rafajaque | Publicada |  |
 | 2026-12-12 20:18 | #445 | `71e86ce` | fix | rafajaque | Publicada |  |
 | 2026-12-12 20:12 | #444 | `c2b0b32` | docs | rafajaque | Publicada |  |
 | 2026-12-12 20:10 | #446 | `52f6668` | docs | rafajaque | Publicada |  |
