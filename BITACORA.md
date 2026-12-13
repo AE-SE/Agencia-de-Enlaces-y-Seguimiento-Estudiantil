@@ -5,7 +5,7 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 ## 2026-12-13 (noche: empleabilidad SIES 2026–2027)
 
 **Hecho**: el líder eligió cargar la base 2026–2027 «borrando y cargando» (excepción al ADR 0039 opción B, no implementada). Rama `datos/sies-empleabilidad-2026-2027`: cargador adaptado (hoja, encabezado «Código Institucional», tipos en singular, períodos de la metodología 2026–2027), lotes 07 y 08 que borran solo las filas de la fuente SIES dentro de su transacción, comparaciones y áreas regeneradas, ayuda (glosario y preguntas) y tablero de transparencia al día. Cruce: 8.195 de 11.364 carreras de la oferta con indicadores SIES (antes 7.948 con traspasos), 1.668 filas que cruzan, 155 carreras genéricas con comparación. Los lotes 1 a 6 generados desde el `carga.csv` nuevo son idénticos a los cargados: en producción solo van el 07 y el 08. Cuatro filas contrastadas con el buscador web de mifuturo.cl (Santo Tomás Téc. en Enfermería, UC Ing. Civil Industrial, U. de Chile Psicología y Derecho).
-**Duda abierta**: la metodología 2026–2027 dice «duración real de los titulados del año 2026» (la 2025–2026 decía 2024). Se dejó el texto oficial con `TODO(fuente)`.
+**Duda abierta**: la metodología 2026–2027 dice «duración real de los titulados del año 2026» (la 2025–2026 decía 2024). El líder decidió dejar el texto oficial, sin corregirlo.
 **Pendiente**: el líder carga 07 y 08 con `psql`; después regenerar `lib/datos/oferta-generada.json` y `lib/datos/tildes.json` (este arrastra una deriva de `demre.csv`), revisar fichas en el sitio y pasar K4 a 8 de 8 en el informe. Salen de la base Física y astronomía, Historia, Filosofía y Matemática (omitidas por el SIES este año).
 
 ## 2026-12-13 (noche: K4 y RF-25)

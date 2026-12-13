@@ -80,8 +80,8 @@ TIPOS = {
 PERIODOS = {
     "continuidad": "titulados 2022 a 2024, matriculados al año siguiente de titularse",
     "retencion": "estudiantes de primer año 2025 que siguen matriculados en 2026",
-    # TODO(fuente): la metodología dice literalmente «titulados del año 2026»; es raro (el año académico 2026 termina en
-    # febrero de 2027). Se deja el texto oficial hasta confirmarlo con el SIES.
+    # La metodología 2026-2027 (pág. 4) dice «titulados del año 2026»; la 2025-2026 decía 2024. Puede ser una errata,
+    # pero no corregimos a la fuente: el líder decidió el 13-dic-2026 dejar el texto oficial.
     "duracion": "titulados 2026",
     "emp1": ("titulados 2022 a 2024; años de ingreso 2023 a 2025", "titulados 2021 a 2023; años de ingreso 2023 a 2025"),
     "emp2": ("titulados 2021 a 2023; años de ingreso 2023 a 2025", "titulados 2020 a 2022; años de ingreso 2023 a 2025"),
