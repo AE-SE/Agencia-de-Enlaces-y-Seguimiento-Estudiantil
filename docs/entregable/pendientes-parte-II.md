@@ -6,13 +6,13 @@ Quedan **106 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_I
 
 | Responsable | Marcas | Plazo y encargo |
 |---|---|---|
-| Alejandro Tapia | 42 | PR al lunes 14-dic, 18:00 ([issue 421](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/421)) |
-| Cristóbal Rojas | 12 | PR al lunes 14-dic, 18:00 ([issue 422](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/422)) |
+| Alejandro Tapia | 39 | PR al lunes 14-dic, 18:00 ([issue 421](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/421)) |
+| Cristóbal Rojas | 20 | PR al lunes 14-dic, 18:00 ([issue 422](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/422)) |
 | Alejandro y Cristóbal | 1 | Igual que arriba |
-| Rafael Jaque | 46 | Antes del jueves 17-dic, el último día en que se fusiona |
+| Rafael Jaque | 41 | Antes del jueves 17-dic, el último día en que se fusiona |
 | Sin responsable escrito | 5 | Lo asigna el líder |
 
-## Alejandro Tapia (42)
+## Alejandro Tapia (39)
 
 | Sección | Qué falta | Marcas |
 |---|---|---|
@@ -26,9 +26,8 @@ Quedan **106 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_I
 | 13.18 | Manual de usuario con las capturas de 13.16; prueba del manual de instalación en un computador limpio | 2 |
 | 12.16 | Consentimiento de la medición: cuánto tiempo se guarda y qué datos tiene | 1 |
 | 8.2.2 | Sus horas reales | 1 |
-| 9.3.4 (K1), Anexo 9.B y 13.6 (K1) | Captura fechada del tablero (ver «Por decidir») | 3 |
 
-## Cristóbal Rojas (12)
+## Cristóbal Rojas (20)
 
 | Sección | Qué falta | Marcas |
 |---|---|---|
@@ -39,15 +38,16 @@ Quedan **106 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_I
 | 12.5 (RL-09) | Respuesta escrita del SIES, o cuándo y por qué medio se le escribió | 1 |
 | 13.17, fila «Retención» | Dónde queda una copia compartida de los originales y por cuánto tiempo | 1 |
 | 8.2.2 | Sus horas reales | 1 |
+| 9.3.4 (K1, L1 y L2, y el párrafo de K1), Anexo 9.B, 12.7, 12.9 y 13.6 (K1) | Captura fechada del tablero Kanban con la fecha planificada y la de cierre de cada tarea, y del historial de pull requests. Una sola captura cierra las ocho marcas (decisión del líder, 13-dic) | 8 |
 
 **Alejandro y Cristóbal juntos (1):** la autoevaluación final (9.9).
 
-## Rafael Jaque (46)
+## Rafael Jaque (41)
 
 | Sección | Qué falta | Marcas |
 |---|---|---|
 | 8.2.2, 8.5.1, 11.2.2, 11.4 y 11.7 («Eficiencia») | Horas reales: las suyas y las del total del equipo, su costo en pesos (× $13.120) y la eficiencia por participante. Necesitan también las horas de Alejandro y Cristóbal | 11 |
-| 9.3.4 (K1, L1 y L2), 12.7 y 12.9 | Captura del tablero con fechas y registro de reuniones (ver «Por decidir») | 5 |
+| 12.9 | Registro de reuniones (va en la misma marca que la captura del tablero de Cristóbal, que la cuenta) | — |
 | 10.11 | Pitch: fecha y medio de envío del guion, y tiempo real de cada bloque en el ensayo | 7 |
 | 11.11 | Resumen ejecutivo: escuela y marca personal, quién presenta cada lámina y tiempo ensayado por lámina | 9 |
 | 13.14 | Acta de aceptación: fecha y sede de la sesión de cierre, resultado por criterio, observaciones, declaración y firma de la contraparte | 5 |
@@ -69,10 +69,9 @@ Quedan **106 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_I
 | 13.8 | Que una persona distinta de quien escribió las pruebas corra `npm test` y anote la fecha, el commit y el resultado |
 | 13.12 (RF-25) | El resultado de T2, si incluye el puntaje ponderado |
 
-## Por decidir
+## Prioridades
 
-1. **¿Quién trae la captura del tablero?** El informe se la pide a Alejandro en tres lugares (9.3.4, Anexo 9.B y 13.6) y a Rafael en otros cuatro (K1 de 9.3.4, 12.7 y dos veces en 12.9). Una sola captura sirve para las ocho marcas.
-2. **Lo que más rinde.** La encuesta (14 marcas) se cierra con una frase. Después vienen las horas reales: 11 marcas dependen de las horas de los tres.
+1. **Lo que más rinde.** La encuesta (14 marcas) se cierra con una frase. Después vienen las horas reales: 11 marcas dependen de las horas de los tres.
 
 ## Cómo volver a contar
 
