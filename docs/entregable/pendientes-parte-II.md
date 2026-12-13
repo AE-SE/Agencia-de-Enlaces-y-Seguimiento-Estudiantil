@@ -2,12 +2,12 @@
 
 Estado al 13 de diciembre de 2026 (noche), después de cerrar 18 marcas de Rafael y las 14 de la encuesta. Documento interno del equipo: no se entrega.
 
-Quedan **73 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_II.md). El archivo tiene 77 marcas `[COMPLETAR]`, pero 4 solo explican qué significa la marca. Aquí no van números de línea, porque cambian con cada edición: para ubicar una marca, busca la sección y el texto de la columna «Qué falta».
+Quedan **64 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_II.md). El archivo tiene 68 marcas `[COMPLETAR]`, pero 4 solo explican qué significa la marca. Aquí no van números de línea, porque cambian con cada edición: para ubicar una marca, busca la sección y el texto de la columna «Qué falta».
 
 | Responsable | Marcas | Plazo y encargo |
 |---|---|---|
 | Alejandro Tapia | 25 | PR al lunes 14-dic, 18:00 ([issue 421](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/421)) |
-| Cristóbal Rojas | 24 | PR al lunes 14-dic, 18:00 ([issue 422](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/422)) |
+| Cristóbal Rojas | 15 | PR al lunes 14-dic, 18:00 ([issue 422](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/422)) |
 | Alejandro y Cristóbal | 1 | Igual que arriba |
 | Rafael Jaque | 23 | Antes del jueves 17-dic, el último día en que se fusiona |
 
@@ -27,13 +27,12 @@ Las 14 marcas de la encuesta EAEC (10.5, Tabla 10.9a, y 12.1.1) se cerraron el 1
 | 8.2.2 | Sus horas reales | 1 |
 | 13.8 | Correr `npm test` y anotar la fecha, el commit y el resultado. Tiene que hacerlo una persona distinta de quien escribió las pruebas: Cristóbal escribió las del puntaje ponderado (PR 61, 336 y 388), y por eso se asignó a Alejandro (decisión del líder, 13-dic) | 1 |
 
-## Cristóbal Rojas (24)
+## Cristóbal Rojas (15)
+
+El 13-dic se cerraron 9, por encargo del líder: la lectura de K4 del 13-dic (88 %, 7 de 8 conjuntos vigentes; la empleabilidad del SIES 2025–2026 ya tiene reemplazo) en 9.3.4, 9.7, 11.3 y 11.7, y la fila RF-25 de 13.12.
 
 | Sección | Qué falta | Marcas |
 |---|---|---|
-| 9.3.4, tabla del cuadro de mando, fila K4 (L1 a L4) | Vigencia de los datos: comparar cada conjunto cargado con la publicación oficial vigente | 4 |
-| 9.7 (K4) | Lectura de K4 con el registro de cargas | 2 |
-| 11.3 («Directos no monetarios») y 11.7 («Eficacia») | Resultado de K4 | 2 |
 | 13.12 (RF-54) | Huellas SHA-256, una por carga (su PR #380 va en esa línea) | 1 |
 | 12.5 (RL-09) | Respuesta escrita del SIES, o cuándo y por qué medio se le escribió | 1 |
 | 13.17, fila «Retención» | Dónde queda una copia compartida de los originales y por cuánto tiempo | 1 |
@@ -42,7 +41,6 @@ Las 14 marcas de la encuesta EAEC (10.5, Tabla 10.9a, y 12.1.1) se cerraron el 1
 | Anexo 9.A | Transcribir el registro de supervisión completo (la Tabla 9.5 trae un extracto de 12 entradas) | 1 |
 | 11.8 | Confirmar el acuerdo de difusión con quienes egresan | 1 |
 | 12.16 | Procedimiento para pedir los consentimientos | 1 |
-| 13.12 (RF-25) | El resultado de T2, si incluye el puntaje ponderado | 1 |
 
 **Alejandro y Cristóbal juntos (1):** la autoevaluación final (9.9).
 
