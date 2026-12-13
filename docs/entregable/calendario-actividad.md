@@ -17,13 +17,13 @@ En total: 35 días con actividad, 693 commits, 356 pull requests abiertos, 50 re
 
 | Semana | Días con actividad | Commits | PR abiertos | Revisiones | Comentarios | Horas | Qué más hizo |
 |---|---|---|---|---|---|---|---|
-| mar 3-nov al dom 8-nov | 6 de 6 | 112 | 47 | 2 | 43 | | |
-| lun 9-nov al dom 15-nov | 6 de 7 | 284 | 138 | 24 | 116 | | |
-| lun 16-nov al dom 22-nov | 6 de 7 | 79 | 48 | 2 | 59 | | |
-| lun 23-nov al dom 29-nov | 7 de 7 | 82 | 46 | 0 | 28 | | |
-| lun 30-nov al dom 6-dic | 5 de 7 | 57 | 24 | 16 | 14 | | |
-| lun 7-dic al dom 13-dic | 5 de 7 | 79 | 53 | 6 | 29 | | |
-| **Total** | | | | | | | |
+| mar 3-nov al dom 8-nov | 6 de 6 | 112 | 47 | 2 | 43 | 43 | 28 h activas en Claude Code + 15 h fuera de la herramienta |
+| lun 9-nov al dom 15-nov | 6 de 7 | 284 | 138 | 24 | 116 | 55 | 40 h activas en Claude Code + 15 h fuera de la herramienta |
+| lun 16-nov al dom 22-nov | 6 de 7 | 79 | 48 | 2 | 59 | 33 | 18 h activas en Claude Code + 15 h fuera de la herramienta |
+| lun 23-nov al dom 29-nov | 7 de 7 | 82 | 46 | 0 | 28 | 31 | 16 h activas en Claude Code + 15 h fuera de la herramienta |
+| lun 30-nov al dom 6-dic | 5 de 7 | 57 | 24 | 16 | 14 | 25 | 10 h activas en Claude Code + 15 h fuera de la herramienta |
+| lun 7-dic al dom 13-dic | 5 de 7 | 79 | 53 | 6 | 29 | 25 | 10 h activas en Claude Code + 15 h fuera de la herramienta |
+| **Total** | | | | | | **212** | 122 h activas en Claude Code (sitio y videos; tramos sin pausas de más de 30 min) + 90 h fuera de la herramienta |
 
 <details><summary>Detalle por día</summary>
 

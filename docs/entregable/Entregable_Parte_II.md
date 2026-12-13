@@ -165,7 +165,7 @@ Hay un descriptor por cada cargo del organigrama. Los indicadores de desempeño 
 | Atribuciones | Aprobar o rechazar una fusión; decretar el congelamiento de funciones; replanificar o reducir el alcance cuando K1 esté bajo la meta; decidir la arquitectura tras consultar al equipo |
 | Competencias requeridas | Gestión de proyectos informáticos, arquitectura web y bases de datos, control de versiones y revisión de código, seguridad de la información (AIEP, s. f.) |
 | Indicadores de desempeño | K1 Cumplimiento del cronograma (≥ 90 %) · K3 Tiempo de revisión de cambios (≤ 2 días) · K5 Ejecución presupuestaria (90 % a 110 %) · G1 Cambios fusionados con revisión escrita (100 %) |
-| Dedicación semanal | 10 horas (supuesto del equipo); horas reales: `[COMPLETAR: horas registradas en el tablero, las trae Rafael]` |
+| Dedicación semanal | 10 horas (supuesto del equipo); horas reales reconstruidas, porque no hubo registro de horas durante el proyecto: 212 horas en total. Método: tiempo activo en el asistente de programación con inteligencia artificial que usó para el código y los documentos (tramos de trabajo sin pausas de más de 30 minutos, en el sitio y en los videos de difusión; elaboración propia con los registros de la herramienta), más 15 horas por semana de trabajo fuera de esa herramienta (reuniones, coordinación, medición y ensayos), estimadas por el propio integrante. Desglose: 3 al 8 de noviembre, 43 horas; 9 al 15 de noviembre, 55 horas; 16 al 22 de noviembre, 33 horas; 23 al 29 de noviembre, 31 horas; 30 de noviembre al 6 de diciembre, 25 horas; 7 al 13 de diciembre, 25 horas. |
 
 **Tabla 8.4.** Descriptor de cargo: Datos oficiales y calidad de datos.
 

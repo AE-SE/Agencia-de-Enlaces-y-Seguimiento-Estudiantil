@@ -2,6 +2,11 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-13 (noche: horas de Rafael)
+
+**Hecho**: PR 485 fusionado. Horas de Rafael en 8.2.2 y en `calendario-actividad.md`: 212 reconstruidas (43, 55, 33, 31, 25 y 25 por semana). Método elegido por el líder: tiempo activo en Claude Code según los registros locales (`~/.claude/projects`, carpetas del sitio y de `aese-videos`; tramos sin pausas de más de 30 min, hora de Chile; 122 h) más 15 h por semana fuera de la herramienta (90 h). Con umbral de 15 min serían 111 h activas. No cuenta claude.ai ni otros equipos. Marcas: 53; pendientes de Rafael: 22.
+**Pendiente**: con las horas de Cristóbal se cierran 8 marcas de Rafael (8.5.1, 11.2.2, 11.4 y 11.7) y la de Cristóbal en 8.2.2. El script del cálculo quedó en el scratchpad de la sesión (no en el repo).
+
 ## 2026-12-13 (noche: Parte I y Parte II unificadas)
 
 **Hecho**: contraste de las dos partes por tema (cifras, objetivos, dinero, producto), con 4 agentes lector y verificación en el texto. El líder eligió no tocar la Parte I y agregar a la Parte II la Tabla C.1 «Qué cambió desde la Parte I» (14 filas: fechas de la medición, EAEC, entrevistas, hipótesis, I-OE2, Lighthouse, comparador, asistente, tablero, TRL, Ley 21.855, planes gratuitos, SIES 2026–2027 y aporte de $30.000). Arreglos en la Parte II: fechas reales de la medición (25-nov al 3-dic) donde quedaba el plan, RF-17 rotulado «elaboración propia», «variantes de carrera», horas «reconstruidas» en 11.4, dos limitaciones nuevas en 10.9 (EAEC y 3 de 5 entrevistas), cambio de cálculo de I-OE2 declarado, H1 a H5 sin atribuirle la numeración a la Parte I, Tailwind en 12.10.2, causas citadas a 2.4, sin menciones a ADR y siglas EAEC, INE y Minsal. Las marcas `[COMPLETAR]` siguen en 54.
