@@ -63,7 +63,7 @@ El 13-dic se cerraron 18 con datos del repositorio y respuestas del líder: doce
 
 ## Prioridades
 
-1. **Lo que más rinde.** Las horas reales: 9 marcas de Rafael, más la de cada integrante en 8.2.2, dependen de las horas de los tres.
+1. **Lo que más rinde.** Las horas reales. No hubo registro de horas en un tablero accesible: cada integrante las reconstruye con [`calendario-actividad.md`](calendario-actividad.md) y el informe las declara como reconstruidas. Las horas reales: 9 marcas de Rafael, más la de cada integrante en 8.2.2, dependen de las horas de los tres.
 
 ## Cómo volver a contar
 
