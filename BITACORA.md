@@ -2,12 +2,18 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-12 (noche: migración de nombres verificados en producción)
+
+**Hecho**: a pedido del líder se aplicó en producción `20261110160000_nombres_verificados_programa.sql`. Primero se ensayó con `rollback`, después se hizo la copia `base-2026-12-13_020123.dump` y se aplicó en una transacción con comprobación. `programa` pasó de 7 a 11 columnas, y `nombre_oficial` quedó igual a `nombre` en las 3.974 filas, con 0 verificadas. El sitio responde normal: portada, explorador, ficha, comparador y `/transparencia`. Registrada en `supabase/README.md`.
+**Por qué así**: no hay tabla de migraciones de Supabase; se aplican a mano y se anotan en el README. Esta va fuera de orden, porque las de fecha posterior ya estaban aplicadas. No toca las vistas: `variante_busqueda` sigue con 11.364 variantes.
+**Pendiente**: cargar el lote 11, que pone las tildes en 1.801 nombres de carrera y cambia lo que ve la persona. Lo decide el líder, y antes hay que regenerarlo y revisarlo. La 12017 sigue a la espera de la UC.
+
 ## 2026-12-12 (noche: carga en producción de 16 carreras del DEMRE)
 
 **Hecho**: a pedido del líder, se cargaron en producción las filas nuevas de los lotes 9 y 10 de la edición del 13-nov: 80 vacantes y 16 requisitos (17000, 17003, 17029, 17033, 17054, 17074, 17831, 17833, 17837, 17838, 32012 y 54101 a 54303). Producción quedó con 10.510 vacantes y 2.102 requisitos. Antes: se confirmó con las cabeceras HTTP que el PDF publicado es el mismo (9.480.769 bytes, 13-nov), se ensayó con `rollback`, y se hizo una copia (`base-2026-12-13_014518.dump`). La ficha de 17054 en el sitio publicado ya muestra sus ponderaciones. `/transparencia` se regeneró con los reportes nuevos.
 **Por qué solo filas nuevas**: los lotes usan `on conflict do nothing`. Ninguno de los 16 códigos tenía filas, y ninguna fila existente cambia entre ediciones, así que no hubo `update`.
 **Callejón**: con el pooler de Supabase, `PGOPTIONS` no deja la sesión en solo lectura (sale `off`). Hay que hacer `set default_transaction_read_only = on` dentro de la misma sesión.
-**Pendiente**: la 12017 sigue con la ponderación de la edición anterior; por eso `/transparencia` dice 2.101 y producción tiene 2.102. Decidir tras confirmar con la UC. Lote 11 sin cargar (falta la migración `20261110160000`). Los procesados del 10-nov quedan en `datos/procesados/antes-2026-12-12/`.
+**Pendiente**: la 12017 sigue con la ponderación de la edición anterior; por eso `/transparencia` dice 2.101 y producción tiene 2.102. Decidir tras confirmar con la UC. Lote 11 sin cargar (la migración `20261110160000` se aplicó después, ver la entrada de arriba). Los procesados del 10-nov quedan en `datos/procesados/antes-2026-12-12/`.
 **Registro**: PR 454 fusionado como `95cdc1f` (tablero, conteos de `carga-lotes.md` y etiqueta del motivo nuevo en `exportar_transparencia.py`). Workers Builds lo publicó a las 22:53. En el sitio, `/transparencia` muestra 2.174 leídas, 2.173 cargadas, 1 sin cargar por ponderaciones y 2.101 con datos del DEMRE, y no quedan los conteos anteriores. Falta la fila del #454 en `docs/despliegues.md`; juntarla con las del #448 en adelante.
 **Siguiente**: confirmar con la UC la ponderación de la 12017 y decidir el lote 11.
 
