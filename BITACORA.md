@@ -2,6 +2,12 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-13 (noche: guion del pitch bajo 120 s)
+
+**Hecho**: el guion de 10.11 sumaba unas 280 palabras dichas (las cifras se alargan al leerlas), 112 a 127 s, y podía pasarse del límite. Con la aprobación del líder se acortaron el gancho (termina en «Una de cada dos.»), la propuesta de valor y la evidencia («bajó a menos de la mitad»): 246 palabras escritas, unas 255 dichas, 102 a 116 s. En `docs/entregable/pitch/` quedan el guion para enviar al docente y la hoja de ensayo (pitch por bloque y resumen ejecutivo por lámina). El reparto de las láminas de 11.11 quedó como acordado.
+**Por qué el gancho**: «nadie las acompaña: quien decide, decide sola» es una afirmación absoluta sin fuente; el PR 387 de Cris (borrador) la cambiaba por una frase que repetía el bloque 2.
+**Pendiente**: Rafael envía el guion (fecha y medio a 10.11) y ensayan; el PR 387 choca con este cambio en el gancho.
+
 ## 2026-12-13 (noche: tabla de cambios de 10.8)
 
 **Hecho**: Tabla 10.10a con los 4 problemas leves y las 4 sugerencias de la medición, cruzados con los PR #396, #397, #398, #403, #404, #406 y #419. Ale pasa de 26 a 25 marcas; el documento, a 77.

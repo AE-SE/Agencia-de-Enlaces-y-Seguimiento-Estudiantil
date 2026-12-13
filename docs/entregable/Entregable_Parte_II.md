@@ -1334,36 +1334,36 @@ El Elevator Pitch defiende la propuesta de valor de la Parte I (5.8) en un máxi
 
 | Bloque | Tiempo objetivo | Texto | Número del bloque | Tiempo real en ensayo |
 |---|---|---|---|---|
-| 1. Gancho | 15 s | «El 49,6 % de las personas que terminaron 4.º medio en 2025 no entró a la educación superior al año siguiente. Una de cada dos. Y después de egresar, nadie las acompaña: quien decide, decide sola.» | 49,6 % (SIES, 2026a) | `[COMPLETAR]` |
+| 1. Gancho | 15 s | «El 49,6 % de las personas que terminaron 4.º medio en 2025 no entró a la educación superior al año siguiente. Una de cada dos.» | 49,6 % (SIES, 2026a) | `[COMPLETAR]` |
 | 2. Problema | 20 s | «No sabemos cuántas se quedan fuera por falta de información: ninguna encuesta oficial lo pregunta. Sí sabemos que los datos de cada carrera están repartidos en tres portales del Estado, cada uno con su propio formato. Reunirlos y compararlos exige saber dónde buscar y qué mide cada cifra.» | Tres portales | `[COMPLETAR]` |
 | 3. Solución | 25 s | «Construimos un sitio gratuito, sin cuenta. Eliges una carrera y ves sus cuatro datos clave: empleabilidad, duración, arancel y requisitos de ingreso. Cada dato trae su fuente, su fecha y qué mide. La comparas con otra institución. Y fijas una meta, con su próximo plazo y alternativas.» | Cuatro datos | `[COMPLETAR]` |
-| 4. Propuesta de valor | 20 s | «A diferencia de recorrer los portales uno por uno, lo resuelves en un solo recorrido y sin entregar datos personales. Y es independiente: nadie compra un resultado. Ni una institución ni un anunciante paga por salir mejor posicionado, y cada cifra dice de dónde viene.» | Un solo recorrido | `[COMPLETAR]` |
-| 5. Evidencia | 20 s | «Lo probamos con 10 personas que egresaron de 4.º medio, con tareas y cronómetro. En los dos grupos, la mediana bajó entre 50,7 % y 72,6 %. Es una primera medida, no una cifra del país.» | Reducción de la mediana (H2) | Resultados por grupo; ver Tabla 10.7 |
+| 4. Propuesta de valor | 20 s | «A diferencia de recorrer los portales uno por uno, lo resuelves en un solo recorrido y sin entregar datos personales. Y es independiente: nadie paga por salir mejor posicionado, y cada cifra dice de dónde viene.» | Un solo recorrido | `[COMPLETAR]` |
+| 5. Evidencia | 20 s | «Lo probamos con 10 personas que egresaron de 4.º medio, con tareas y cronómetro. En los dos grupos, el tiempo para reunir los datos bajó a menos de la mitad. Es una primera medida, no una cifra del país.» | Menos de la mitad (H2: 50,7 % y 72,6 %) | Resultados por grupo; ver Tabla 10.7 |
 | 6. Proyección y cierre | 20 s | «En 2027 queremos abrirlo a todo el país, con la gratuidad y la independencia escritas en los estatutos. Hoy les pedimos algo simple: compartan el sitio con alguien que egresa este año y pídanle que compare una carrera en dos instituciones. Si lo logra sin ayuda, el sitio cumple su promesa.» | 2027 | `[COMPLETAR]` |
 | **Total** | **120 s** | Máximo estricto. Apuntar a 105 o 110 s | | `[COMPLETAR]` |
 
 **Guion continuo (para leer y cronometrar).**
 
-> El 49,6 % de las personas que terminaron 4.º medio en 2025 no entró a la educación superior al año siguiente. Una de cada dos. Y después de egresar, nadie las acompaña: quien decide, decide sola.
+> El 49,6 % de las personas que terminaron 4.º medio en 2025 no entró a la educación superior al año siguiente. Una de cada dos.
 >
 > No sabemos cuántas se quedan fuera por falta de información: ninguna encuesta oficial lo pregunta. Sí sabemos que los datos de cada carrera están repartidos en tres portales del Estado, cada uno con su propio formato. Reunirlos y compararlos exige saber dónde buscar y qué mide cada cifra.
 >
 > Construimos un sitio gratuito, sin cuenta. Eliges una carrera y ves sus cuatro datos clave: empleabilidad, duración, arancel y requisitos de ingreso. Cada dato trae su fuente, su fecha y qué mide. La comparas con otra institución. Y fijas una meta, con su próximo plazo y alternativas.
 >
-> A diferencia de recorrer los portales uno por uno, lo resuelves en un solo recorrido y sin entregar datos personales. Y es independiente: nadie compra un resultado. Ni una institución ni un anunciante paga por salir mejor posicionado, y cada cifra dice de dónde viene.
+> A diferencia de recorrer los portales uno por uno, lo resuelves en un solo recorrido y sin entregar datos personales. Y es independiente: nadie paga por salir mejor posicionado, y cada cifra dice de dónde viene.
 >
-> Lo probamos con 10 personas que egresaron de 4.º medio, con tareas y cronómetro. En los dos grupos, la mediana bajó entre 50,7 % y 72,6 %. Es una primera medida, no una cifra del país.
+> Lo probamos con 10 personas que egresaron de 4.º medio, con tareas y cronómetro. En los dos grupos, el tiempo para reunir los datos bajó a menos de la mitad. Es una primera medida, no una cifra del país.
 >
 > En 2027 queremos abrirlo a todo el país, con la gratuidad y la independencia escritas en los estatutos. Hoy les pedimos algo simple: compartan el sitio con alguien que egresa este año y pídanle que compare una carrera en dos instituciones. Si lo logra sin ayuda, el sitio cumple su promesa.
 
 **Notas del guion.**
 
-- **Cifras.** El 49,6 % sale del informe de acceso del SIES (2026a), y la cifra de la medición se llena solo con el resultado de H2 de la Tabla 10.6. Ningún número del pitch está fuera de este informe.
+- **Cifras.** El 49,6 % sale del informe de acceso del SIES (2026a). La medición se dice como «a menos de la mitad», que vale para los dos grupos de H2 (reducciones de 50,7 % y 72,6 % de la mediana, Tabla 10.6); las cifras exactas pueden ir en la lámina. Ningún número del pitch está fuera de este informe.
 - **Petición.** Es una sola: que cada persona que escucha comparta el sitio con alguien que egresa este año y le pida comparar una carrera en dos instituciones. Se eligió porque pone a prueba, en una frase, la propuesta de valor (un solo recorrido, sin datos personales), no exige nada que comprometa la independencia y entrega la evidencia que falta: uso espontáneo, fuera de la prueba. La alternativa es que una organización encargue el primer informe de muestra, que depende de H5 y no se puede pedir ante este público sin salir a buscar clientes.
 - **Reparto.** Presentan los tres integrantes (decisión de la jefatura, 13 de diciembre de 2026). El reparto de los seis bloques se fija en el ensayo.
 - **Apoyo visual.** Una lámina con una imagen y como máximo seis palabras, o ninguna.
 - **Dos frases de memoria.** La primera y la última.
-- **Duración.** El guion continuo tiene 263 palabras, ya con la cifra final de la medición (recuento del 9 de diciembre de 2026, elaboración propia). A ritmo pausado equivale a unos 105 a 110 segundos. El ensayo cronometrado confirma el tiempo; el límite es 120 s.
+- **Duración.** El guion continuo tiene 246 palabras escritas, pero dicho en voz alta suma unas 255, porque las cifras se alargan al leerlas («49,6 %» son seis palabras). A un ritmo de 2,2 a 2,5 palabras por segundo equivale a unos 102 a 116 segundos, más los cambios de quien habla (recuento del 13 de diciembre de 2026, elaboración propia). La versión anterior sumaba unas 280 palabras dichas, unos 112 a 127 segundos, y podía pasarse del límite; por eso se acortaron el gancho, la propuesta de valor y la evidencia. El ensayo cronometrado confirma el tiempo; el límite es 120 s.
 
 **Tres preguntas probables, con respuesta en una frase.**
 
@@ -1749,7 +1749,7 @@ El Resumen Ejecutivo se extrae del informe y no se vuelve a escribir. Su destina
 | 6. Validación de resultados | Métodos aplicados, hipótesis H1 a H5 con su resultado y limitaciones | Capítulo 10 | Alejandro Tapia | 3 min | 2:50 |
 | 7. Impacto y evaluación | Impacto social, económico y ambiental (Tabla 11.1) y cambios organizacionales (Tablas 11.9 y 11.10) | Este capítulo, 11.1 a 11.7 | Alejandro Tapia | 3 min | 2:50 |
 | 8. Conclusiones | Tres reflexiones: importancia del proyecto, viabilidad y sostenibilidad | Parte I (2.1 y 9.2); capítulo 10 (10.10); este capítulo (11.7 y 11.10) | Rafael Jaque | 2 min | 1:50 |
-| **Total** | Ocho láminas con la portada | | Los tres integrantes; el reparto por lámina se fija en el ensayo | **20 min** | **19:00** |
+| **Total** | Ocho láminas con la portada | | Los tres integrantes (reparto acordado por la jefatura el 13 de diciembre de 2026) | **20 min** | **19:00** |
 
 **Tiempo ensayado:** `[COMPLETAR: por lámina, cronometrado y grabado con el celular].` El tiempo objetivo deja un minuto de margen en total, porque entre láminas no hay holgura.
 
