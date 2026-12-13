@@ -76,6 +76,8 @@ Comparación fila a fila con producción: las 11.364 variantes (código SIES, c�
 
 Los únicos errores fueron «schema public» y tres sobre `supabase_admin`, un rol que existe solo dentro de Supabase.
 
+**Copias semanales fuera de la rotación.** El script también se usa para la copia previa a cada carga, y la rotación de cuatro solo mira la carpeta principal. Por eso, cada copia semanal se mueve con su `.sha256` a `~/copias-agencia/semanales/`, donde nunca se borra sola. La del 12-dic se movió esa misma noche, antes de que la borrara la rotación.
+
 **Corrección de la revisión.** Una copia anterior, de las 20:00, se hizo con `--no-privileges` y se borró. Al restaurarla, `anon` quedaba con todos los permisos sobre todas las tablas, también `alerta_crisis`. RLS seguía activo, pero se perdía la capa de permisos de la migración `20261104010000`. El problema no se arregla solo con incluir los permisos: Supabase da todo por defecto a cada objeto nuevo, y `pg_restore` no lo quita. Por eso la restauración tiene un paso previo, `scripts/antes_de_restaurar_copia.sql`, que es el paso 3 de esa migración.
 
 ## Cómo repetirla
