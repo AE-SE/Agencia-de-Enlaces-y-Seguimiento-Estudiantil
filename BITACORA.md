@@ -2,6 +2,12 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-13 (noche: calendario para reconstruir horas)
+
+**Hecho**: `docs/entregable/calendario-actividad.md`, con la actividad de GitHub de los tres por semana (3-nov al 13-dic, hora de Chile; commits contados una vez aunque estén en varios PR) y columnas vacías de horas. Aviso en los issues 421 y 422.
+**Callejón**: no hay tablero con horas: tras `gh auth refresh -s read:project`, AE-SE, rafajaque y RedKris0 no tienen proyectos de GitHub visibles, y el líder no tiene enlace a otro tablero.
+**Pendiente**: con las horas de los tres, cambiar en el informe «horas registradas en el tablero» por «reconstruidas por cada integrante», anotarlo como limitación y cerrar las 9 marcas de horas de Rafael y la de 8.2.2 de Ale y Cris.
+
 ## 2026-12-13 (noche: encuesta EAEC cerrada)
 
 **Hecho**: por encargo del líder se cerraron las 14 marcas de la encuesta (10.5, Tabla 10.9a, y 12.1.1) con «no obtenido: la solicitud no se envió; la encuesta no se aplicó». Ale pasa de 40 a 26 marcas; el documento, de 92 a 78 (74 datos).
