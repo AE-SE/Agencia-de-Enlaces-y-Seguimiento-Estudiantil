@@ -1245,7 +1245,20 @@ Una validación que no cambia nada no sirvió. Antes de medir (26 de noviembre d
 
 **Límite de las correcciones.** Del 7 al 11 de diciembre (con reserva hasta el 17) solo se hacen mejoras leves: no agregan pantallas, tablas ni dependencias y caben en un cambio de menos de 150 líneas. Lo que no cumpla pasa a la proyección. Un dato incorrecto, o un texto que lleva a un dato equivocado, se corrige siempre.
 
-**Cambios hechos a partir de los hallazgos:** `[COMPLETAR: tabla con gravedad, problema observado, cambio realizado, rama o pull request, estado (corregido, aplazado con motivo o descartado); lo trae Alejandro Tapia].`
+**Cambios hechos a partir de los hallazgos.** Los cuatro problemas registrados son leves (10.5); las otras filas son sugerencias de las personas. Solo el pull request 419 cita la medición como motivo. Los demás se fusionaron el 4 y el 5 de diciembre, al cerrar la medición, y su descripción atiende el mismo problema: la relación la estableció el equipo al cruzar los hallazgos con las descripciones el 13 de diciembre de 2026. Ningún cambio se volvió a medir con personas.
+
+**Tabla 10.10a.** Cambios hechos a partir de los hallazgos de la medición.
+
+| Gravedad | Problema observado | Cambio realizado | Pull request | Estado |
+|---|---|---|---|---|
+| Leve | Encontrar una carrera cuando aparecen varias opciones (T1) | El comparador permite recorrer todos los resultados; la búsqueda sugiere «¿Buscabas…?» ante un error de escritura; los filtros permiten elegir una o varias instituciones | #403, #404 y #406 | Corregido, sin volver a medir |
+| Leve | Encontrar la empleabilidad en la ficha (T2, una sesión de P1 a P5) | Ninguno | — | Descartado: no se repitió en P6 a P10 |
+| Leve | Botón de comparar poco claro (T3, una sesión de P1 a P5) | «Ver comparación de carreras» bajo la búsqueda; con carreras elegidas, es la acción principal de la pantalla | #396 | Corregido, sin volver a medir |
+| Leve | No encontrar cómo avanzar después de fijar la meta (T4, una persona de P6 a P10) | «Mi meta» en el encabezado de todas las páginas; en la meta, el enlace al calendario de admisión dice a dónde lleva | #397 y #398 | Corregido, sin volver a medir |
+| Sugerencia | Comparar más carreras, lado a lado | Hasta tres carreras en escritorio y dos a elección en el teléfono | #419 | Corregido en parte: no permite agregar carreras sin límite |
+| Sugerencia | Una explicación breve de cada carrera | Ninguno | — | Aplazado: está diseñada (ADR 0035), pero agrega contenido que exige revisión y no cabe en una mejora leve |
+| Sugerencia | Un asistente conversacional | Ninguno | — | Aplazado a 2027: el asistente está diseñado y se construye con un proveedor de IA de pago, que no se ha contratado (12.10) |
+| Sugerencia | Un video tutorial | Ninguno | — | Aplazado: no cabe en la ventana de mejoras leves; mientras, el sitio trae preguntas frecuentes y glosario (13.18) |
 
 ### 10.9 Limitaciones
 

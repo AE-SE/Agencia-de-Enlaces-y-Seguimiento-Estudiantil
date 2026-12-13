@@ -2,6 +2,11 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-13 (noche: tabla de cambios de 10.8)
+
+**Hecho**: Tabla 10.10a con los 4 problemas leves y las 4 sugerencias de la medición, cruzados con los PR #396, #397, #398, #403, #404, #406 y #419. Ale pasa de 26 a 25 marcas; el documento, a 77.
+**Criterio propio, a revisar**: solo el #419 cita la medición; la relación de los demás (fusionados el 4 y 5 de diciembre) sale de cruzar sus descripciones, y así se declara. La dificultad con la empleabilidad quedó «descartada» porque no se repitió en P6 a P10.
+
 ## 2026-12-13 (noche: calendario para reconstruir horas)
 
 **Hecho**: `docs/entregable/calendario-actividad.md`, con la actividad de GitHub de los tres por semana (3-nov al 13-dic, hora de Chile; commits contados una vez aunque estén en varios PR) y columnas vacías de horas. Aviso en los issues 421 y 422.
