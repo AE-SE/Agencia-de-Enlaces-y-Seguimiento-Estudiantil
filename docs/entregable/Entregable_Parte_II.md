@@ -1729,7 +1729,7 @@ El Resumen Ejecutivo se extrae del informe y no se vuelve a escribir. Su destina
 
 | Lámina | Contenido | De qué capítulo se extrae | Quién presenta | Tiempo máximo | Tiempo objetivo |
 |---|---|---|---|---|---|
-| 2. Información general | Nombres, carrera y escuela (Ingeniería de Ejecución en Informática, mención Desarrollo de Sistemas, AIEP San Fernando), marca personal de cada integrante y fotografía del equipo | Parte I (1.1, Escuela de Ingeniería) y capítulo 8 (equipo y roles). Marca personal: `[COMPLETAR: una línea por integrante]` | Rafael Jaque | 1 min | 1:00 |
+| 2. Información general | Nombres, carrera y escuela (Ingeniería de Ejecución en Informática, mención Desarrollo de Sistemas, AIEP San Fernando), marca personal de cada integrante y fotografía del equipo | Parte I (1.1, Escuela de Ingeniería) y capítulo 8 (equipo y roles). Marca personal: Rafael Jaque, arquitectura de software y gestión de proyectos con datos públicos; Cristóbal Rojas, calidad y trazabilidad de datos oficiales; Alejandro Tapia, experiencia de uso y medición con personas | Rafael Jaque | 1 min | 1:00 |
 | 3. Desafío y objetivos | Una de cada dos personas no ingresa al año siguiente (49,6 %; SIES, 2026a). Objetivo general y tres objetivos específicos | Parte I, puntos 2 y 3 (3.2) | Cristóbal Rojas | 3 min | 2:50 |
 | 4. Solución y presupuesto | Lienzo de propuesta de valor y declaración de valor; presupuesto de $3.749.377, de los cuales $75.777 son dinero | Parte I, puntos 5, 6 y 10; sección 11.4 | Rafael Jaque | 5 min | 4:50 |
 | 5. Puesta en marcha | Supervisión de etapas, indicadores K1 a K5, monitoreo, retroalimentación y planes de contingencia para los riesgos R2, R6 y R8 | Capítulo 9 | Cristóbal Rojas | 3 min | 2:50 |
