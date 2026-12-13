@@ -7,6 +7,8 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 **Hecho**: a pedido del líder se aplicó en producción `20261110160000_nombres_verificados_programa.sql`. Primero se ensayó con `rollback`, después se hizo la copia `base-2026-12-13_020123.dump` y se aplicó en una transacción con comprobación. `programa` pasó de 7 a 11 columnas, y `nombre_oficial` quedó igual a `nombre` en las 3.974 filas, con 0 verificadas. El sitio responde normal: portada, explorador, ficha, comparador y `/transparencia`. Registrada en `supabase/README.md`.
 **Por qué así**: no hay tabla de migraciones de Supabase; se aplican a mano y se anotan en el README. Esta va fuera de orden, porque las de fecha posterior ya estaban aplicadas. No toca las vistas: `variante_busqueda` sigue con 11.364 variantes.
 **Pendiente**: cargar el lote 11, que pone las tildes en 1.801 nombres de carrera y cambia lo que ve la persona. Lo decide el líder, y antes hay que regenerarlo y revisarlo. La 12017 sigue a la espera de la UC.
+**Registro**: PR 456 fusionado como `4bce075`. Los PR 452 a 456 se fusionaron con el bypass del líder y `--match-head-commit`. Las copias de la base quedan en `~/copias-agencia`: tres del 12-dic: la semanal de las 20:06, la de antes de la carga (22:45) y la de antes de la migración (23:01). La próxima copia semanal es el 19-dic.
+**Siguiente**: decidir el lote 11 y esperar la respuesta de la UC sobre la 12017. El lunes 14-dic toca revisar los PR de Ale y Cris.
 
 ## 2026-12-12 (noche: carga en producción de 16 carreras del DEMRE)
 
