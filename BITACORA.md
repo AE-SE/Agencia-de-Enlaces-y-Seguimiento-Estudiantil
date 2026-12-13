@@ -4,9 +4,9 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
 ## 2026-12-13 (noche: bitácora condensada y pendientes por responsable)
 
-**Hecho**: la bitácora pasó de 53 entradas a 12. Lo del 23-nov al 9-dic quedó en Historia (PR 467); el texto completo está en `04205dd`. `docs/entregable/pendientes-parte-II.md` se reescribió sin números de línea (PR 468): quedan 106 datos (110 marcas menos 4 que solo explican la notación). Decisión del líder: la captura del tablero la trae Cris (PR 469), y con eso las ocho marcas que la pedían, antes repartidas entre Ale y Rafael, pasan a él. Reparto actual: Ale 39, Cris 20, los dos juntos 1, Rafael 41 y 5 sin responsable escrito. Issues 421 y 422 corregidos, y aviso a Cris en el 422.
-**Por qué**: la lista anterior, del 30-nov, usaba números de línea que ya no servían. Por eso el 12-dic se dio una cifra falsa.
-**Pendiente**: 11 marcas dependen de las horas reales de los tres. Las 5 sin responsable (Anexo 9.A, 11.8, el procedimiento de 12.16, 13.8 y RF-25 en 13.12) las asigna el líder.
+**Hecho**: la bitácora pasó de 53 entradas a 12. Lo del 23-nov al 9-dic quedó en Historia (PR 467); el texto completo está en `04205dd`. `docs/entregable/pendientes-parte-II.md` se reescribió sin números de línea (PR 468): quedan 106 datos (110 marcas menos 4 que solo explican la notación). Decisión del líder: la captura del tablero la trae Cris (PR 469), y con eso las ocho marcas que la pedían, antes repartidas entre Ale y Rafael, pasan a él. Las 5 marcas sin responsable también se asignaron (PR 471): Anexo 9.A, 11.8, el procedimiento de 12.16 y RF-25 en 13.12 van a Cris; 13.8 va a Ale. Reparto final: Ale 40, Cris 24, los dos juntos 1 y Rafael 41. Issues 421 y 422 actualizados, con aviso a los dos.
+**Por qué**: la lista anterior, del 30-nov, usaba números de línea que ya no servían. Por eso el 12-dic se dio una cifra falsa. La marca 13.8 pide que `npm test` lo corra alguien que no escribió las pruebas; Cris escribió las del puntaje ponderado (PR 61, 336 y 388), así que el líder se la dio a Ale.
+**Pendiente**: 11 marcas dependen de las horas reales de los tres.
 **Siguiente**: el lunes 14-dic a las 18:00, revisar los PR de Ale y Cris; volver a contar con el comando del final de `pendientes-parte-II.md`.
 
 ## 2026-12-13 (noche: prerrevisión de Ale y Cris)
