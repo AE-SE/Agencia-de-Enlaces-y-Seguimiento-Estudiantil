@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-13 (noche: prerrevisión de Ale y Cris)
+
+**Hecho**: se prerrevisaron contra `main` los 7 borradores de Cris y lo que le queda a Ale. Por pedido del líder se publicaron los avisos en los issues 389 (Cris) y 421 (Ale), y se corrigió el 422. Cris: el 416 está listo; al 384, al 385 y al 387 les falta un ajuste chico (con el gancho nuevo, el guion del 387 tiene 266 palabras); el 380 choca en `datos/registro_descargas.md`; el 382 está desactualizado y el 409 sigue con la CI en rojo. Ale no tiene PR ni ramas nuevas desde el #441, y le quedan unas 40 marcas.
+**Por qué**: el permiso de la EAEC nunca se pidió (el líder lo confirmó el 13-dic; `docs/encuestas/solicitud-permiso-eaec.md` dice «borrador, sin enviar»). Los issues 421 y 422 decían que lo había gestionado Cris. Con eso, la encuesta queda «no se aplicó» y se cierran 14 marcas.
+**Pendiente**: el 384, el 385 y el 387 no tienen «Allow edits by maintainers», así que no se puede poner su rama al día. La bitácora tiene 52 entradas y conviene condensar las de noviembre en `## Historia`.
+**Siguiente**: el lunes 14-dic a las 18:00, revisar los PR de Cris que salgan de borrador, en el orden 416 → 384 → 385 → 387 → 380, y el PR de Ale.
+
 ## 2026-12-13 (noche: marcas de la Parte II)
 
 **Hecho**: la Parte II pasó de 133 marcas `[COMPLETAR]` en 102 líneas a 110 en 84. Con datos del líder (13-dic): gasto real en proveedores de noviembre y diciembre $0, sin dominio .cl y sin pagar Gemini todavía; presentan los tres; el tablero no tuvo límite de trabajo en curso. Con el propio informe: tres celdas de la proyección (10.10) a partir de 10.7 a 10.9, y el plazo de las copias frente a la Tabla 12.34 (13.17). Lo que depende de 2027 o de la asesoría legal pasó a pendiente explícito, con quién y cuándo, sin marca (decisión del líder).
