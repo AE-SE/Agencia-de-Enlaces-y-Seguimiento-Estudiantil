@@ -2,6 +2,11 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-13 (noche: encuesta EAEC cerrada)
+
+**Hecho**: por encargo del líder se cerraron las 14 marcas de la encuesta (10.5, Tabla 10.9a, y 12.1.1) con «no obtenido: la solicitud no se envió; la encuesta no se aplicó». Ale pasa de 40 a 26 marcas; el documento, de 92 a 78 (74 datos).
+**Siguiente**: avisar a Ale en el issue 421 al fusionar. Horas: si el tablero tiene un campo de horas, leerlo tras `gh auth refresh -s read:project`.
+
 ## 2026-12-13 (noche: marcas de Rafael en la Parte II)
 
 **Hecho**: Rafael pasó de 41 marcas a 23; el documento, de 110 a 92 (88 datos). Con el repositorio: registro del anunciante y fila RL-02/09/12 en 13.12, RL-12 como pendiente de 2027, documentación del código (arquitectura al 9-dic, PR 437) y resultado por criterio del acta (39 de 40). Con respuestas del líder: docente tutor Christiaan Valiente Sepúlveda; láminas 2, 4 y 8 Rafael, 3 y 5 Cristóbal, 6 y 7 Alejandro; verificación de avisos y encargos a Rafael; aporte de $30.000 por socio ($90.000, cubre los $75.777); informe de muestra «no ejecutado, corresponde a 2027»; marca personal de cada integrante, según su rol.
