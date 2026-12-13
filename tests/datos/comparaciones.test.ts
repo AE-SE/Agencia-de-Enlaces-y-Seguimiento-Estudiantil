@@ -6,8 +6,8 @@ import { comparacionDeEmpleabilidad, institucionDeCodigoSies } from '../../lib/d
 import datos from '../../lib/datos/comparaciones-empleabilidad.json' with { type: 'json' };
 
 // Valores de contraste: lib/datos/comparaciones-empleabilidad.json, que sale de la salida de
-// datos/comparar_empleabilidad.py sobre el Buscador de Empleabilidad e Ingresos 2025-2026 del SIES.
-const PERIODO = 'titulados 2021 a 2023; años de ingreso 2022 a 2024';
+// datos/comparar_empleabilidad.py sobre el Buscador de Empleabilidad e Ingresos 2026-2027 del SIES.
+const PERIODO = 'titulados 2022 a 2024; años de ingreso 2023 a 2025';
 type Cifras = { instituciones: number; minimo_pct: number; mediana_pct: number; maximo_pct: number };
 const enfermeria = (datos.por_carrera.enfermeria as unknown as Record<string, { todas: Cifras; otras_por_institucion: Record<string, Cifras> }>)[PERIODO];
 const salud = (datos.por_area as unknown as Record<string, Record<string, { instituciones: number; promedio_pct: number }>>)[PERIODO].Salud;
@@ -69,7 +69,7 @@ test('con un período distinto al de la comparación no hay comparación', () =>
 });
 
 test('con menos de dos instituciones dice «Sin datos suficientes» y no inventa cifras', () => {
-  const c = comparacionDeEmpleabilidad(carrera('I83S1C1J1V1', { generica: 'bibliotecologia', area: 'Ciencias Sociales', indicadores: [empleabilidad(60)] }));
+  const c = comparacionDeEmpleabilidad(carrera('I85S1C1J1V1', { generica: 'bibliotecologia', area: 'Ciencias Sociales', indicadores: [empleabilidad(60)] }));
   assert.equal(c?.otras, null);
   assert.equal(c?.motivo, 'Sin datos suficientes');
 });
@@ -82,7 +82,7 @@ test('Derecho no muestra el bloque de comparación: su motivo queda solo en la t
 
 test('Derecho sin cifra propia y con período distinto tampoco muestra el bloque', () => {
   // Así viene en la muestra local: valor nulo y el período con el aviso de la excepción al final.
-  const periodo = 'titulados 2020 a 2022; años de ingreso 2022 a 2024 (excepción de Derecho: indicador equivalente al 2.º año)';
+  const periodo = 'titulados 2021 a 2023; años de ingreso 2023 a 2025 (excepción de Derecho: indicador equivalente al 2.º año)';
   const c = comparacionDeEmpleabilidad(carrera('I86S1C1J1V1', { generica: 'derecho', indicadores: [empleabilidad(null, periodo)] }));
   assert.equal(c, null);
 });

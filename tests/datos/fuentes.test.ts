@@ -14,7 +14,7 @@ test('una fuente desconocida se muestra tal cual, sin inventar su nombre', () =>
 });
 
 test('el archivo SIES usa la dirección verificada y conserva parámetros y fragmentos', () => {
-  const original = 'https://mifuturo.cl/wp-content/uploads/2025/12/Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx';
+  const original = 'https://mifuturo.cl/wp-content/uploads/2026/11/Buscador_Empleabilidad_Ingresos_2026_2027_SIES.xlsx';
   const destino = original.replace('https://mifuturo.cl/', 'https://www.mifuturo.cl/');
   for (const sufijo of ['', '#hoja', '?descarga=1']) {
     assert.equal(urlDeFuente(original + sufijo), destino + sufijo);

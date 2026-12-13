@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-12",
+ "generado": "2026-12-13",
  "fuentes": [
   {
    "archivo": "db_31_0_text.zip",
@@ -42,11 +42,11 @@
    "alimenta": "El explorador de ocupaciones (/ocupaciones): los títulos en español de las ocupaciones."
   },
   {
-   "archivo": "Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx",
+   "archivo": "Buscador_Empleabilidad_Ingresos_2026_2027_SIES.xlsx",
    "organismo": "SIES / Mi Futuro",
-   "fecha_descarga": "2026-11-03",
-   "periodo": "2025-2026",
-   "url": "https://mifuturo.cl/wp-content/uploads/2025/12/Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx",
+   "fecha_descarga": "2026-12-13",
+   "periodo": "2026-2027",
+   "url": "https://www.mifuturo.cl/wp-content/uploads/2026/11/Buscador_Empleabilidad_Ingresos_2026_2027_SIES.xlsx",
    "terminos": [
     {
      "texto": "Exige citar www.mifuturo.cl, de Mineduc, y declarar las elaboraciones propias; no publica una licencia de reutilización. "
@@ -62,14 +62,14 @@
    "alimenta": "La ficha de carrera: empleabilidad, ingreso, retención y duración real, y las comparaciones de empleabilidad (elaboración propia)."
   },
   {
-   "archivo": "Metodologia-Buscador-Empleabilidad-e-Ingresos_2025-2026.pdf",
+   "archivo": "Metodologia-Buscador-Empleabilidad-e-Ingresos_2026-2027.pdf",
    "organismo": "SIES / Mi Futuro",
-   "fecha_descarga": "2026-11-04",
-   "periodo": "2025-2026",
-   "url": "https://mifuturo.cl/wp-content/uploads/2025/12/Metodologia-Buscador-Empleabilidad-e-Ingresos_2025-2026.pdf",
+   "fecha_descarga": "2026-12-13",
+   "periodo": "2026-2027",
+   "url": "https://www.mifuturo.cl/wp-content/uploads/2026/11/Metodologia-Buscador-Empleabilidad-e-Ingresos_2026-2027.pdf",
    "terminos": [
     {
-     "texto": "La descarga masiva del buscador pide registro y no se encontraron condiciones de uso. Consultada el 2026-11-13"
+     "texto": "La descarga masiva del buscador pide registro y no se encontraron condiciones de uso. Consultada el 2026-12-13 (la edición 2025-2026 se consultó el 2026-11-13)"
     }
    ],
    "alimenta": "Respaldo: define qué mide cada indicador de empleabilidad e ingresos de la ficha."
@@ -250,35 +250,31 @@
   },
   {
    "id": "empleabilidad",
-   "corrida": "2026-11-05",
+   "corrida": "2026-12-13",
    "conteos": [
     {
      "etiqueta": "Filas leídas del SIES",
-     "valor": 1691
-    },
-    {
-     "etiqueta": "Descartadas por tener ilegible el código, la carrera genérica o el tipo de institución",
-     "valor": 1
+     "valor": 1716
     },
     {
      "etiqueta": "Filas cargadas",
-     "valor": 1690
+     "valor": 1715
     },
     {
      "etiqueta": "Con duración real de la carrera",
-     "valor": 1296
+     "valor": 1300
     },
     {
      "etiqueta": "Con retención",
-     "valor": 1411
+     "valor": 1414
     },
     {
      "etiqueta": "Con tramo de ingreso",
-     "valor": 1135
+     "valor": 1158
     },
     {
      "etiqueta": "De Derecho (período desplazado según el SIES)",
-     "valor": 31
+     "valor": 30
     },
     {
      "etiqueta": "Carreras de la oferta",
@@ -286,25 +282,25 @@
     },
     {
      "etiqueta": "Carreras de la oferta con indicadores del SIES",
-     "valor": 7299
+     "valor": 8195
     },
     {
      "etiqueta": "Filas del SIES que cruzan con la oferta",
-     "valor": 1590
+     "valor": 1668
     },
     {
      "etiqueta": "Filas del SIES que no cruzan con ninguna carrera de la oferta",
-     "valor": 100
+     "valor": 47
     }
    ]
   },
   {
    "id": "comparaciones",
-   "corrida": "2026-11-22",
+   "corrida": "2026-12-13",
    "conteos": [
     {
      "etiqueta": "Carreras genéricas con comparación entre instituciones (al menos una mediana publicada)",
-     "valor": 152
+     "valor": 155
     },
     {
      "etiqueta": "Áreas del SIES con promedio de referencia",
@@ -352,7 +348,7 @@
   },
   {
    "id": "cruce",
-   "corrida": "2026-12-12",
+   "corrida": "2026-12-13",
    "conteos": [
     {
      "etiqueta": "Carreras de la oferta (una fila por carrera)",
@@ -360,11 +356,11 @@
     },
     {
      "etiqueta": "Con indicadores del SIES",
-     "valor": 7299
+     "valor": 8195
     },
     {
      "etiqueta": "Sin cruce con el SIES",
-     "valor": 4065
+     "valor": 3169
     },
     {
      "etiqueta": "Con datos del DEMRE",
@@ -408,7 +404,7 @@
    "corrida": "2026-12-02"
   },
   "carreras_de_oferta": 11364,
-  "sin_cruce_sies": 4065,
+  "sin_cruce_sies": 3169,
   "sin_cruce_demre": 9263,
   "codigos_demre_fuera_del_pdf": 37,
   "retiradas": [
