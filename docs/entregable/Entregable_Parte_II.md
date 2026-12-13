@@ -8,6 +8,29 @@ Integrantes: Rafael Jaque, Alejandro Tapia y Cristóbal Rojas · Entrega: 19 de 
 
 Este documento continúa el Entregable Parte I. Las tablas, figuras y citas de la Parte I se mencionan como «Parte I» seguidas de su número. La medición con personas se completó entre el 25 de noviembre y el 3 de diciembre de 2026. Lo que aún depende de una firma o de un registro agregado que no está disponible se marca `[COMPLETAR]`.
 
+### Qué cambió desde la Parte I
+
+La Parte I se cerró el 27 de noviembre de 2026 y no se reescribe. Lo que cambió después, o que esa fecha no alcanzó a recoger, se informa aquí. Donde la Parte I y la Parte II difieren, vale lo que dice la Parte II.
+
+**Tabla C.1.** Cambios respecto de la Parte I.
+
+| Tema | La Parte I dice | Ahora | Dónde se informa |
+|---|---|---|---|
+| Fechas de la medición | Del 30 de noviembre al 4 de diciembre de 2026 | Se hizo del 25 de noviembre al 3 de diciembre, con 10 personas | 9.1.1 y 10.2.2 |
+| Encuesta EAEC | Se aplica y sus resultados se informan en este documento | No se aplicó: la solicitud de permiso a los autores no se envió | 10.5 y 10.9 |
+| Entrevistas | 5 entrevistas (Tabla 2.D.2) | 3 de 5: no se encontraron profesionales de los perfiles 6 y 8 | 10.5 y 10.9 |
+| Hipótesis | Criterios de éxito como indicadores (3.3 y Anexo 3.A) | Se enuncian como H1 a H5 con esos criterios; H5 suma los avisos de preuniversitarios | 10.1 |
+| I-OE2 (reducción del tiempo) | Mediana de las 10 personas | Mediana por grupo (P1 a P5 y P6 a P10), porque el primer grupo no siguió el protocolo; resultado parcial | 10.5 y 10.6 |
+| Peso de la página | Se mide con Lighthouse (3.5) | Se midió con Playwright y Chromium: 365 kB en la portada y 254 kB en la ficha | 11.1 y 12.4 |
+| Comparador | Hasta 3 carreras (3.7) | Tres en escritorio y dos en el teléfono | 10.8 |
+| Asistente conversacional | Diseñado, sin construir (3.7 y 5.6) | El protocolo de crisis tiene código y pruebas automáticas; no se abre al público mientras no se contrate el proveedor de IA de pago ni lo revise una persona profesional | 12.6 y 13.7 |
+| Tablero de transparencia | Sin construir; proyección 2027 (3.7 y 5.6) | Publicado en `/transparencia` en diciembre de 2026, fuera de las tareas T1 a T4 | 10.10 |
+| Madurez tecnológica | TRL 4 parcial, con meta al 4 de diciembre (4.5) | TRL 4 alcanzado con la medición; TRL 6 y 7 en la puesta en marcha de 2027 | 10.10 |
+| Ley 21.719 | Se cita como vigente (4.2) | La Ley 21.855 posterga su vigencia al 15 de octubre de 2027; hasta entonces rige la Ley 19.628. El diseño no cambia | 12.5 |
+| Planes gratuitos | Alcanzan para el prototipo (9.1.1) | El tráfico de Supabase superó el plan gratuito entre el 22 y el 24 de noviembre; se corrigió el 24 y el proyecto se encontró pausado el 9 de diciembre | 9.6 (R3) y 11.4 |
+| Empleabilidad e ingresos | Buscador del SIES 2025–2026 | Base 2026–2027, cargada el 13 de diciembre de 2026 | 9.3.4 y 9.7 |
+| Aporte de los socios | Tres partes iguales de $25.259 (10) | $30.000 por socio, fijado por la jefatura el 13 de diciembre de 2026 | 11.10 |
+
 ### Siglas
 
 Cada sigla se explica además la primera vez que aparece en el texto.
@@ -24,17 +47,20 @@ Cada sigla se explica además la primera vez que aparece en el texto.
 | CPU | Unidad central de procesamiento (*Central Processing Unit*) |
 | CSS | Hojas de estilo en cascada (*Cascading Style Sheets*) |
 | DEMRE | Departamento de Evaluación, Medición y Registro Educacional |
+| EAEC | Encuesta de autoeficacia para la elección de carrera |
 | FUAS | Formulario Único de Acreditación Socioeconómica |
 | GB y MB | Gigabyte y megabyte, unidades de tamaño de datos |
 | HTML | Lenguaje de marcado de hipertexto (*HyperText Markup Language*) |
 | HTTPS | Protocolo seguro de transferencia de hipertexto (*HyperText Transfer Protocol Secure*) |
 | IA | Inteligencia artificial |
+| INE | Instituto Nacional de Estadísticas |
 | IPC | Índice de Precios al Consumidor |
 | IVA | Impuesto al valor agregado |
 | JSON | Formato de texto para intercambiar datos (*JavaScript Object Notation*) |
 | KPI | Indicador clave de desempeño (*Key Performance Indicator*) |
 | MER | Modelo entidad-relación |
 | Mineduc | Ministerio de Educación |
+| Minsal | Ministerio de Salud |
 | MoSCoW | Técnica de priorización: debe (*Must*), debería (*Should*), podría (*Could*) y no tendrá (*Won't*) |
 | OCDE | Organización para la Cooperación y el Desarrollo Económicos |
 | ODS | Objetivos de Desarrollo Sostenible |
@@ -201,7 +227,7 @@ flowchart TB
   end
   subgraph SGX["Experiencia de uso y medición"]
     E1["Construye comparador, meta y<br/>alternativas en una rama"]
-    E2["Aplica la prueba de usabilidad<br/>(30 nov a 4 dic)"]
+    E2["Aplica la prueba de usabilidad<br/>(25 nov a 3 dic)"]
     E3["Registra tareas, tiempos y defectos;<br/>redacta hallazgos"]
   end
   subgraph SGO["Contrapartes externas"]
@@ -253,7 +279,7 @@ Cada fila se rastrea en el flujograma por su código. Las comunicaciones con la 
 | C5 | Cambio de estructura o de calendario en un archivo oficial; vigencia de los conjuntos de datos | Jefatura y equipo | Mensual y cuando ocurra | Registro de cargas y tablero | Datos |
 | C6 | Avance académico; retroalimentación del docente | Docente tutor | Según el calendario del curso | Aula virtual y entregas | Jefatura |
 | C7 | Hallazgos de la medición, con tareas, tiempos y defectos | Equipo | Al cierre de la medición (4 de diciembre) | Registro de la medición e informe de hallazgos | Experiencia |
-| C8 | Convocatoria, consentimiento informado y resultados de cada sesión | Participantes de 18 años o más | Del 30 de noviembre al 4 de diciembre | Mensaje y documento de consentimiento | Experiencia |
+| C8 | Convocatoria, consentimiento informado y resultados de cada sesión | Participantes de 18 años o más | Del 25 de noviembre al 3 de diciembre | Mensaje y documento de consentimiento | Experiencia |
 | C9 | Revisión de la matriz de riesgos y de los KPI | Los tres cargos | Quincenal (riesgos) y mensual (K4 y K5) | Reunión del equipo y tablero | Jefatura |
 | C10 | Contenido de orientación para revisar, y observaciones | Profesional de psicología o psicopedagogía | Antes de publicar cada contenido | Documento revisado por escrito | Jefatura |
 | C11 | Consulta de una organización o de un anunciante, y propuesta de respuesta | Quien escribió | Cuando llegue una consulta (desde 2027) | Correo | Jefatura |
@@ -350,7 +376,7 @@ Los riesgos se identifican recorriendo el flujograma (¿qué pasa si este paso n
 
 #### 8.5.1 Carta Gantt
 
-Parte de la Tabla 3.7 de la Parte I y del calendario real: congelamiento de funciones el 27 de noviembre, medición del 30 de noviembre al 4 de diciembre, correcciones leves del 7 al 11 de diciembre (con reserva hasta el 17) y entrega el 19 de diciembre. Agrega lo que la pauta de evaluación exige (Instituto Profesional AIEP [AIEP], 2025b): la periodicidad y las medidas de control, y los hitos de decisión. Los controles de la semana se marcan el último día hábil de cada semana, que es un supuesto del equipo.
+Parte de la Tabla 3.7 de la Parte I y del calendario real: congelamiento de funciones el 27 de noviembre, medición planificada del 30 de noviembre al 4 de diciembre (se hizo del 25 de noviembre al 3 de diciembre: 9.1.1), correcciones leves del 7 al 11 de diciembre (con reserva hasta el 17) y entrega el 19 de diciembre. Agrega lo que la pauta de evaluación exige (Instituto Profesional AIEP [AIEP], 2025b): la periodicidad y las medidas de control, y los hitos de decisión. Los controles de la semana se marcan el último día hábil de cada semana, que es un supuesto del equipo.
 
 ```mermaid
 gantt
@@ -473,7 +499,7 @@ Son cinco: los pocos que, si se desvían, obligan a hacer algo distinto. Cada un
 
 | Código | KPI | Fórmula | Meta | Período | Dato registrado en | Por qué es clave |
 |---|---|---|---|---|---|---|
-| K1 | Cumplimiento del cronograma | (tareas cerradas en plazo ÷ tareas planificadas para el período) × 100 | ≥ 90 % | Semanal | Tablero y pull requests fusionados | La medición con 10 personas solo ocurre del 30 de noviembre al 4 de diciembre: un atraso no se recupera |
+| K1 | Cumplimiento del cronograma | (tareas cerradas en plazo ÷ tareas planificadas para el período) × 100 | ≥ 90 % | Semanal | Tablero y pull requests fusionados | La medición con 10 personas tenía una ventana fija (planificada del 30 de noviembre al 4 de diciembre; se hizo del 25 de noviembre al 3 de diciembre): un atraso no se recuperaba |
 | K2 | Defectos por versión | defectos registrados ÷ versiones desplegadas | ≤ 3 | Por versión | Incidencias del repositorio y registro de despliegues | Un defecto en la versión que ven los participantes contamina el tiempo medido |
 | K3 | Tiempo de revisión de cambios | Σ días entre apertura y fusión ÷ pull requests fusionados | ≤ 2 días | Semanal | Historial de pull requests | Ningún cambio llega sin revisión, así que la revisión es el paso que más puede frenar el flujo |
 | K4 | Vigencia de los datos | (conjuntos de datos con la publicación oficial vigente ÷ conjuntos publicados) × 100 | 100 % | Mensual | Registro de cargas de datos (fuente, período, fecha, huella SHA-256 del archivo) | Un dato desactualizado es el riesgo R2, y el sitio se apoya en que cada cifra es verificable |
@@ -1002,7 +1028,7 @@ Este capítulo responde una pregunta distinta de la del capítulo 13. Las prueba
 
 ### 10.1 Hipótesis validadas
 
-Una hipótesis es una afirmación de la que depende el proyecto y que todavía no se ha comprobado. Se formularon con la estructura «Creemos que… Lo sabremos cuando…» y su criterio de éxito se fijó en la Parte I (puntos 3.2, 3.3 y Anexo 3.A), antes de aplicar cualquier instrumento. Si el criterio se hubiera fijado después de ver los datos, habría justificación y no validación.
+Una hipótesis es una afirmación de la que depende el proyecto y que todavía no se ha comprobado. Aquí se enuncian como H1 a H5, con la estructura «Creemos que… Lo sabremos cuando…». La Parte I no las numeraba así, pero sus criterios de éxito son los indicadores que fijó (puntos 3.2, 3.3 y Anexo 3.A), antes de aplicar cualquier instrumento. Si el criterio se hubiera fijado después de ver los datos, habría justificación y no validación.
 
 **Tabla 10.1.** Hipótesis, tipo y criterio de éxito.
 
@@ -1012,7 +1038,7 @@ Una hipótesis es una afirmación de la que depende el proyecto y que todavía n
 | H2 | Creemos que con el prototipo reúnen y comparan los datos de una carrera en menos tiempo. Lo sabremos cuando la mediana baje al menos 50 % frente a los sitios oficiales | Valor | ≥ 50 % | I-OE2 | Noviembre de 2026 (Parte I) |
 | H3 | Creemos que entienden qué mide cada cifra. Lo sabremos cuando al menos 8 de 10 identifiquen los cuatro datos y expliquen la empleabilidad | Problema / solución | ≥ 8 de 10 | I-OE1b | Noviembre de 2026 (Parte I) |
 | H4 | Creemos que saben qué paso y plazo sigue para su meta. Lo sabremos cuando al menos 8 de 10 identifiquen su próximo plazo y una alternativa | Solución | ≥ 8 de 10 | I-OE3a | Noviembre de 2026 (Parte I) |
-| H5 | Creemos que existe gasto de organizaciones en estudios de datos educativos y de preuniversitarios en llegar a quien prepara la PAES. Se contrasta con datos secundarios (compras públicas, SII); no se midió disposición a pagar con clientes reales | Modelo | Evidencia secundaria, declarada como limitación | Suposición crítica «Alguna organización se interesa» (Parte I, 3.9) | Noviembre de 2026 (Parte I) |
+| H5 | Creemos que existe gasto de organizaciones en estudios de datos educativos y de preuniversitarios en llegar a quien prepara la PAES. Se contrasta con datos secundarios (compras públicas, SII); no se midió disposición a pagar con clientes reales | Modelo | Evidencia secundaria, declarada como limitación | Suposición crítica «Alguna organización se interesa» (Parte I, 3.9), ampliada con los avisos de preuniversitarios (Parte I, 9.1.3) | Noviembre de 2026 (Parte I) |
 
 PAES: Prueba de Acceso a la Educación Superior. SII: Servicio de Impuestos Internos.
 
@@ -1187,7 +1213,7 @@ Al cierre, 10 de 10 personas identificaron una alternativa compatible, mostraron
 
 #### Encuesta (EAEC) y entrevistas
 
-Complementan la prueba de usabilidad y no validan H1 a H5. Se planificaron del 23 de noviembre al 4 de diciembre de 2026 (Parte I, 2.3.3 y 2.3.4). Las celdas de la Tabla 10.9b salen del registro de entrevistas que entregó Alejandro Tapia, en totales y sin datos que permitan reconocer a nadie. Si los autores de la escala no dan el permiso, la encuesta no se aplica y se declara. **La encuesta no se aplicó**: la solicitud de permiso quedó en borrador y no se envió (confirmado por la jefatura el 13 de diciembre de 2026), por lo que la Tabla 10.9a queda sin cifras. Las entrevistas sí se informan en la Tabla 10.9b.
+Complementan la prueba de usabilidad y no validan H1 a H5. Se planificaron del 23 de noviembre al 4 de diciembre de 2026 (Parte I, punto 2). Las celdas de la Tabla 10.9b salen del registro de entrevistas que entregó Alejandro Tapia, en totales y sin datos que permitan reconocer a nadie. Si los autores de la escala no dan el permiso, la encuesta no se aplica y se declara. **La encuesta no se aplicó**: la solicitud de permiso quedó en borrador y no se envió (confirmado por la jefatura el 13 de diciembre de 2026), por lo que la Tabla 10.9a queda sin cifras. Las entrevistas sí se informan en la Tabla 10.9b.
 
 **Tabla 10.9a.** Encuesta de autoeficacia para la elección de carrera (EAEC).
 
@@ -1220,7 +1246,7 @@ Se leen los datos hipótesis por hipótesis, con estas reglas fijadas antes de m
 - **T4 (H4).** El criterio, fijado en el protocolo de la medición el 13 de noviembre de 2026, antes de medir, es identificar al menos una alternativa; si ninguna alternativa cumple lo que la persona necesita (por ejemplo, la región), decirlo correctamente cuenta como completada, porque exigir una alternativa que no calza castigaría una respuesta correcta. Un dato que el sitio no tiene se anota como pregunta abierta, no como error de la persona.
 - **Con 10 personas en un diseño pareado solo se detectan diferencias grandes** (tamaño del efecto cercano a 1,0, con α = 0,05 y potencia de 0,80; Cohen, 1988). Un 8 de 10 contra un 7 de 10 no distingue entre dos situaciones distintas. El criterio de éxito es una regla de decisión del equipo, no una prueba estadística.
 
-**Análisis por hipótesis.** H1 cumple 39 de 40 tareas sin ayuda; H3, 10 de 10 T2; y H4, 9 de 10 T4. Los tres superan sus metas fijadas para las diez sesiones. H2 alcanza el umbral de reducción de tiempo en los dos grupos disponibles: 50,7 % en P1 a P5 y 72,6 % en P6 a P10. P1 a P5 no usó los pares A y B definidos en el protocolo y algunas búsquedas oficiales incluyeron respuestas de Google generadas con inteligencia artificial; por eso las medianas se informan por grupo y no se calcula una mediana única de las diez sesiones.
+**Análisis por hipótesis.** H1 cumple 39 de 40 tareas sin ayuda; H3, 10 de 10 T2; y H4, 9 de 10 T4. Los tres superan sus metas fijadas para las diez sesiones. H2 alcanza el umbral de reducción de tiempo en los dos grupos disponibles: 50,7 % en P1 a P5 y 72,6 % en P6 a P10. P1 a P5 no usó los pares A y B definidos en el protocolo y algunas búsquedas oficiales incluyeron respuestas de Google generadas con inteligencia artificial; por eso las medianas se informan por grupo y no se calcula una mediana única de las diez sesiones. Esto se aparta de la fórmula de I-OE2, que la Parte I (Anexo 3.A) definió como la mediana de las diez personas: el indicador queda informado por grupo y como parcial.
 
 ### 10.7 Conclusión por hipótesis
 
@@ -1256,7 +1282,7 @@ Una validación que no cambia nada no sirvió. Antes de medir (26 de noviembre d
 | Leve | Botón de comparar poco claro (T3, una sesión de P1 a P5) | «Ver comparación de carreras» bajo la búsqueda; con carreras elegidas, es la acción principal de la pantalla | #396 | Corregido, sin volver a medir |
 | Leve | No encontrar cómo avanzar después de fijar la meta (T4, una persona de P6 a P10) | «Mi meta» en el encabezado de todas las páginas; en la meta, el enlace al calendario de admisión dice a dónde lleva | #397 y #398 | Corregido, sin volver a medir |
 | Sugerencia | Comparar más carreras, lado a lado | Hasta tres carreras en escritorio y dos a elección en el teléfono | #419 | Corregido en parte: no permite agregar carreras sin límite |
-| Sugerencia | Una explicación breve de cada carrera | Ninguno | — | Aplazado: está diseñada (ADR 0035), pero agrega contenido que exige revisión y no cabe en una mejora leve |
+| Sugerencia | Una explicación breve de cada carrera | Ninguno | — | Aplazado: está diseñada, pero agrega contenido que exige revisión y no cabe en una mejora leve |
 | Sugerencia | Un asistente conversacional | Ninguno | — | Aplazado a 2027: el asistente está diseñado y se construye con un proveedor de IA de pago, que no se ha contratado (12.10) |
 | Sugerencia | Un video tutorial | Ninguno | — | Aplazado: no cabe en la ventana de mejoras leves; mientras, el sitio trae preguntas frecuentes y glosario (13.18) |
 
@@ -1277,11 +1303,13 @@ Una validación que no cambia nada no sirvió. Antes de medir (26 de noviembre d
 | Clave de respuestas hecha por el equipo | Un error en la clave cambiaría el conteo de datos correctos; por eso una segunda persona la verifica contra la fuente oficial |
 | P1 a P5 usó carreras distintas de los pares A y B del protocolo | No permite tratar las diez sesiones como un único diseño contrabalanceado ni calcular una mediana general a partir de las medianas de ambos grupos |
 | P1 a P5 hizo las tareas en secuencia y algunas búsquedas incluyeron respuestas de Google generadas con inteligencia artificial | Reduce la comparabilidad con P6 a P10 y no permite atribuir el tiempo de sitios oficiales solo a los portales consultados. Las cinco personas que acertaron los cuatro datos en ambas condiciones pertenecen a este grupo, por lo que la mediana restringida se informa solo para ellas |
-| Las 10 personas ya habían ingresado a la educación superior | La muestra no incluye al público principal del sitio, quienes egresaron y no han ingresado (ADR 0032): los resultados no dicen cómo le va a ese grupo con el sitio |
+| Las 10 personas ya habían ingresado a la educación superior | La muestra no incluye al público principal del sitio, quienes egresaron y no han ingresado: los resultados no dicen cómo le va a ese grupo con el sitio |
 | Las sesiones del 25 de noviembre ocurrieron antes del ensayo del 26 | No permite afirmar que el protocolo se ensayó antes de iniciar la medición |
 | H5 con datos secundarios | No mide disposición a pagar. No distingue entre gasto que existe y gasto que este proyecto podría captar |
 | No se valida el supuesto causal del proyecto | Que informarse mejor aumente el ingreso a la educación superior queda como proyección |
 | Versión del sitio distinta entre sesiones | Las funciones se congelaron el 27 de noviembre, pero hubo fusiones hasta el martes 1 de diciembre. Cada sesión anotó el commit que vio la persona, y los resultados no se leen como de una sola versión sin declarar esa diferencia |
+| La encuesta EAEC no se aplicó | La solicitud de permiso a los autores no se envió y el control previsto en la Parte I (3.9) no se cumplió. La causa 1.1 (confianza en obtener la información por sí misma) queda sin evaluar (10.5) |
+| Se hicieron 3 de las 5 entrevistas previstas | No se encontraron profesionales de los perfiles 6 y 8 (Tabla 10.9b). Las causas 4 y 5 de la Parte I (2.4) se apoyan en tres relatos y no se confirman ni se refutan |
 | Plan B | No se aplicó: se completaron las 10 sesiones previstas |
 
 ### 10.10 Oportunidades de proyección
@@ -1570,7 +1598,7 @@ Evaluar es contrastar lo que costó con lo que produjo, incluido lo que no se ex
 |---|---|---|---|
 | Directos monetarios | Cloudflare y Supabase: $0 en el prototipo (planes gratuitos); en la puesta en marcha $4.750 y $23.750 al mes. Dominio .cl: $11.888 al año (con IVA). Horas del equipo valorizadas a $13.120: $3.673.600 en la puesta en marcha de dos meses. Total de la puesta en marcha: $3.749.377, de los cuales 98 % son horas | Ingresos **potenciales**: $632.000 + IVA por informe de 24 horas; $200.000 + IVA al mes por espacio publicitario (Tabla 11.6). Ninguno demostrado | Pesos chilenos de noviembre de 2026; dólar de referencia de $950 (Parte I, 9.1.1) |
 | Directos no monetarios | Tiempo de las personas que participan en la prueba: cerca de una hora por sesión, unas 10 horas en total (supuesto del protocolo) | Tiempo que ahorran las personas al reunir y comparar los datos; información con fuente, fecha y explicación disponible en un solo lugar | Minutos por persona: 3:36 (P1 a P5) y 6:41 (P6 a P10), desde H2; porcentaje de datos con fuente (I-OE1a): 100 % (11.7) |
-| Indirectos | Desgaste del equipo (tres integrantes, siete semanas de ejecución) y costo de oportunidad de las horas dedicadas | Capacidades instaladas: datos oficiales procesados de 11.364 carreras de pregrado (Parte I, 2.5); aprendizaje del equipo; credibilidad que se construye publicando el método | Sin valorizar |
+| Indirectos | Desgaste del equipo (tres integrantes, siete semanas de ejecución) y costo de oportunidad de las horas dedicadas | Capacidades instaladas: datos oficiales procesados de 11.364 variantes de carrera de pregrado (Parte I, 2.5); aprendizaje del equipo; credibilidad que se construye publicando el método | Sin valorizar |
 
 **Cómo se valoriza el tiempo ahorrado.** Se usa la misma lógica del costo hora de la Parte I: beneficio por persona = (minutos ahorrados ÷ 60) × $13.120. Por cada 10 minutos ahorrados el valor de referencia es de $2.187 (elaboración propia). Hay un supuesto que se declara: $13.120 es el costo hora del equipo (Parte I, 9.1.1), usado como valor de referencia y no como el ingreso de las personas, que no se conoce. Por eso el beneficio también se informa en minutos, que es su unidad natural. Con la diferencia entre medianas de H2, el ahorro por persona es de 3,6 minutos en P1 a P5 y de 6,7 minutos en P6 a P10, que equivalen a $787 y $1.461 al valor de referencia (elaboración propia). Son valores de una tarea de laboratorio, no de una decisión completa.
 
@@ -1597,7 +1625,7 @@ El presupuesto de la Parte I (punto 10) cubre la **puesta en marcha de 2027**: o
 | Cloudflare Workers, plan de pago (2 meses) | $9.500 | $0: sin cobros en el panel de Cloudflare (9-dic) | −$9.500 | Se usó el plan gratuito, que tiene límites diarios |
 | Supabase Pro (2 meses) | $47.500 | $0: plan Free, sin facturas en el panel de Supabase (9-dic) | −$47.500 | El tráfico de salida superó el límite del plan gratuito en noviembre de 2026 (riesgo R3) y se corrigió el 24 de noviembre. No se pagó nada: el exceso no se cobra en el plan Free, pero abre un plazo de gracia hasta el 21 de diciembre y el proyecto se encontró pausado el 9 de diciembre (9.6, R3) |
 | Dominio .cl (1 año) | $11.888 | $0: no se inscribió (confirmado por la jefatura el 13 de diciembre de 2026) | −$11.888 | El prototipo se publicó en la dirección gratuita de Cloudflare (workers.dev); el dominio queda para la puesta en marcha |
-| Personal: 3 integrantes × 10 h × 8 semanas = 240 h × $13.120 | $3.148.800 | `[COMPLETAR: horas registradas por integrante × $13.120]` | `[COMPLETAR]` | Las horas reales calibran el supuesto de 10 horas semanales por integrante. Se toman del registro de horas |
+| Personal: 3 integrantes × 10 h × 8 semanas = 240 h × $13.120 | $3.148.800 | `[COMPLETAR: horas registradas por integrante × $13.120]` | `[COMPLETAR]` | Las horas reales calibran el supuesto de 10 horas semanales por integrante. No hubo registro de horas: se reconstruyen con la actividad de cada integrante (8.2.2) |
 | Dos análisis de datos (2 × 8 h) y primer informe de muestra (24 h) | $524.800 | No ejecutado, corresponde a 2027: nadie ha encargado un informe | — | El informe de muestra reemplaza el supuesto de 24 horas por las horas reales cuando se haga |
 | Equipos y conexión de los integrantes | $0 | $0 | $0 | Equipos propios, sin valorizar |
 | Imprevistos (10 % de lo pecuniario) | $6.889 | $0 | −$6.889 | No hubo gasto imprevisto en dinero |
@@ -1742,7 +1770,7 @@ El Resumen Ejecutivo se extrae del informe y no se vuelve a escribir. Su destina
 
 | Lámina | Contenido | De qué capítulo se extrae | Quién presenta | Tiempo máximo | Tiempo objetivo |
 |---|---|---|---|---|---|
-| 2. Información general | Nombres, carrera y escuela (Ingeniería de Ejecución en Informática, mención Desarrollo de Sistemas, AIEP San Fernando), marca personal de cada integrante y fotografía del equipo | Parte I (1.1, Escuela de Ingeniería) y capítulo 8 (equipo y roles). Marca personal: Rafael Jaque, arquitectura de software y gestión de proyectos con datos públicos; Cristóbal Rojas, calidad y trazabilidad de datos oficiales; Alejandro Tapia, experiencia de uso y medición con personas | Rafael Jaque | 1 min | 1:00 |
+| 2. Información general | Nombres, carrera y escuela (Ingeniería de Ejecución en Informática, mención Desarrollo de Sistemas, AIEP San Fernando), marca personal de cada integrante y fotografía del equipo | Parte I (portada) y capítulo 8 (equipo y roles). Marca personal: Rafael Jaque, arquitectura de software y gestión de proyectos con datos públicos; Cristóbal Rojas, calidad y trazabilidad de datos oficiales; Alejandro Tapia, experiencia de uso y medición con personas | Rafael Jaque | 1 min | 1:00 |
 | 3. Desafío y objetivos | Una de cada dos personas no ingresa al año siguiente (49,6 %; SIES, 2026a). Objetivo general y tres objetivos específicos | Parte I, puntos 2 y 3 (3.2) | Cristóbal Rojas | 3 min | 2:50 |
 | 4. Solución y presupuesto | Lienzo de propuesta de valor y declaración de valor; presupuesto de $3.749.377, de los cuales $75.777 son dinero | Parte I, puntos 5, 6 y 10; sección 11.4 | Rafael Jaque | 5 min | 4:50 |
 | 5. Puesta en marcha | Supervisión de etapas, indicadores K1 a K5, monitoreo, retroalimentación y planes de contingencia para los riesgos R2, R6 y R8 | Capítulo 9 | Cristóbal Rojas | 3 min | 2:50 |
@@ -1938,7 +1966,7 @@ Todo requerimiento no funcional lleva un número o un criterio comprobable. La T
 | Compatibilidad | RNF-20 | Dos últimas versiones de Chrome, Edge, Firefox y Safari | Supuesto del equipo | Las pruebas automáticas corren solo en Chromium. `[COMPLETAR: prueba manual en Firefox y Safari; la hace Alejandro Tapia]` |
 | Contenido | RNF-21 | 0 textos que atribuyan el no ingreso a la desinformación o que digan que quedar fuera causa problemas de salud mental | Límites de P-I 2.1 y 2.2 | Revisión de textos antes de cada fusión |
 
-**Escalabilidad.** El sitio público es de lectura: consulta la base y no escribe en ella. Con la oferta cargada (11.364 carreras de pregrado procesadas, P-I 1.3) funciona con la arquitectura actual. Lo que cambia con el tráfico es el consumo de la base, no el diseño: por eso RNF-09 mide el consumo y no el número de visitas. Pasar las fichas a páginas con caché queda para antes de la admisión de enero de 2027 (supuesto del equipo).
+**Escalabilidad.** El sitio público es de lectura: consulta la base y no escribe en ella. Con la oferta cargada (11.364 variantes de carrera de pregrado procesadas, P-I 1.3) funciona con la arquitectura actual. Lo que cambia con el tráfico es el consumo de la base, no el diseño: por eso RNF-09 mide el consumo y no el número de visitas. Pasar las fichas a páginas con caché queda para antes de la admisión de enero de 2027 (supuesto del equipo).
 
 ### 12.5 Requerimientos legales y normativos
 
@@ -2008,21 +2036,21 @@ La matriz consolida la sistematización: todos los requerimientos, clasificados,
 | RF-07 | Funcional | El sistema debe mostrar las ponderaciones de admisión de la carrera publicadas por el DEMRE | P-I 3.2 (OE1: requisitos), nov. 2026 | Must | CU-01 | CP-07 |
 | RF-08 | Funcional | El sistema debe mostrar el puntaje de corte del año anterior de la carrera | P-I 3.2 (OE1: requisitos), nov. 2026 | Must | CU-01 | CP-08 |
 | RF-09 | Funcional | El sistema debe mostrar las vacantes de la carrera | P-I 3.7 (OE1), nov. 2026 | Must | CU-01 | CP-09 |
-| RF-10 | Funcional | El sistema debe mostrar la acreditación de la institución con la fecha de la situación informada | P-I 2.1 (causa 1), nov. 2026 | Should | CU-01 | CP-10 |
-| RF-11 | Funcional | El sistema debe mostrar, cada uno en su propia tarjeta, el ingreso por tramo, la retención de primer año, la continuidad de estudios, la matrícula total y el costo del primer año (lista cerrada de cinco datos) | P-I 2.1 (causa 1), nov. 2026 | Could | CU-01 | CP-11 |
+| RF-10 | Funcional | El sistema debe mostrar la acreditación de la institución con la fecha de la situación informada | P-I 2.4 (causa 1), nov. 2026 | Should | CU-01 | CP-10 |
+| RF-11 | Funcional | El sistema debe mostrar, cada uno en su propia tarjeta, el ingreso por tramo, la retención de primer año, la continuidad de estudios, la matrícula total y el costo del primer año (lista cerrada de cinco datos) | P-I 2.4 (causa 1), nov. 2026 | Could | CU-01 | CP-11 |
 | RF-12 | Funcional | El sistema debe mostrar junto a cada dato el organismo fuente, el enlace, el período y la fecha de consulta | P-I 3.3 (I-OE1a), nov. 2026 | Must | CU-01 | CP-12 |
 | RF-13 | Funcional | El sistema debe indicar junto a cada cifra qué mide | P-I 2.4 (causa 3) y 3.3 (I-OE1b), nov. 2026 | Must | CU-01 | CP-13 |
 | RF-14 | Funcional | El sistema debe mostrar «Sin datos suficientes» y su motivo cuando la fuente no publica el valor, y nunca un cero | P-I 1.3 (calidad), nov. 2026 | Must | CU-01 | CP-14 |
 | RF-15 | Funcional | El sistema debe rotular «elaboración propia», con los datos y la fórmula usados, toda cifra calculada por el equipo | P-I 1.3 y 3.7, nov. 2026 | Must | CU-01 | CP-15 |
 | RF-16 | Funcional | El sistema debe comparar la empleabilidad de la carrera con la de la misma carrera en las demás instituciones, con mínimo, mediana y máximo | P-I 3.7 (OE1), nov. 2026 | Must | CU-01 | CP-16 |
-| RF-17 | Funcional | El sistema debe comparar la empleabilidad de la carrera con el promedio de su área del SIES | P-I 3.7 (OE1), nov. 2026 | Must | CU-01 | CP-17 |
+| RF-17 | Funcional | El sistema debe comparar la empleabilidad de la carrera con el promedio de su área (elaboración propia con datos del SIES, que no publica ese promedio) | P-I 3.7 (OE1), nov. 2026 | Must | CU-01 | CP-17 |
 | RF-18 | Funcional | El sistema debe indicar que una carrera no se postula por el sistema de admisión centralizado cuando no tiene código DEMRE, y por eso no tiene ponderaciones ni puntaje de corte | Hallazgo al cargar datos, S2 (10-16 nov.), 2026 | Should | CU-01 | CP-18 |
 | RF-19 | Funcional | El sistema debe permitir elegir hasta tres carreras para compararlas | P-I 3.7 (OE2), nov. 2026 | Must | CU-02 | CP-19 |
 | RF-20 | Funcional | El sistema debe mostrar los datos de las carreras elegidas en columnas, con los mismos indicadores en las mismas filas | P-I Anexo 3.A (T3), nov. 2026 | Must | CU-02 | CP-20 |
 | RF-21 | Funcional | El sistema debe mostrar la fuente y la fecha de cada dato comparado | P-I 3.7 (OE2), nov. 2026 | Must | CU-02 | CP-21 |
 | RF-22 | Funcional | El sistema debe advertir cuando los períodos de un mismo indicador no son iguales entre las carreras comparadas | P-I 3.7 (OE2), nov. 2026 | Must | CU-02 | CP-22 |
 | RF-23 | Funcional | El sistema debe presentar las carreras comparadas en el orden en que la persona las eligió, sin ordenarlas ni destacarlas | P-I 7 (marco estratégico), nov. 2026 | Must | CU-02 | CP-23 |
-| RF-24 | Funcional | El sistema debe permitir armar una hoja de decisión imprimible con hasta tres opciones y un respaldo, con anotaciones que no salen del dispositivo | P-I 2.1 (causa 5), nov. 2026 | Could | CU-05 | CP-24 |
+| RF-24 | Funcional | El sistema debe permitir armar una hoja de decisión imprimible con hasta tres opciones y un respaldo, con anotaciones que no salen del dispositivo | P-I 2.4 (causa 5), nov. 2026 | Could | CU-05 | CP-24 |
 | RF-25 | Funcional | El sistema debe calcular el puntaje ponderado de una carrera con las ponderaciones oficiales y los puntajes que ingresa la persona | P-I 3.7 (OE1), nov. 2026 | Must | CU-04 | CP-25 |
 | RF-26 | Funcional | El sistema debe rechazar un puntaje ingresado fuera del rango de 100 a 1.000 puntos | P-I 3.7 (OE1: cálculos verificados), nov. 2026 | Must | CU-04 | CP-26 |
 | RF-27 | Funcional | El sistema debe permitir fijar una carrera como meta desde su ficha | P-I 3.7 (OE3), nov. 2026 | Must | CU-03 | CP-27 |
@@ -2277,7 +2305,7 @@ La metodología se decide después de levantar y sistematizar los requerimientos
 | ¿Los requerimientos están claros y estables? | En parte. El problema, los objetivos y las cuatro tareas centrales quedaron fijos desde la Parte I. El contenido de los datos se fue descubriendo al cargarlos: versiones del plan de estudios, sedes y jornadas de una misma carrera, carreras sin código DEMRE, períodos distintos de un mismo dato. Además, el alcance del producto cambió tres veces en noviembre: hacia la persona que egresa (11 de nov.), hacia una agencia independiente (13 de nov.) y hacia un espacio publicitario regulado (25 de nov.), tres decisiones del jefe de proyecto | Iterativa o ágil |
 | ¿El usuario está disponible para revisar con frecuencia? | No. Las personas de 18 años o más participan solo en la medición (30 de nov. al 4 de dic.); el docente tutor, en los hitos de reporte; los organismos fuente no participan | Iterativa, con hitos |
 | ¿El equipo trabaja de forma continua o por bloques? | Por bloques. Son tres integrantes con dedicación parcial. Entre el 2 y el 25 de noviembre hubo días con 1 commit y otros con 55 (elaboración propia con el historial del repositorio) | Kanban |
-| ¿Hay fechas fijas comprometidas? | Sí: congelamiento de funciones el 27 de nov., medición del 30 de nov. al 4 de dic., correcciones del 7 al 11 de dic. (reserva hasta el 17) y entrega el 19 de dic. de 2026 | Iterativa alineada a los hitos |
+| ¿Hay fechas fijas comprometidas? | Sí: congelamiento de funciones el 27 de nov., medición del 25 de nov. al 3 de dic. (planificada del 30 de nov. al 4 de dic.), correcciones del 7 al 11 de dic. (reserva hasta el 17) y entrega el 19 de dic. de 2026 | Iterativa alineada a los hitos |
 | ¿Qué tan grande es el equipo? | Tres personas: jefatura y arquitectura, datos oficiales y calidad de datos, experiencia de uso y medición | Marcos livianos |
 | **Metodología elegida** | **Desarrollo iterativo e incremental, con Kanban como marco de flujo y revisión de cambios por pull request** | |
 
@@ -2389,11 +2417,11 @@ El stack se justifica contra criterios (Tabla 12.22): requerimientos no funciona
 | Componente | Tecnología elegida | Alternativa descartada | Criterio que decidió |
 |---|---|---|---|
 | Interfaz | Next.js 16 con React 19 y TypeScript 6, instalable como PWA | Aplicaciones nativas para dos sistemas operativos (alternativa B de P-I 1.3) | Costo y plazo (siete semanas); sin descarga obligatoria; competencias del equipo en desarrollo web (RNF-01, RNF-06) |
-| Estilos y tipografía | CSS con variables generadas desde un único archivo de diseño (colores, espacios) y tipografías Atkinson Hyperlegible alojadas en el proyecto | Tipografías cargadas desde Google Fonts | Privacidad y peso: ninguna solicitud a terceros (RNF-07) y 51.236 bytes de fuentes; accesibilidad (RNF-04) |
+| Estilos y tipografía | Tailwind CSS sobre variables CSS generadas desde un único archivo de diseño (colores, espacios) y tipografías Atkinson Hyperlegible alojadas en el proyecto | Tipografías cargadas desde Google Fonts | Privacidad y peso: ninguna solicitud a terceros (RNF-07) y 51.236 bytes de fuentes; accesibilidad (RNF-04) |
 | Lógica de negocio | Funciones puras de TypeScript en `lib/`, ejecutables en servidor y en dispositivo | Lógica en funciones de la base de datos o en un servicio aparte | Probarla sin red (RNF-16); que la meta no viaje (RF-30); portabilidad (RNF-15) |
 | Base de datos | Supabase (PostgreSQL) en la región São Paulo, con seguridad por filas | Una base por institución; filtrar por institución en el código de la página | El aislamiento lo impone la base y no el código (RNF-10); costo; región cercana a Chile |
 | Procesamiento de datos | Python con biblioteca estándar y un cargador en Node | Extraer datos leyendo páginas web de los organismos | Datos abiertos descargables y términos de uso (RL-07 a RL-10); verificabilidad (RF-51) |
-| Alojamiento | Cloudflare Workers con el adaptador OpenNext | Vercel gratuito (restringido a uso no comercial) y Netlify gratuito (tope duro que pausa la cuenta) | Permite uso comercial, costo cero hoy y red en Sudamérica; riesgo declarado: 10 ms de CPU por solicitud en el plan gratuito |
+| Alojamiento | Cloudflare Workers con el adaptador OpenNext | Vercel gratuito (restringido a uso no comercial) y Netlify gratuito (tope duro que pausa la cuenta) | Permite uso comercial, costo cero hoy y red global con centros de datos en Sudamérica; riesgo declarado: 10 ms de CPU por solicitud en el plan gratuito |
 | Integración y despliegue | GitHub Actions y despliegue automático desde la rama principal | Despliegue manual con la línea de comandos | Trazabilidad de cada versión (K2) y menos error humano; el flujo se salta cuando solo cambia documentación para ahorrar minutos |
 | Pruebas | `node:test` para TypeScript, `unittest` para Python, Playwright con axe-core, pruebas SQL de la seguridad por filas | Solo pruebas manuales | RNF-02, RNF-10 y RNF-16; casi sin dependencias nuevas |
 | Servicios de terceros | Supabase, Cloudflare y GitHub. El valor de la UF se escribe a mano con su fecha | Descargar la UF con un script | Los términos de reutilización del SII no se han revisado: no se automatiza |
@@ -3365,7 +3393,7 @@ Por eso la tabla siguiente es una **reconstrucción hecha el 26 de noviembre de 
 | 0.4.0 | 14 al 18 nov | #273 | Explorador de ocupaciones, mapa de carreras por región, portada nueva, ficha con ponderaciones, acreditación, puntaje de corte, costo, ingreso, retención y duración real, preguntas frecuentes y glosario | 102 (14) | En producción |
 | 0.5.0 | 19 al 23 nov | #312 | Buscador por carrera, institución o comuna, página «Quiénes somos», comparaciones de empleabilidad en la ficha, meta con hasta dos preferencias, alternativas cercanas, calendario de admisión 2027, caché de consultas, `robots.txt` | 37 (10) | En producción |
 | 0.6.0 | 24 al 26 nov | #335 | Corrección del consumo de base de datos (13.6), ofertas gemelas con versión del plan, revisión general del sitio, tildes de nombres de instituciones, corrección del tren del recorrido en teléfono, calendarios de beneficios con una fuente por hito | 21 (8) | En producción (versión actual, commit `275093b`) |
-| 0.7.0 | 30 nov al 4 dic | — | Versión que ven las personas de la medición. Las funciones se congelan el 27 de noviembre, pero la fusión previa a la medición se mantiene hasta el martes 1 de diciembre y cada sesión anota el commit que vio la persona; por eso la versión puede cambiar entre el 30 de noviembre y el 1 de diciembre (limitación, 10.9). Incluye el espacio publicitario sin anunciante (RF-43 a RF-46, RF-48), fusionado el 26 de noviembre (pull request 344) | — | Plan |
+| 0.7.0 | 25 nov al 3 dic | — | Versión que ven las personas de la medición. Las funciones se congelan el 27 de noviembre, pero la fusión previa a la medición se mantiene hasta el martes 1 de diciembre y cada sesión anota el commit que vio la persona; por eso la versión puede cambiar entre el 25 de noviembre y el 1 de diciembre (limitación, 10.9). Incluye el espacio publicitario sin anunciante (RF-43 a RF-46, RF-48), fusionado el 26 de noviembre (pull request 344) | — | Plan |
 | 0.8.0 | 2 al 9 dic | #429 | Carreras sin estudiantes nuevos ocultas y rotuladas (ADR 0041), accesos a herramientas desde la portada, comparador de dos columnas en teléfono, política de privacidad en `/privacidad`, vigilancia del sitio cada 6 horas | — | En producción (commit `57857c1`) |
 | 1.0.0 | 19 dic | — | Versión de entrega, con las correcciones leves del 7 al 11 de diciembre (reserva hasta el 17) | — | Plan |
 
