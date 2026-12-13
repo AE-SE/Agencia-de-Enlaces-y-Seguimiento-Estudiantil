@@ -231,7 +231,9 @@ Se carga después de los lotes 1 a 8.
 > - La fila 12017 (Psicología, Pontificia Universidad Católica) trae «10 10» en historia y ciencias, sin la «o» de la edición anterior. Suma 110 y va a revisión a mano.
 > - Entran con ponderaciones las 9 filas que antes estaban partidas (17000, 17003, 17029, 17033, 17054, 17831, 17833, 17837 y 17838). Entran también 6 filas que antes no se cargaban: 17854 y las 5 de la Universidad Gabriela Mistral (54101 a 54303).
 >
-> Con eso, `generar_lotes_demre.py` ya no se detiene. Sus lotes 9 y 10, con la fecha de consulta igualada, coinciden línea por línea con los de producción, salvo en 17 códigos. Sale 12017, y entran las 9 filas antes partidas, las 5 de la Gabriela Mistral, 17074 y 32012. Estas dos últimas tienen correcciones respaldadas por las universidades, posteriores a la carga del 5-nov. Cargar esos cambios en producción lo decide el jefe de proyecto. El lote 11 sigue sin cargarse (falta la migración `20261110160000`, ver `supabase/README.md`).
+> Con eso, `generar_lotes_demre.py` ya no se detiene. Sus lotes 9 y 10, con la fecha de consulta igualada, coinciden línea por línea con los de producción, salvo en 17 códigos. Sale 12017, y entran las 9 filas antes partidas, las 5 de la Gabriela Mistral, 17074 y 32012. Estas dos últimas tienen correcciones respaldadas por las universidades, posteriores a la carga del 5-nov. El lote 11 sigue sin cargarse (falta la migración `20261110160000`, ver `supabase/README.md`).
+
+> **Carga en producción del 12-dic-2026 (decisión del líder).** Solo entraron las filas nuevas: 80 vacantes y 16 requisitos de los 16 códigos que la edición anterior no traía, en una transacción con comprobación de totales. Antes se ensayó con `rollback` y se hizo una copia de la base (`base-2026-12-13_014518.dump`). Ninguna fila existente cambió, porque los lotes usan `on conflict do nothing`. Producción quedó con 10.510 vacantes y 2.102 requisitos: los 2.101 de esta edición más la **12017**, que conserva la ponderación de la edición del 10-nov («10 o 10») hasta que se confirme con la universidad. Por eso `/transparencia` dice 2.101 carreras con datos del DEMRE y producción tiene 2.102. Los archivos procesados del 10-nov quedan en `datos/procesados/antes-2026-12-12/`, fuera de git.
 
 **Generar:**
 
@@ -241,7 +243,7 @@ python datos/generar_lotes_demre.py
 
 Salida: `09_vacantes_demre.sql` (fuente DEMRE y cinco vías de cupos por variante), `10_requisitos_demre.sql` (ponderaciones, puntaje mínimo y página del PDF), `11_nombres_demre.sql` (tildes y mayúsculas verificadas) e `informe_demre.json`.
 
-Resultado esperado: 2.086 carreras con DEMRE, 10.430 registros de vacantes (4.683 sin cupos publicados, nulos con su motivo), 2.086 requisitos, 1.798 nombres corregidos y 2.176 pendientes. Todas las ponderaciones suman 100; si una no suma, el generador se detiene y la muestra.
+Resultado esperado (edición del 13-nov): 2.101 carreras con DEMRE, 10.505 registros de vacantes (4.722 sin cupos publicados, nulos con su motivo), 2.101 requisitos, 1.801 nombres corregidos y 2.173 pendientes. Todas las ponderaciones suman 100; si una no suma, el generador se detiene y la muestra.
 
 **Cargar** (en orden, después del lote 8):
 
@@ -257,7 +259,7 @@ psql "$env:CADENA" -v ON_ERROR_STOP=1 -f datos/procesados/lotes/11_nombres_demre
 psql "$env:CADENA" -c "select (select count(*) from vacante_admision) as vacantes, (select count(*) from requisito_admision) as requisitos, (select count(*) from programa where nombre_verificado) as nombres_corregidos, (select count(*) from programa where not nombre_verificado) as nombres_pendientes;"
 ```
 
-Esperado: 10.430, 2.086, 1.798 y 2.176.
+Esperado en producción al 12-dic-2026: 10.510 vacantes y 2.102 requisitos (las 2.101 carreras de esta edición más la 12017 de la anterior). Los nombres corregidos y pendientes no aplican mientras el lote 11 no se cargue.
 
 **Reglas aplicadas:**
 - Una vía sin cupos publicados queda nula con el motivo «DEMRE no publica cupos para esta vía en esta carrera».

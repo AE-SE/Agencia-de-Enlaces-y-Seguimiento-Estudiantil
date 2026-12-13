@@ -2,6 +2,14 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-12 (noche: carga en producción de 16 carreras del DEMRE)
+
+**Hecho**: a pedido del líder, se cargaron en producción las filas nuevas de los lotes 9 y 10 de la edición del 13-nov: 80 vacantes y 16 requisitos (17000, 17003, 17029, 17033, 17054, 17074, 17831, 17833, 17837, 17838, 32012 y 54101 a 54303). Producción quedó con 10.510 vacantes y 2.102 requisitos. Antes: se confirmó con las cabeceras HTTP que el PDF publicado es el mismo (9.480.769 bytes, 13-nov), se ensayó con `rollback`, y se hizo una copia (`base-2026-12-13_014518.dump`). La ficha de 17054 en el sitio publicado ya muestra sus ponderaciones. `/transparencia` se regeneró con los reportes nuevos.
+**Por qué solo filas nuevas**: los lotes usan `on conflict do nothing`. Ninguno de los 16 códigos tenía filas, y ninguna fila existente cambia entre ediciones, así que no hubo `update`.
+**Callejón**: con el pooler de Supabase, `PGOPTIONS` no deja la sesión en solo lectura (sale `off`). Hay que hacer `set default_transaction_read_only = on` dentro de la misma sesión.
+**Pendiente**: la 12017 sigue con la ponderación de la edición anterior; por eso `/transparencia` dice 2.101 y producción tiene 2.102. Decidir tras confirmar con la UC. Lote 11 sin cargar (falta la migración `20261110160000`). Los procesados del 10-nov quedan en `datos/procesados/antes-2026-12-12/`.
+**Siguiente**: subir esta rama y abrir su PR (tablero, conteos de `carga-lotes.md` y etiqueta del motivo nuevo en `exportar_transparencia.py`).
+
 ## 2026-12-12 (noche: revisión del lector del DEMRE, PR 451 y 452)
 
 **Hecho**: PR 451 revisado con `revisar-pr`. En la punta del PR se comprobó: 2.173 filas y 1 a revisar, ninguna cifra cambia frente al 10-nov, 21 nombres corregidos y los lotes 9 y 10 difieren de producción en 17 códigos (rehechos en el scratchpad, con `datos/procesados/` intacto). El 451 se fusionó como `021cac5`. El arreglo de sus dos hallazgos Medios entró aparte con el PR 452 (`eb3f48a`): `celdas_confiables` manda a revisión la página a la que le falta el código de una fila o el borde horizontal entre dos filas. Con el PDF actual la salida es idéntica byte a byte.
