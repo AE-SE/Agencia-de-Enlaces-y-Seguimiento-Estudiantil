@@ -82,13 +82,45 @@ SALIDA = [
 PREFIJO_CODIGO_PEGADO = re.compile(r"^\d{5}\s+\S")
 
 
+def borde_nombre_lugar(palabras, verticales):
+    """x del borde vertical de la tabla que separa la columna del nombre de la del lugar, o None.
+
+    Es la línea vertical más cercana a la izquierda del encabezado «LUGAR EN QUE SE IMPARTE». Con ese
+    borde, una palabra es del nombre o del lugar según dónde empieza, sin adivinar por los espacios.
+    palabras: [(y, x, palabra de pdfplumber)]. verticales: x de las líneas verticales de la página."""
+    lugar = [x for y, x, w in palabras if w["upright"] and w["text"] == "LUGAR" and 250 < x < 400]
+    if not lugar:
+        return None
+    candidatos = [v for v in verticales if 150 < v < min(lugar)]
+    return max(candidatos) if candidatos else None
+
+
+def fila_de_celda(y, x, filas_y, horizontales):
+    """Altura del código de la fila cuya celda contiene el punto (y, x), o None (encabezado, título).
+
+    Es la fila más cercana sin una línea horizontal de la tabla de por medio. En la edición del 13-nov el
+    nombre va centrado en su fila: un nombre de cinco líneas sube 16 puntos sobre el código, más que la
+    distancia que usa filas_de_pagina, y sin esto su primera línea caía en la fila de arriba (11065, 47306).
+    horizontales: [(y, x0, x1)]."""
+    for fila in sorted(filas_y, key=lambda f: abs(f - y)):
+        bajo, alto = sorted((fila, y))
+        if not any(bajo < yh < alto and x0 <= x <= x1 for yh, x0, x1 in horizontales):
+            return fila
+    return None
+
+
 def extraer_paginas(ruta):
     """Devuelve [{'p', 'w', 'h', 't': [[y, x, texto], ...]}] con la posición de cada trozo de texto.
 
     pypdf da un trozo por operación de texto. A veces una fila entera llega en un solo trozo
     («17000 AGRONOMÍA ... 20 30 15 25 ...»): entonces las cifras no tienen posición propia y la fila se
     perdía. En esas filas (y solo en ellas) se usan las palabras con coordenadas de pdfplumber.
-    Las palabras de pdfplumber se pasan a la misma convención de y (línea base, de abajo hacia arriba)."""
+    Las palabras de pdfplumber se pasan a la misma convención de y (línea base, de abajo hacia arriba).
+
+    En la edición del 13-nov-2026 (misma URL) TODAS las filas llegan así: un trozo con código, nombre y
+    lugar, y otro con todas las cifras. Ahí el nombre y el lugar se separan por el borde vertical de la
+    tabla (borde_nombre_lugar) y la fila se procesa como cualquier otra, con las mismas validaciones.
+    Solo si la página no tiene ese borde la fila queda «partida» y va a revisión a mano."""
     try:
         from pypdf import PdfReader
     except ImportError:
@@ -111,13 +143,46 @@ def extraer_paginas(ruta):
             alto = float(pg.mediabox.height)
             palabras = [(round(alto - w["bottom"] + 2.0, 1), round(w["x0"], 1), w) for w in
                         pl.extract_words(keep_blank_chars=False, use_text_flow=False, extra_attrs=["upright"])]
+            borde_lugar = borde_nombre_lugar(palabras, [e["x0"] for e in pl.edges if e["orientation"] == "v"])
             # una fila es «pegada» si pypdf la trae con el código y el resto juntos, o si pypdf no trae su código
             # al inicio de la fila (se ve en el PDF por pdfplumber)
             codigos_pdf = [y for y, x, w in palabras if 55 < x < 95 and CODIGO.match(w["text"])]
             codigos_pypdf = [y for y, x, s in trozos if 55 < x < 95 and CODIGO.match(s)]
             filas_pegadas = [y for y, x, s in trozos if 55 < x < 95 and PREFIJO_CODIGO_PEGADO.match(s)]
             filas_pegadas += [y for y in codigos_pdf if not any(abs(y - c) <= 3 for c in codigos_pypdf)]
-            if filas_pegadas:
+            # o si un trozo de la zona de datos trae dos o más celdas juntas («SANTIAGO 10 35 25 ...», edición
+            # del 13-nov): sus cifras no tienen posición propia
+            filas_pegadas += [y for y, x, s in trozos if x > 95 and sum(bool(TOKEN.match(t)) for t in s.split()) >= 2]
+            if filas_pegadas and borde_lugar is not None and codigos_pdf:
+                # Con el borde entre nombre y lugar, toda la página se arma con las palabras de pdfplumber: cada
+                # palabra va a la fila cuya celda la contiene y a su columna según dónde empieza. El encabezado
+                # y el título (sin fila) conservan los trozos de pypdf, que es de donde columnas() los lee.
+                verticales = sorted(e["x0"] for e in pl.edges if e["orientation"] == "v")
+                borde_datos = min((v for v in verticales if v > borde_lugar + 5), default=395.0)
+                # las palabras usan la línea base (alto - bottom + 2) y los bordes su altura exacta (alto - top):
+                # los 2 puntos de diferencia no cambian de lado ninguna palabra, que está a 6 o más de un borde
+                horizontales = [(alto - e["top"], e["x0"], e["x1"]) for e in pl.edges if e["orientation"] == "h"]
+                filas_y = codigos_pdf
+                trozos = [t for t in trozos if fila_de_celda(t[0], t[1], filas_y, horizontales) is None]
+                for y, x, w in palabras:
+                    fila = fila_de_celda(y, x, filas_y, horizontales) if x < 740 else None
+                    if fila is None:
+                        continue
+                    texto = w["text"] if w["upright"] else w["text"][::-1]
+                    if 55 < x < 95 and CODIGO.match(texto):
+                        trozos.append([y, x, texto])
+                    elif x < 95:
+                        continue  # a la izquierda de la tabla solo está el nombre de la universidad (36081, 48007)
+                    elif x < borde_lugar:
+                        trozos.append([y, 103.0, texto, fila])  # nombre, aunque sea una cifra («– 7 CARRERAS»)
+                    elif x < borde_datos:
+                        trozos.append([y, 300.0, texto, fila])  # lugar
+                    elif TOKEN.match(texto) or re.search(r"\d", texto):
+                        trozos.append([y, x, texto])  # celda, o cifra rara que manda la fila a revisión
+                    # en la zona de cifras, «--» y «----» sin dígitos se descartan: la celda queda vacía y la
+                    # posición de las demás no cambia (asignar las ubica por su x)
+                filas_pegadas = []
+            elif filas_pegadas:
                 # banda de la fila: el nombre de dos líneas queda centrado en la fila (unos 4 puntos arriba
                 # y 8 abajo); la fila siguiente empieza a 28 puntos, así que 12 no toca otra fila
                 cerca = lambda y: any(abs(y - f) <= 12 for f in filas_pegadas)  # noqa: E731
@@ -150,7 +215,8 @@ def extraer_paginas(ruta):
                     else:
                         texto = w["text"] if w["upright"] else w["text"][::-1]
                         trozos.append([y, destino.get(id(w), 103.0), texto])
-            # filas que llegaron pegadas: sus cifras se leyeron de otra manera y no se cargan sin revisión a mano
+            # filas que llegaron pegadas en una página sin borde entre nombre y lugar: el nombre y el lugar se
+            # separaron por los espacios, que no es seguro (17000, 17054 y 54101), y no se cargan sin revisión a mano
             paginas.append({"p": n, "w": float(pg.mediabox.width), "h": alto, "t": trozos,
                             "pegadas": filas_pegadas if filas_pegadas else []})
     return paginas
@@ -159,7 +225,7 @@ def extraer_paginas(ruta):
 # ------------------------------------------------------------------ reconstrucción de filas
 def columnas(pagina, y_primera_fila):
     """Columnas de la página, de izquierda a derecha, según su encabezado: [(x, nombre)]."""
-    enc = [(x, re.sub(r"\s+", " ", s)) for y, x, s in pagina["t"] if y_primera_fila + 2 < y < y_primera_fila + 170 and 250 < x < 780]
+    enc = [(x, re.sub(r"\s+", " ", s)) for y, x, s, *_ in pagina["t"] if y_primera_fila + 2 < y < y_primera_fila + 170 and 250 < x < 780]
     cols = []
     for nombre, rx in CANON:
         xs = [x for x, s in enc if re.search(rx, s)]
@@ -257,16 +323,23 @@ def filas_de_pagina(pagina):
     if pagina["w"] <= pagina["h"]:
         return [], []
     trozos = pagina["t"]
-    codigos = sorted({y for y, x, s in trozos if 55 < x < 95 and CODIGO.match(s)}, reverse=True)
+    codigos = sorted({y for y, x, s, *_ in trozos if 55 < x < 95 and CODIGO.match(s)}, reverse=True)
     if not codigos:
         return [], []
     cols = columnas(pagina, codigos[0])
     filas = []
     for y in codigos:
-        cod = next(s for yy, x, s in trozos if yy == y and 55 < x < 95 and CODIGO.match(s))
+        cod = next(s for yy, x, s, *_ in trozos if yy == y and 55 < x < 95 and CODIGO.match(s))
         filas.append({"codigo": cod, "y": y, "tokens": [], "nombre": [], "lugar": []})
     ys = [f["y"] for f in filas]
-    for y, x, s in trozos:
+    for t in trozos:
+        y, x, s = t[:3]
+        if len(t) > 3:
+            # nombre o lugar con su fila ya decidida por la celda de la tabla (extraer_paginas)
+            f = next((f for f in filas if abs(f["y"] - t[3]) <= 3), None)
+            if f:
+                (f["nombre"] if x < X_NOMBRE_MAX else f["lugar"]).append((y, x, s))
+            continue
         if x <= 95 or x >= 780 or CODIGO.match(s):
             continue
         if x > 250 and TOKEN.match(s):
@@ -274,6 +347,11 @@ def filas_de_pagina(pagina):
             cerca = [f for f in filas if abs(f["y"] - y) <= 3]
             if cerca:
                 cerca[0]["tokens"].append((x, s))
+            else:
+                # una cifra que no está a la altura de ninguna fila pero sí cerca de una: no se pierde en silencio
+                vecina = [f for f in filas if abs(f["y"] - y) <= 12]
+                if vecina:
+                    vecina[0].setdefault("raros", []).append(s)
             continue
         if x >= 395 and re.search(r"\d", s) and not re.search(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]{3,}", s):
             # cifras en la zona de datos que no son una celda conocida: se avisa, no se descartan en silencio

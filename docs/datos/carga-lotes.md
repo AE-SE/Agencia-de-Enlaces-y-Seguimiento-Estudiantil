@@ -223,7 +223,15 @@ delete from indicador where fuente_id = (select id from fuente where organismo =
 
 Se carga después de los lotes 1 a 8.
 
-> **Aviso (12-dic-2026, restauración de prueba).** Hoy este lote no se rehace desde el PDF publicado. El DEMRE volvió a publicar la oferta 2027 el 13-nov con la misma dirección, y en la nueva edición cada fila llega en un solo trozo de texto: `cargar_demre.py` carga 9 filas y deja 2.165 para revisar a mano. Con el `demre.csv` del 10-nov, `generar_lotes_demre.py` se detiene en las 9 filas partidas leídas a mano (PR 144). Los lotes 9 y 10 de producción son del 9-nov, y el 11 nunca se cargó (falta la migración `20261110160000`, ver `supabase/README.md`). Detalle en `docs/datos/restauracion-prueba-2026-12-12.md`.
+> **Edición del 13-nov del PDF (revisada el 12-dic-2026).** El DEMRE volvió a publicar la oferta 2027 el 13-nov con la misma dirección. En esa edición cada fila llega en dos trozos de texto: uno con el código, el nombre y el lugar, y otro con todas las cifras. Desde el 12-dic, `cargar_demre.py` la lee separando el nombre y el lugar por los bordes de la tabla. Resultado: 2.173 filas cargadas y 1 a revisar. Comparada con el `demre.csv` del 10-nov, que salió de la edición anterior:
+>
+> - En las 2.158 filas comunes que ya tenían ponderaciones (2.167 comunes menos las 9 antes partidas) no cambia ninguna ponderación, puntaje mínimo ni vacante.
+> - Cambian 21 nombres de carrera, todos correcciones de lectura. En la edición anterior, una línea de un nombre largo quedaba pegada a la fila vecina (por ejemplo, 20007 se quedaba con el comienzo de 20022).
+> - Cambian las notas al pie de 22021 y 22095: el DEMRE las renumeró.
+> - La fila 12017 (Psicología, Pontificia Universidad Católica) trae «10 10» en historia y ciencias, sin la «o» de la edición anterior. Suma 110 y va a revisión a mano.
+> - Entran con ponderaciones las 9 filas que antes estaban partidas (17000, 17003, 17029, 17033, 17054, 17831, 17833, 17837 y 17838). Entran también 6 filas que antes no se cargaban: 17854 y las 5 de la Universidad Gabriela Mistral (54101 a 54303).
+>
+> Con eso, `generar_lotes_demre.py` ya no se detiene. Sus lotes 9 y 10, con la fecha de consulta igualada, coinciden línea por línea con los de producción, salvo en 17 códigos. Sale 12017, y entran las 9 filas antes partidas, las 5 de la Gabriela Mistral, 17074 y 32012. Estas dos últimas tienen correcciones respaldadas por las universidades, posteriores a la carga del 5-nov. Cargar esos cambios en producción lo decide el jefe de proyecto. El lote 11 sigue sin cargarse (falta la migración `20261110160000`, ver `supabase/README.md`).
 
 **Generar:**
 

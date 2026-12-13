@@ -225,6 +225,41 @@ class LecturaDeFilas(unittest.TestCase):
         self.assertEqual(sorted(a, key=lambda r: r["demre_codigo"]), sorted(b, key=lambda r: r["demre_codigo"]))
 
 
+class EdicionDelTreceDeNoviembre(unittest.TestCase):
+    """La edición del 13-nov-2026 trae cada fila en dos trozos (código, nombre y lugar; todas las cifras):
+    nombre y lugar se separan por los bordes de la tabla."""
+
+    def test_el_borde_entre_nombre_y_lugar_es_la_vertical_a_la_izquierda_del_encabezado(self):
+        palabras = [(420.0, 321.1, {"text": "LUGAR", "upright": True}), (420.0, 181.8, {"text": "CARRERA", "upright": True})]
+        self.assertEqual(c.borde_nombre_lugar(palabras, [64, 95, 306, 369, 387]), 306)
+
+    def test_sin_encabezado_de_lugar_no_hay_borde_y_la_fila_sigue_yendo_a_revision(self):
+        self.assertIsNone(c.borde_nombre_lugar([(420.0, 181.8, {"text": "CARRERA", "upright": True})], [64, 95, 306]))
+
+    def test_una_linea_del_nombre_va_a_su_celda_aunque_otra_fila_este_mas_cerca(self):
+        # nombre de cinco líneas centrado en su fila (código en y=300): su primera línea (y=316) queda a 14 puntos
+        # de la fila de arriba (y=330) y a 16 de la suya, pero el borde horizontal de y=320 las separa
+        horizontales = [(320.0, 60.0, 730.0), (345.0, 60.0, 730.0)]
+        self.assertEqual(c.fila_de_celda(316.0, 110.0, [330.0, 300.0], horizontales), 300.0)
+        self.assertEqual(c.fila_de_celda(334.0, 110.0, [330.0, 300.0], horizontales), 330.0)
+
+    def test_lo_que_esta_fuera_de_toda_fila_no_se_asigna(self):
+        # el encabezado de la tabla está separado de la primera fila por un borde y no tiene otra fila arriba
+        self.assertIsNone(c.fila_de_celda(400.0, 110.0, [330.0], [(360.0, 60.0, 730.0)]))
+
+    def test_una_linea_con_su_fila_decidida_se_une_al_nombre_aunque_este_lejos_o_sea_una_cifra(self):
+        p = pagina([fila(cod="42002", nombre="CARRERAS O ESPECIALIDADES")])
+        p["t"] += [[Y0 + 16, 103.0, "INGENIERÍA CIVIL (PLAN COMÚN) –", Y0], [Y0 + 16, 103.0, "7", Y0]]
+        validas, revisar, _ = procesar(p)
+        self.assertEqual(validas[0]["carrera"], "INGENIERÍA CIVIL (PLAN COMÚN) – 7 CARRERAS O ESPECIALIDADES")
+
+    def test_sin_fila_decidida_la_misma_linea_lejana_no_se_adivina(self):
+        p = pagina([fila(cod="42002", nombre="CARRERAS O ESPECIALIDADES")])
+        p["t"] += [[Y0 + 16, 103.0, "INGENIERÍA CIVIL (PLAN COMÚN) –"]]
+        validas, revisar, _ = procesar(p)
+        self.assertEqual(validas[0]["carrera"], "CARRERAS O ESPECIALIDADES")
+
+
 class Asignacion(unittest.TestCase):
     ANCLAS = [100.0, 130.0, 160.0, 190.0]
 
@@ -253,7 +288,8 @@ class Cruce(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("DEMRE_PDF"), "defina DEMRE_PDF con la ruta del PDF oficial (necesita pypdf)")
 class ContraElPdfOficial(unittest.TestCase):
-    """Valores verificados a mano el 2026-11-05 contra el PDF oficial de la Admisión 2027.
+    """Valores verificados a mano el 2026-11-05 contra el PDF oficial de la Admisión 2027, y los de la
+    edición del 13-nov-2026 (misma URL) verificados el 2026-12-12.
     Fuente: https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"""
 
     @classmethod
@@ -295,6 +331,22 @@ class ContraElPdfOficial(unittest.TestCase):
         self.assertEqual(self.por["17074"]["historia_o_ciencias"], "si")
         self.assertEqual(self.por["32012"]["historia_o_ciencias"], "si")
         self.assertFalse(any(r["demre_codigo"] in {"17074", "32012"} for r in self.revisar))
+
+    def test_edicion_13_nov_una_fila_antes_partida_trae_sus_ponderaciones(self):
+        # página 157: «17054 ... 20 30 20 15 15 --- --- --- --- 485 45 --- 2 10»
+        r = self.por["17054"]
+        self.assertEqual((r["nem"], r["ranking"], r["lectora"], r["matematica_1"], r["historia_cs_sociales"]), (20, 30, 20, 15, 15))
+        self.assertEqual((r["puntaje_promedio_minimo"], r["vacantes_regular"], r["vacantes_bea"], r["vacantes_pace"]), (485, 45, 2, 10))
+        self.assertEqual(r["lugar"], "CAMPUS ISLA TEJA - VALDIVIA")
+
+    def test_edicion_13_nov_un_nombre_de_varias_lineas_conserva_su_primera_linea_y_sus_cifras(self):
+        self.assertEqual(self.por["42002"]["carrera"], "INGENIERÍA CIVIL (PLAN COMÚN) – 7 CARRERAS O ESPECIALIDADES")
+        self.assertTrue(self.por["20022"]["carrera"].startswith("PEDAGOGÍA EN BIOLOGÍA CON MENCIÓN CIENCIAS NATURALES"))
+
+    def test_edicion_13_nov_psicologia_12017_sin_la_o_va_a_revision(self):
+        # la edición anterior traía «10 o 10»; la del 13-nov trae «10 10» y suma 110: no se adivina
+        self.assertNotIn("12017", self.por)
+        self.assertTrue(any(r["demre_codigo"] == "12017" for r in self.revisar))
 
 
 if __name__ == "__main__":
