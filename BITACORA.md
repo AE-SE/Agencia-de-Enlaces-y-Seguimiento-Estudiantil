@@ -2,6 +2,11 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-13 (noche: K4 y RF-25)
+
+**Hecho**: lectura de K4 del 13-dic, fuera de las lecturas del período: 7 de 8 conjuntos vigentes (88 %, rojo). Vigentes: O*NET 31.0 y taxonomía 2019, matrícula Mineduc 2026, oferta definitiva DEMRE 2027, bases de selección DEMRE 2026 (de 2027 solo hay percentiles PAES de invierno) y CNA (12-dic). **No vigente: el Buscador de Empleabilidad e Ingresos 2025–2026 del SIES**; la base 2026–2027 está en mifuturo.cl desde el 24-nov (Last-Modified del servidor; 201.254 bytes). Además, el 10-nov el SIES volvió a subir la 2025–2026 en `uploads/2026/11/` (198.044 bytes, distinta de la cargada, 297.026). L1 a L4 quedan «sin lectura en su fecha». I-OE1a (100 %, por las restricciones not null de la base y las pruebas de RF-12) e I-OE3b (17 de 17 plazos publicados con fuente, enlace y fecha) en 11.3 y 11.7. RF-25: T2 no simula el puntaje ponderado. Cris pasa de 24 a 15 marcas; el documento, a 68.
+**Pendiente, decisión del líder**: rotular la empleabilidad como no vigente o cargar la base 2026–2027 (cambio de datos posterior al congelamiento; Tabla 9.6).
+
 ## 2026-12-13 (noche: guion del pitch bajo 120 s)
 
 **Hecho**: el guion de 10.11 sumaba unas 280 palabras dichas (las cifras se alargan al leerlas), 112 a 127 s, y podía pasarse del límite. Con la aprobación del líder se acortaron el gancho (termina en «Una de cada dos.»), la propuesta de valor y la evidencia («bajó a menos de la mitad»): 246 palabras escritas, unas 255 dichas, 102 a 116 s. En `docs/entregable/pitch/` quedan el guion para enviar al docente y la hoja de ensayo (pitch por bloque y resumen ejecutivo por lámina). El reparto de las láminas de 11.11 quedó como acordado.
