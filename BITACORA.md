@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-12 (noche: lote 11, nombres de carrera con tildes)
+
+**Hecho**: a pedido del líder se cargó en producción el lote 11 de la edición del 13-nov (`generar_lotes_demre.py`): 1.801 programas pasan a `nombre` con tildes y mayúscula inicial, con `nombre_verificado`, fuente DEMRE y fecha 2026-11-24. Quedan 2.173 pendientes, con el texto de Mineduc. Primero se ensayó con `rollback` (cada `update` tocó un programa); después se hizo la copia `base-2026-12-13_020811.dump` y se cargó en una transacción con comprobación. Fichas, búsqueda y comparador responden 200.
+**Por qué es seguro**: las direcciones de ficha salen de `slug(nombre)`, que quita tildes y mayúsculas; se comprobó que las 1.801 quedan iguales. La búsqueda y el orden usan `nombre_normalizado`, que no cambia. `textoParaLectura` ya ponía tildes al mostrar y no altera una palabra que ya la trae.
+**Pendiente**: la 12017 espera la respuesta de la UC. En `~/copias-agencia` se conservan solo las 4 copias más recientes: la próxima borrará la semanal de las 20:06.
+**Siguiente**: el lunes 14-dic, revisar los PR de Ale y Cris.
+
 ## 2026-12-12 (noche: migración de nombres verificados en producción)
 
 **Hecho**: a pedido del líder se aplicó en producción `20261110160000_nombres_verificados_programa.sql`. Primero se ensayó con `rollback`, después se hizo la copia `base-2026-12-13_020123.dump` y se aplicó en una transacción con comprobación. `programa` pasó de 7 a 11 columnas, y `nombre_oficial` quedó igual a `nombre` en las 3.974 filas, con 0 verificadas. El sitio responde normal: portada, explorador, ficha, comparador y `/transparencia`. Registrada en `supabase/README.md`.
