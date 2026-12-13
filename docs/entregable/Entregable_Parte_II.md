@@ -777,7 +777,7 @@ El cuadro de mando sigue la lógica de Kaplan y Norton (1996): pocos indicadores
 
 | KPI | Meta | L1 (9-nov) | L2 (16-nov) | L3 (23-nov) | L4 (26-nov) | Estado (L4) | Tendencia |
 |---|---|---|---|---|---|---|---|
-| K1 Cumplimiento del cronograma | ≥ 90 % | `[COMPLETAR: sin captura del tablero]` | `[COMPLETAR]` | 57 % (4 de 7) | 100 % (5 de 5); acumulado 75 % (9 de 12). Sin la reasignación de N9 a N11, L4 sería 40 % (2 de 5; supuesto del equipo: Experiencia de uso no las habría cerrado en plazo) | Verde en L4 con la reasignación; rojo en el acumulado y en L4 sin ella | Mejora |
+| K1 Cumplimiento del cronograma | ≥ 90 % | `[COMPLETAR: captura del tablero; la trae Cristóbal Rojas]` | `[COMPLETAR]` | 57 % (4 de 7) | 100 % (5 de 5); acumulado 75 % (9 de 12). Sin la reasignación de N9 a N11, L4 sería 40 % (2 de 5; supuesto del equipo: Experiencia de uso no las habría cerrado en plazo) | Verde en L4 con la reasignación; rojo en el acumulado y en L4 sin ella | Mejora |
 | K2 Defectos por versión | ≤ 3 | Sin registro de incidencias | Sin registro | Sin registro | Sin registro de defectos. Aproximación con los «fix» por versión de la Tabla 13.4: 5, 6, 15 o 16, 14, 10 y 8 (versiones 0.1.0 a 0.6.0) | Sin dato; la aproximación no cumple la meta (rojo) | Sin dato fiable |
 | K3 Tiempo de revisión (días) | ≤ 2 | 0,32 (88 PR) | 0,21 (124 PR) | 0,26 (68 PR) | 0,19 (21 PR) | Verde | Estable |
 | K4 Vigencia de los datos | 100 % | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR: Cristóbal Rojas compara los conjuntos cargados con la publicación oficial vigente]` | Sin dato | — |
@@ -785,7 +785,7 @@ El cuadro de mando sigue la lógica de Kaplan y Norton (1996): pocos indicadores
 
 **Cómo se calculó cada cifra (elaboración propia).**
 
-- **K1.** Se contaron las tareas del plan (N1 a N19) con vencimiento en el período y se marcó como cerrada en plazo la que tenía su pull request fusionado en la fecha o antes. Vencían entre el 17 y el 23 de noviembre siete: N1, N2, N3, N6, N7, N8 y N17; cuatro se cerraron en plazo (N2, N6, N7, N17). Del 24 al 26 de noviembre vencían cinco: N4, N9, N10, N11 y N18, todas cerradas en plazo. El acumulado de las dos semanas es 9 de 12. Esta reconstrucción se hizo con el historial de pull requests y el plan; la captura fechada del tablero se debe adjuntar en el Anexo 9.B `[COMPLETAR: captura fechada del tablero, Alejandro Tapia]`. Para S1 y S2 las tareas con vencimiento propio no estaban fijadas en el plan: no se inventa la lectura.
+- **K1.** Se contaron las tareas del plan (N1 a N19) con vencimiento en el período y se marcó como cerrada en plazo la que tenía su pull request fusionado en la fecha o antes. Vencían entre el 17 y el 23 de noviembre siete: N1, N2, N3, N6, N7, N8 y N17; cuatro se cerraron en plazo (N2, N6, N7, N17). Del 24 al 26 de noviembre vencían cinco: N4, N9, N10, N11 y N18, todas cerradas en plazo. El acumulado de las dos semanas es 9 de 12. Esta reconstrucción se hizo con el historial de pull requests y el plan; la captura fechada del tablero se debe adjuntar en el Anexo 9.B `[COMPLETAR: captura fechada del tablero, Cristóbal Rojas]`. Para S1 y S2 las tareas con vencimiento propio no estaban fijadas en el plan: no se inventa la lectura.
 - **K2 (aproximación, no es el KPI).** Se contaron los pull requests cuyo título empieza con «fix» (58 en total; 59 si se cuenta uno escrito «Fix» con mayúscula) y se dividieron por las versiones desplegadas de la Tabla 13.4: 5, 6, 15 o 16, 14, 10 y 8 correcciones por versión, todas sobre la meta de 3. Mide correcciones hechas, no defectos registrados: incluye ajustes de aspecto y no cuenta defectos corregidos sin pull request. No sustituye al K2. Como dato complementario, la lectura semanal (11, 23, 16 y 8 «fix» sobre 88, 124, 68 y 21 fusiones: 0,13; 0,19; 0,24 y 0,38) muestra la tendencia, pero no es el KPI, porque una fusión no es una versión de la Tabla 13.4.
 - **K3.** Σ días entre apertura y fusión ÷ pull requests fusionados, por semana de fusión. Mediana de cada semana: 0,01; 0,00; 0,00 y 0,00 días. El detalle por autor está en 9.3.5.
 
@@ -990,7 +990,7 @@ Pendiente, con responsable: lecturas de K1 desde la captura del tablero, K4 y K5
 ### Anexos de este capítulo
 
 - **Anexo 9.A.** Registro de supervisión completo (entradas fechadas desde el 3 de noviembre) `[COMPLETAR: transcribir aquí el registro completo; la Tabla 9.5 trae el extracto de 12 entradas]`.
-- **Anexo 9.B.** Capturas fechadas del tablero Kanban y del historial de pull requests `[COMPLETAR: Alejandro Tapia]`.
+- **Anexo 9.B.** Capturas fechadas del tablero Kanban y del historial de pull requests `[COMPLETAR: Cristóbal Rojas]`.
 
 ---
 
@@ -2093,7 +2093,7 @@ La matriz consolida la sistematización: todos los requerimientos, clasificados,
 
 | KPI | Dato que debe quedar registrado | Dónde se registra | Requerimiento | Estado al 26 de noviembre de 2026 |
 |---|---|---|---|---|
-| K1 Cumplimiento del cronograma | Fecha planificada y fecha de cierre de cada tarea | Tablero y pull requests fusionados | RF-55 | El cierre queda con fecha en cada pull request fusionado. `[COMPLETAR: captura del tablero con la fecha planificada de cada tarea; la trae Rafael Jaque]` |
+| K1 Cumplimiento del cronograma | Fecha planificada y fecha de cierre de cada tarea | Tablero y pull requests fusionados | RF-55 | El cierre queda con fecha en cada pull request fusionado. `[COMPLETAR: captura del tablero con la fecha planificada de cada tarea; la trae Cristóbal Rojas]` |
 | K2 Defectos por versión | Cada defecto con la versión en que se detectó; cada despliegue con su fecha | Incidencias del repositorio y registro de despliegues | RF-56 | Cada fusión a la rama principal se despliega sola y el proveedor registra las versiones. Los defectos corregidos se ven como pull requests «fix» (58 de 301 pull requests fusionados al 25-nov; 59 si se cuenta uno escrito «Fix»), pero hasta el 9 de diciembre no hubo una etiqueta de incidencia que permita contarlos por versión. Desde el 9 de diciembre existen las etiquetas `severidad: crítica`, `alta`, `media` y `baja`, la plantilla `.github/ISSUE_TEMPLATE/defecto.md` y el registro `docs/despliegues.md`; defecto es lo que define la Tabla 13.5 |
 | K3 Tiempo de revisión de cambios | Fecha de apertura y de fusión de cada pull request | Historial de pull requests | RF-57 | Registrado por la plataforma: 301 pull requests fusionados entre el 3 y el 25 de noviembre (elaboración propia, consulta al repositorio) |
 | K4 Vigencia de los datos | Fuente, período, fecha y huella SHA-256 de cada archivo cargado | Registro de cargas de datos | RF-54 | Parcial: el registro versionado de descargas tiene fuente, enlace, fecha y período, pero la huella SHA-256 figura en 1 de 12 entradas. Falta completarla en las demás y exigirla en cada carga nueva |
@@ -2273,7 +2273,7 @@ La metodología se decide después de levantar y sistematizar los requerimientos
 **Adaptaciones declaradas.**
 
 1. **Iteraciones de una semana (S1 a S4)**, alineadas con la carta Gantt de la Parte I (Tabla 3.7). Cada una cierra con un incremento utilizable en el sitio desplegado. No hay sprints formales, backlog con puntos ni retrospectivas registradas.
-2. **Tablero Kanban** con cuatro columnas: por hacer, en curso, en revisión y hecha (P-I 3.6). No se fijó un límite de trabajo en curso (dato de la jefatura, 13 de diciembre de 2026). `[COMPLETAR: captura del tablero con fechas; la trae Rafael Jaque]`.
+2. **Tablero Kanban** con cuatro columnas: por hacer, en curso, en revisión y hecha (P-I 3.6). No se fijó un límite de trabajo en curso (dato de la jefatura, 13 de diciembre de 2026). `[COMPLETAR: captura del tablero con fechas; la trae Cristóbal Rojas]`.
 3. **Flujo de cambios real**: rama por tarea, pull request, revisión con lista de verificación escrita, confirmación del jefe de proyecto y fusión a la rama principal en un solo commit. Una reunión semanal del equipo y mensajes con encargo escrito.
 4. **Despliegue automático** tras cada fusión, que se comprobó el 5 de noviembre: el sitio pasó a servir los cambios en unos dos minutos.
 5. **Inteligencia artificial como apoyo declarado** (Claude, Codex y Antigravity). Cada pull request declara qué herramienta se usó y para qué, y quien lo sube responde por el código.
@@ -2291,7 +2291,7 @@ La metodología se decide después de levantar y sistematizar los requerimientos
 | Aprobación obligatoria | Todo cambio requiere la aprobación de la jefatura (la de sus propios cambios no tiene un segundo revisor humano: riesgo R6); las zonas críticas (base de datos, cálculos, seguridad, diseño) están declaradas | Archivo de propietarios del código y reglas de la rama |
 | Verificaciones automáticas | 7 trabajos en cada pull request (la detección de cambios y 6 verificaciones): compilación y lint, contraste de colores, reglas de seguridad de la base, pruebas de TypeScript, pruebas de los scripts de datos y accesibilidad | Flujo de trabajo de GitHub Actions |
 | Migraciones de la base de datos | 14 scripts versionados por fecha, que la integración continua aplica sobre una base vacía en cada pull request | Carpeta `supabase/migrations/` |
-| Tablero Kanban y reuniones semanales | `[COMPLETAR: captura del tablero y registro de reuniones; los trae Rafael Jaque]` | — |
+| Tablero Kanban y reuniones semanales | `[COMPLETAR: captura del tablero, la trae Cristóbal Rojas; registro de reuniones, lo trae Rafael Jaque]` | — |
 
 **Tabla 12.20.** Iteraciones e incrementos.
 
@@ -3423,7 +3423,7 @@ Los 10 commits del 2 de noviembre son anteriores a la semana 1; entre ellos est�
 |---|---|---|---|---|
 | K3 Tiempo de revisión de cambios | Promedio de días entre apertura y fusión de los pull requests | 0,25 días en total (301); 0,07 días para la jefatura; 1,18 días para los otros dos integrantes (48). Semanal, solo los otros dos integrantes: S1 0,99; S2 1,51; S3 1,11 | ≤ 2 días | Cumple en promedio. 10 pull requests (3,3 %) superaron los 2 días y el máximo fue 5,06; 8 de ellos son de los otros dos integrantes |
 | K2 Defectos por versión | Pull requests `fix` por versión de la Tabla 13.4 (aproximación) | 5, 6, 16, 14, 10 y 8 (0.1.0 a 0.6.0) | ≤ 3 | **No cumple con esta aproximación.** Los `fix` incluyen correcciones de diseño y de redacción, no solo defectos de comportamiento, y la versión se despliega por fusión, no por lote; el dato exacto requiere las incidencias etiquetadas de 13.5 |
-| K1 Cumplimiento del cronograma | (tareas cerradas en plazo ÷ planificadas) × 100 | 75 % acumulado (9 de 12 tareas con vencimiento del 17 al 26 de noviembre, plan N1 a N19; Tabla 9.12 del capítulo 9). `[COMPLETAR: captura fechada del tablero; la trae Alejandro Tapia]` | ≥ 90 % | No cumple en el acumulado (rojo); el tablero Kanban no es parte del repositorio |
+| K1 Cumplimiento del cronograma | (tareas cerradas en plazo ÷ planificadas) × 100 | 75 % acumulado (9 de 12 tareas con vencimiento del 17 al 26 de noviembre, plan N1 a N19; Tabla 9.12 del capítulo 9). `[COMPLETAR: captura fechada del tablero; la trae Cristóbal Rojas]` | ≥ 90 % | No cumple en el acumulado (rojo); el tablero Kanban no es parte del repositorio |
 
 ---
 
