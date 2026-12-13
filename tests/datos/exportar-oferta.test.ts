@@ -173,6 +173,7 @@ test('una variante sin programa se detiene', () => {
 const acreditacion = (cambios: Partial<DatosBase['acreditaciones'][number]> = {}): DatosBase['acreditaciones'][number] => ({
   institucion_id: 'i1',
   estado: 'acreditada',
+  en_proceso: false,
   anios: 5,
   desde: '2023-01-10',
   hasta: '2028-01-10',
@@ -206,6 +207,25 @@ test('si hay varias fechas de una misma institución, manda la más reciente', (
   });
   assert.equal(c.institucion.acreditacion?.anios, 6);
   assert.equal(c.institucion.acreditacion?.situacion_al, '2027-03-01');
+});
+
+// La CNA publica «acreditada (en proceso)» sin años ni fechas; la fila más reciente gana a la de Mineduc.
+test('una acreditación en proceso de la CNA llega marcada y reemplaza a la de Mineduc', () => {
+  const [c] = construirOferta({
+    ...base(),
+    acreditaciones: [
+      acreditacion(),
+      acreditacion({ en_proceso: true, anios: null, desde: null, hasta: null, situacion_al: '2026-12-12', periodo: 'estado al 2026-12-12' }),
+    ],
+  });
+  assert.equal(c.institucion.acreditacion?.en_proceso, true);
+  assert.equal(c.institucion.acreditacion?.anios, null);
+  assert.equal(c.institucion.acreditacion?.situacion_al, '2026-12-12');
+});
+
+test('una acreditación que no está en proceso no agrega el campo', () => {
+  const [c] = construirOferta({ ...base(), acreditaciones: [acreditacion()] });
+  assert.equal('en_proceso' in c.institucion.acreditacion!, false);
 });
 
 test('una institución no acreditada conserva su estado y no inventa años ni fechas', () => {

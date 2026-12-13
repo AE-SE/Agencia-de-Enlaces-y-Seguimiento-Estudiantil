@@ -53,6 +53,8 @@ export type RequisitoAdmision = {
 // no una promesa de vigencia actual. «hasta» y «desde» vienen vacíos si la fuente no los informa.
 export type AcreditacionInstitucion = {
   estado: 'acreditada' | 'no_acreditada' | 'bajo_tutela';
+  // La CNA la publica «acreditada (en proceso)»: pidió renovarla a tiempo y sigue vigente hasta la nueva decisión (Ley 20.129, art. 16 bis).
+  en_proceso?: boolean;
   anios: number | null;
   desde: string | null;
   hasta: string | null;

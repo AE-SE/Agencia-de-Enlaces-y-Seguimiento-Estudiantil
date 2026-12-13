@@ -9,7 +9,7 @@ import { DatoOficial } from '@/app/_componentes/DatoOficial';
 import estilosDato from '@/app/_componentes/DatoOficial.module.css';
 
 const TITULO = 'Acreditación de la institución';
-const QUE_MIDE = 'Situación de acreditación de la institución, con sus años y fechas, según Mineduc.';
+const QUE_MIDE = 'Situación de acreditación de la institución, con sus años y fechas. La acreditación la otorga la Comisión Nacional de Acreditación (CNA).';
 const ID_TITULO = 'acreditacion-titulo';
 
 // Acreditación de la institución en una fecha. Si la fuente no la informa, no hay fila en la base

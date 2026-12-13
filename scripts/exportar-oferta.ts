@@ -99,7 +99,7 @@ async function leerBase(url: string, clave: string): Promise<DatosBase> {
       url,
       clave,
       'acreditacion_institucion',
-      'institucion_id,estado,anios,desde,hasta,situacion_al,periodo,fuente_id,url,fecha_consulta',
+      'institucion_id,estado,en_proceso,anios,desde,hasta,situacion_al,periodo,fuente_id,url,fecha_consulta',
     ),
     fuentes: await leerTabla(url, clave, 'fuente', 'id,organismo,nombre'),
   };
