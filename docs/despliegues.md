@@ -12,10 +12,15 @@ Cada fusión a `main` dispara una compilación en Cloudflare (Workers Builds) qu
 
 **Del 12-dic (23:15) al 13-dic:** 2 fusiones más (#459 y #460), las dos publicadas, según la misma verificación leída el 13-dic. La #460 sí cambia el código del sitio (`lib/datos/acreditacion.ts` y la ficha): la acreditación vencida pasa a «En renovación» o «Por confirmar». Su migración se aplicó en producción antes de fusionar (`supabase/README.md`). El 13-dic, la ficha publicada de Medicina de la USS (sede Santiago) dice «En renovación».
 
+**13-dic (14:13 a 15:20):** 3 fusiones más (#461 a #463), las tres publicadas, según la misma verificación leída el 13-dic. Las tres cambian lo que ve la persona: la #461 explica la UF y la UTM en `/beneficios` (texto en `datos/beneficios/beneficios_2027.json`), la #462 agrega avisos sin JavaScript en `/meta`, el simulador y `/hoja`, y la #463 agrega en `/meta` las alternativas del sistema centralizado cuando la meta no tiene corte. Se comprobaron en el sitio publicado el mismo día: los textos de `/beneficios`, los avisos con JavaScript apagado y la lista nueva con una respuesta de alternativas simulada.
+
 **Verificación posterior.** Antes del 9-dic no se anotó por despliegue. Desde el 9-dic, el flujo `.github/workflows/vigilar-sitio.yml` comprueba cada 6 horas que el sitio publicado cargue carreras. **Desde ahora:** al fusionar, agregar la fila arriba de la tabla con el resultado de la compilación y de la verificación.
 
 | Fecha y hora | PR | Commit o versión de Cloudflare | Tipo | Autor | Resultado | Versión |
 |---|---|---|---|---|---|---|
+| 2026-12-13 15:20 | #463 | `41d4f2e` | fix | rafajaque | Publicada; `/meta` muestra la lista sin comparar (respuesta simulada, 13-dic) |  |
+| 2026-12-13 15:15 | #462 | `3d91f52` | fix | rafajaque | Publicada; `/meta` y `/simulador` muestran el aviso sin JavaScript (13-dic) |  |
+| 2026-12-13 14:13 | #461 | `a7eaf44` | fix | rafajaque | Publicada; `/beneficios` muestra la UF y la UTM explicadas (13-dic) |  |
 | 2026-12-13 14:05 | #460 | `a39d4de` | datos | rafajaque | Publicada; la ficha de la USS dice «En renovación» (13-dic) |  |
 | 2026-12-12 23:15 | #459 | `70e308c` | docs | rafajaque | Publicada |  |
 | 2026-12-12 23:12 | #458 | `0b95566` | docs | rafajaque | Publicada |  |
