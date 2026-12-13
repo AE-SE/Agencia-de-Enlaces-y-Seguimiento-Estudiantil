@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-12 (noche: estado de los entregables y avisos a Ale y Cris)
+
+**Hecho**: conteo en `main`: la Parte I no tiene marcas; la Parte II tiene 133 `[COMPLETAR]` en 102 líneas (cap. 8: 6, 9: 14, 10: 42, 11: 27, 12: 19, 13: 24). Avisos publicados a pedido del líder: a Ale en el issue 421 (EAEC, entrevistas, tabla de cambios por hallazgo, Firefox/Safari/TalkBack/NVDA, capturas, video, Anexo 9.B y horas) y a Cris en el issue 389 (sacar de borrador #416, #387, #385 y #384, y marcar «Allow edits by maintainers» en #387, #385 y #384, que la tienen desmarcada).
+**Callejón**: Claude dijo que unas 70 marcas dependían de la hoja de registro de la medición; era falso. Esa hoja ya entró con el #441, y la cifra venía de la tabla del 30-nov de `docs/entregable/pendientes-parte-II.md`, cuyos números de línea y responsables ya no sirven. Contar siempre sobre `main`.
+**Pendiente**: en la tabla del pitch (10.11) faltan los tiempos ensayados y quién presenta. Los 7 PR de Cris siguen en borrador, sin cambios desde el 8-dic.
+**Siguiente**: el lunes 14-dic, revisar el PR de Ale y los de Cris que salgan de borrador. Ninguno de los dos recibe otro aviso antes de esa fecha.
+
 ## 2026-12-12 (tarde: restauración de prueba, despliegues y crisis)
 
 **Hecho**:
