@@ -2,23 +2,22 @@
 
 Estado al 13 de diciembre de 2026 (noche), después de cerrar 18 marcas de Rafael, las 14 de la encuesta y las 14 de entrevistas y horas de Alejandro (PR 479). La rama `docs/entregable-ii-pruebas-ale` documenta además las pruebas de Firefox, TalkBack, teléfono físico y red, y las capturas de despliegue. Documento interno del equipo: no se entrega.
 
-Quedan **36 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_II.md). El archivo tiene 40 marcas `[COMPLETAR]`, pero 4 solo explican qué significa la marca. Aquí no van números de línea, porque cambian con cada edición: para ubicar una marca, busca la sección y el texto de la columna «Qué falta».
+Quedan **35 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_II.md). El archivo tiene 39 marcas `[COMPLETAR]`, pero 4 solo explican qué significa la marca. Aquí no van números de línea, porque cambian con cada edición: para ubicar una marca, busca la sección y el texto de la columna «Qué falta».
 
 | Responsable | Marcas | Plazo y encargo |
 |---|---|---|
-| Alejandro Tapia | 2 | PR al lunes 14-dic, 18:00 ([issue 421](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/421)) |
+| Alejandro Tapia | 1 | PR al lunes 14-dic, 18:00 ([issue 421](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/421)) |
 | Cristóbal Rojas | 15 | PR al lunes 14-dic, 18:00 ([issue 422](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/422)) |
 | Alejandro y Cristóbal | 1 | Igual que arriba |
 | Rafael Jaque | 18 | Antes del jueves 17-dic, el último día en que se fusiona |
 
-## Alejandro Tapia (2)
+## Alejandro Tapia (1)
 
 Las 14 marcas de la encuesta EAEC (10.5, Tabla 10.9a, y 12.1.1) se cerraron el 13-dic con «no obtenido: la solicitud no se envió; la encuesta no se aplicó», por encargo del líder. La tabla de cambios de 10.8 (Tabla 10.10a) la armó Claude el 13-dic con los hallazgos y los PR.
 
 | Sección | Qué falta | Marcas |
 |---|---|---|
 | 13.18 | Prueba del manual de instalación en un computador limpio | 1 |
-| 12.16 | Consentimiento de la medición: cuánto tiempo se guarda y qué datos tiene | 1 |
 
 ## Cristóbal Rojas (15)
 
