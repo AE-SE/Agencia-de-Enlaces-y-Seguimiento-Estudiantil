@@ -129,6 +129,6 @@ Registrar commit, entorno, fecha, responsable, ejecución de compilación/despli
 
 ## Registro de la prueba independiente
 
-El 14 de diciembre de 2026 a las 00:21, Alejandro probó la instalación local en Windows 10 con Git 2.56.1, Node 24.22.3, npm 11.19.1 y Python 3.13.17, sobre el commit `5bdccdd` y con la oferta de ejemplo. Pudo abrir y recorrer el sitio; informó que lint, `npm test`, la comprobación de tokens y la compilación pasaron. Recibió ayuda para configurar el modo local, identificar una carrera de ejemplo y usar `npm.cmd` ante la restricción de PowerShell.
+El 14 de diciembre de 2026 a las 00:21, Alejandro probó la instalación local en Windows 10 con Git 2.56.1, Node 24.22.3, npm 11.19.1 y Python 3.13.17, sobre el commit `5bdccdd` y con la oferta de ejemplo. Pudo abrir y recorrer el sitio; informó que lint, `npm test`, la comprobación de tokens y la compilación pasaron. Según indicó Alejandro, la ayuda se limitó a usar `npm.cmd` porque PowerShell bloqueaba `npm` en ese computador, que era antiguo; no se verificó que la antigüedad fuera la causa del bloqueo.
 
 **Hallazgo:** la prueba automática de accesibilidad de «Mi meta» (`tests/accesibilidad/meta.spec.ts`) falló al recargar: esperaba una carrera en la lista y recibió una lista vacía. El resultado no permite declarar aprobada esa ejecución de accesibilidad. No se comprobaron en esta prueba la base de Supabase ni el despliegue en Cloudflare. La ejecución sin ayuda que solicita la tabla 13.27 aún no está acreditada.
