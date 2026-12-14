@@ -3272,7 +3272,7 @@ La lista de Won't (cuenta con correo, cuestionario de intereses vocacionales, si
 
 ## 13. Construcción, pruebas y despliegue
 
-Este capítulo lleva el sistema diseñado en el capítulo 12 hasta estar construido, probado, desplegado y documentado. La evidencia es el repositorio público del proyecto (https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil), su historial, sus pull requests, sus pruebas automáticas y el sitio desplegado (https://agencia-de-enlace.rafajaqued.workers.dev/). Los cortes de datos de este capítulo son del 26 de noviembre de 2026, a las 15:30 horas de Chile. La medición con 10 personas se completó entre el 25 de noviembre y el 3 de diciembre; lo que depende de un indicador agregado, de una firma o de una prueba aún no hecha queda como `[COMPLETAR]`, con el dato, su origen y quién lo trae.
+Este capítulo lleva el sistema diseñado en el capítulo 12 hasta estar construido, probado, desplegado y documentado. La evidencia es el repositorio público del proyecto (https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil), su historial, sus pull requests, sus pruebas automáticas y el sitio desplegado (https://agencia-de-enlace.rafajaqued.workers.dev/). Los cortes de datos de este capítulo son del 26 de noviembre de 2026, a las 15:30 horas de Chile. La medición con 10 personas se completó entre el 25 de noviembre y el 3 de diciembre; lo que depende de un indicador agregado o de una prueba aún no hecha queda como `[COMPLETAR]`, con el dato, su origen y quién lo trae. El acta de aceptación (13.14) se completa y se firma a mano sobre el informe impreso.
 
 **Problema primero.** Las personas que egresan de 4.º medio deciden con información dispersa y difícil de comparar. Si el sitio que se les ofrece muestra una cifra mal calculada, un plazo vencido o un dato sin fuente, el sitio repite el problema que quiere resolver. Por eso este capítulo trata las pruebas y el control de cambios como parte del producto: la verificación evita que un error de construcción llegue a una persona que decide su estudio con esa cifra.
 
@@ -3748,7 +3748,7 @@ El HTML de `/carreras` y de `/comparador` crece con los datos reales (el explora
 
 ### 13.14 Pruebas de aceptación con el usuario
 
-La aceptación es la medición con 10 personas de 18 años o más que egresaron de 4.º medio en los últimos cinco años, entre el 30 de noviembre y el 4 de diciembre de 2026. El método, el consentimiento informado y la protección de la identidad están en el capítulo 10 (prueba de usabilidad con tareas y cronómetro, diseño intra-sujeto contrabalanceado). Este capítulo fija los **criterios de aceptación por tarea**, acordados antes de la sesión y antes de ver resultados:
+La aceptación es la medición con 10 personas de 18 años o más que egresaron de 4.º medio en los últimos cinco años, entre el 25 de noviembre y el 3 de diciembre de 2026. El método, el consentimiento informado y la protección de la identidad están en el capítulo 10 (prueba de usabilidad con tareas y cronómetro, diseño intra-sujeto contrabalanceado). Este capítulo fija los **criterios de aceptación por tarea**, acordados antes de la sesión y antes de ver resultados:
 
 **Tabla 13.21.** Criterios de aceptación fijados antes de medir (fecha de definición: noviembre de 2026, Parte I, Anexo 3.A).
 
@@ -3761,7 +3761,7 @@ La aceptación es la medición con 10 personas de 18 años o más que egresaron 
 
 **Preparación de la medición** (estado al 26 de noviembre): están preparados el texto del consentimiento, aprobado por el jefe de proyecto el 24 de noviembre (la aprobación se registró fuera del repositorio), la hoja de registro con la condición de participación, y la lista fija de pares carrera-institución con su clave (dos pares de comparación, A y B, de cuatro carreras en total). El ensayo con cronómetro se hizo el 26 de noviembre con el código ENSAYO (Moto Edge 60, Chrome; commit `0e20fc4`) y consta completo en la hoja de registro del ensayo; no es parte de la muestra. La medición se hizo después con 10 personas, del 25 de noviembre al 3 de diciembre (capítulo 10). Cada sesión anotó su commit y las versiones no fueron idénticas entre sesiones (10.2.3).
 
-**Tabla 13.22.** Registro de la sesión de aceptación (a completar el 4 de diciembre de 2026).
+**Tabla 13.22.** Registro de las sesiones de aceptación (25 de noviembre al 3 de diciembre de 2026).
 
 | Criterio | Ejecutor (código) | ¿Completó? | Tiempo | Observaciones | Resultado |
 |---|---|---|---|---|---|
@@ -3772,20 +3772,20 @@ La aceptación es la medición con 10 personas de 18 años o más que egresaron 
 
 La suma de «completó sin ayuda» se compara con el criterio de H1 (32 de 40 tareas); H2 no se mide con los tiempos de T3, sino con la tarea cronometrada de 10.2.3 (dos pares carrera-institución, máximo 20 minutos), cuya mediana en el sitio se compara con la de los sitios oficiales. Esos resultados se informan en el capítulo 10 y no se repiten aquí: es el mismo trabajo, documentado una vez.
 
-**Acta de aceptación** (formato preparado; se completa con la contraparte tras la medición).
+**Acta de aceptación.** Es un formulario para completar a mano: en la sesión de cierre, la contraparte académica escribe la fecha, la sede y sus observaciones, marca su declaración y firma sobre el informe impreso. Se deja así porque la sesión de cierre es posterior a la fecha en que se cierra el texto del informe.
 
 **Tabla 13.23.** Acta de aceptación.
 
 | Campo | Contenido |
 |---|---|
-| Fecha y lugar | `[COMPLETAR: fecha de la sesión de cierre y sede]` |
+| Fecha y lugar | Fecha: ______ de diciembre de 2026 · Sede: ______________________________ |
 | Participantes (rol) | Jefe de proyecto; integrantes del equipo; contraparte académica (docente tutor, AIEP). Las personas que participaron en la medición no firman: su participación consta en el registro con códigos P1 a P10 y su consentimiento queda fuera del repositorio |
 | Versión probada | P1 (25-nov, 08:40), P2 (25-nov, 09:11) y P3 (25-nov, 09:51): por fecha corresponde a `926f9d2`. P4 (26-nov, 13:45): `275093b`. P5 (27-nov, 00:14): `90d7c40`. P6 (30-nov, 15:41): `d0174cf`. P7 (1-dic, 13:50), P8 (2-dic, 14:20) y P9 (2-dic, 18:40): `446c771` (etiqueta `v0.7.0`). P10 (3-dic, 21:10): `7a67459`. |
 | Criterios evaluados | T1 a T4 (Tabla 13.21) y los criterios de datos (100 % de datos con fuente, enlace y fecha; 100 % de plazos con respaldo) |
 | Resultado por criterio | Tabla 13.22: T1, T2 y T3 aprobados con 10 de 10 sin ayuda, y T4 aprobado con 9 de 10. En total, 39 de 40 tareas sin ayuda, frente a las 32 que exige H1 |
-| Observaciones | `[COMPLETAR]` |
-| Declaración | `[COMPLETAR: acepta / acepta con observaciones / rechaza]` |
-| Firma de la contraparte | `[COMPLETAR: firma del docente tutor o de quien designe el instituto; no se firma antes de la medición]` |
+| Observaciones | ____________________________________________________________ ____________________________________________________________ ____________________________________________________________ |
+| Declaración (marcar una) | ☐ Acepta · ☐ Acepta con observaciones · ☐ Rechaza |
+| Firma de la contraparte | Nombre: ______________________________ · Cargo: docente tutor o quien designe el instituto · Firma: ____________________ |
 
 ---
 
