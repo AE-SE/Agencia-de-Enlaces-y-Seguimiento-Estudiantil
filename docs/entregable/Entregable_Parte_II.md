@@ -793,6 +793,7 @@ El Capítulo 8 pidió revisar que cada KPI tuviera su dato. El resultado de la r
 - **K2 no tuvo sistema de registro.** El repositorio tiene dos incidencias abiertas (dos), ambas son encargos de trabajo, ninguna es un defecto etiquetado como defecto. Los defectos se corrigieron por pull request, sin incidencia previa. Esto significa que, para K2, el dato primario no existe.
 - **K4 no tuvo cuadro de cargas con la lectura de vigencia.** Existe el registro de cargas, pero la huella SHA-256 figura solo en 1 de sus 12 entradas, y nadie comparó cada conjunto con la publicación oficial vigente en una fecha fija.
 - **K5 no se midió.** Faltan las facturas. Además, el presupuesto pecuniario de este período fue cero (ver 9.5).
+- **La reunión semanal no dejó acta.** El equipo se reunió cada semana, pero el acta breve en el tablero que preveía la comunicación C1 (Capítulo 8) no se llevó (dato de la jefatura, 13 de diciembre de 2026). No hay registro de las fechas ni de los acuerdos: las decisiones que sí quedaron escritas son las de los encargos y los pull requests, con su fecha.
 
 Esto es un hallazgo de este capítulo y se corrige en el Capítulo 12 (que asegura que el sistema guarde el dato) y en el plan de la semana 6.
 
@@ -2333,7 +2334,7 @@ La metodología se decide después de levantar y sistematizar los requerimientos
 | Aprobación obligatoria | Todo cambio requiere la aprobación de la jefatura (la de sus propios cambios no tiene un segundo revisor humano: riesgo R6); las zonas críticas (base de datos, cálculos, seguridad, diseño) están declaradas | Archivo de propietarios del código y reglas de la rama |
 | Verificaciones automáticas | 7 trabajos en cada pull request (la detección de cambios y 6 verificaciones): compilación y lint, contraste de colores, reglas de seguridad de la base, pruebas de TypeScript, pruebas de los scripts de datos y accesibilidad | Flujo de trabajo de GitHub Actions |
 | Migraciones de la base de datos | 14 scripts versionados por fecha, que la integración continua aplica sobre una base vacía en cada pull request | Carpeta `supabase/migrations/` |
-| Tablero Kanban y reuniones semanales | `[COMPLETAR: captura del tablero, la trae Cristóbal Rojas; registro de reuniones, lo trae Rafael Jaque]` | — |
+| Tablero Kanban y reuniones semanales | `[COMPLETAR: captura del tablero, la trae Cristóbal Rojas]`. Las reuniones semanales se hicieron sin acta (dato de la jefatura, 13 de diciembre de 2026; ver 9.3.3) | — |
 
 **Tabla 12.20.** Iteraciones e incrementos.
 
