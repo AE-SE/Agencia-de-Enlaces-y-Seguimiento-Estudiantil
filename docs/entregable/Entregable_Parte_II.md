@@ -793,6 +793,7 @@ El Capítulo 8 pidió revisar que cada KPI tuviera su dato. El resultado de la r
 - **K2 no tuvo sistema de registro.** El repositorio tiene dos incidencias abiertas (dos), ambas son encargos de trabajo, ninguna es un defecto etiquetado como defecto. Los defectos se corrigieron por pull request, sin incidencia previa. Esto significa que, para K2, el dato primario no existe.
 - **K4 no tuvo cuadro de cargas con la lectura de vigencia.** Existe el registro de cargas, pero la huella SHA-256 figura solo en 1 de sus 12 entradas, y nadie comparó cada conjunto con la publicación oficial vigente en una fecha fija.
 - **K5 no se midió.** Faltan las facturas. Además, el presupuesto pecuniario de este período fue cero (ver 9.5).
+- **La reunión semanal no dejó acta.** El equipo se reunió cada semana, pero el acta breve en el tablero que preveía la comunicación C1 (Capítulo 8) no se llevó (dato de la jefatura, 13 de diciembre de 2026). No hay registro de las fechas ni de los acuerdos: las decisiones que sí quedaron escritas son las de los encargos y los pull requests, con su fecha.
 
 Esto es un hallazgo de este capítulo y se corrige en el Capítulo 12 (que asegura que el sistema guarde el dato) y en el plan de la semana 6.
 
@@ -1305,7 +1306,6 @@ Una validación que no cambia nada no sirvió. Antes de medir (26 de noviembre d
 | P1 a P5 usó carreras distintas de los pares A y B del protocolo | No permite tratar las diez sesiones como un único diseño contrabalanceado ni calcular una mediana general a partir de las medianas de ambos grupos |
 | P1 a P5 hizo las tareas en secuencia y algunas búsquedas incluyeron respuestas de Google generadas con inteligencia artificial | Reduce la comparabilidad con P6 a P10 y no permite atribuir el tiempo de sitios oficiales solo a los portales consultados. Las cinco personas que acertaron los cuatro datos en ambas condiciones pertenecen a este grupo, por lo que la mediana restringida se informa solo para ellas |
 | Las 10 personas ya habían ingresado a la educación superior | La muestra no incluye al público principal del sitio, quienes egresaron y no han ingresado: los resultados no dicen cómo le va a ese grupo con el sitio |
-| Las sesiones del 25 de noviembre ocurrieron antes del ensayo del 26 | No permite afirmar que el protocolo se ensayó antes de iniciar la medición |
 | H5 con datos secundarios | No mide disposición a pagar. No distingue entre gasto que existe y gasto que este proyecto podría captar |
 | No se valida el supuesto causal del proyecto | Que informarse mejor aumente el ingreso a la educación superior queda como proyección |
 | Versión del sitio distinta entre sesiones | Las funciones se congelaron el 27 de noviembre, pero hubo fusiones hasta el martes 1 de diciembre. Cada sesión anotó el commit que vio la persona, y los resultados no se leen como de una sola versión sin declarar esa diferencia |
@@ -2333,7 +2333,7 @@ La metodología se decide después de levantar y sistematizar los requerimientos
 | Aprobación obligatoria | Todo cambio requiere la aprobación de la jefatura (la de sus propios cambios no tiene un segundo revisor humano: riesgo R6); las zonas críticas (base de datos, cálculos, seguridad, diseño) están declaradas | Archivo de propietarios del código y reglas de la rama |
 | Verificaciones automáticas | 7 trabajos en cada pull request (la detección de cambios y 6 verificaciones): compilación y lint, contraste de colores, reglas de seguridad de la base, pruebas de TypeScript, pruebas de los scripts de datos y accesibilidad | Flujo de trabajo de GitHub Actions |
 | Migraciones de la base de datos | 14 scripts versionados por fecha, que la integración continua aplica sobre una base vacía en cada pull request | Carpeta `supabase/migrations/` |
-| Tablero Kanban y reuniones semanales | `[COMPLETAR: captura del tablero, la trae Cristóbal Rojas; registro de reuniones, lo trae Rafael Jaque]` | — |
+| Tablero Kanban y reuniones semanales | `[COMPLETAR: captura del tablero, la trae Cristóbal Rojas]`. Las reuniones semanales se hicieron sin acta (dato de la jefatura, 13 de diciembre de 2026; ver 9.3.3) | — |
 
 **Tabla 12.20.** Iteraciones e incrementos.
 
@@ -3271,7 +3271,7 @@ La lista de Won't (cuenta con correo, cuestionario de intereses vocacionales, si
 
 ## 13. Construcción, pruebas y despliegue
 
-Este capítulo lleva el sistema diseñado en el capítulo 12 hasta estar construido, probado, desplegado y documentado. La evidencia es el repositorio público del proyecto (https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil), su historial, sus pull requests, sus pruebas automáticas y el sitio desplegado (https://agencia-de-enlace.rafajaqued.workers.dev/). Los cortes de datos de este capítulo son del 26 de noviembre de 2026, a las 15:30 horas de Chile. La medición con 10 personas se completó entre el 25 de noviembre y el 3 de diciembre; lo que depende de un indicador agregado, de una firma o de una prueba aún no hecha queda como `[COMPLETAR]`, con el dato, su origen y quién lo trae.
+Este capítulo lleva el sistema diseñado en el capítulo 12 hasta estar construido, probado, desplegado y documentado. La evidencia es el repositorio público del proyecto (https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil), su historial, sus pull requests, sus pruebas automáticas y el sitio desplegado (https://agencia-de-enlace.rafajaqued.workers.dev/). Los cortes de datos de este capítulo son del 26 de noviembre de 2026, a las 15:30 horas de Chile. La medición con 10 personas se completó entre el 25 de noviembre y el 3 de diciembre; lo que depende de un indicador agregado o de una prueba aún no hecha queda como `[COMPLETAR]`, con el dato, su origen y quién lo trae. El acta de aceptación (13.14) se completa y se firma a mano sobre el informe impreso.
 
 **Problema primero.** Las personas que egresan de 4.º medio deciden con información dispersa y difícil de comparar. Si el sitio que se les ofrece muestra una cifra mal calculada, un plazo vencido o un dato sin fuente, el sitio repite el problema que quiere resolver. Por eso este capítulo trata las pruebas y el control de cambios como parte del producto: la verificación evita que un error de construcción llegue a una persona que decide su estudio con esa cifra.
 
@@ -3555,7 +3555,7 @@ Cada caso del capítulo 12 se ejecuta con uno o más subcasos. Aquí se aplican 
 | CP-25.18 | Mínimo promedio 600; Competencia Lectora 600 y Matemática 1 599 (promedio 599,5) | No cumple | Valor frontera del promedio | Cubierto en `puntaje-ponderado.test.ts` (PR #388) |
 | CP-25.19 | Mínimo promedio 600; promedio exacto 600 | Cumple | Valor frontera exacto | Cubierto de forma aislada en `puntaje-ponderado.test.ts` (PR #388) |
 
-**Estado de los casos.** Los resultados esperados de las Tablas 13.9 a 13.12 y CP-25.17 a CP-25.19 se derivaron de las reglas de cada función. El 26 de noviembre de 2026, quien redactó este capítulo ejecutó los 30 casos con un script del equipo fuera del repositorio: todos dieron el resultado esperado (13.9). El PR #388 incorporó posteriormente las clases y fronteras indicadas arriba a las pruebas de `main`; el PR #336, ya fusionado, agregó ejemplos del simulador con carreras reales. La revisión de los archivos el 11 de diciembre confirma su presencia, no una nueva ejecución ni quién la realizó. El 13 de diciembre de 2026, Codex ejecutó `npm test` sobre `main` en el commit `0f39b3ad9c56c85a39c3c9b62db867deff24fa02`, con Node 24.24.0: 431 pruebas aprobadas, 0 fallidas y 0 omitidas. Esta ejecución asistida queda registrada. Alejandro ejecutó `npm test` el 13 de diciembre de 2026 a las 22:46, con 404 pruebas aprobadas, 0 fallidas y 0 omitidas. Indicó que la hizo desde la carpeta principal del proyecto; al revisarla, estaba en la rama `docs/actualiza-entregable-medicion`, commit `e2badaeaa2cba348e20af222d7cf8d0a3631c65b`, con cambios locales. En una segunda ejecución, Alejandro informó haber usado `git switch main`, `git pull origin main`, `npm test` y `git rev-parse --short HEAD`: la captura muestra 404 pruebas aprobadas, 0 fallidas, 0 omitidas y el commit `e2badae`. Al revisar después la carpeta, seguía en `docs/actualiza-entregable-medicion`, con cambios locales; la captura posterior muestra que Git detuvo el cambio de rama y la actualización por los cambios locales, antes de la ejecución de las pruebas. Queda pendiente ejecutar la prueba sobre `main` actualizado por una persona distinta de quien escribió las pruebas. `[COMPLETAR: ejecución independiente de npm test sobre main, con fecha, commit y resultado]`.
+**Estado de los casos.** Los resultados esperados de las Tablas 13.9 a 13.12 y CP-25.17 a CP-25.19 se derivaron de las reglas de cada función. El 26 de noviembre de 2026, quien redactó este capítulo ejecutó los 30 casos con un script del equipo fuera del repositorio: todos dieron el resultado esperado (13.9). El PR #388 incorporó posteriormente las clases y fronteras indicadas arriba a las pruebas de `main`; el PR #336, ya fusionado, agregó ejemplos del simulador con carreras reales. La revisión de los archivos el 11 de diciembre confirma su presencia, no una nueva ejecución ni quién la realizó. El 13 de diciembre de 2026, Codex ejecutó `npm test` sobre `main` en el commit `0f39b3ad9c56c85a39c3c9b62db867deff24fa02`, con Node 24.24.0: 431 pruebas aprobadas, 0 fallidas y 0 omitidas. Esta ejecución asistida queda registrada. Alejandro ejecutó `npm test` el 13 de diciembre de 2026 a las 22:46, con 404 pruebas aprobadas, 0 fallidas y 0 omitidas. Indicó que la hizo desde la carpeta principal del proyecto; al revisarla, estaba en la rama `docs/actualiza-entregable-medicion`, commit `e2badaeaa2cba348e20af222d7cf8d0a3631c65b`, con cambios locales. En una segunda ejecución, Alejandro informó haber usado `git switch main`, `git pull origin main`, `npm test` y `git rev-parse --short HEAD`: la captura muestra 404 pruebas aprobadas, 0 fallidas, 0 omitidas y el commit `e2badae`. Al revisar después la carpeta, seguía en `docs/actualiza-entregable-medicion`, con cambios locales; la captura posterior muestra que Git detuvo el cambio de rama y la actualización por los cambios locales, antes de la ejecución de las pruebas. El 13 de diciembre de 2026, Alejandro ejecutó `npm test` sobre `main` en el commit `a412fbc`, con Node 24 y la muestra local: 431 pruebas aprobadas, 0 fallidas y 0 omitidas..
 
 ---
 
@@ -3748,7 +3748,7 @@ El HTML de `/carreras` y de `/comparador` crece con los datos reales (el explora
 
 ### 13.14 Pruebas de aceptación con el usuario
 
-La aceptación es la medición con 10 personas de 18 años o más que egresaron de 4.º medio en los últimos cinco años, entre el 30 de noviembre y el 4 de diciembre de 2026. El método, el consentimiento informado y la protección de la identidad están en el capítulo 10 (prueba de usabilidad con tareas y cronómetro, diseño intra-sujeto contrabalanceado). Este capítulo fija los **criterios de aceptación por tarea**, acordados antes de la sesión y antes de ver resultados:
+La aceptación es la medición con 10 personas de 18 años o más que egresaron de 4.º medio en los últimos cinco años, entre el 25 de noviembre y el 3 de diciembre de 2026. El método, el consentimiento informado y la protección de la identidad están en el capítulo 10 (prueba de usabilidad con tareas y cronómetro, diseño intra-sujeto contrabalanceado). Este capítulo fija los **criterios de aceptación por tarea**, acordados antes de la sesión y antes de ver resultados:
 
 **Tabla 13.21.** Criterios de aceptación fijados antes de medir (fecha de definición: noviembre de 2026, Parte I, Anexo 3.A).
 
@@ -3759,9 +3759,9 @@ La aceptación es la medición con 10 personas de 18 años o más que egresaron 
 | T3 | Compara la carrera con la misma en otra institución y dice cuál tiene mayor empleabilidad | Ídem, con la respuesta correcta según la clave | H1 |
 | T4 | Fija la carrera como meta e identifica el próximo plazo y una alternativa | Ídem, con plazo y alternativa correctos según la clave | H1, H4 |
 
-**Preparación de la medición** (estado al 26 de noviembre): están preparados el texto del consentimiento, aprobado por el jefe de proyecto el 24 de noviembre (la aprobación se registró fuera del repositorio), la hoja de registro con la condición de participación, y la lista fija de pares carrera-institución con su clave (dos pares de comparación, A y B, de cuatro carreras en total). El ensayo con cronómetro se hizo el 26 de noviembre con el código ENSAYO (Moto Edge 60, Chrome; commit `0e20fc4`) y consta completo en la hoja de registro del ensayo; no es parte de la muestra. La medición se hizo después con 10 personas, del 25 de noviembre al 3 de diciembre (capítulo 10). Cada sesión anotó su commit y las versiones no fueron idénticas entre sesiones (10.2.3).
+**Preparación de la medición** (estado al 26 de noviembre): están preparados el texto del consentimiento, aprobado por el jefe de proyecto el 24 de noviembre (la aprobación se registró fuera del repositorio), la hoja de registro con la condición de participación, y la lista fija de pares carrera-institución con su clave (dos pares de comparación, A y B, de cuatro carreras en total). El ensayo con cronómetro se hizo antes de la primera sesión del 25 de noviembre (dato de la jefatura, 13 de diciembre de 2026), con el código ENSAYO (Moto Edge 60, Chrome; commit `0e20fc4`, del 24 de noviembre, anterior al que vieron P1 a P3), y consta completo en la hoja de registro del ensayo; no es parte de la muestra. La medición se hizo después con 10 personas, del 25 de noviembre al 3 de diciembre (capítulo 10). Cada sesión anotó su commit y las versiones no fueron idénticas entre sesiones (10.2.3).
 
-**Tabla 13.22.** Registro de la sesión de aceptación (a completar el 4 de diciembre de 2026).
+**Tabla 13.22.** Registro de las sesiones de aceptación (25 de noviembre al 3 de diciembre de 2026).
 
 | Criterio | Ejecutor (código) | ¿Completó? | Tiempo | Observaciones | Resultado |
 |---|---|---|---|---|---|
@@ -3772,20 +3772,20 @@ La aceptación es la medición con 10 personas de 18 años o más que egresaron 
 
 La suma de «completó sin ayuda» se compara con el criterio de H1 (32 de 40 tareas); H2 no se mide con los tiempos de T3, sino con la tarea cronometrada de 10.2.3 (dos pares carrera-institución, máximo 20 minutos), cuya mediana en el sitio se compara con la de los sitios oficiales. Esos resultados se informan en el capítulo 10 y no se repiten aquí: es el mismo trabajo, documentado una vez.
 
-**Acta de aceptación** (formato preparado; se completa con la contraparte tras la medición).
+**Acta de aceptación.** Es un formulario para completar a mano: en la sesión de cierre, la contraparte académica escribe la fecha, la sede y sus observaciones, marca su declaración y firma sobre el informe impreso. Se deja así porque la sesión de cierre es posterior a la fecha en que se cierra el texto del informe.
 
 **Tabla 13.23.** Acta de aceptación.
 
 | Campo | Contenido |
 |---|---|
-| Fecha y lugar | `[COMPLETAR: fecha de la sesión de cierre y sede]` |
+| Fecha y lugar | Fecha: ______ de diciembre de 2026 · Sede: ______________________________ |
 | Participantes (rol) | Jefe de proyecto; integrantes del equipo; contraparte académica (docente tutor, AIEP). Las personas que participaron en la medición no firman: su participación consta en el registro con códigos P1 a P10 y su consentimiento queda fuera del repositorio |
 | Versión probada | P1 (25-nov, 08:40), P2 (25-nov, 09:11) y P3 (25-nov, 09:51): por fecha corresponde a `926f9d2`. P4 (26-nov, 13:45): `275093b`. P5 (27-nov, 00:14): `90d7c40`. P6 (30-nov, 15:41): `d0174cf`. P7 (1-dic, 13:50), P8 (2-dic, 14:20) y P9 (2-dic, 18:40): `446c771` (etiqueta `v0.7.0`). P10 (3-dic, 21:10): `7a67459`. |
 | Criterios evaluados | T1 a T4 (Tabla 13.21) y los criterios de datos (100 % de datos con fuente, enlace y fecha; 100 % de plazos con respaldo) |
 | Resultado por criterio | Tabla 13.22: T1, T2 y T3 aprobados con 10 de 10 sin ayuda, y T4 aprobado con 9 de 10. En total, 39 de 40 tareas sin ayuda, frente a las 32 que exige H1 |
-| Observaciones | `[COMPLETAR]` |
-| Declaración | `[COMPLETAR: acepta / acepta con observaciones / rechaza]` |
-| Firma de la contraparte | `[COMPLETAR: firma del docente tutor o de quien designe el instituto; no se firma antes de la medición]` |
+| Observaciones | ____________________________________________________________ ____________________________________________________________ ____________________________________________________________ |
+| Declaración (marcar una) | ☐ Acepta · ☐ Acepta con observaciones · ☐ Rechaza |
+| Firma de la contraparte | Nombre: ______________________________ · Cargo: docente tutor o quien designe el instituto · Firma: ____________________ |
 
 ---
 
