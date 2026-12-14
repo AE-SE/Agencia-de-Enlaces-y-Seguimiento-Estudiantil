@@ -235,7 +235,7 @@
 
   /* Las acciones de una carrera seleccionada conservan una línea útil cuando
      el texto ampliado reduce el ancho disponible. */
-  .seleccionadas a {
+  .seleccionadas li > a {
     inline-size: 100%;
     justify-content: center;
   }
@@ -380,7 +380,7 @@
 }
 
 /* «Quitar carrera» va sobre el fondo de marca: texto de marca y subrayado, sin relleno. */
-.seleccionadas a {
+.seleccionadas li > a {
   display: inline-flex;
   align-items: center;
   justify-self: start;
@@ -421,7 +421,7 @@
   outline-offset: var(--espacio-1);
 }
 
-.seleccionadas a:focus-visible {
+.seleccionadas li > a:focus-visible {
   outline: var(--anillo-foco) solid var(--color-marca-texto);
   outline-offset: var(--espacio-1);
 }
@@ -554,7 +554,7 @@
   font-size: var(--texto-m1);
 }
 
-.seleccionadas a svg,
+.seleccionadas li > a svg,
 .buscarCarrera .entrada button svg,
 .resultadosComparador a svg {
   flex: none;
