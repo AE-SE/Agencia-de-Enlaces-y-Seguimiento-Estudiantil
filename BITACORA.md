@@ -9,7 +9,7 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 - **«Ver mi meta» invisible en el comparador**, observado por Ale en Firefox con tema claro (RNF-20). Se reprodujo también en Chromium. La regla `.seleccionadas a` de `comparador.module.css`, pensada para «Quitar carrera» sobre la tarjeta oscura, también pintaba de blanco el enlace «Ver mi meta», que va dentro del aviso blanco, y le ganaba a `.enlace` por especificidad. En tema oscuro se alcanzaba a ver porque el aviso es oscuro. Arreglo: las cuatro reglas pasan a `.seleccionadas li > a` (rama `fix/ver-mi-meta-comparador`). Se verificó cambiando el selector en el sitio publicado desde el navegador: «Ver mi meta» queda azul marino sobre blanco en tema claro y «Quitar carrera» sigue blanco, en los dos temas. Prueba nueva en `tests/accesibilidad/comparador.spec.ts`: fija la meta y pasa axe (`color-contrast`) sobre el aviso, en los dos temas. Exige también cero «incompletos», porque axe no da como falla el contraste 1:1 y lo deja como incompleto (`equalRatio`). Sin el arreglo falla solo en tema claro; con el arreglo pasan las 12 pruebas del comparador.
 
 **Pendiente**:
-- Al fusionar el arreglo, actualizar las cinco menciones de RNF-20 en el entregable (capítulo 12, matriz de pendientes, 13.12, 13.13 y la pregunta 1 de cierre): ahora dicen «revisar el botón “Ver mi meta”».
+- RNF-20 en el entregable ya dice que se corrigió en este PR, sin repetir la prueba en Firefox. Si Ale la repite, se anota.
 - En el mismo aviso, `.seleccionadas strong` pone en mayúsculas el título «Éxito: fijaste tu meta». Es solo cosmético y queda sin tocar.
 
 ## 2026-12-13 (noche: montos en pesos para lectores de pantalla)
