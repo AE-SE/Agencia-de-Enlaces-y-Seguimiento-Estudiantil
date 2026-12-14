@@ -2,13 +2,13 @@
 
 Estado al 13 de diciembre de 2026 (noche), después de cerrar 18 marcas de Rafael, las 14 de la encuesta y las 14 de entrevistas y horas de Alejandro (PR 479). El PR 487 documenta además las pruebas de Firefox, TalkBack, teléfono físico y red, y las capturas de despliegue. Documento interno del equipo: no se entrega.
 
-Quedan **27 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_II.md). El archivo tiene 31 marcas `[COMPLETAR]`, pero 4 solo explican qué significa la marca. Aquí no van números de línea, porque cambian con cada edición: para ubicar una marca, busca la sección y el texto de la columna «Qué falta».
+Quedan **26 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_II.md). El archivo tiene 30 marcas `[COMPLETAR]`, pero 4 solo explican qué significa la marca. Aquí no van números de línea, porque cambian con cada edición: para ubicar una marca, busca la sección y el texto de la columna «Qué falta».
 
 | Responsable | Marcas | Plazo y encargo |
 |---|---|---|
 | Alejandro Tapia | 1 | PR al lunes 14-dic, 18:00 ([issue 421](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/421)) |
 | Cristóbal Rojas | 14 | PR al lunes 14-dic, 18:00 ([issue 422](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/422)) |
-| Alejandro y Cristóbal | 1 | Igual que arriba |
+| Alejandro y Cristóbal | 0 | Autoevaluación final incorporada en 9.9 |
 | Rafael Jaque | 11 | Antes del jueves 17-dic, el último día en que se fusiona |
 
 ## Alejandro Tapia (1)
@@ -33,7 +33,7 @@ El 13-dic se cerraron 9, por encargo del líder: la lectura de K4 del 13-dic (88
 | 11.8 | Confirmar el acuerdo de difusión con quienes egresan | 1 |
 | 12.16 | Procedimiento para pedir los consentimientos | 1 |
 
-**Alejandro y Cristóbal juntos (1):** la autoevaluación final (9.9).
+**Alejandro y Cristóbal:** la autoevaluación final está en [`autoevaluacion-9-9.md`](autoevaluacion-9-9.md).
 
 ## Rafael Jaque (11)
 

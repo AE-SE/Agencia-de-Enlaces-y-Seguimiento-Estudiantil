@@ -1011,7 +1011,7 @@ Se aplicaron durante la operación, y están en el registro de supervisión (Tab
 
 Hechos al 26 de noviembre: operación y supervisión de las semanas S1 a S4, con 301 cambios fusionados y 12 entradas del registro de supervisión, cuadro de mando con cuatro lecturas (K3), dos más un acumulado (K1) y ninguna (K2, K4, K5), cinco ajustes de parámetros con su dato y tres planes de contingencia.
 
-Pendiente, con responsable: lecturas de K1 desde la captura del tablero, K4 y K5 (Anexo 9.B); consolidación de los conteos por tarea de la medición para K2; autoevaluación final con los resultados disponibles `[COMPLETAR: Alejandro Tapia y Cristóbal Rojas]`; consumo de Supabase al cierre del ciclo (3 de diciembre): 7,688 GB de tráfico de salida, 154 % de los 5 GB del plan gratuito, y una base de 63,4 MB como máximo (panel de Supabase, ciclo anterior, leído el 9 de diciembre de 2026). Los días de mayor tráfico fueron el 14-nov (1,44 GB) y el 23-nov (1.017 MB).
+Pendiente, con responsable: lecturas de K1 desde la captura del tablero, K4 y K5 (Anexo 9.B); consolidación de los conteos por tarea de la medición para K2; [autoevaluación final de Alejandro Tapia y Cristóbal Rojas con los resultados disponibles](autoevaluacion-9-9.md); consumo de Supabase al cierre del ciclo (3 de diciembre): 7,688 GB de tráfico de salida, 154 % de los 5 GB del plan gratuito, y una base de 63,4 MB como máximo (panel de Supabase, ciclo anterior, leído el 9 de diciembre de 2026). Los días de mayor tráfico fueron el 14-nov (1,44 GB) y el 23-nov (1.017 MB).
 
 ---
 
