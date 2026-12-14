@@ -5,6 +5,7 @@ import { useMemo, useState, useSyncExternalStore } from 'react';
 
 import { Boton } from '@/app/_componentes/Boton';
 import { CabeceraInterior } from '@/app/_componentes/CabeceraInterior';
+import { Monto } from '@/app/_componentes/Monto';
 import type { Carrera } from '@/lib/datos/carreras';
 import { fechaLarga, periodoLegible } from '@/lib/datos/fechas';
 import { nombreDeFuente, urlDeFuente } from '@/lib/datos/fuentes';
@@ -76,8 +77,8 @@ function nombreParaLectura(carrera: Carrera, repetidos: ReadonlySet<string>): st
 }
 
 function valorVisible(valor: string, esMonto: boolean, clave: string) {
-  if (!esMonto) return valor;
-  return valor.split(/(?=\.)/u).map((grupo, indice) => <span className={estilos.grupoCifra} key={`${clave}-${indice}`}>{grupo}</span>);
+  if (!esMonto) return <Monto texto={valor} />;
+  return <Monto texto={valor}>{valor.split(/(?=\.)/u).map((grupo, indice) => <span className={estilos.grupoCifra} key={`${clave}-${indice}`}>{grupo}</span>)}</Monto>;
 }
 
 function BloqueDeCarrera({ etiqueta, carrera, repetidos }: { etiqueta: string; carrera: Carrera; repetidos: ReadonlySet<string> }) {
