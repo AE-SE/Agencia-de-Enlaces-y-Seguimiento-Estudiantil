@@ -71,13 +71,15 @@ En total: 26 días con actividad, 361 commits, 76 pull requests abiertos, 0 revi
 
 | Semana | Días con actividad | Commits | PR abiertos | Revisiones | Comentarios | Horas | Qué más hizo |
 |---|---|---|---|---|---|---|---|
-| mar 3-nov al dom 8-nov | 5 de 6 | 24 | 12 | 0 | 10 | | |
-| lun 9-nov al dom 15-nov | 7 de 7 | 182 | 19 | 0 | 38 | | |
-| lun 16-nov al dom 22-nov | 5 de 7 | 24 | 9 | 0 | 13 | | |
-| lun 23-nov al dom 29-nov | 2 de 7 | 19 | 7 | 0 | 0 | | |
-| lun 30-nov al dom 6-dic | 5 de 7 | 101 | 27 | 0 | 9 | | |
-| lun 7-dic al dom 13-dic | 2 de 7 | 11 | 2 | 0 | 0 | | |
-| **Total** | | | | | | | |
+| mar 3-nov al dom 8-nov | 5 de 6 | 24 | 12 | 0 | 10 | 12 | |
+| lun 9-nov al dom 15-nov | 7 de 7 | 182 | 19 | 0 | 38 | 16 | |
+| lun 16-nov al dom 22-nov | 5 de 7 | 24 | 9 | 0 | 13 | 18 | |
+| lun 23-nov al dom 29-nov | 2 de 7 | 19 | 7 | 0 | 0 | 26 | |
+| lun 30-nov al dom 6-dic | 5 de 7 | 101 | 27 | 0 | 9 | 28 | |
+| lun 7-dic al dom 13-dic | 2 de 7 | 11 | 2 | 0 | 0 | 20 | |
+| **Total** | | | | | | **120** | |
+
+Horas estimadas entregadas por Alejandro el 14 de diciembre de 2026: incluyen desarrollo, investigación, documentación, pruebas de usuarios, correcciones y gestión de PR. No se informó un desglose semanal de actividades fuera de GitHub.
 
 <details><summary>Detalle por día</summary>
 

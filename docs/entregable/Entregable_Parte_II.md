@@ -180,7 +180,7 @@ Hay un descriptor por cada cargo del organigrama. Los indicadores de desempeño 
 | Atribuciones | Retirar de publicación un dato que no pueda verificarse en una fuente oficial; rechazar un archivo cuya estructura cambió hasta validarlo |
 | Competencias requeridas | Procesamiento de datos con Python, modelado de datos con fuentes de nombres y períodos distintos, lectura crítica de metodologías oficiales (AIEP, s. f.) |
 | Indicadores de desempeño | K4 Vigencia de los datos (100 %) · G2 Cargas con registro completo (100 %) |
-| Dedicación semanal | 10 horas (supuesto del equipo); horas reales: `[COMPLETAR: horas registradas en el tablero, las trae Cristóbal]` |
+| Dedicación semanal | 10 horas (supuesto del equipo); 120 horas estimadas, informadas por Alejandro el 14 de diciembre de 2026. Desglose: 3 al 8 de noviembre, 12 horas; 9 al 15 de noviembre, 16; 16 al 22 de noviembre, 18; 23 al 29 de noviembre, 26; 30 de noviembre al 6 de diciembre, 28; 7 al 13 de diciembre, 20. Son estimaciones, no un registro cronometrado |
 
 **Tabla 8.5.** Descriptor de cargo: Experiencia de uso y medición.
 
@@ -436,7 +436,7 @@ Lo que se decide en cada hito:
 | F6 Informe y presentación | A y R Rafael; R Alejandro y Cristóbal | F5 | 35 | $459.200 | Entrega el 19 de diciembre |
 | **Total** | | | **200** | **$2.624.000** | |
 
-Las horas reales por integrante y por actividad se registran en el tablero; `[COMPLETAR: horas reales hasta la fecha, las trae cada integrante]`.
+Al 13 de diciembre, las horas estimadas por integrante suman 425: Rafael 212, Alejandro 93 y Cristóbal 120 (8.2.2). No hubo registro cronometrado ni desglose real por actividad; son reconstrucciones y estimaciones del equipo.
 
 #### 8.5.2 Medidas de control
 
@@ -1018,7 +1018,7 @@ Pendiente, con responsable: lecturas de K1 desde la captura del tablero, K4 y K5
 ### Anexos de este capítulo
 
 - **Anexo 9.A.** Registro de supervisión completo (entradas fechadas desde el 3 de noviembre) `[COMPLETAR: transcribir aquí el registro completo; la Tabla 9.5 trae el extracto de 12 entradas; lo trae Cristóbal Rojas]`.
-- **Anexo 9.B.** Capturas fechadas del tablero Kanban y del historial de pull requests `[COMPLETAR: Cristóbal Rojas]`.
+- **Anexo 9.B.** Capturas fechadas del tablero Kanban y del historial de pull requests `[COMPLETAR: Cristóbal Rojas]`. Como apoyo hay un [tablero reconstruido el 14 de diciembre](tablero-reconstruido-2026-12-14.md) con el plan y las fusiones documentadas; no sustituye una captura histórica del tablero original.
 
 ---
 
@@ -1573,7 +1573,7 @@ En la Parte I (puntos 3.3 y 3.5) se declaró el impacto esperado: una proyecció
 | Ahorro | ¿Qué dejó de gastarse o de perderse? | Horas ahorradas × costo hora (11.3) | Diferencia entre medianas: 3:36 por persona en P1 a P5 y 6:41 en P6 a P10 (elaboración propia; es la diferencia de las medianas, no la mediana de las diferencias de cada persona) |
 | Eficiencia | ¿Se hace lo mismo con menos recursos? | Tiempo por tarea completa: sitios oficiales contra sitio de la agencia | Mediana de 7:06 contra 3:30 (P1 a P5) y de 9:12 contra 2:31 (P6 a P10) |
 | Ingresos | ¿Generó o habilitó ingresos? | Ninguno. Potencial declarado como tal en 11.3 | Ingresos del período: $0 |
-| Costo de operación | ¿Cuánto cuesta mantenerlo funcionando? | $423.091 al mes, de los cuales $29.491 son dinero y el resto horas valorizadas (Parte I, 9.1); contrastado con lo real en 11.4 | En dinero, $0 al mes durante el prototipo; horas `[COMPLETAR: horas reales]` |
+| Costo de operación | ¿Cuánto cuesta mantenerlo funcionando? | $423.091 al mes, de los cuales $29.491 son dinero y el resto horas valorizadas (Parte I, 9.1); contrastado con lo real en 11.4 | En dinero, $0 al mes durante el prototipo; 425 horas estimadas del equipo entre el 3 de noviembre y el 13 de diciembre, no una cifra mensual |
 | Sostenibilidad financiera | ¿Quién financia la continuidad? | Recursos propios de los socios, y a futuro informes, avisos y un fondo público (11.10) | Ninguna fuente comprometida |
 
 #### 11.2.3 Impacto ambiental
@@ -1626,11 +1626,11 @@ El presupuesto de la Parte I (punto 10) cubre la **puesta en marcha de 2027**: o
 | Cloudflare Workers, plan de pago (2 meses) | $9.500 | $0: sin cobros en el panel de Cloudflare (9-dic) | −$9.500 | Se usó el plan gratuito, que tiene límites diarios |
 | Supabase Pro (2 meses) | $47.500 | $0: plan Free, sin facturas en el panel de Supabase (9-dic) | −$47.500 | El tráfico de salida superó el límite del plan gratuito en noviembre de 2026 (riesgo R3) y se corrigió el 24 de noviembre. No se pagó nada: el exceso no se cobra en el plan Free, pero abre un plazo de gracia hasta el 21 de diciembre y el proyecto se encontró pausado el 9 de diciembre (9.6, R3) |
 | Dominio .cl (1 año) | $11.888 | $0: no se inscribió (confirmado por la jefatura el 13 de diciembre de 2026) | −$11.888 | El prototipo se publicó en la dirección gratuita de Cloudflare (workers.dev); el dominio queda para la puesta en marcha |
-| Personal: 3 integrantes × 10 h × 8 semanas = 240 h × $13.120 | $3.148.800 | `[COMPLETAR: horas registradas por integrante × $13.120]` | `[COMPLETAR]` | Las horas reales calibran el supuesto de 10 horas semanales por integrante. No hubo registro de horas: se reconstruyen con la actividad de cada integrante (8.2.2) |
+| Personal: 3 integrantes × 10 h × 8 semanas = 240 h × $13.120 | $3.148.800 | $5.576.000: 425 horas estimadas × $13.120 | +$2.427.200 | Elaboración propia con las estimaciones de 8.2.2. Son horas valorizadas, no gasto en dinero; el período estimado cierra el 13 de diciembre, antes de las 8 semanas presupuestadas |
 | Dos análisis de datos (2 × 8 h) y primer informe de muestra (24 h) | $524.800 | No ejecutado, corresponde a 2027: nadie ha encargado un informe | — | El informe de muestra reemplaza el supuesto de 24 horas por las horas reales cuando se haga |
 | Equipos y conexión de los integrantes | $0 | $0 | $0 | Equipos propios, sin valorizar |
 | Imprevistos (10 % de lo pecuniario) | $6.889 | $0 | −$6.889 | No hubo gasto imprevisto en dinero |
-| **Total** | **$3.749.377** | **`[COMPLETAR]`** | **`[COMPLETAR]`** | Cualquier diferencia se explica con las filas anteriores |
+| **Total** | **$3.749.377** | **$5.576.000 en horas estimadas; $0 en dinero** | **+$1.826.623** | Elaboración propia; la comparación reúne períodos y actividades distintos, por lo que no mide por sí sola una desviación equivalente |
 
 **Ejecución presupuestaria (K5).** La fórmula del indicador es (gasto real ÷ presupuesto del período) × 100, con meta de 90 % a 110 %, y se registra con la facturación de los proveedores. Esa fórmula con su banda rige desde 2027, con el presupuesto de la puesta en marcha ($75.777 en dinero). Durante 2026 el presupuesto en dinero fue de $0, por lo que no se calcula un porcentaje: se informa el gasto real en pesos frente a $0 presupuestado, en la Tabla 11.7. Gasto real en proveedores durante 2026: $0 (paneles de Supabase y Cloudflare revisados el 9 de diciembre de 2026), y sin dominio .cl (confirmado por la jefatura el 13 de diciembre de 2026; Tabla 11.7).
 
@@ -1706,7 +1706,7 @@ Evaluar es emitir un juicio fundado, no describir de nuevo. Se usan los cinco cr
 |---|---|---|
 | Pertinencia: ¿respondía a una necesidad real? | **Parcial.** La dispersión de la información oficial está verificada, y una de cada dos personas que egresan no ingresa al año siguiente (49,6 %; SIES, 2026a). Pero que la falta de información sea una de las causas del no ingreso es una hipótesis: la encuesta oficial de hogares registra sobre todo razones personales (60,7 %) y económicas (34,1 %) (Ministerio de Desarrollo Social y Familia, 2026). Las 10 personas explicaron qué mide la empleabilidad con el prototipo (H3, 10 de 10). | Diagnóstico de la Parte I (punto 2) y validación de H3 (capítulo 10) |
 | Eficacia: ¿logró los objetivos que se propuso? | **Parcial.** I-OE2: logrado en los dos grupos (50,7 % y 72,6 %, meta 50 %). I-OG, I-OE1b e I-OE3a: logrados en las diez sesiones (39 de 40, 10 de 10 y 9 de 10). I-OE1a e I-OE3b: logrados al 13 de diciembre de 2026 (elaboración propia). I-OE1a, 100 %: la base de datos no admite una fila de datos oficiales sin fuente ni fecha de consulta (restricciones de las migraciones), cada fuente exige su enlace y las pruebas de RF-12 están aprobadas (13.12); la muestra de diez carreras contra el archivo del SIES (descargado el 20 de noviembre) respalda el contenido. I-OE3b, 100 %: los 17 plazos publicados (12 de admisión y 5 de beneficios) tienen fuente, enlace y fecha de consulta; otros 5 de beneficios se muestran como «fecha pendiente» con su motivo, sin fecha supuesta. Vigencia aparte: K4 dio 88 % el 13 de diciembre y 100 % tras cargar ese día la base nueva del SIES (9.3.4) | Indicadores I-OG, I-OE1a, I-OE1b, I-OE2, I-OE3a e I-OE3b, medidos (capítulo 10 y Tabla 11.1) |
-| Eficiencia: ¿lo logró con un uso razonable de recursos? | **Alta en dinero; en horas, por confirmar.** El prototipo no exigió gasto en proveedores: $0 en noviembre y diciembre según los paneles de Supabase y Cloudflare (9 de diciembre) y sin dominio .cl (confirmado por la jefatura el 13 de diciembre de 2026). En horas se confirma con el registro: el recurso principal fueron las horas del equipo, que son 98 % del costo de la puesta en marcha. `[COMPLETAR: horas reales]` | Tabla 11.7 y registro de horas |
+| Eficiencia: ¿lo logró con un uso razonable de recursos? | **Alta en dinero; en horas, por confirmar.** El prototipo no exigió gasto en proveedores: $0 en noviembre y diciembre según los paneles de Supabase y Cloudflare (9 de diciembre) y sin dominio .cl (confirmado por la jefatura el 13 de diciembre de 2026). El equipo estimó 425 horas entre el 3 de noviembre y el 13 de diciembre, equivalentes a $5.576.000 al costo de referencia de $13.120 por hora (elaboración propia). La estimación no permite por sí sola concluir si el uso de horas fue eficiente; las horas son 98 % del costo proyectado de la puesta en marcha | Tabla 11.7 y registro de horas |
 | Impacto: ¿qué cambió como consecuencia? | **Acotado a 10 personas y a una sesión.** En la prueba, la mediana del tiempo para reunir y comparar los datos de una carrera bajó 50,7 % y 72,6 % en los dos grupos, y se completaron sin ayuda 39 de 40 tareas centrales (Tabla 11.1). No se afirma impacto sobre el ingreso a la educación superior ni sobre la salud mental | Secciones 11.1 a 11.6 |
 | Sostenibilidad: ¿puede mantenerse sin el equipo original? | **Frágil hoy.** El servicio depende de las horas de tres personas y de planes de proveedores que ya mostraron límites (riesgo R3). El costo en dinero es bajo ($29.491 al mes), pero ninguna fuente de ingresos está comprometida | Plan de sostenibilidad (11.10) y estrategia de transferencia (capítulo 10) |
 
