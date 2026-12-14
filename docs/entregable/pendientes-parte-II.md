@@ -1,6 +1,6 @@
 # Pendientes del Entregable Parte II
 
-Estado al 13 de diciembre de 2026 (noche), después de cerrar 18 marcas de Rafael, las 14 de la encuesta y las 14 de entrevistas y horas de Alejandro (PR 479). La rama `docs/entregable-ii-pruebas-ale` documenta además las pruebas de Firefox, TalkBack, teléfono físico y red, y las capturas de despliegue. Documento interno del equipo: no se entrega.
+Estado al 13 de diciembre de 2026 (noche), después de cerrar 18 marcas de Rafael, las 14 de la encuesta y las 14 de entrevistas y horas de Alejandro (PR 479). El PR 487 documenta además las pruebas de Firefox, TalkBack, teléfono físico y red, y las capturas de despliegue. Documento interno del equipo: no se entrega.
 
 Quedan **35 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_II.md). El archivo tiene 39 marcas `[COMPLETAR]`, pero 4 solo explican qué significa la marca. Aquí no van números de línea, porque cambian con cada edición: para ubicar una marca, busca la sección y el texto de la columna «Qué falta».
 
