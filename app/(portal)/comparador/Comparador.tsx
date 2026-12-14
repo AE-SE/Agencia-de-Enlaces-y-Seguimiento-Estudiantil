@@ -1,5 +1,6 @@
 import { SugerenciaBusqueda } from '@/app/_componentes/SugerenciaBusqueda';
 import { IrAResultados } from '@/app/_componentes/IrAResultados';
+import { Monto } from '@/app/_componentes/Monto';
 import { AlertTriangle, ArrowUpRight, Search, X } from 'lucide-react';
 import Link from 'next/link';
 
@@ -59,7 +60,7 @@ function Celda({ carrera, fila, repetidos }: { carrera: Carrera; fila: FilaIndic
 
   return (
     <div className={estilos.celda} data-sin-dato={sinDato || undefined} role="group" aria-label={descripcionDeCarrera(carrera, repetidos)}>
-      <p className={sinDato ? estilos.sinDato : estilos.valor}>{sinDato ? 'Sin datos suficientes' : dato.texto}</p>
+      <p className={sinDato ? estilos.sinDato : estilos.valor}>{sinDato ? 'Sin datos suficientes' : <Monto texto={dato.texto!} />}</p>
       {sinDato ? (
         <p>{dato.motivo}</p>
       ) : (

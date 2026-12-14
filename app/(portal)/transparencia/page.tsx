@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { CabeceraInterior } from "@/app/_componentes/CabeceraInterior";
 import { Enlace } from "@/app/_componentes/Enlace";
+import { Monto } from "@/app/_componentes/Monto";
 import { ConSiglas } from "@/app/_componentes/Sigla";
 import { fechaLarga, periodoLegible } from "@/lib/datos/fechas";
 import datos from "@/lib/datos/transparencia.json";
@@ -121,7 +122,7 @@ export default function Transparencia() {
                   <ol>
                     {PROCESOS[p.id].pasos.map((paso) => <li key={paso}><ConSiglas texto={paso} /></li>)}
                   </ol>
-                  {p.uf ? <p className={estilos.nota}>Valor de la UF usado: ${new Intl.NumberFormat("es-CL", { minimumFractionDigits: 2 }).format(Number(p.uf.valor))}, al {fecha(p.uf.fecha)}.</p> : null}
+                  {p.uf ? <p className={estilos.nota}>Valor de la UF usado: <Monto texto={`$${new Intl.NumberFormat("es-CL", { minimumFractionDigits: 2 }).format(Number(p.uf.valor))}`} />, al {fecha(p.uf.fecha)}.</p> : null}
                   <dl className={estilos.cifras}>
                     {p.conteos.map((c) => <div key={c.etiqueta}><dt>{c.etiqueta}</dt><dd>{numero(c.valor)}</dd></div>)}
                   </dl>

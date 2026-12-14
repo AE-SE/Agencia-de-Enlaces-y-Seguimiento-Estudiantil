@@ -2,6 +2,17 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-13 (noche: montos en pesos para lectores de pantalla)
+
+**Hecho**: la revisión con TalkBack del PR 487 de Ale (borrador) encontró que «$6.740.000» se anuncia como dólares. Arreglo, en la rama `fix/montos-en-pesos-lector`:
+- `lib/datos/pesos.ts` (`montosParaLectura`) convierte cada monto con «$» a «N pesos», incluidos los tramos del SIES escritos en palabras («2 millones de pesos») y la UF.
+- El componente `app/_componentes/Monto.tsx` muestra el texto visible con `aria-hidden` y, al lado, la versión de lectura con `.soloLectores`, que ahora lleva `user-select: none` para que al copiar no salga duplicado.
+- Se aplica en la ficha (`DatoOficial`, `IngresoTramo`), el explorador, el comparador, la hoja, los beneficios y la UF de transparencia. El texto plano de la hoja (copia y descarga) sigue con «$».
+- Lo escribió el agente escritor; Claude revisó y ajustó «millones de pesos» y «mil millones». Al agente revisor le falló Codex (el modelo configurado no está disponible en la cuenta), así que revisó solo.
+- Verificado en el sitio de muestra (ficha, beneficios y comparador): la vista no cambia y el árbol de accesibilidad dice «pesos». Pasan lint, tipos, tokens y 437 pruebas.
+
+**Pendiente**: Ale repite la prueba con TalkBack en un teléfono, porque falta oír cómo lo lee el motor de voz (RNF-02 en su PR 487).
+
 ## 2026-12-13 (noche: pendientes de Rafael en la Parte II)
 
 **Hecho** (PR 488 a 491 fusionados):
