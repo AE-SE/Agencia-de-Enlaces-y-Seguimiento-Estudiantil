@@ -8,6 +8,7 @@ import { Aviso } from "@/app/_componentes/Aviso";
 import { EspacioPublicitario } from "@/app/_componentes/aviso/EspacioPublicitario";
 import { CabeceraInterior } from "@/app/_componentes/CabeceraInterior";
 import { Enlace } from "@/app/_componentes/Enlace";
+import { Monto } from "@/app/_componentes/Monto";
 import { fechaLarga } from "@/lib/datos/fechas";
 
 import { filtrarBeneficios, ordenarPlazos, plazosPorVigencia, type Beneficio, type EstadoDeHito, type Plazo } from "./beneficios";
@@ -135,7 +136,7 @@ export function BeneficiosCalendario({ beneficios, plazos, admision }: Props) {
                   </div>
                   <div className={estilos.detalleBeneficio}>
                     <div className={estilos.requisitos}><h4>Requisitos</h4><ul>{beneficio.requisitos_simples.map((requisito) => <li key={requisito}>{requisito}</li>)}</ul></div>
-                    <div><h4>Cobertura</h4><p>{beneficio.cobertura.descripcion}</p></div>
+                    <div><h4>Cobertura</h4><p><Monto texto={beneficio.cobertura.descripcion} /></p></div>
                     <div><h4>Cómo postular</h4><p>{beneficio.postulacion}</p></div>
                   </div>
                   <Fuente fuente={beneficio.fuente} url={beneficio.url} fecha={beneficio.fecha_consulta} />

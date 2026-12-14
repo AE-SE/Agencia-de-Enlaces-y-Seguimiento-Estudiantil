@@ -1,5 +1,6 @@
 import { SugerenciaBusqueda } from '@/app/_componentes/SugerenciaBusqueda';
 import { IrAResultados } from '@/app/_componentes/IrAResultados';
+import { Monto } from '@/app/_componentes/Monto';
 import Link from 'next/link';
 import { ArrowUpRight, Columns2, Search, MapPin, CircleAlert } from 'lucide-react';
 
@@ -51,7 +52,7 @@ function DatoClave({ carrera, tipo, titulo, queMide }: { carrera: Carrera; tipo:
   return (
     <div className={estilos.dato} data-sin-dato={!indicador || indicador.valor === null || undefined}>
       <h4>{titulo}</h4>
-      <p className={estilos.valor}>{indicador ? formatoNumero(indicador) : 'Sin datos suficientes'}</p>
+      <p className={estilos.valor}><Monto texto={indicador ? formatoNumero(indicador) : 'Sin datos suficientes'} /></p>
       {indicador && indicador.valor !== null ? (
         <>
           <p>{queMide}</p>
