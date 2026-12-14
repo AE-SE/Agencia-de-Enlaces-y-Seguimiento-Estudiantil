@@ -17,7 +17,7 @@ Las 14 marcas de la encuesta EAEC (10.5, Tabla 10.9a, y 12.1.1) se cerraron el 1
 
 | Sección | Qué falta | Marcas |
 |---|---|---|
-| 13.18 | Prueba del manual de instalación en un computador limpio | 1 |
+| 13.18 | Acreditar la prueba del manual de instalación sin ayuda; la instalación local ya se probó con ayuda | 1 |
 
 ## Cristóbal Rojas (15)
 

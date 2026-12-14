@@ -1,6 +1,6 @@
 # Manual de instalación y despliegue
 
-Propuesta del 6 de diciembre de 2026, basada en los archivos del repositorio. Para quien prepara un entorno local o administra el sitio. Falta que una persona distinta de quien lo escribió lo ejecute en un computador limpio y registre el resultado; no se declara esa prueba realizada.
+Propuesta del 6 de diciembre de 2026, basada en los archivos del repositorio. Para quien prepara un entorno local o administra el sitio. Una persona distinta de quien lo escribió probó la instalación local con ayuda el 14 de diciembre de 2026; el resultado y su alcance se registran al final.
 
 ## 1. Requisitos y copia del proyecto
 
@@ -117,6 +117,7 @@ Registrar commit, entorno, fecha, responsable, ejecución de compilación/despli
 
 | Síntoma | Comprobación |
 |---|---|
+| PowerShell bloquea `npm.ps1` | Usar `npm.cmd` en lugar de `npm` y `npx.cmd` en lugar de `npx` en esa terminal. |
 | `npm` no existe | La instalación de Node debe incluir npm y estar en el PATH de esa terminal. |
 | Pocas carreras | Revisar si está activo `OFERTA_LOCAL`; la muestra es deliberadamente pequeña. |
 | Faltan variables de Supabase | Configurar ambas variables de lectura y reiniciar el servidor, o usar explícitamente el modo local. |
@@ -128,4 +129,6 @@ Registrar commit, entorno, fecha, responsable, ejecución de compilación/despli
 
 ## Registro de la prueba independiente
 
-Quien siga este manual debe anotar fecha, sistema operativo, versiones de Node/npm, commit, modo de datos, paso donde se detiene, mensaje sin secretos y resultado final. Esta evidencia completa la prueba del manual pedida en la tabla 13.27 del Entregable II. Hasta entonces, el manual está documentado, pero su instalación independiente permanece pendiente.
+El 14 de diciembre de 2026 a las 00:21, Alejandro probó la instalación local en Windows 10 con Git 2.56.1, Node 24.22.3, npm 11.19.1 y Python 3.13.17, sobre el commit `5bdccdd` y con la oferta de ejemplo. Pudo abrir y recorrer el sitio; informó que lint, `npm test`, la comprobación de tokens y la compilación pasaron. Recibió ayuda para configurar el modo local, identificar una carrera de ejemplo y usar `npm.cmd` ante la restricción de PowerShell.
+
+**Hallazgo:** la prueba automática de accesibilidad de «Mi meta» (`tests/accesibilidad/meta.spec.ts`) falló al recargar: esperaba una carrera en la lista y recibió una lista vacía. El resultado no permite declarar aprobada esa ejecución de accesibilidad. No se comprobaron en esta prueba la base de Supabase ni el despliegue en Cloudflare. La ejecución sin ayuda que solicita la tabla 13.27 aún no está acreditada.
