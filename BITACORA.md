@@ -6,6 +6,7 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
 **Hecho**: PR 485 fusionado. Horas de Rafael en 8.2.2 y en `calendario-actividad.md`: 212 reconstruidas (43, 55, 33, 31, 25 y 25 por semana). Método elegido por el líder: tiempo activo en Claude Code según los registros locales (`~/.claude/projects`, carpetas del sitio y de `aese-videos`; tramos sin pausas de más de 30 min, hora de Chile; 122 h) más 15 h por semana fuera de la herramienta (90 h). Con umbral de 15 min serían 111 h activas. No cuenta claude.ai ni otros equipos. Marcas: 53; pendientes de Rafael: 22.
 **Pendiente**: con las horas de Cristóbal se cierran 8 marcas de Rafael (8.5.1, 11.2.2, 11.4 y 11.7) y la de Cristóbal en 8.2.2. El script del cálculo quedó en el scratchpad de la sesión (no en el repo).
+PR 486 fusionado. Avisos publicados el 13-dic por encargo del líder: a Cris en el issue 422 (primero sus horas por semana, que puede mandar como seis números en el issue; luego la captura del tablero Kanban, que cierra 8 marcas; luego el resto) y a Ale en el issue 421 (sus 11 marcas, de la más rápida a la más larga, y para el Anexo 10.A cuántos formularios de consentimiento firmados hay y dónde se guardan, sin nombres). Las horas de Ale (93) ya estaban. Plazo de ambos: lunes 14-dic, 18:00.
 
 ## 2026-12-13 (noche: Parte I y Parte II unificadas)
 
