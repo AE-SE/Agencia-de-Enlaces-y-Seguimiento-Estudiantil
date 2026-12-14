@@ -2,6 +2,16 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-14 (madrugada: PR 487 de Ale y «Ver mi meta» en el comparador)
+
+**Hecho**:
+- **PR 487 de Ale fusionado** (`37637ed`, solo documentación): pruebas en Firefox, TalkBack, teléfono a 360 px y pestaña Red; capturas de despliegue con QR del video; manual de usuario T1 a T4 (`docs/manuales/usuario.md`). Hubo dos comentarios de revisión en el PR. Ale corrigió los 7 hallazgos: RNF-02 repetido con TalkBack después del PR 493 (POCO X7 Pro, 13-dic 23:46; dice «pesos» y lee bien los miles, así que se cierra el pendiente de la entrada anterior), 13.8 queda solo con su ejecución de `npm test` (`a412fbc`, 431 pruebas), y el consentimiento se elimina el 2-ene-2027. Firefox 162.0 es la versión estable: la duda de Claude sobre el número estaba equivocada.
+- **«Ver mi meta» invisible en el comparador**, observado por Ale en Firefox con tema claro (RNF-20). Se reprodujo también en Chromium. La regla `.seleccionadas a` de `comparador.module.css`, pensada para «Quitar carrera» sobre la tarjeta oscura, también pintaba de blanco el enlace «Ver mi meta», que va dentro del aviso blanco, y le ganaba a `.enlace` por especificidad. En tema oscuro se alcanzaba a ver porque el aviso es oscuro. Arreglo: las cuatro reglas pasan a `.seleccionadas li > a` (rama `fix/ver-mi-meta-comparador`). Se verificó cambiando el selector en el sitio publicado desde el navegador: «Ver mi meta» queda azul marino sobre blanco en tema claro y «Quitar carrera» sigue blanco, en los dos temas. Prueba nueva en `tests/accesibilidad/comparador.spec.ts`: fija la meta y pasa axe (`color-contrast`) sobre el aviso, en los dos temas. Exige también cero «incompletos», porque axe no da como falla el contraste 1:1 y lo deja como incompleto (`equalRatio`). Sin el arreglo falla solo en tema claro; con el arreglo pasan las 12 pruebas del comparador.
+
+**Pendiente**:
+- RNF-20 en el entregable ya dice que se corrigió en este PR, sin repetir la prueba en Firefox. Si Ale la repite, se anota.
+- En el mismo aviso, `.seleccionadas strong` pone en mayúsculas el título «Éxito: fijaste tu meta». Es solo cosmético y queda sin tocar.
+
 ## 2026-12-13 (noche: montos en pesos para lectores de pantalla)
 
 **Hecho**: la revisión con TalkBack del PR 487 de Ale (borrador) encontró que «$6.740.000» se anuncia como dólares. Arreglo, en la rama `fix/montos-en-pesos-lector`:

@@ -127,6 +127,18 @@ for (const tema of ['light', 'dark'] as const) {
     await expect(tabla.getByRole('heading', { level: 3 })).toHaveCount(FILAS_INDICADORES.length);
     await expect(page.getByText('Sin datos suficientes', { exact: true }).first()).toBeVisible();
   });
+
+  // El aviso de meta es blanco dentro de la tarjeta oscura: «Ver mi meta» no debe heredar el blanco de «Quitar carrera».
+  test(`el aviso de meta fijada se lee en tema ${tema}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: tema, reducedMotion: 'reduce' });
+    await abrirComparacion(page);
+    await page.getByRole('button', { name: 'Fijar como mi meta', exact: true }).first().click();
+    await expect(page.getByRole('link', { name: 'Ver mi meta', exact: true })).toBeVisible();
+    const informe = await new AxeBuilder({ page }).include('[role="status"]').withRules(['color-contrast']).analyze();
+    expect(informe.violations).toEqual([]);
+    // Axe deja el contraste 1:1 (blanco sobre blanco) como «incompleto», no como falla.
+    expect(informe.incomplete).toEqual([]);
+  });
 }
 
 test('los filtros del buscador viajan por GET junto con las carreras elegidas', async ({ browser, baseURL }) => {
