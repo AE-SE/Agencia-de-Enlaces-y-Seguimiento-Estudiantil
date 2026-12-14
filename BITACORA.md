@@ -2,12 +2,28 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-13 (noche: pendientes de Rafael en la Parte II)
+
+**Hecho** (PR 488 a 491 fusionados):
+- **Avisos a Cris y Ale**, publicados por encargo del líder. A Cris, en el issue 422: primero sus horas por semana (puede mandarlas como seis números en el issue), luego la captura del tablero Kanban, que cierra 8 marcas, y luego el resto. A Ale, en el issue 421: sus 11 marcas y, para el Anexo 10.A, cuántos formularios de consentimiento firmados hay y dónde se guardan, sin nombres. Las horas de Ale (93) ya estaban. Plazo de ambos: lunes 14-dic, 18:00.
+- **Reuniones**: hubo reunión semanal, pero sin acta (dato del líder). Se declaró en 9.3.3 y en la Tabla 12.19, que conserva solo la marca de la captura del tablero.
+- **Acta de aceptación (13.14)**: queda como formulario a mano (fecha, sede, observaciones, casillas de declaración, nombre y firma), porque la sesión de cierre es posterior al 17-dic. Se corrigieron en 13.14 las fechas de la medición (decía 30-nov al 4-dic) y el título de la Tabla 13.22.
+- **Fecha del ensayo**: fue antes de la primera sesión del 25-nov (dato del líder). Lo respalda el commit del ensayo (`0e20fc4`, 24-nov 19:26), anterior al de P1 a P3 (`926f9d2`, 24-nov 20:51). Se corrigió 13.14 y se quitó de 10.9 la limitación «sesiones del 25 antes del ensayo del 26».
+
+**Marcas**: 49 (45 datos); Rafael, 18.
+
+**Pendiente**:
+- **Pitch (8)**: el guion no se ha enviado y el ensayo no se ha hecho. El borrador del correo al docente se entregó en el chat.
+- **Correo de `/privacidad` (1)**: el líder creará una casilla del proyecto. Al tenerla: página (versión 2), enlace «Contacto» en el pie de `app/(portal)/layout.tsx`, fila RL-02 y pendientes.
+- **Horas del equipo (8)**: dependen de las horas de Cristóbal.
+- **Anexo 10.A (1)**: la constancia de los consentimientos, pedida a Ale.
+- **Hoja de registro del ensayo**: si dice 26-nov, corregirla. Está fuera del repositorio.
+
 ## 2026-12-13 (noche: horas de Rafael)
 
 **Hecho**: PR 485 fusionado. Horas de Rafael en 8.2.2 y en `calendario-actividad.md`: 212 reconstruidas (43, 55, 33, 31, 25 y 25 por semana). Método elegido por el líder: tiempo activo en Claude Code según los registros locales (`~/.claude/projects`, carpetas del sitio y de `aese-videos`; tramos sin pausas de más de 30 min, hora de Chile; 122 h) más 15 h por semana fuera de la herramienta (90 h). Con umbral de 15 min serían 111 h activas. No cuenta claude.ai ni otros equipos. Marcas: 53; pendientes de Rafael: 22.
 **Pendiente**: con las horas de Cristóbal se cierran 8 marcas de Rafael (8.5.1, 11.2.2, 11.4 y 11.7) y la de Cristóbal en 8.2.2. El script del cálculo quedó en el scratchpad de la sesión (no en el repo).
-PR 486 fusionado. Avisos publicados el 13-dic por encargo del líder: a Cris en el issue 422 (primero sus horas por semana, que puede mandar como seis números en el issue; luego la captura del tablero Kanban, que cierra 8 marcas; luego el resto) y a Ale en el issue 421 (sus 11 marcas, de la más rápida a la más larga, y para el Anexo 10.A cuántos formularios de consentimiento firmados hay y dónde se guardan, sin nombres). Las horas de Ale (93) ya estaban. Plazo de ambos: lunes 14-dic, 18:00.
-**Reuniones (13-dic)**: el líder dice que hubo reunión semanal, pero sin acta. Se declaró en 9.3.3 (nuevo punto: el acta de C1 no se llevó; no hay fechas ni acuerdos registrados) y en la Tabla 12.19, que conserva solo la marca de la captura del tablero de Cristóbal. Sin cambio en el conteo (53): la marca era compartida. **Acta de aceptación (13.14)**: el líder eligió dejarla como formulario a mano (fecha, sede, observaciones, casillas de declaración, nombre y firma), porque la sesión de cierre es posterior al 17-dic, último día de fusión. Cierra 4 marcas (quedan 49; Rafael, 18). Además se corrigieron en 13.14 las fechas de la medición (decía 30-nov al 4-dic) y el título de la Tabla 13.22. **Duda abierta**: 13.14 dice que el ensayo con el código ENSAYO fue el 26-nov y que «la medición se hizo después», pero P1 a P3 son del 25-nov; no se tocó sin dato del líder. **Resuelta el 13-dic**: el líder dice que el ensayo fue antes del 25-nov; lo respalda el commit del ensayo (`0e20fc4`, 24-nov 19:26), anterior al de P1 a P3 (`926f9d2`, 24-nov 20:51). Se corrigió 13.14 y se quitó de la Tabla 10.x de limitaciones la fila «sesiones del 25 antes del ensayo del 26». Si la hoja de registro del ensayo dice 26-nov, hay que corregirla también. Pitch y correo de `/privacidad` siguen abiertos: el guion no se ha enviado, el ensayo no se ha hecho y el líder creará una casilla del proyecto.
+PR 486 fusionado.
 
 ## 2026-12-13 (noche: Parte I y Parte II unificadas)
 
