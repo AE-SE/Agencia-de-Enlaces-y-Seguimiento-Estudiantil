@@ -2,12 +2,12 @@
 
 Estado al 13 de diciembre de 2026 (noche), después de cerrar 18 marcas de Rafael, las 14 de la encuesta y las 14 de entrevistas y horas de Alejandro (PR 479). El PR 487 documenta además las pruebas de Firefox, TalkBack, teléfono físico y red, y las capturas de despliegue. Documento interno del equipo: no se entrega.
 
-Quedan **26 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_II.md). El archivo tiene 30 marcas `[COMPLETAR]`, pero 4 solo explican qué significa la marca. Aquí no van números de línea, porque cambian con cada edición: para ubicar una marca, busca la sección y el texto de la columna «Qué falta».
+Quedan **25 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_II.md). El archivo tiene 29 marcas `[COMPLETAR]`, pero 4 solo explican qué significa la marca. Aquí no van números de línea, porque cambian con cada edición: para ubicar una marca, busca la sección y el texto de la columna «Qué falta».
 
 | Responsable | Marcas | Plazo y encargo |
 |---|---|---|
 | Alejandro Tapia | 1 | PR al lunes 14-dic, 18:00 ([issue 421](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/421)) |
-| Cristóbal Rojas | 14 | PR al lunes 14-dic, 18:00 ([issue 422](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/422)) |
+| Cristóbal Rojas | 13 | PR al lunes 14-dic, 18:00 ([issue 422](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/422)) |
 | Alejandro y Cristóbal | 0 | Autoevaluación final incorporada en 9.9 |
 | Rafael Jaque | 11 | Antes del jueves 17-dic, el último día en que se fusiona |
 
@@ -19,7 +19,7 @@ Las 14 marcas de la encuesta EAEC (10.5, Tabla 10.9a, y 12.1.1) se cerraron el 1
 |---|---|---|
 | 13.18 | Prueba del manual de instalación en un computador limpio | 1 |
 
-## Cristóbal Rojas (14)
+## Cristóbal Rojas (13)
 
 El 13-dic se cerraron 9, por encargo del líder: la lectura de K4 del 13-dic (88 %, 7 de 8 conjuntos vigentes; la empleabilidad del SIES 2025–2026 ya tiene reemplazo) en 9.3.4, 9.7, 11.3 y 11.7, y la fila RF-25 de 13.12.
 
@@ -31,7 +31,6 @@ El 13-dic se cerraron 9, por encargo del líder: la lectura de K4 del 13-dic (88
 | 9.3.4 (K1, L1 y L2, y el párrafo de K1), Anexo 9.B, 12.7, 12.9 y 13.6 (K1) | Captura fechada del tablero Kanban con la fecha planificada y la de cierre de cada tarea, y del historial de pull requests. Una sola captura cierra las ocho marcas (decisión del líder, 13-dic) | 8 |
 | Anexo 9.A | Transcribir el registro de supervisión completo (la Tabla 9.5 trae un extracto de 12 entradas) | 1 |
 | 11.8 | Confirmar el acuerdo de difusión con quienes egresan | 1 |
-| 12.16 | Procedimiento para pedir los consentimientos | 1 |
 
 **Alejandro y Cristóbal:** la autoevaluación final está en [`autoevaluacion-9-9.md`](autoevaluacion-9-9.md).
 
