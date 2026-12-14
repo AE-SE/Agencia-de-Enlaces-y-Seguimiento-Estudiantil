@@ -1017,7 +1017,7 @@ Pendiente, con responsable: lecturas de K1 desde la captura del tablero, K4 y K5
 
 ### Anexos de este capítulo
 
-- **Anexo 9.A.** Registro de supervisión completo (entradas fechadas desde el 3 de noviembre) `[COMPLETAR: transcribir aquí el registro completo; la Tabla 9.5 trae el extracto de 12 entradas; lo trae Cristóbal Rojas]`.
+- **Anexo 9.A.** [Registro de supervisión reconstruido con la tabla 9.5, la bitácora y los PR](anexo-9a-supervision-reconstruida.md). No sustituye el registro original completo: `[COMPLETAR: contrastar y agregar las entradas faltantes del registro original; lo trae Cristóbal Rojas]`.
 - **Anexo 9.B.** Capturas fechadas del tablero Kanban y del historial de pull requests `[COMPLETAR: Cristóbal Rojas]`. Como apoyo hay un [tablero reconstruido el 14 de diciembre](tablero-reconstruido-2026-12-14.md) con el plan y las fusiones documentadas; no sustituye una captura histórica del tablero original.
 
 ---
