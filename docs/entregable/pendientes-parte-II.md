@@ -2,14 +2,14 @@
 
 Estado al 13 de diciembre de 2026 (noche), después de cerrar 18 marcas de Rafael, las 14 de la encuesta y las 14 de entrevistas y horas de Alejandro (PR 479). Documento interno del equipo: no se entrega.
 
-Quedan **50 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_II.md). El archivo tiene 54 marcas `[COMPLETAR]`, pero 4 solo explican qué significa la marca. Aquí no van números de línea, porque cambian con cada edición: para ubicar una marca, busca la sección y el texto de la columna «Qué falta».
+Quedan **49 datos pendientes** en [`Entregable_Parte_II.md`](Entregable_Parte_II.md). El archivo tiene 53 marcas `[COMPLETAR]`, pero 4 solo explican qué significa la marca. Aquí no van números de línea, porque cambian con cada edición: para ubicar una marca, busca la sección y el texto de la columna «Qué falta».
 
 | Responsable | Marcas | Plazo y encargo |
 |---|---|---|
 | Alejandro Tapia | 11 | PR al lunes 14-dic, 18:00 ([issue 421](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/421)) |
 | Cristóbal Rojas | 15 | PR al lunes 14-dic, 18:00 ([issue 422](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/issues/422)) |
 | Alejandro y Cristóbal | 1 | Igual que arriba |
-| Rafael Jaque | 23 | Antes del jueves 17-dic, el último día en que se fusiona |
+| Rafael Jaque | 22 | Antes del jueves 17-dic, el último día en que se fusiona |
 
 ## Alejandro Tapia (11)
 
@@ -42,13 +42,13 @@ El 13-dic se cerraron 9, por encargo del líder: la lectura de K4 del 13-dic (88
 
 **Alejandro y Cristóbal juntos (1):** la autoevaluación final (9.9).
 
-## Rafael Jaque (23)
+## Rafael Jaque (22)
 
-El 13-dic se cerraron 18 con datos del repositorio y respuestas del líder: docente tutor, quién presenta cada lámina, funciones nuevas, aporte de los socios ($30.000 cada uno), informe de muestra «no ejecutado», RL-12 como pendiente de 2027, la fila de RL-02, RL-09 y RL-12 en 13.12, el registro del anunciante, la documentación del código, el resultado por criterio del acta y la marca personal de cada integrante.
+El 13-dic se cerraron 18 con datos del repositorio y respuestas del líder: docente tutor, quién presenta cada lámina, funciones nuevas, aporte de los socios ($30.000 cada uno), informe de muestra «no ejecutado», RL-12 como pendiente de 2027, la fila de RL-02, RL-09 y RL-12 en 13.12, el registro del anunciante, la documentación del código, el resultado por criterio del acta y la marca personal de cada integrante. También se cerraron sus horas en 8.2.2: 212 reconstruidas (tiempo activo en Claude Code en el sitio y los videos, más 15 horas por semana fuera de la herramienta, por decisión del líder).
 
 | Sección | Qué falta | Marcas |
 |---|---|---|
-| 8.2.2, 8.5.1, 11.2.2, 11.4 y 11.7 («Eficiencia») | Horas reales: las suyas y las del total del equipo, su costo en pesos (× $13.120) y la eficiencia por participante. Necesitan también las horas de Alejandro y Cristóbal | 9 |
+| 8.2.2, 8.5.1, 11.2.2, 11.4 y 11.7 («Eficiencia») | Horas reales del total del equipo, su costo en pesos (× $13.120) y la eficiencia por participante. Ya están las de Rafael (212) y Alejandro (93); faltan las de Cristóbal | 8 |
 | 12.9 | Registro de reuniones (va en la misma marca que la captura del tablero de Cristóbal, que la cuenta) | — |
 | 10.11 | Pitch: fecha y medio de envío del guion y tiempo real de cada bloque en el ensayo. El guion para enviar y la hoja de ensayo están en [`pitch/`](pitch/) (13-dic) | 7 |
 | 11.11 | Tiempo ensayado por lámina (la hoja de ensayo de [`pitch/`](pitch/) trae la tabla) | 1 |
@@ -58,7 +58,7 @@ El 13-dic se cerraron 18 con datos del repositorio y respuestas del líder: doce
 
 ## Prioridades
 
-1. **Lo que más rinde.** Las horas reales. No hubo registro de horas en un tablero accesible: cada integrante las reconstruye con [`calendario-actividad.md`](calendario-actividad.md) y el informe las declara como reconstruidas. Las horas reales: 9 marcas de Rafael, más la de cada integrante en 8.2.2, dependen de las horas de los tres.
+1. **Lo que más rinde.** Las horas reales. No hubo registro de horas en un tablero accesible: cada integrante las reconstruye con [`calendario-actividad.md`](calendario-actividad.md) y el informe las declara como reconstruidas. Ya están las de Rafael (212) y Alejandro (93). Con las de Cristóbal se cierran 8 marcas de Rafael y la de Cristóbal en 8.2.2.
 
 ## Cómo volver a contar
 
