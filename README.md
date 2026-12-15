@@ -12,7 +12,7 @@ Una agencia independiente que reúne, explica y deja comparable la información 
 
 **Qué hay publicado hoy (26 de noviembre de 2026):** portada, explorador de carreras con buscador y filtros, ficha de cada carrera (empleabilidad, ingreso, retención, continuidad, duración formal y real, arancel, costo del primer año, vacantes, puntaje de corte, ponderaciones del DEMRE y acreditación, cada dato con fuente y fecha), comparador, hoja de decisión imprimible, simulador de puntaje, beneficios con su calendario, guía del FUAS, explorador de ocupaciones, mapa de carreras por región, preguntas frecuentes con glosario, meta y hasta dos preferencias (tres carreras en total) con alternativas cercanas y próximos plazos, comparaciones de empleabilidad en la ficha, calendario de admisión, la página «Quiénes somos» y un espacio publicitario sin anunciante ([ADR 0040](docs/decisiones/0040-avisos-de-servicios-educativos.md)). Estado al día de cada tarea en [`docs/plan.md`](docs/plan.md).
 
-Alcance, problema y fuentes: [`docs/entregable/Entregable_Parte_I.md`](docs/entregable/Entregable_Parte_I.md). Decisión vigente: [ADR 0032](docs/decisiones/0032-agencia-independiente-y-publico-egresado.md). La cuenta con correo, el asistente, las noticias, el tablero de transparencia y los informes están diseñados y no son parte de la entrega del 19 de diciembre de 2026.
+Alcance y decisión vigente: [ADR 0032](docs/decisiones/0032-agencia-independiente-y-publico-egresado.md). La cuenta con correo, el asistente, las noticias, el tablero de transparencia y los informes están diseñados y no son parte de la entrega del 19 de diciembre de 2026.
 
 ## Para el equipo
 
