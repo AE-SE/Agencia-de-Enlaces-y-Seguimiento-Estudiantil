@@ -2,6 +2,19 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-14 (noche: PR 496 y 497 de Ale)
+
+**Hecho**: revisados y fusionados los dos PR de Ale (squash, con bypass porque el último push fue de Claude).
+- **PR 497** (`53b7064`): 120 horas estimadas de Cristóbal (12, 16, 18, 26, 28 y 20), que Alejandro informó; equipo 425 h, $5.576.000 en horas valorizadas (Tabla 11.7, +$1.826.623 frente al total presupuestado, con la salvedad de que se comparan períodos distintos). Se contrastaron las cuentas, las fechas de fusión de los 19 PR y las fechas del plan. Arreglos de Claude en la rama: la autoevaluación final pasó a 9.9 y los anexos a las Tablas 9.23 (15 hechos de supervisión) y 9.24 (tareas N1 a N19 reconstruidas), porque el entregable no remite a archivos `.md` ni a la bitácora; se borraron los tres archivos sueltos. La fila del consentimiento de la Tabla 12.34 volvió a ser una marca: el texto de Ale describía cómo el equipo y el docente piden las hojas, y la columna pregunta cómo una persona participante pide que se borren sus datos. El error venía de cómo estaba escrito el pendiente.
+- **PR 496** (`2c0bf21`): prueba local del manual de instalación de Ale (Windows 10, commit `5bdccdd`, con ayuda solo para `npm.cmd`). La marca de 13.18 sigue abierta (falta la prueba sin ayuda). El bloqueo de `npm.ps1` es la política de ejecución de PowerShell, no la antigüedad del equipo.
+- **PR 498** (`9c56b1d`): la falla de «Mi meta» que tuvo Ale era de la prueba. `tests/accesibilidad/meta.spec.ts` leía la lista con `allInnerTexts()` justo después de `page.reload()`, sin esperar, y en un equipo lento la encontraba vacía. Ahora cada lectura espera la lista y las comparaciones usan `toHaveText`: 12 de 12 pasan en local y los 7 checks de GitHub están en verde. Claude es autor; el líder pidió revisarlo y fusionarlo con admin. Queda una espera fija de 600 ms en `fijarEnComparador`, que no ha fallado.
+
+**Marcas**: 30 (26 datos); Cris 14, Rafael 11, Ale 1.
+
+**Pendiente**:
+- Cris confirma sus 120 horas en el issue 422 (pedido en el PR 497).
+- Tabla 12.34: decidir cómo pide una persona participante que se borren sus datos de la medición antes del 2-ene (a quién, medio, plazo). Lo puede decidir el líder directamente.
+
 ## 2026-12-14 (madrugada: PR 487 de Ale y «Ver mi meta» en el comparador)
 
 **Hecho**:
