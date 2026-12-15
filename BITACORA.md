@@ -2,6 +2,19 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-15 (revisión de PR y aportes de Cris al entregable)
+
+**Hecho**:
+- **Revisión de PR de Cris y Ale**: no hay nada que fusionar. Ale no tiene PR abiertos. Los 6 de Cris (416, 384, 385, 380, 409, 382) siguen en borrador, sin commits desde el 8-dic; el 380 y el 382 chocan con `main`, y el 382 aún toca el entregable, que ya no está en git.
+- **Aviso a Cris en el issue 422**, a pedido del líder: sacar de su copia privada de originales las dos bases de matrícula (una trae un registro por estudiante y la otra se revisó con la indicación de no guardarla en un repositorio) y crearla de nuevo, porque borrarlas deja el historial; pasar las huellas al registro con el PR 380; quitar el entregable del 382.
+- **Aportes de Cris en el entregable local** (11 marcas; quedan 19): tablero e historial de PR reconstruidos (Anexo 9.B, Figuras 9.B.1 y 9.B.2), huellas SHA-256 de 12 de las 15 descargas (Tabla 13.26a), consulta al SIES del 15-dic sin respuesta (RL-09) y retención de la copia compartida (13.17). Se contrastaron las 20 fechas de fusión con GitHub y 6 huellas con la copia local del líder: coinciden. La huella del PDF del DEMRE es la de la edición del 13-nov (bajada el 24-nov), no la del 3-nov.
+
+**Pendiente**:
+- 13.17 ya dice 10 originales sin las matrículas: comprobar que Cris rehízo su copia así; si no, corregir el texto.
+- Las huellas llegan a `datos/registro_descargas.md` con el PR 380.
+- Si el SIES responde antes del 17-dic, actualizar RL-09 (12.5, Tablas 12.12 y 13.18).
+- A Cris le quedan 3 marcas (Anexo 9.A, 12.16 y 11.8); a Ale, 1 (13.18).
+
 ## 2026-12-14 (noche: los entregables salen de git)
 
 **Hecho**: por decisión del líder, `docs/entregable/` y `docs/capturas/entregable-ii-2026-12-13/` dejan de versionarse (PR 500): salen del índice y van a `.gitignore`. Desde ahora viven solo en el equipo del líder. No se reescribe el historial: las versiones hasta el 14-dic siguen en él y en los forks del equipo. El README deja de enlazar la Parte I. Antes se hizo un respaldo fuera del repositorio.
