@@ -7,8 +7,8 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 **Hecho**: por decisión del líder, `docs/entregable/` y `docs/capturas/entregable-ii-2026-12-13/` dejan de versionarse (PR 500): salen del índice y van a `.gitignore`. Desde ahora viven solo en el equipo del líder. No se reescribe el historial: las versiones hasta el 14-dic siguen en él y en los forks del equipo. El README deja de enlazar la Parte I. Respaldo previo en `C:\Users\rafit\Documents\Respaldo-entregables-AESE-2026-12-14`, fuera del repositorio.
 
 **Pendiente**:
-- Los aportes que faltan (Cris 14 marcas, Ale 1) llegan por los issues 421 y 422, y el líder los pega en local. Los PR 382 y 387 de Cris (borradores) editan el Entregable II: hay que cerrarlos o pedir que manden el contenido por el issue.
-- Siguen enlaces rotos a `docs/entregable/` en documentos internos (`docs/equipo/`, `docs/plan.md` y otros); no se tocaron.
+- Los aportes que faltan (Cris 14 marcas, Ale 1) llegan como comentarios en los issues 421 y 422 (avisados el 14-dic), y el líder los pega en local. El PR 387 de Cris se cerró. El 382 sigue abierto por el informe C13: Cris tiene que sacarle el cambio a `Entregable_Parte_II.md` antes de fusionarlo. Lo que ambos aportaban al Entregable II quedó en la copia local.
+- Enlaces: los 13 que apuntaban a la Parte I quedaron como texto «Entregable Parte I», sin enlace.
 - La copia local ya no tiene historial en git: conviene respaldarla aparte (por ejemplo, en la nube).
 
 ## 2026-12-14 (noche: PR 496 y 497 de Ale)

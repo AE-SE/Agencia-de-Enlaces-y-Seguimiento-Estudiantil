@@ -2,7 +2,7 @@
 
 Entrega: **19 de diciembre de 2026**. Un solo producto con tres entregables: sitio público para personas que egresan de 4.º medio, medición con personas reales y entrega académica. Hasta esa fecha es un proyecto de título sin entidad jurídica; la sociedad por acciones (SpA) se constituye en 2027.
 
-Idea vigente desde el 13 de noviembre: [ADR 0032](decisiones/0032-agencia-independiente-y-publico-egresado.md) y [`entregable/Entregable_Parte_I.md`](entregable/Entregable_Parte_I.md). Cómo se llegó a ella y qué cambió: [`plan-giro-agencia-independiente.md`](plan-giro-agencia-independiente.md).
+Idea vigente desde el 13 de noviembre: [ADR 0032](decisiones/0032-agencia-independiente-y-publico-egresado.md) y Entregable Parte I. Cómo se llegó a ella y qué cambió: [`plan-giro-agencia-independiente.md`](plan-giro-agencia-independiente.md).
 
 ## Calendario
 

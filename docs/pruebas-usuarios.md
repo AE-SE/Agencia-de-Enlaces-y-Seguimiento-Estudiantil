@@ -1,6 +1,6 @@
 # Medición con personas: protocolo y registro
 
-Estado (13 de noviembre de 2026): **preparación**. La medición se aplica del **30 de noviembre al 4 de diciembre de 2026**; sus resultados están pendientes. Este documento es el protocolo de la medición descrita en el [Entregable Parte I](entregable/Entregable_Parte_I.md) (punto 2.3.2, Tablas 3.3 y 3.10 y Anexo 3.A). Reemplaza al guion anterior, pensado para estudiantes de liceo y profesionales de colegios, que ya no corresponde ([ADR 0032](decisiones/0032-agencia-independiente-y-publico-egresado.md)).
+Estado (13 de noviembre de 2026): **preparación**. La medición se aplica del **30 de noviembre al 4 de diciembre de 2026**; sus resultados están pendientes. Este documento es el protocolo de la medición descrita en el Entregable Parte I (punto 2.3.2, Tablas 3.3 y 3.10 y Anexo 3.A). Reemplaza al guion anterior, pensado para estudiantes de liceo y profesionales de colegios, que ya no corresponde ([ADR 0032](decisiones/0032-agencia-independiente-y-publico-egresado.md)).
 
 Responsables: Alejandro escribe la hoja de registro y la aplica (N13 y N15 de [`plan.md`](plan.md)); Cristóbal entrega la lista fija de pares carrera–institución (N5) y aplica con él; Rafael consigue a las 10 personas (N14), aprueba el protocolo y se ocupa de cualquier señal de riesgo (sección «Si aparece una señal de riesgo»).
 
