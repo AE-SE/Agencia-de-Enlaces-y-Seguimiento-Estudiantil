@@ -79,7 +79,7 @@ En total: 26 días con actividad, 361 commits, 76 pull requests abiertos, 0 revi
 | lun 7-dic al dom 13-dic | 2 de 7 | 11 | 2 | 0 | 0 | 20 | |
 | **Total** | | | | | | **120** | |
 
-Horas estimadas entregadas por Alejandro el 14 de diciembre de 2026: incluyen desarrollo, investigación, documentación, pruebas de usuarios, correcciones y gestión de PR. No se informó un desglose semanal de actividades fuera de GitHub.
+Horas estimadas por Cristóbal, que Alejandro informó el 14 de diciembre de 2026: incluyen desarrollo, investigación, documentación, pruebas de usuarios, correcciones y gestión de PR. No se informó un desglose semanal de actividades fuera de GitHub.
 
 <details><summary>Detalle por día</summary>
 
