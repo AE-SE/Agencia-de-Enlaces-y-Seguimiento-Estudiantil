@@ -9,11 +9,16 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 - **Aviso a Cris en el issue 422**, a pedido del líder: sacar de su copia privada de originales las dos bases de matrícula (una trae un registro por estudiante y la otra se revisó con la indicación de no guardarla en un repositorio) y crearla de nuevo, porque borrarlas deja el historial; pasar las huellas al registro con el PR 380; quitar el entregable del 382.
 - **Aportes de Cris en el entregable local** (11 marcas; quedan 19): tablero e historial de PR reconstruidos (Anexo 9.B, Figuras 9.B.1 y 9.B.2), huellas SHA-256 de 12 de las 15 descargas (Tabla 13.26a), consulta al SIES del 15-dic sin respuesta (RL-09) y retención de la copia compartida (13.17). Se contrastaron las 20 fechas de fusión con GitHub y 6 huellas con la copia local del líder: coinciden. La huella del PDF del DEMRE es la de la edición del 13-nov (bajada el 24-nov), no la del 3-nov.
 
+- **Avisos a Cris (issue 422) y Ale (issue 421)** con lo que les falta, plazo jueves 17-dic. A Cris: Anexo 9.A, borrado de datos de la medición (12.16) y acuerdo de difusión (11.8). A Ale: prueba del manual sin ayuda (13.18) y cuántos consentimientos firmados hay y dónde están (Anexo 10.A).
+- **Marcas de Rafael (11), cerradas por encargo del líder** con lo que hay al día y estimaciones rotuladas; quedan 8 marcas, 4 de ellas datos. No se inventaron hechos que aún no ocurren: el guion «aún no se envía», la presentación «no se ha ensayado» y RL-02 «sin canal de contacto». Estimado: tiempos del pitch por bloque contando palabras dichas a 2,2-2,5 por segundo (total 102-116 s; **el cierre, 21-24 s, se pasa de su objetivo de 20 s**); eficiencia de 11.4 con sesiones de unos 35 min (supuesto), $7.700 a $15.300 por participante en horas valorizadas y $0 en dinero; Anexo 10.A con 10 formularios en papel, pendiente de que Ale confirme. Se corrigió la celda del bloque 5 de la Tabla 10.14, que ponía resultados en la columna de tiempo. `pendientes-parte-II.md` lista cada estimación y el dato que la reemplaza.
+
 **Pendiente**:
+- Ensayar el pitch cronometrado: reemplaza 8 estimaciones (7 celdas de la Tabla 10.14 y 11.11) y dice si hay que acortar el cierre. Enviar el guion al docente y anotar fecha y medio.
 - 13.17 ya dice 10 originales sin las matrículas: comprobar que Cris rehízo su copia así; si no, corregir el texto.
 - Las huellas llegan a `datos/registro_descargas.md` con el PR 380.
 - Si el SIES responde antes del 17-dic, actualizar RL-09 (12.5, Tablas 12.12 y 13.18).
-- A Cris le quedan 3 marcas (Anexo 9.A, 12.16 y 11.8); a Ale, 1 (13.18).
+- A Cris le quedan 3 marcas (Anexo 9.A, 12.16 y 11.8); a Ale, 1 (13.18), más confirmar el Anexo 10.A.
+- RL-02: crear la casilla del proyecto para `/privacidad`.
 
 ## 2026-12-14 (noche: los entregables salen de git)
 
