@@ -20,6 +20,33 @@ Los archivos originales se guardan en `datos/crudos/` y no se suben al repositor
 | `ArchivoD_Adm2026REG.csv` | Datos abiertos DEMRE | https://portal-transparencia.demre.cl/portal-base-datos | 2026-11-17 | Admisión 2026 | «Archivo D» (postulación y selección), con el nombre que usa `datos/generar_lotes_corte.py`; 12,6 MB, 1.686.689 filas: una por preferencia de cada postulante anónimo, con estado, tipo y puntaje ponderado. Se bajó el mismo día que las «Estadísticas de Selección» (88 KB), con permiso del líder, desde el mismo portal de URL firmada temporal. Con ambos se calcula el puntaje de la última persona seleccionada por la vía regular (elaboración propia, lote 13); el detalle está en `docs/datos/diccionario.md` («Puntaje de corte») y en `docs/fuentes.md` (registro del 2026-11-17). Contiene datos por postulante: solo se agrega por carrera, sin identificar a nadie ni publicar grupos de menos de 8 personas. |
 | `Matricula_2007_2026_WEB_10_07_2026.zip` (contiene un RAR y dentro un CSV) | SIES / Mi Futuro | https://www.mifuturo.cl/wp-content/uploads/2026/07/Matricula_2007_2026_WEB_10_07_2026.zip (enlace de «Base Matrícula Histórica 2007 – 2026», página https://www.mifuturo.cl/bases-de-datos-de-matriculados/) | 2026-11-10 | 2007-2026 | Archivo agregado por año, institución, sede y carrera; no trae datos por estudiante. La página pide inicio de sesión; el archivo se bajó directo, sin cuenta. Alimenta `datos/pronosticos/nombres_celdas.py` y reproduce la validación de `datos/pronosticos/entrada_carrera_sede.py` (11,9 %). Términos de uso: revisados legalmente el 2026-11-10 y confirmados por el líder. No se guarda en el repositorio. |
 
+## Archivos contrastados para el control de vigencia K4
+
+Control parcial del 1 de diciembre de 2026. Las huellas identifican las copias consultadas. Para medir K4 hay que comprobar además qué versión de cada conjunto está publicada en producción.
+
+| Archivo | Período | SHA-256 | Evidencia y alcance |
+|---|---|---|---|
+| Buscador de Empleabilidad e Ingresos, SIES | 2025–2026 | `d55d54ebf7c2cc471ec9d3bd370b4219d0dfa0558771058746cef20ec4a5b474` | El contraste de la muestra con el archivo está registrado en el [registro de trazabilidad C12](../docs/datos/revision-trazabilidad-2026-12-01.md). |
+| Oferta Académica, SIES | 2026 | `6fd87f38d53747752d46ebb1f1bfda532c157297b1f1bc23b267887e46e87d56` | [Mi Futuro](https://www.mifuturo.cl/bases-de-datos-de-oferta-academica/) lista la edición 2026. Esta base sirve de contraste y su publicación no acredita la versión de Matrícula 2026 cargada en el sitio. |
+| Oferta Definitiva de Carreras, Vacantes y Ponderaciones, DEMRE | Admisión 2027 | `cb272c0bdad3b352278a89e107f3f8eec712e7740cd0cbf7d005830f42d4b355` | PDF descargado del enlace de la [publicación oficial](https://demre.cl/publicaciones/2027/2027-26-09-24-oferta-carreras-vacantes-ponderaciones-p2027). La huella coincide con el prefijo y el sufijo anotados el 24 de noviembre. Es la edición del 13 de noviembre, que `cargar_demre.py` lee desde el 12 de diciembre (ver la fila del PDF más arriba). Los datos del sitio salieron de la edición del 10 de noviembre; la del 13 no cambió vacantes, ponderaciones ni puntajes en las filas comunes (`docs/datos/restauracion-prueba-2026-12-12.md`, «Hallazgos»). |
+
+### Conjuntos que requieren contraste para K4
+
+El [diccionario de datos](../docs/datos/diccionario.md) y la tabla de cobertura de este registro identifican las siguientes familias para iniciar el inventario. La lista es una base de revisión, no acredita por sí sola qué conjuntos están activos en producción.
+
+| Familia | Fuente documentada | Comprobación pendiente en producción |
+|---|---|---|
+| Oferta, arancel y matrícula | Matrícula en Educación Superior 2026, Mineduc | Identificar la carga activa, su fecha y huella, y compararlas con la publicación oficial vigente. |
+| Empleabilidad, ingresos, duración real y comparaciones | Buscador SIES 2025–2026 | Relacionar la carga activa con su archivo original y comprobar la edición oficial vigente. Las comparaciones se calculan a partir de este conjunto. |
+| Vacantes y ponderaciones | Oferta Definitiva DEMRE, Admisión 2027 | Identificar lote aplicado y proceso publicado, y contrastarlos con la oferta oficial vigente. |
+| Estadísticas de selección | Datos abiertos DEMRE, Admisión 2026 | Identificar la carga activa y contrastar el período y la definición del indicador con la fuente. |
+| Ocupaciones | O*NET 31.0 y taxonomía en español | Confirmar qué versiones están publicadas y contrastar cada archivo con la edición que corresponda. |
+| Beneficios y plazos | Fuentes oficiales registradas en [fuentes](../docs/fuentes.md) | Identificar los datos y procesos publicados y comprobar sus fuentes y vigencias. |
+
+La jefatura aplica los lotes en producción y debe aportar el identificador o registro de cada carga; la persona responsable de datos realiza el contraste con la fuente. No se cuenta ningún conjunto como vigente sin ambas evidencias.
+
+La lectura global de K4 queda sin dato hasta contar con un inventario de conjuntos publicados y comprobar, para cada uno, la versión de la carga activa frente a la publicación oficial vigente. Una descarga de referencia o una muestra de fichas no basta para calcular ese porcentaje.
+
 ## Pendiente de fuente
 
 No se encontró una base oficial del DEMRE que publique literalmente el “puntaje de corte del último matriculado” para la Admisión 2026. La base descargada usa otra definición: promedio de pruebas obligatorias del último seleccionado. No se debe mostrar como puntaje de corte ni mezclar ambos indicadores sin confirmación del líder y una fuente oficial equivalente.
