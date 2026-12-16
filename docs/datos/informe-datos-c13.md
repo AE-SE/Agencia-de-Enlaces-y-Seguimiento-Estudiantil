@@ -1,6 +1,6 @@
 # C13 · Informe de datos para el entregable
 
-**Borrador actualizado el 5 de diciembre de 2026.** No constituye el informe final ni acredita el cumplimiento total de I-OE1a. Se completará con la revisión del 11 de diciembre y las correcciones aprobadas.
+**Borrador actualizado el 5 de diciembre de 2026.** No constituye el informe final ni acredita el cumplimiento total de I-OE1a. La segunda pasada programada para el 11 de diciembre se adelantó al 4 de diciembre (sección «Segunda muestra adelantada»); al 15 de diciembre no hay otra pasada registrada en el repositorio. Faltan las correcciones aprobadas y la revisión independiente.
 
 ## Objetivo y alcance
 
@@ -58,13 +58,15 @@ El 4 de diciembre se seleccionaron 30 posiciones únicas sobre las 8.662 carrera
 - Coincidieron las ponderaciones, mínimos y cupos de las cinco fichas que los mostraban con la oferta DEMRE 2027, y los 30 conteos de matrícula con Datos Abiertos Mineduc 2026. El estado de acreditación coincide con esa fuente histórica, sin verificar su vigencia actual ante la CNA.
 - Los rangos, medianas y promedios por área de 17 comparaciones reproducen los cálculos del proyecto; esto no valida independientemente el método.
 
-La consulta adelantada no describe el estado del 11 de diciembre. Faltan controles y revisión independiente.
+Los resultados describen el sitio consultado el 4 de diciembre. Faltan controles y revisión independiente.
 
 ## Puntajes de corte: discrepancias pendientes
 
 En las dos muestras se revisaron diez cortes visibles con archivos de Datos abiertos DEMRE descargados el 5 de diciembre. En siete, el mínimo calculado reproduce la cifra publicada, pero el número de seleccionados no coincide con la estadística oficial. Los otros tres cumplen ambos controles. El detalle y el método están en el [registro de la segunda pasada](segunda-pasada-c12-2026-12-04.md#contraste-de-cortes-demre--5-de-diciembre).
 
 En el conjunto de 2.147 carreras con seleccionados oficiales, la combinación de archivos descargada el 5 de diciembre produce 1.030 recuentos coincidentes y 1.117 diferentes. La carga histórica del [PR #248](https://github.com/AE-SE/Agencia-de-Enlaces-y-Seguimiento-Estudiantil/pull/248) registró 1.650 y 497, respectivamente. No se conservaron las huellas de los archivos originales, por lo que no se sabe si son las mismas versiones. Estos resultados no permiten estimar cuántos cortes publicados están afectados ni concluir que la carga original sea incorrecta.
+
+La carga solo publica un corte cuando el número de seleccionados del archivo coincide con la estadística oficial ([`datos/generar_lotes_corte.py`](../../datos/generar_lotes_corte.py)). Las 497 carreras que no coincidían quedaron sin cifra y con el motivo a la vista: el DEMRE quita registros de sus datos abiertos para proteger la identidad de las personas. Por eso los siete cortes de la muestra coincidían en la carga del 17 de noviembre; la diferencia aparece con los archivos descargados el 5 de diciembre.
 
 ## Datos no disponibles y limitaciones
 
@@ -75,7 +77,7 @@ La primera muestra no incluyó las 14 fichas de la última página y no cubrió 
 ## Pendientes para el cierre
 
 1. Completar el contraste de los indicadores y cruces que aún faltan en C12, incluidas las nueve correspondencias SIES no resueltas, y registrar valores, ubicación, períodos y tratamiento.
-2. Completar la segunda pasada prevista para el 11 de diciembre con una selección que incluya todo el listado y documentar el procedimiento.
+2. Si se hace otra pasada, sortearla sobre todo el listado y documentar el procedimiento, como en la segunda muestra.
 3. Verificar en el sitio publicado las correcciones aprobadas y dejar evidencia de los hallazgos y su estado.
 4. Incorporar al informe final los resultados reales de la segunda pasada y la revisión independiente. No atribuir un resultado global de 100 % antes de contar con las comprobaciones.
 5. Recuperar los archivos DEMRE originales o el informe agregado por carrera, y contrastar la carga publicada antes de decidir el tratamiento de los cortes.
