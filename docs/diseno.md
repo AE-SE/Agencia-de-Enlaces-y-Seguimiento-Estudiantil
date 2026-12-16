@@ -295,11 +295,11 @@ Su ruta se crea temporalmente, se retira junto con su tipo generado y queda fuer
 La ficha de carrera integra esta cabecera y conserva las fuentes de cada indicador.
 
 **Todas las páginas interiores la usan** (carreras, ficha, comparador, beneficios,
-simulador, FUAS, preguntas, Quiénes somos, hoja, meta, ocupaciones y mapa), para que la persona reconozca
+simulador, FUAS, preguntas, Quiénes somos, transparencia, hoja, meta, ocupaciones y mapa), para que la persona reconozca
 dónde está con el mismo recorrido en todo el portal. El recorrido no suma paradas:
 una página que no es parada se cuelga de su **parada madre**, que lleva el tren y
 `aria-current="true"` (no `"page"`, porque no es esa página): ocupaciones y mapa →
-Carreras; hoja y meta → Comparador; simulador y FUAS → Beneficios. Preguntas y Quiénes somos no son parte de
+Carreras; hoja y meta → Comparador; simulador y FUAS → Beneficios. Preguntas, Quiénes somos y Transparencia no son parte de
 la trayectoria: no marcan parada ni muestra el indicador de estación. La estación del
 indicador sale de un mapa explícito en `CabeceraInterior.tsx`, no de la ruta.
 
@@ -322,7 +322,7 @@ Las capturas producidas por las pruebas usan datos de muestra.
 
 Las ponderaciones para postular se muestran como lista de definiciones, no como tabla: a 360 px con el texto al 200 % dos columnas no caben y desbordaban la tarjeta. El nombre del factor se ajusta en líneas y el porcentaje, en `--fuente-cifras`, queda siempre a la derecha. Solo aparecen los factores que aportan; «Historia y Ciencias Sociales, o Ciencias» cuenta una vez y explica que se usa la prueba de mayor puntaje. Una carrera sin ponderaciones cargadas dice «Sin datos suficientes» y el motivo, como el resto de las tarjetas.
 
-La acreditación se explica según su estado: «7 años» con las fechas de inicio y término, «No acreditada» o «Bajo tutela». Siempre dice a qué fecha corresponde la situación y enlaza la CNA, porque cambia. Si la fecha de término ya pasó, el titular dice «Terminada» y un aviso en negrita lo repite: no se deja un número grande que dé a entender que sigue vigente.
+La acreditación se explica según su estado: «7 años» con las fechas de inicio y término, «No acreditada», «Bajo tutela» o «En renovación». Siempre dice su período y su fuente, y enlaza la CNA, porque cambia. «En renovación» es lo que la CNA publica como «acreditada (en proceso)»: la institución inició su renovación a tiempo y la Ley 20.129 (artículo 16 bis) la mantiene acreditada hasta la decisión; la tarjeta lo explica y enlaza la ley, sin años ni fechas porque la CNA no los publica. Si la fecha de término ya pasó, el titular dice «Por confirmar» y un aviso en negrita pide confirmarla en la CNA. Antes decía «Terminada», pero el 12-dic-2026 las 21 instituciones con la fecha ya pasada en la matrícula 2026 seguían acreditadas según la CNA: una fecha pasada no prueba que la acreditación terminó.
 
 El puntaje de corte dice qué mide («Puntaje ponderado de la última persona seleccionada por la vía regular») y que es «Elaboración propia con Datos abiertos DEMRE 2026», porque lo calculamos nosotros y la fuente lo exige. Si no se puede asegurar el número, la tarjeta explica por qué en vez de mostrarlo: el DEMRE quita registros de sus datos abiertos, o la carrera tuvo menos de 8 seleccionados. Las carreras fuera del sistema de admisión del DEMRE dicen que el DEMRE solo publica datos de las suyas. «Bajo tutela» no se presenta como falta de calidad: se dice lo que informa Mineduc y, en un centro de formación técnica, lo que establece la Ley 20.910.
 
@@ -353,6 +353,10 @@ Cada carrera elegida es una tarjeta con los colores de marca, igual que el bloqu
 ### Cabecera y tarjetas del comparador
 
 El comparador usa la cabecera compartida (`CabeceraInterior`), igual que el explorador y la ficha: la persona reconoce el recorrido en todo el portal. Las carreras elegidas son tarjetas con el nombre en negrita y la institución y la sede debajo, con un ícono junto a «Quitar carrera» y a «Buscar»: el ícono acompaña al texto, nunca lo reemplaza. Una celda sin dato lleva borde discontinuo además del texto «Sin datos suficientes», para no transmitir la ausencia solo con color. En escritorio, la tabla usa una cuadrícula de una cuarta parte para la etiqueta y tres cuartas para las celdas, y la cabecera de carreras sigue esa misma cuadrícula (margen de 25 %). El HTML va en minúsculas para los lectores de pantalla; la mayúscula de los nombres es solo visual.
+
+### Comparador en teléfono: dos columnas
+
+En teléfono, la tabla muestra dos carreras lado a lado; con tres elegidas, un grupo de opciones («Elige dos carreras para comparar») decide cuáles se ven, sin JavaScript (`:has()` sobre el botón de opción marcado). En escritorio se ven las tres. Cada opción lleva el nombre de la carrera y su institución, porque el uso principal es comparar la misma carrera en dos instituciones. Cuando el contenedor baja de 20em (por ejemplo, 360 px con el texto al 200 %), dos columnas ya no dejan ancho útil y la comparación vuelve a un bloque por carrera, para cumplir el reflujo (WCAG 2.2, criterio 1.4.10). Justificación: en la medición con personas se pidió ver la comparación lado a lado ([resultados](medicion-usuarios.md)); un bloque por carrera obligaba a recordar el dato de la primera al leer la segunda.
 
 ### Secciones del comparador
 

@@ -17,8 +17,8 @@ base = sies.base
 
 
 def sin_freno(sentencias):
-    """Las sentencias de datos del lote, sin la transacción ni el freno de período (se prueban aparte)."""
-    return [s for s in sentencias if s not in ("begin;", "commit;") and not s.startswith("do $$")]
+    """Las sentencias de datos del lote, sin la transacción, el borrado previo ni el freno de período (se prueban aparte)."""
+    return [s for s in sentencias if s not in ("begin;", "commit;") and not s.startswith(("do $$", "delete from"))]
 
 def fila(**cambios):
     f = {
@@ -59,6 +59,21 @@ def fila(**cambios):
 class LotesSiesTest(unittest.TestCase):
     def construir(self, filas):
         return sies.construir(filas)
+
+    def test_cada_lote_borra_solo_su_fuente_antes_de_insertar_y_dentro_de_la_transaccion(self):
+        lotes, _ = self.construir([fila()])
+        fuente = "fuente_id = (select id from fuente where organismo = 'SIES, Mineduc' and nombre = 'Buscador de Empleabilidad e Ingresos (Mi Futuro)')"
+        for nombre, tabla in (("07_indicadores_sies", "indicador"), ("08_ingresos_sies", "tramo_ingreso_sies")):
+            lote = lotes[nombre]
+            self.assertEqual(lote[0], "begin;")
+            self.assertTrue(lote[1].startswith(f"delete from {tabla} where {fuente}"), lote[1])
+            self.assertTrue(lote[2].startswith(("insert into fuente", f"insert into {tabla}")))
+            self.assertEqual(lote[-1], "commit;")
+        # En indicador solo se borran los tipos que carga el SIES.
+        for tipo in ("retencion_1er_anio", "empleabilidad_1er_anio", "empleabilidad_2do_anio", "continuidad_estudios", "duracion_real_semestres"):
+            self.assertIn(f"'{tipo}'", lotes["07_indicadores_sies"][1])
+        # La fila de la fuente queda con la URL nueva (upsert).
+        self.assertIn("do update set url = excluded.url", lotes["07_indicadores_sies"][2])
 
     def test_indicadores_y_tramos_llevan_freno_de_periodo(self):
         lotes, _ = self.construir([fila()])

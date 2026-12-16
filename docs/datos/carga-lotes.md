@@ -188,7 +188,11 @@ python datos/generar_lotes_sies.py
 
 Salida en `datos/procesados/lotes/`: `07_indicadores_sies.sql` (fuente y cinco indicadores por carrera genérica) y `08_ingresos_sies.sql` (tramo de ingreso al 4.º año), más `informe_sies.json`.
 
-Resultado esperado del informe: 3.205 carreras genéricas, 1.590 con cruce SIES, 7.950 indicadores, 1.590 tramos y 1.615 sin cruce SIES (no se les asigna nada).
+Resultado esperado del informe (Buscador 2026-2027, descargado el 13-dic-2026): 3.205 carreras genéricas, 1.668 con cruce SIES (28 con nota de traspaso, ADR 0038), 8.340 indicadores (775 sin dato, con su motivo), 1.668 tramos (589 sin dato) y 1.537 sin cruce SIES (no se les asigna nada).
+
+`generar_lotes_sies.py` lee `carga.csv`. Si cambia `empleabilidad.csv`, regenera antes `carga.csv` con `datos/preparar_carga.py`.
+
+**Cada lote borra y carga.** Por decisión del líder del 13-dic-2026 («borrar y cargar»), `07_indicadores_sies.sql` y `08_ingresos_sies.sql` empiezan, dentro de su transacción y antes de los inserts, borrando solo las filas de la fuente `SIES, Mineduc` / `Buscador de Empleabilidad e Ingresos (Mi Futuro)` (en `indicador`, solo los cinco tipos del SIES). La fila de `fuente` se actualiza con la URL nueva. Es una excepción al [ADR 0039](../decisiones/0039-periodo-vigente-de-los-datos.md) opción B (`vigente_hasta`), que todavía no está implementado: el SIES 2026-2027 reemplaza entero al 2025-2026. Si algo falla (un insert o el freno de período), la transacción se deshace y la base queda como estaba. No hay que borrar nada a mano antes.
 
 **Cargar** (en orden, después del lote 6):
 
@@ -204,7 +208,7 @@ psql "$env:CADENA" -c "select tipo, count(*) from indicador group by tipo order 
 psql "$env:CADENA" -c "select count(*) from tramo_ingreso_sies;"
 ```
 
-Esperado: 1.590 de cada tipo de indicador y 1.590 tramos.
+Esperado: 1.668 de cada tipo de indicador y 1.668 tramos, todos con el período «titulados 2022 a 2024…» (o los de Derecho, desplazados un año) y «pesos de septiembre de 2026».
 
 **Reglas aplicadas:**
 - Una carrera genérica con varias sedes debe tener los mismos datos SIES en todas sus filas; si no, el generador se detiene.
@@ -212,7 +216,7 @@ Esperado: 1.590 de cada tipo de indicador y 1.590 tramos.
 - El ingreso al 4.º año es un tramo de pesos, no un promedio: va a `tramo_ingreso_sies`.
 - Un dato que la fuente no publica queda nulo con su motivo.
 
-**Deshacer** (solo si el líder lo confirma):
+**Deshacer** (solo si el líder lo confirma; es lo mismo que hace el lote al empezar):
 
 ```sql
 delete from tramo_ingreso_sies where fuente_id = (select id from fuente where organismo = 'SIES, Mineduc' and nombre = 'Buscador de Empleabilidad e Ingresos (Mi Futuro)');
@@ -223,6 +227,18 @@ delete from indicador where fuente_id = (select id from fuente where organismo =
 
 Se carga después de los lotes 1 a 8.
 
+> **Edición del 13-nov del PDF (revisada el 12-dic-2026).** El DEMRE volvió a publicar la oferta 2027 el 13-nov con la misma dirección. En esa edición cada fila llega en dos trozos de texto: uno con el código, el nombre y el lugar, y otro con todas las cifras. Desde el 12-dic, `cargar_demre.py` la lee separando el nombre y el lugar por los bordes de la tabla. Resultado: 2.173 filas cargadas y 1 a revisar. Comparada con el `demre.csv` del 10-nov, que salió de la edición anterior:
+>
+> - En las 2.158 filas comunes que ya tenían ponderaciones (2.167 comunes menos las 9 antes partidas) no cambia ninguna ponderación, puntaje mínimo ni vacante.
+> - Cambian 21 nombres de carrera, todos correcciones de lectura. En la edición anterior, una línea de un nombre largo quedaba pegada a la fila vecina (por ejemplo, 20007 se quedaba con el comienzo de 20022).
+> - Cambian las notas al pie de 22021 y 22095: el DEMRE las renumeró.
+> - La fila 12017 (Psicología, Pontificia Universidad Católica) trae «10 10» en historia y ciencias, sin la «o» de la edición anterior. Suma 110 y va a revisión a mano.
+> - Entran con ponderaciones las 9 filas que antes estaban partidas (17000, 17003, 17029, 17033, 17054, 17831, 17833, 17837 y 17838). Entran también 6 filas que antes no se cargaban: 17854 y las 5 de la Universidad Gabriela Mistral (54101 a 54303).
+>
+> Con eso, `generar_lotes_demre.py` ya no se detiene. Sus lotes 9 y 10, con la fecha de consulta igualada, coinciden línea por línea con los de producción, salvo en 17 códigos. Sale 12017, y entran las 9 filas antes partidas, las 5 de la Gabriela Mistral, 17074 y 32012. Estas dos últimas tienen correcciones respaldadas por las universidades, posteriores a la carga del 5-nov. La migración `20261110160000` se aplicó en producción el 12-dic-2026 (ver `supabase/README.md`); y el lote 11 se cargó ese mismo día (ver «Comprobar», abajo).
+
+> **Carga en producción del 12-dic-2026 (decisión del líder).** Solo entraron las filas nuevas: 80 vacantes y 16 requisitos de los 16 códigos que la edición anterior no traía, en una transacción con comprobación de totales. Antes se ensayó con `rollback` y se hizo una copia de la base (`base-2026-12-13_014518.dump`). Ninguna fila existente cambió, porque los lotes usan `on conflict do nothing`. Producción quedó con 10.510 vacantes y 2.102 requisitos: los 2.101 de esta edición más la **12017**, que conserva la ponderación de la edición del 10-nov («10 o 10») hasta que se confirme con la universidad. Por eso `/transparencia` dice 2.101 carreras con datos del DEMRE y producción tiene 2.102. Los archivos procesados del 10-nov quedan en `datos/procesados/antes-2026-12-12/`, fuera de git.
+
 **Generar:**
 
 ```bash
@@ -231,7 +247,7 @@ python datos/generar_lotes_demre.py
 
 Salida: `09_vacantes_demre.sql` (fuente DEMRE y cinco vías de cupos por variante), `10_requisitos_demre.sql` (ponderaciones, puntaje mínimo y página del PDF), `11_nombres_demre.sql` (tildes y mayúsculas verificadas) e `informe_demre.json`.
 
-Resultado esperado: 2.086 carreras con DEMRE, 10.430 registros de vacantes (4.683 sin cupos publicados, nulos con su motivo), 2.086 requisitos, 1.798 nombres corregidos y 2.176 pendientes. Todas las ponderaciones suman 100; si una no suma, el generador se detiene y la muestra.
+Resultado esperado (edición del 13-nov): 2.101 carreras con DEMRE, 10.505 registros de vacantes (4.722 sin cupos publicados, nulos con su motivo), 2.101 requisitos, 1.801 nombres corregidos y 2.173 pendientes. Todas las ponderaciones suman 100; si una no suma, el generador se detiene y la muestra.
 
 **Cargar** (en orden, después del lote 8):
 
@@ -247,7 +263,7 @@ psql "$env:CADENA" -v ON_ERROR_STOP=1 -f datos/procesados/lotes/11_nombres_demre
 psql "$env:CADENA" -c "select (select count(*) from vacante_admision) as vacantes, (select count(*) from requisito_admision) as requisitos, (select count(*) from programa where nombre_verificado) as nombres_corregidos, (select count(*) from programa where not nombre_verificado) as nombres_pendientes;"
 ```
 
-Esperado: 10.430, 2.086, 1.798 y 2.176.
+Esperado en producción al 12-dic-2026: 10.510 vacantes y 2.102 requisitos (las 2.101 carreras de esta edición más la 12017 de la anterior). Lote 11 cargado el 12-dic-2026 (decisión del líder), después de un ensayo con `rollback` y de la copia `base-2026-12-13_020811.dump`: 1.801 nombres corregidos y 2.173 pendientes. Cada `update` tocó exactamente un programa. Antes se comprobó que las 1.801 direcciones de ficha (`slug` del nombre) no cambian, y que la búsqueda y el orden usan `nombre_normalizado`, que el lote no toca.
 
 **Reglas aplicadas:**
 - Una vía sin cupos publicados queda nula con el motivo «DEMRE no publica cupos para esta vía en esta carrera».
@@ -324,3 +340,20 @@ Cada lote que guarda un período va **en una transacción** (`begin;` … `commi
 - **Cuando llegue un período nuevo** (el corte de la admisión 2027, en enero; el SIES de cada año), el lote se deshace. Antes de cargarlo hay que aplicar el [ADR 0039](../decisiones/0039-periodo-vigente-de-los-datos.md) (aceptado): columna `vigente_hasta` en cada tabla con período, filas viejas cerradas en el mismo lote y el sitio filtrando por la vigente. No borres el período anterior solo para que el lote pase.
 - **Probado el 25-nov-2026** en el editor SQL de Supabase, sin escribir nada: los 8 frenos pasan sobre la base de producción (hoy ninguna carrera tiene dos períodos), y el mismo freno sobre una lista de valores con una carrera en dos períodos y otra en uno se detiene con el mensaje.
 - **Pruebas:** `tests/datos/test_generar_lotes*.py` comprueban la transacción, el freno de cada lote y su clave.
+
+## 18. Lote 17: acreditación vigente según la CNA (archivo `17_acreditacion_cna.sql`)
+
+La matrícula 2026 de Mineduc trae, para 21 instituciones, una fecha de término de acreditación que ya pasó (entre el 22-sep-2025 y el 4-nov-2026). La ficha las mostraba «Terminada». El 12-dic-2026 el buscador de la CNA las informaba a todas acreditadas: 10 con un período nuevo (por ejemplo, la Pontificia Universidad Católica de Chile, 7 años desde el 5-ago-2026) y 11 «acreditada (en proceso)». Según la Ley 20.129 (artículo 16 bis), la acreditación vigente se prorroga desde el inicio del proceso hasta la resolución final.
+
+- **Antes, en este orden:** (1) aplicar en producción la migración `20261212120000_acreditacion_en_proceso.sql`; (2) cargar este lote; (3) recién entonces fusionar el código que lee `en_proceso`. La consulta del sitio pide esa columna: si el código se publica antes de la migración, PostgREST responde con error y la oferta de carreras no carga.
+- **Fuente:** el buscador público de la CNA, consultado a mano el 12-dic-2026. La CNA no publica términos de reutilización (`docs/fuentes.md`), así que no se automatiza ni se descarga: lo leído queda versionado en `datos/acreditacion/cna_2026-12-12.json`.
+- **Generar:** `python datos/generar_lote_acreditacion_cna.py datos/acreditacion/cna_2026-12-12.json`. Escribe 22 instrucciones en una transacción: la fuente «CNA, Buscador de acreditaciones» y una fila por institución en `acreditacion_institucion`, con `situacion_al = 2026-12-12`. Revisa antes de escribir que no haya instituciones repetidas, que las fechas sumen los años y que la vigencia incluya el día de la consulta.
+- **Mismo código, misma institución:** el lote une por `codigo_oficial`. El 12-dic-2026 se comparó en producción el nombre de Mineduc de cada uno de los 21 códigos con el nombre de la CNA del archivo: coinciden los 21 (solo cambian tildes, siglas y «Cardenal Raúl» en la Silva Henríquez). Repetir esa comparación con cada archivo nuevo.
+- **En proceso:** la CNA no publica años ni fechas. Esas filas van sin años ni fechas y con `en_proceso = true`, la columna que agrega la migración `20261212120000_acreditacion_en_proceso.sql`. Por eso **la migración va antes del lote**. La ficha dice «En renovación», lo explica y enlaza la ley.
+- **Convive con la fila de Mineduc:** la aplicación usa la fila más reciente de cada institución (`oferta-mapeo.ts`), así que la del 5-nov queda como historia. Repetible: `on conflict (institucion_id, situacion_al) do nothing`.
+- **Una fecha pasada ya no dice «Terminada»:** si una fila trae una fecha de término ya pasada, la ficha dice «Por confirmar» y pide confirmarla en la CNA. La fecha sola no distingue una acreditación terminada de una en renovación.
+- **Es una foto del 12-dic-2026:** «En renovación» sigue en la ficha hasta el próximo lote, aunque la CNA decida antes. La tarjeta muestra la fecha de consulta y enlaza la CNA. Conviene repetir la consulta de las 11 en proceso cada mes.
+- **Cargado en producción el 13-dic-2026** (decisión del líder), junto con la migración y en la misma transacción, después de un ensayo con `rollback` y de la copia `base-2026-12-13_170009.dump`: 22 inserciones, 137 filas en la tabla y ninguna institución que muestre una fecha de término ya pasada como vigente. Con el código anterior, la PUC ya muestra «7 años» y las 11 en proceso, «Acreditada».
+- **No cubre:** las otras 95 instituciones siguen con el dato de Mineduc del 5-nov (61 acreditadas con fecha futura, 19 no acreditadas y 15 bajo tutela). Tampoco guarda el nivel que publica la CNA (básico, avanzado o de excelencia).
+- **Pruebas:** `tests/datos/test_acreditacion_cna.py` (tres valores leídos en la CNA y los rechazos de validación) y `tests/datos/acreditacion.test.ts` (cómo se lee cada estado en la ficha).
+

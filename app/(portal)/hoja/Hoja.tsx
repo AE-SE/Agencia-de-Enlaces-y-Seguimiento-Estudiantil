@@ -5,6 +5,7 @@ import { useMemo, useState, useSyncExternalStore } from 'react';
 
 import { Boton } from '@/app/_componentes/Boton';
 import { CabeceraInterior } from '@/app/_componentes/CabeceraInterior';
+import { Monto } from '@/app/_componentes/Monto';
 import type { Carrera } from '@/lib/datos/carreras';
 import { fechaLarga, periodoLegible } from '@/lib/datos/fechas';
 import { nombreDeFuente, urlDeFuente } from '@/lib/datos/fuentes';
@@ -76,8 +77,8 @@ function nombreParaLectura(carrera: Carrera, repetidos: ReadonlySet<string>): st
 }
 
 function valorVisible(valor: string, esMonto: boolean, clave: string) {
-  if (!esMonto) return valor;
-  return valor.split(/(?=\.)/u).map((grupo, indice) => <span className={estilos.grupoCifra} key={`${clave}-${indice}`}>{grupo}</span>);
+  if (!esMonto) return <Monto texto={valor} />;
+  return <Monto texto={valor}>{valor.split(/(?=\.)/u).map((grupo, indice) => <span className={estilos.grupoCifra} key={`${clave}-${indice}`}>{grupo}</span>)}</Monto>;
 }
 
 function BloqueDeCarrera({ etiqueta, carrera, repetidos }: { etiqueta: string; carrera: Carrera; repetidos: ReadonlySet<string> }) {
@@ -213,6 +214,8 @@ export function Hoja({ opciones, respaldo, resultados, q, codigosActuales, quita
             </section>
 
             <section className={`${estilos.acciones} ${estilos.noImprimir}`} aria-label="Qué puedes hacer con tu hoja">
+              {/* Las anotaciones impresas salen del estado de React: sin JavaScript se imprimirían como «(sin anotar)». */}
+              <noscript><p>Tu navegador tiene JavaScript desactivado. Sin él, estos botones no funcionan y tus anotaciones no salen al imprimir. Para imprimir las carreras, usa la opción Imprimir de tu navegador.</p></noscript>
               <Boton onClick={() => window.print()}>Imprimir o guardar como PDF</Boton>
               <Boton variante="secundario" onClick={descargar}>Descargar como texto</Boton>
               <Boton variante="secundario" onClick={borrar}>Borrar mis anotaciones</Boton>

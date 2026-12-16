@@ -1,5 +1,6 @@
 import { SugerenciaBusqueda } from '@/app/_componentes/SugerenciaBusqueda';
 import { IrAResultados } from '@/app/_componentes/IrAResultados';
+import { Monto } from '@/app/_componentes/Monto';
 import { AlertTriangle, ArrowUpRight, Search, X } from 'lucide-react';
 import Link from 'next/link';
 
@@ -59,7 +60,7 @@ function Celda({ carrera, fila, repetidos }: { carrera: Carrera; fila: FilaIndic
 
   return (
     <div className={estilos.celda} data-sin-dato={sinDato || undefined} role="group" aria-label={descripcionDeCarrera(carrera, repetidos)}>
-      <p className={sinDato ? estilos.sinDato : estilos.valor}>{sinDato ? 'Sin datos suficientes' : dato.texto}</p>
+      <p className={sinDato ? estilos.sinDato : estilos.valor}>{sinDato ? 'Sin datos suficientes' : <Monto texto={dato.texto!} />}</p>
       {sinDato ? (
         <p>{dato.motivo}</p>
       ) : (
@@ -122,6 +123,26 @@ function BloqueCarrera({ carrera, repetidos }: { carrera: Carrera; repetidos: Re
         </section>
       ))}
     </article>
+  );
+}
+
+// La institución va junto al nombre: el uso principal es comparar la misma
+// carrera en dos instituciones, y sin ella las opciones se leerían iguales.
+function nombreConInstitucion(carrera: Carrera) {
+  return `${textoParaLectura(carrera.carrera)} (${textoParaLectura(carrera.institucion.nombre)})`;
+}
+
+function SelectorDeColumnas({ carreras }: { carreras: Carrera[] }) {
+  if (carreras.length !== 3) return null;
+  const [a, b, c] = carreras.map(nombreConInstitucion);
+
+  return (
+    <fieldset className={estilos.selectorColumnas}>
+      <legend>Elige dos carreras para comparar</legend>
+      <label><input className={estilos.parejaUno} type="radio" name="carreras-visibles" defaultChecked />{a} y {b}</label>
+      <label><input className={estilos.parejaDos} type="radio" name="carreras-visibles" />{a} y {c}</label>
+      <label><input className={estilos.parejaTres} type="radio" name="carreras-visibles" />{b} y {c}</label>
+    </fieldset>
   );
 }
 
@@ -201,6 +222,8 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
           {seleccionadas.length ? <div className={estilos.accionesComparacion}><a className={estilos.accionComparar} href="#datos-comparados">Ver comparación de carreras</a></div> : null}
           <div id="datos-comparados" tabIndex={-1}>
           {seleccionadas.length ? (
+            <div className={estilos.vistaComparacion}>
+              <SelectorDeColumnas carreras={seleccionadas} />
             <section className={estilos.tabla} aria-label="Datos comparados">
               <div className={estilos.columnas}>
                 {seleccionadas.map((carrera) => (
@@ -219,11 +242,10 @@ export function Comparador({ seleccionadas, quitarHref, resultados, q, filtros, 
                 </section>
               ))}
             </section>
-          ) : null}
-          {seleccionadas.length ? (
             <section className={estilos.bloquesMoviles} aria-label="Datos comparados por carrera">
               {seleccionadas.map((carrera) => <BloqueCarrera key={carrera.codigo_sies} carrera={carrera} repetidos={repetidos} />)}
             </section>
+            </div>
           ) : null}
           </div>
         </div>

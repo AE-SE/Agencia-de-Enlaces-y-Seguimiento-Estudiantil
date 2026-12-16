@@ -1,6 +1,6 @@
 # Propuesta: portal de transparencia de los datos
 
-Estado: propuesta del líder (11-nov-2026), por diseñar. Fuera del alcance del 19 de diciembre de 2026. Registrada en el [ADR 0031](decisiones/0031-producto-y-organizacion.md); vigente con el [ADR 0032](decisiones/0032-agencia-independiente-y-publico-egresado.md), donde es la vitrina de credibilidad de la agencia.
+Estado: propuesta del líder (11-nov-2026). El 30-nov-2026 el líder decidió construirla antes del 19 de diciembre: la versión 1 es la página `/transparencia` (fuentes, proceso, verificación y límites), que lee `lib/datos/transparencia.json`, generado con `datos/exportar_transparencia.py`. Las estimaciones (pronósticos) quedan fuera. Registrada en el [ADR 0031](decisiones/0031-producto-y-organizacion.md); vigente con el [ADR 0032](decisiones/0032-agencia-independiente-y-publico-egresado.md), donde es la vitrina de credibilidad de la agencia.
 
 ## Qué es
 Un sitio público, parecido en espíritu a la transparencia del Estado, que muestra **cómo la agencia procesa los datos oficiales** que usa el sitio para quienes egresan de 4.º medio. Se apoya en el método del tablero analítico de pronósticos, que se retiró del repositorio (ADR 0028), y se rediseña para que cualquier persona entienda de dónde sale cada cifra.

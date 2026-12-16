@@ -62,7 +62,7 @@
       "termino": "Empleabilidad al 1.er año",
       "explicacion": "Porcentaje de personas tituladas que, teniendo ingresos registrados, ganaron al menos el sueldo mínimo durante el primer año después de titularse. Es un indicador aproximado: parte de los ingresos declarados al Servicio de Impuestos Internos (SII). Se calcula por carrera genérica en cada institución, no por sede ni por jornada.",
       "fuentes": [
-        { "nombre": "SIES, Metodología del Buscador de Empleabilidad e Ingresos 2025-2026", "url": "https://www.mifuturo.cl/wp-content/uploads/2025/12/Metodologia-Buscador-Empleabilidad-e-Ingresos_2025-2026.pdf", "fecha_consulta": "2026-11-16" }
+        { "nombre": "SIES, Metodología del Buscador de Empleabilidad e Ingresos 2026-2027", "url": "https://www.mifuturo.cl/wp-content/uploads/2026/11/Metodologia-Buscador-Empleabilidad-e-Ingresos_2026-2027.pdf", "fecha_consulta": "2026-12-13" }
       ]
     },
     {
@@ -85,9 +85,9 @@
     {
       "id": "ingreso",
       "termino": "Ingreso promedio al 4.º año",
-      "explicacion": "Tramo donde se ubica el ingreso bruto mensual promedio (antes de impuestos) de las personas tituladas, cuatro años después de titularse. Solo considera a quienes ganan más que el sueldo mínimo. Está expresado en pesos de septiembre de 2025.",
+      "explicacion": "Tramo donde se ubica el ingreso bruto mensual promedio (antes de impuestos) de las personas tituladas, cuatro años después de titularse. Solo considera a quienes ganan más que el sueldo mínimo. Está expresado en pesos de septiembre de 2026.",
       "fuentes": [
-        { "nombre": "SIES, Metodología del Buscador de Empleabilidad e Ingresos 2025-2026", "url": "https://www.mifuturo.cl/wp-content/uploads/2025/12/Metodologia-Buscador-Empleabilidad-e-Ingresos_2025-2026.pdf", "fecha_consulta": "2026-11-16" }
+        { "nombre": "SIES, Metodología del Buscador de Empleabilidad e Ingresos 2026-2027", "url": "https://www.mifuturo.cl/wp-content/uploads/2026/11/Metodologia-Buscador-Empleabilidad-e-Ingresos_2026-2027.pdf", "fecha_consulta": "2026-12-13" }
       ]
     },
     {
@@ -105,7 +105,7 @@
       "sigla": "Mineduc",
       "explicacion": "Ministerio del que dependen el Servicio de Información de Educación Superior (SIES) y los beneficios estudiantiles.",
       "fuentes": [
-        { "nombre": "SIES, Metodología del Buscador de Empleabilidad e Ingresos 2025-2026", "url": "https://www.mifuturo.cl/wp-content/uploads/2025/12/Metodologia-Buscador-Empleabilidad-e-Ingresos_2025-2026.pdf", "fecha_consulta": "2026-11-16" },
+        { "nombre": "SIES, Metodología del Buscador de Empleabilidad e Ingresos 2026-2027", "url": "https://www.mifuturo.cl/wp-content/uploads/2026/11/Metodologia-Buscador-Empleabilidad-e-Ingresos_2026-2027.pdf", "fecha_consulta": "2026-12-13" },
         { "nombre": "Beneficios Estudiantiles, Mineduc", "url": "https://portal.beneficiosestudiantiles.cl/", "fecha_consulta": "2026-11-05" }
       ]
     },
@@ -158,7 +158,7 @@
       "sigla": "SIES",
       "explicacion": "Servicio del Ministerio de Educación que procesa, valida y presenta los datos de educación superior que se publican en Mi Futuro (mifuturo.cl).",
       "fuentes": [
-        { "nombre": "SIES, Metodología del Buscador de Empleabilidad e Ingresos 2025-2026", "url": "https://www.mifuturo.cl/wp-content/uploads/2025/12/Metodologia-Buscador-Empleabilidad-e-Ingresos_2025-2026.pdf", "fecha_consulta": "2026-11-16" }
+        { "nombre": "SIES, Metodología del Buscador de Empleabilidad e Ingresos 2026-2027", "url": "https://www.mifuturo.cl/wp-content/uploads/2026/11/Metodologia-Buscador-Empleabilidad-e-Ingresos_2026-2027.pdf", "fecha_consulta": "2026-12-13" }
       ]
     },
     {
@@ -167,7 +167,7 @@
       "sigla": "SII",
       "explicacion": "Organismo que recibe las declaraciones de impuestos. El SIES usa sus datos de ingresos de las personas tituladas para calcular la empleabilidad y el ingreso de cada carrera.",
       "fuentes": [
-        { "nombre": "SIES, Metodología del Buscador de Empleabilidad e Ingresos 2025-2026", "url": "https://www.mifuturo.cl/wp-content/uploads/2025/12/Metodologia-Buscador-Empleabilidad-e-Ingresos_2025-2026.pdf", "fecha_consulta": "2026-11-16" }
+        { "nombre": "SIES, Metodología del Buscador de Empleabilidad e Ingresos 2026-2027", "url": "https://www.mifuturo.cl/wp-content/uploads/2026/11/Metodologia-Buscador-Empleabilidad-e-Ingresos_2026-2027.pdf", "fecha_consulta": "2026-12-13" }
       ]
     },
     {

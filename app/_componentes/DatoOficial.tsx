@@ -3,6 +3,7 @@ import { fechaLarga, periodoLegible } from '@/lib/datos/fechas';
 import { nombreDeFuente } from '@/lib/datos/fuentes';
 
 import { Enlace } from './Enlace';
+import { Monto } from './Monto';
 
 import estilos from './DatoOficial.module.css';
 
@@ -31,7 +32,7 @@ export function DatoOficial({ titulo, queMide, indicador, valor, periodo, motivo
         </>
       ) : (
         <>
-          <p className={estilos.valor} data-cifra={/\d/.test(valor) || undefined}>{valor}</p>
+          <p className={estilos.valor} data-cifra={/\d/.test(valor) || undefined}><Monto texto={valor} /></p>
           <p>{queMide}</p>
           {indicador?.nivel === 'programa' ? <p>Este dato es de la carrera en toda la institución: no distingue sede ni jornada.</p> : null}
           {periodoMostrado ? <p>Período: {periodoLegible(periodoMostrado)}</p> : null}

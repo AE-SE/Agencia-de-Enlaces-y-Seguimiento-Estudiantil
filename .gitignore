@@ -47,3 +47,7 @@ datos/pronosticos/dashboard/datos.js
 
 # Oferta exportada desde la base (datos del día; se genera, no se versiona)
 lib/datos/oferta-generada.json
+
+# Entregables del proyecto de título: se guardan solo en el equipo del líder, fuera de git.
+docs/entregable/
+docs/capturas/entregable-ii-2026-12-13/

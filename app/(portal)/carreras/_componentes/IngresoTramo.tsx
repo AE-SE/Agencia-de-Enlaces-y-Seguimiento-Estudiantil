@@ -3,6 +3,7 @@ import type { TramoIngreso } from '@/lib/datos/carreras';
 import { nombreDeFuente, urlDeFuente } from '@/lib/datos/fuentes';
 
 import { DatoOficial } from '@/app/_componentes/DatoOficial';
+import { Monto } from '@/app/_componentes/Monto';
 import estilosDato from '@/app/_componentes/DatoOficial.module.css';
 
 const TITULO = 'Ingreso al 4.º año';
@@ -21,7 +22,7 @@ export function IngresoTramo({ ingreso }: { ingreso?: TramoIngreso }) {
   return (
     <article className={estilosDato.dato} data-reveal="tarjeta" data-panel aria-labelledby={ID_TITULO}>
       <h3 id={ID_TITULO}>{TITULO}</h3>
-      <p className={estilosDato.valor}>{ingreso.tramo}</p>
+      <p className={estilosDato.valor}><Monto texto={ingreso.tramo} /></p>
       <p>{QUE_MIDE}</p>
       <p>Este dato es de la carrera en toda la institución: no distingue sede ni jornada.</p>
       <p>Período: {periodoLegible(ingreso.periodo)}</p>

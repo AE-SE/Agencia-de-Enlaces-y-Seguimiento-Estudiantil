@@ -15,6 +15,8 @@ Cómo se guarda cada dato (ADR 0014):
 - Derecho y carreras con «excepción» (columna sies_excepcion_derecho = si):
   el empleabilidad al 1.er año de la fuente es de 2.º año. Se guarda nulo con
   motivo, igual que en la ficha (PR 94).
+- Borrar y cargar: cada lote borra primero, dentro de su transacción, las filas de esta fuente
+  (excepción al ADR 0039 opción B, no implementada; ver `_con_borrado_previo`).
 - Traspasos (ADR 0038): si la cifra es de otra institución del SIES (la
   anterior de la carrera), cada fila lleva la nota de TRASPASOS. Un cruce entre
   instituciones que no está en TRASPASOS detiene el lote.
@@ -89,6 +91,18 @@ def _agrupar(filas: list[dict[str, str]]) -> dict[tuple[str, str], dict[str, str
     return unicas
 
 
+def _con_borrado_previo(lote: list[str], borrado: str) -> list[str]:
+    """Pone el borrado justo después del `begin;`, antes de los inserts, en la misma transacción del lote.
+
+    Excepción acordada por el líder el 13-dic-2026 («borrar y cargar») al ADR 0039 opción B (`vigente_hasta`),
+    que todavía no está implementado: el SIES 2026-2027 reemplaza entero al 2025-2026 y las fichas no pueden
+    quedar con dos períodos. Solo toca las filas de esta fuente (y, en indicador, solo los tipos que carga el SIES);
+    si algo falla, el freno de período o un insert deshacen todo y la base queda como estaba.
+    """
+    assert lote[0] == "begin;"
+    return [lote[0], borrado, *lote[1:]]
+
+
 def construir(filas: list[dict[str, str]]) -> tuple[dict[str, list[str]], dict]:
     if not filas:
         raise base.ErrorDeLote("el archivo de carga está vacío")
@@ -107,7 +121,7 @@ def construir(filas: list[dict[str, str]]) -> tuple[dict[str, list[str]], dict]:
     lotes["07_indicadores_sies"].append(
         "insert into fuente (organismo, nombre, url, terminos_de_uso, terminos_revisados_el) values ("
         f"{base.sql_texto(FUENTE_SIES['organismo'])}, {base.sql_texto(FUENTE_SIES['nombre'])}, "
-        f"{base.sql_texto(url)}, NULL, NULL) on conflict (organismo, nombre) do nothing;"
+        f"{base.sql_texto(url)}, NULL, NULL) on conflict (organismo, nombre) do update set url = excluded.url;"
     )
 
     unicas = _agrupar(filas)
@@ -197,10 +211,15 @@ def construir(filas: list[dict[str, str]]) -> tuple[dict[str, list[str]], dict]:
             "on conflict (programa_generico_id, periodo) do nothing;"
         )
 
-    lotes["07_indicadores_sies"] = base.con_freno_de_periodo(
-        lotes["07_indicadores_sies"], "indicador", [tipo for _, _, tipo, _, _ in INDICADORES]
+    tipos = [tipo for _, _, tipo, _, _ in INDICADORES]
+    lotes["07_indicadores_sies"] = _con_borrado_previo(
+        base.con_freno_de_periodo(lotes["07_indicadores_sies"], "indicador", tipos),
+        f"delete from indicador where fuente_id = {fuente_sql} and tipo in ({', '.join(base.sql_texto(t) for t in sorted(tipos))});",
     )
-    lotes["08_ingresos_sies"] = base.con_freno_de_periodo(lotes["08_ingresos_sies"], "tramo_ingreso_sies")
+    lotes["08_ingresos_sies"] = _con_borrado_previo(
+        base.con_freno_de_periodo(lotes["08_ingresos_sies"], "tramo_ingreso_sies"),
+        f"delete from tramo_ingreso_sies where fuente_id = {fuente_sql};",
+    )
     return lotes, informe
 
 

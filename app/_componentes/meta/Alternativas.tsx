@@ -68,7 +68,7 @@ export function Alternativas({ meta, codigos }: { meta: Preferencia; codigos: re
 
   const corte = estado?.tipo === 'listo' ? estado.datos.corte : null;
   const hayCorte = meta.puntaje_corte !== null && meta.admision_centralizada !== false;
-  const vacio = resultado !== null && resultado.conCorte.length === 0 && resultado.sinPuntajeCentralizado.length === 0;
+  const vacio = resultado !== null && resultado.conCorte.length === 0 && resultado.centralizadasSinComparar.length === 0 && resultado.sinPuntajeCentralizado.length === 0;
 
   return (
     <section className={estilos.bloque} aria-labelledby="titulo-alternativas">
@@ -86,7 +86,7 @@ export function Alternativas({ meta, codigos }: { meta: Preferencia; codigos: re
             ) : meta.admision_centralizada === false ? (
               <>No tenemos datos de admisión centralizada para tu meta, así que no podemos comparar su puntaje de corte. Te mostramos carreras sin esos datos.</>
             ) : (
-              <>No tenemos el puntaje de corte de tu meta, así que no podemos compararlo. Te mostramos carreras sin datos de admisión centralizada.</>
+              <>No tenemos el puntaje de corte de tu meta, así que no podemos compararlo. En su <Enlace href={meta.href}>ficha</Enlace> está el motivo. Te mostramos carreras del sistema centralizado sin comparar puntajes y, aparte, carreras sin datos de admisión centralizada.</>
             )}
           </p>
           {hayCorte && corte ? (
@@ -105,6 +105,13 @@ export function Alternativas({ meta, codigos }: { meta: Preferencia; codigos: re
           {vacio ? <p>No encontramos carreras de la misma área y región que cumplan este criterio.</p> : null}
           {resultado && resultado.conCorte.length > 0 ? (
             <ul className={estilos.items}>{resultado.conCorte.map((c) => <Tarjeta key={c.codigo_sies} c={c} conCorte />)}</ul>
+          ) : null}
+          {resultado && resultado.centralizadasSinComparar.length > 0 ? (
+            <>
+              <h3>Del sistema centralizado, sin comparar puntajes</h3>
+              <p>Se postulan por el sistema centralizado, con la Prueba de Acceso a la Educación Superior (PAES). Como no tenemos el puntaje de corte de tu meta, no sabemos si estas piden más o menos: revisa el de cada una en su ficha. Mostramos una carrera por institución, en orden de código.</p>
+              <ul className={estilos.items}>{resultado.centralizadasSinComparar.map((c) => <Tarjeta key={c.codigo_sies} c={c} conCorte={false} />)}</ul>
+            </>
           ) : null}
           {resultado && resultado.sinPuntajeCentralizado.length > 0 ? (
             <>

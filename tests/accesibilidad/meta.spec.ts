@@ -23,8 +23,14 @@ async function fijarEnComparador(page: Page) {
   await boton.click();
 }
 
+// La lista de /meta se arma en el navegador después de cargar (lee el dispositivo), así que se lee
+// solo después de esperarla con una aserción que reintenta: en un equipo lento, leerla de inmediato la da vacía.
+function lista(page: Page) {
+  return page.locator('main ol > li h3');
+}
+
 async function nombresEnLista(page: Page) {
-  return page.locator('main ol > li h3').allInnerTexts();
+  return lista(page).allInnerTexts();
 }
 
 async function llenar(page: Page) {
@@ -48,27 +54,28 @@ test('fijar la meta en la ficha, verla en /meta, recargar, reordenar y borrar', 
   await expect(page).toHaveURL('/meta');
 
   await expect(page.getByText('Tu meta', { exact: true })).toBeVisible();
+  await expect(lista(page)).toHaveCount(1);
   const primera = (await nombresEnLista(page))[0];
   await page.reload();
-  expect(await nombresEnLista(page)).toEqual([primera]);
+  await expect(lista(page)).toHaveText([primera], { useInnerText: true });
 
   // Segunda: desde el comparador, «Fijar como mi meta» de otra carrera la pone primera y la anterior baja a 2.ª.
   await ir(page, COMPARADOR);
   await fijarEnComparador(page);
   await ir(page, '/meta');
+  await expect(lista(page)).toHaveCount(2);
   const dos = await nombresEnLista(page);
-  expect(dos).toHaveLength(2);
   expect(dos[1]).toBe(primera);
   await expect(page.getByText('2.ª preferencia', { exact: true })).toBeVisible();
 
   await page.getByRole('button', { name: /^Bajar / }).first().click();
-  expect(await nombresEnLista(page)).toEqual([dos[1], dos[0]]);
+  await expect(lista(page)).toHaveText([dos[1], dos[0]], { useInnerText: true });
   await page.getByRole('button', { name: /^Subir / }).first().click();
-  expect(await nombresEnLista(page)).toEqual(dos);
+  await expect(lista(page)).toHaveText(dos, { useInnerText: true });
 
   await page.getByRole('button', { name: 'Borrar mis datos de este dispositivo', exact: true }).click();
   await expect(page.getByRole('status').filter({ hasText: 'borramos tus datos de este dispositivo' })).toBeVisible();
-  expect(await nombresEnLista(page)).toEqual([]);
+  await expect(lista(page)).toHaveCount(0);
   await page.reload();
   await expect(page.getByText('Todavía no tienes una meta', { exact: false })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Buscar una carrera', exact: true })).toHaveAttribute('href', '/carreras');
@@ -85,13 +92,13 @@ test('agregar: con la lista vacía queda como meta; después va al final y no se
   await expect(page.getByRole('button', { name: 'Ya está en tus preferencias (lugar 2)', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Agregar a mis preferencias', exact: true })).toHaveCount(0);
   await ir(page, '/meta');
-  expect(await nombresEnLista(page)).toHaveLength(2);
+  await expect(lista(page)).toHaveCount(2);
 });
 
 test('la lista llena no tiene fallas de axe en claro y oscuro ni desborda a 360 px', async ({ page }) => {
   await llenar(page);
   await ir(page, '/meta');
-  expect((await nombresEnLista(page)).length).toBeGreaterThanOrEqual(2);
+  await expect(lista(page).nth(1)).toBeVisible();
   for (const tema of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: tema, reducedMotion: 'reduce' });
     const { violations } = await new AxeBuilder({ page }).withTags(ETIQUETAS_WCAG).analyze();
@@ -134,24 +141,25 @@ test('si el navegador bloquea el almacenamiento, lo dice y no se rompe', async (
 test('con teclado, mover una preferencia a un extremo no pierde el foco', async ({ page }) => {
   await llenar(page);
   await ir(page, '/meta');
+  await expect(lista(page)).toHaveCount(2);
   const nombres = await nombresEnLista(page);
-  expect(nombres).toHaveLength(2);
   // «Subir» de la 2.ª la deja primera: su botón «Subir» desaparece y el foco pasa a su «Bajar».
   await page.getByRole('button', { name: /^Subir / }).first().focus();
   await page.keyboard.press('Enter');
-  expect(await nombresEnLista(page)).toEqual([nombres[1], nombres[0]]);
+  await expect(lista(page)).toHaveText([nombres[1], nombres[0]], { useInnerText: true });
   await expect(page.locator(':focus')).toHaveAttribute('data-mover', 'Bajar');
 });
 
 test('si guardar falla pero leer funciona, la elección no se pierde y se avisa', async ({ page }) => {
   await llenar(page);
   await ir(page, '/meta');
+  await expect(lista(page)).toHaveCount(2);
   const nombres = await nombresEnLista(page);
   await page.evaluate(() => {
     Storage.prototype.setItem = () => { throw new DOMException('lleno', 'QuotaExceededError'); };
   });
   await page.getByRole('button', { name: /^Bajar / }).first().click();
-  expect(await nombresEnLista(page)).toEqual([nombres[1], nombres[0]]);
+  await expect(lista(page)).toHaveText([nombres[1], nombres[0]], { useInnerText: true });
   await expect(page.getByText('tu navegador no deja guardar en este dispositivo')).toBeVisible();
 });
 
@@ -187,6 +195,26 @@ test('alternativas cercanas: pide solo área y región, muestra las candidatas y
     expect(u.toLowerCase()).not.toContain('i70s1c41j1v1');
     expect(u).not.toContain('781');
   }
+  const { violations } = await new AxeBuilder({ page }).withTags(ETIQUETAS_WCAG).analyze();
+  expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+  await page.setViewportSize({ width: 360, height: 900 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('alternativas cercanas: si la meta no tiene corte, muestra las del sistema centralizado sin comparar', async ({ page }) => {
+  // Una de cada cuatro carreras del sistema centralizado no tiene corte. Antes solo se mostraban CFT e IP.
+  const metaSinCorte = { codigo_sies: 'I97S1C1J1V1', carrera: 'Obstetricia', institucion: 'Universidad Otra', sede: 'Santiago', region: 'Metropolitana', href: '/carreras/universidad-otra/obstetricia-santiago-i97s1c1j1v1', area: 'Salud', puntaje_corte: null, admision_centralizada: true };
+  await page.addInitScript((valor) => localStorage.setItem('agencia:preferencias:v1', valor), JSON.stringify([metaSinCorte]));
+  await page.route('**/api/alternativas*', (ruta) => ruta.fulfill({ json: CANDIDATAS }));
+  await ir(page, '/meta');
+  const seccion = page.getByRole('region', { name: 'Alternativas cercanas a tu meta' });
+  await expect(seccion.getByText('No tenemos el puntaje de corte de tu meta, así que no podemos compararlo', { exact: false })).toBeVisible();
+  await expect(seccion.getByRole('link', { name: 'ficha', exact: true })).toHaveAttribute('href', metaSinCorte.href);
+  await expect(seccion.getByRole('heading', { name: 'Del sistema centralizado, sin comparar puntajes' })).toBeVisible();
+  await expect(seccion.getByRole('link', { name: 'Kinesiología' })).toBeVisible();
+  // Sin comparar: no se muestra el corte de la alternativa como si se pudiera contrastar con la meta.
+  await expect(seccion.getByText('Puntaje de corte del año anterior')).toHaveCount(0);
+  await expect(seccion.getByRole('link', { name: 'Técnico en Enfermería' })).toBeVisible();
   const { violations } = await new AxeBuilder({ page }).withTags(ETIQUETAS_WCAG).analyze();
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
   await page.setViewportSize({ width: 360, height: 900 });

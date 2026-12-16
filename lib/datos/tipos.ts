@@ -201,6 +201,7 @@ type FilaAcreditacionInstitucion = {
   id: string;
   institucion_id: string;
   estado: 'acreditada' | 'no_acreditada' | 'bajo_tutela';
+  en_proceso: boolean;
   anios: number | null;
   desde: string | null;
   hasta: string | null;
@@ -434,7 +435,7 @@ export type Database = {
       >;
       acreditacion_institucion: Tabla<
         FilaAcreditacionInstitucion,
-        'id' | 'anios' | 'desde' | 'hasta' | 'motivo_sin_dato',
+        'id' | 'en_proceso' | 'anios' | 'desde' | 'hasta' | 'motivo_sin_dato',
         [
           Fk<'acreditacion_institucion_institucion_id_fkey', 'institucion_id', 'institucion'>,
           Fk<'acreditacion_institucion_fuente_id_fkey', 'fuente_id', 'fuente'>,
