@@ -12,11 +12,13 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 - **385 retenido** (cambios pedidos): falta la frase «Si ya tienes un título profesional, no puedes acceder a la gratuidad» y la `fecha_consulta`. Sin «Allow edits by maintainers». El portal de Beneficios Estudiantiles estaba en mantenimiento el 15-dic, pero el contenido ya se había contrastado el 8-dic (issue 389), así que no hace falta esperar al portal.
 - **409** sigue en borrador, sin cambios.
 - **Aviso a Cris en el issue 389**, a pedido del líder, con plazo el jueves 17-dic a las 18:00. Para el 385: la frase del título profesional, la `fecha_consulta` (el 2026-12-08 si el portal sigue caído) y «Allow edits by maintainers». Para el 409: el arreglo del 8-dic (página y `loading.tsx` en `carreras/(explorador)/` y una prueba sin JavaScript que pida una tarjeta de resultado) o cerrarlo; si no está listo el jueves, lo cierra ella.
+- **Aviso a Ale en el issue 421**, a pedido del líder, con plazo el jueves 17-dic a las 18:00. Ale respondió que los 10 consentimientos firmados están en una carpeta digital que guarda Alejandro. Se le pidió precisar en qué servicio o equipo está, quién tiene acceso y si los papeles originales siguen existiendo, porque los formularios tienen nombres y firmas. También le falta la prueba del manual sin ayuda (13.18).
 - 380, 382 y 384 se fusionaron con `--admin`: el último push de la rama era del líder (arreglo de Claude o puesta al día), y la regla de `main` pide la aprobación de otra persona.
 
 **Pendiente**:
 - 385: cuando Cris suba la frase y la fecha, fusionar.
 - 409: revisar el jueves 17-dic a las 18:00; si sigue abierto sin el arreglo, cerrarlo.
+- Ale: prueba del manual sin ayuda (13.18) y dónde está la carpeta de los consentimientos (Anexo 10.A). Con su respuesta se actualiza el Anexo 10.A en local, en un solo cambio.
 
 ## 2026-12-15 (revisión de PR y aportes de Cris al entregable)
 
