@@ -9,11 +9,26 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 - **Aviso a Cris en el issue 422**, a pedido del líder: sacar de su copia privada de originales las dos bases de matrícula (una trae un registro por estudiante y la otra se revisó con la indicación de no guardarla en un repositorio) y crearla de nuevo, porque borrarlas deja el historial; pasar las huellas al registro con el PR 380; quitar el entregable del 382.
 - **Aportes de Cris en el entregable local** (11 marcas; quedan 19): tablero e historial de PR reconstruidos (Anexo 9.B, Figuras 9.B.1 y 9.B.2), huellas SHA-256 de 12 de las 15 descargas (Tabla 13.26a), consulta al SIES del 15-dic sin respuesta (RL-09) y retención de la copia compartida (13.17). Se contrastaron las 20 fechas de fusión con GitHub y 6 huellas con la copia local del líder: coinciden. La huella del PDF del DEMRE es la de la edición del 13-nov (bajada el 24-nov), no la del 3-nov.
 
+- **Avisos a Cris (issue 422) y Ale (issue 421)** con lo que les falta, plazo jueves 17-dic. A Cris: Anexo 9.A, borrado de datos de la medición (12.16) y acuerdo de difusión (11.8). A Ale: prueba del manual sin ayuda (13.18) y cuántos consentimientos firmados hay y dónde están (Anexo 10.A).
+- **Marcas de Rafael (11), cerradas por encargo del líder** con lo que hay al día y estimaciones rotuladas; quedan 8 marcas, 4 de ellas datos. No se inventaron hechos que aún no ocurren: el guion «aún no se envía», la presentación «no se ha ensayado» y RL-02 «sin canal de contacto». Estimado: tiempos del pitch por bloque contando palabras dichas a 2,2-2,5 por segundo (total 102-116 s; **el cierre, 21-24 s, se pasa de su objetivo de 20 s**); eficiencia de 11.4 con sesiones de unos 35 min (supuesto), $7.700 a $15.300 por participante en horas valorizadas y $0 en dinero; Anexo 10.A con 10 formularios en papel, pendiente de que Ale confirme. Se corrigió la celda del bloque 5 de la Tabla 10.14, que ponía resultados en la columna de tiempo. `pendientes-parte-II.md` lista cada estimación y el dato que la reemplaza.
+
+- **PR 504 fusionado; PR de Cris sin cambios** (6 en borrador; el 380 pasó a «Ready for review» y volvió a borrador en 5 s, sin commits nuevos).
+- **Otros 4 aportes de Cris en el entregable local** (issue 422, tarde), contrastados con la bitácora antigua del historial (`c5edcce` y `04205dd`) y con GitHub (36 PR):
+  - **Anexo 9.A**: el registro de supervisión es esta bitácora. Tabla 9.23a con 18 entradas que faltaban (numerada así para no correr la 9.24) y cuatro precisiones: PR 347, 349, 350, 352 y 353 en la auditoría del 27-nov; 386 en la fila del 8-dic; la muestra del DEMRE la completó el autor de la carga, y la revisión independiente es la del líder del 9-nov. No se usó su cifra de 40 de 456 PR con reseña formal, porque no se comprobó.
+  - **Tabla 9.5, 24-nov**: las 14 exportaciones fueron la noche del 23 en hora de Chile (24 en UTC); la frase sobre el panel, que cuenta en UTC, sigue en pie.
+  - **11.8**: sin contacto con ninguna municipalidad; no hay acuerdo de difusión.
+  - **12.16**: borrado a pedido hasta el 2-ene, a quien aplicó la sesión, por el mismo medio, en 5 días hábiles. Canal y plazo los puso Claude como lo más simple sin el correo del proyecto; **el líder debe confirmarlos**. No consta que cada persona recibiera su código de sesión.
+  - **RF-53**: la regla ya estaba en el ADR 0039 (la fila anterior se cierra con la fecha de consulta del lote nuevo); se escribió en 12.7 y 13.12.
+- Al entregable le queda **1 dato**: la prueba del manual sin ayuda de Ale (13.18).
+
 **Pendiente**:
+- Ensayar el pitch cronometrado: reemplaza 8 estimaciones (7 celdas de la Tabla 10.14 y 11.11) y dice si hay que acortar el cierre. Enviar el guion al docente y anotar fecha y medio.
 - 13.17 ya dice 10 originales sin las matrículas: comprobar que Cris rehízo su copia así; si no, corregir el texto.
 - Las huellas llegan a `datos/registro_descargas.md` con el PR 380.
 - Si el SIES responde antes del 17-dic, actualizar RL-09 (12.5, Tablas 12.12 y 13.18).
-- A Cris le quedan 3 marcas (Anexo 9.A, 12.16 y 11.8); a Ale, 1 (13.18).
+- Ale: prueba del manual sin ayuda (13.18) y confirmar el Anexo 10.A.
+- Confirmar canal y plazo de borrado de 12.16.
+- RL-02: crear la casilla del proyecto para `/privacidad`.
 
 ## 2026-12-14 (noche: los entregables salen de git)
 
