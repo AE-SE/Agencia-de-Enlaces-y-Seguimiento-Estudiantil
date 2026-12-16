@@ -2,6 +2,21 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-15 (tarde: PR de Cris fuera de borrador)
+
+**Hecho**: Cris sacó de borrador cinco PR. Ale no tiene PR abiertos. Revisados con la pauta `revisar-pr`:
+- **416 fusionado** (`7b4d895`): explica la admisión centralizada y la PAES en alternativas. Sin hallazgos.
+- **380 fusionado** (`3f6d5d5`): huellas SHA-256 de K4 en `datos/registro_descargas.md`. Claude corrigió en la rama la fila del DEMRE (`7d4b63d`): la huella es la edición del 13-nov, que `cargar_demre.py` lee desde el 12-dic y que no cambió datos frente a la del 10-nov.
+- **382 fusionado** (`cf35008`): informe C13 y evidencia de C12 (2.347 líneas, casi todo CSV). Claude agregó en la rama (`557debf`) por qué no cuadran los 7 recuentos de cortes (la carga publica solo si coinciden con la estadística oficial; el DEMRE quita registros de los datos abiertos), que la pasada del 11-dic se adelantó al 4-dic y que #403, #404 y #406 se fusionaron el 5-dic.
+- **384 fusionado** (`9c90932`): contraste de fechas FUAS. La línea pedida el 13-dic («Consultado de nuevo el 12 de diciembre de 2026: sin cambios») se agrega en este PR, porque su rama no permite edición del equipo.
+- **385 retenido** (cambios pedidos): falta la frase «Si ya tienes un título profesional, no puedes acceder a la gratuidad» y la `fecha_consulta`; el portal de Beneficios Estudiantiles estaba en mantenimiento el 15-dic, así que no se pudo contrastar. Sin «Allow edits by maintainers».
+- **409** sigue en borrador, sin cambios.
+- 380, 382 y 384 se fusionaron con `--admin`: el último push de la rama era del líder (arreglo de Claude o puesta al día), y la regla de `main` pide la aprobación de otra persona.
+
+**Pendiente**:
+- 385: cuando Cris suba la frase y el portal vuelva, contrastar y fusionar.
+- 409: arreglo del 8-dic o cerrarlo (issue 389).
+
 ## 2026-12-15 (revisión de PR y aportes de Cris al entregable)
 
 **Hecho**:
