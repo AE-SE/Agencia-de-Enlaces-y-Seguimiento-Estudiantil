@@ -182,7 +182,8 @@ export function Simulador({ carreras, busqueda, errorAlCargar }: { carreras: Car
             {corte?.valor !== null && corte?.valor !== undefined ? (
               <>
                 <p>El año pasado, la última persona seleccionada por la vía regular tuvo {formato(corte.valor)}. Con tus puntajes simulados tendrías {formato(resultado.puntajePonderado)}.</p>
-                <p>Fuente: <a href={corte.url}>{nombreDeFuente(corte.fuente)}</a> · {periodoLegible(corte.periodo)} · consultada el {fechaLarga(corte.fecha_consulta)}.</p>
+                {/* El corte no lo publica el DEMRE: lo calculamos con sus bases abiertas, y toda cifra nuestra se rotula (AGENTS.md 2.1), igual que en la ficha. */}
+                <p>Fuente: elaboración propia con <a href={corte.url}>{nombreDeFuente(corte.fuente)}</a> · {periodoLegible(corte.periodo)} · consultada el {fechaLarga(corte.fecha_consulta)}.</p>
                 <p>Las ponderaciones de ese año pudieron ser distintas.</p>
               </>
             ) : <p>No hay un puntaje de corte oficial cargado para comparar esta carrera.</p>}
