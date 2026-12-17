@@ -2,6 +2,15 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-17 (rótulo del corte en el simulador)
+
+**Hecho**:
+- **Revisión del rótulo «elaboración propia» en el sitio publicado**: fichas (25), comparador, hoja, mapa, ocupaciones, transparencia y simulador. Todas las cifras del equipo lo llevan, salvo el puntaje de corte que muestra el simulador, que citaba «Datos abiertos DEMRE 2026» sin el rótulo. Cada cifra de la ficha dice además qué mide (235 tarjetas con cifra en la muestra).
+- **PR `fix/rotulo-corte-simulador`**: la línea de fuente del corte en el simulador dice ahora «Fuente: elaboración propia con Datos abiertos DEMRE 2026», como la ficha. Lint y 437 pruebas en verde; verificado con la oferta de ejemplo.
+
+**Pendiente**:
+- **Derecho, «Ingreso al 4.º año»**: muestra el motivo de la empleabilidad («…equivalente al 2.º año, no al 1.er año»), porque `datos/generar_lotes_sies.py` usa el mismo motivo para las dos tarjetas cuando se aplica la excepción de Derecho. Antes de cambiar el texto, confirmar en la metodología del SIES 2026-2027 qué publica para el ingreso de Derecho.
+
 ## 2026-12-15 (tarde: PR de Cris fuera de borrador)
 
 **Hecho**: Cris sacó de borrador cinco PR. Ale no tiene PR abiertos. Revisados con la pauta `revisar-pr`:
