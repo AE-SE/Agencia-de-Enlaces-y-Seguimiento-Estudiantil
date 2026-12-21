@@ -9,10 +9,12 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 - **Casos de prueba de Ale (issue 421, 16-dic)**: informó CP-13, CP-15, CP-22 y CP-61 sobre `c92049a`, con las pruebas automáticas aprobadas (10, 19, 11 y 18).
 - **Entregables (17 y 18-dic)**: el portafolio final y la presentación quedaron armados en el equipo del líder, fuera de git (PR 500).
 - **Sitio publicado, 21-dic**: portada, carreras, beneficios y transparencia responden 200, y el explorador muestra 8.662 carreras. Es el día desde el que Supabase podía restringir por la cuota; a esta hora no hay señal de corte.
+- **Copia semanal de la base** (19:59, tocaba el 19-dic): `base-2026-12-21_225924.dump`, 4.071.094 bytes, 25 tablas, 11.364 variantes, SHA-256 `8379fff6b46cc3bc9481ffb9161f28348250a72c8261acb49fcb31c8c313bb14`. Se guardó directo en `~/copias-agencia/semanales/` con `--destino`, para que la rotación no borrara una copia previa a una carga. Huella comprobada; frente a la copia del 13-dic a las 14:00 solo cambian las filas de las cargas de ese día (acreditación y SIES 2026-2027). No se ensayó restaurarla. Ojo: con `--destino` en `semanales/`, el script conserva 4 también ahí; desde la quinta, usar un `--conservar` mayor.
 
 **Pendiente**:
 - **Forks desligados**: el repositorio principal figura privado al 21-dic, y GitHub ya no reconoce `rafajaque/Agencia-fork` como su fork (sigue público). No se puede abrir un PR nuevo desde ahí, como se hizo hasta el PR 509. Falta decidir cómo se proponen los cambios desde ahora y ajustar `AGENTS.md`, sección 4.
-- **Copia semanal de la base**: tocaba el 19-dic y no está hecha; la última es del 13-dic. Comando: `python scripts/copia_base.py --bin <carpeta de PostgreSQL 17>/bin`.
+- **Protección de `main`**: con el repositorio privado en el plan gratuito, GitHub no aplica las reglas de rama. Decidir si vuelve a público o si se sigue sin ellas.
+- **Próxima copia semanal**: 28-dic.
 - **Cuota de Supabase**: mirar el consumo del ciclo en el panel; que el sitio responda hoy no descarta una restricción posterior.
 - **PR de Cris**: el 385 (gratuidad con título técnico) y el 409 (borrador) siguen abiertos sin commits desde el 8-dic; su plazo venció el 17-dic a las 18:00. El 409 se cierra si no trae el arreglo.
 - **Manual**: repetir desde la sección 3 hasta el despliegue, sin ayuda, con la guía corregida.
