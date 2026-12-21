@@ -20,6 +20,19 @@ Guía paso a paso para generar, probar y cargar la oferta de Mineduc (matrícula
 
 Entrada: `datos/procesados/carga.csv`, producido por `datos/preparar_carga.py`. Cada fila es una variante (sede y jornada) de una carrera.
 
+`datos/procesados/` no está en git: en una copia nueva del proyecto viene vacía y hay que producir `carga.csv`. Primero, descargar los tres archivos oficiales que indica [el registro de descargas](../../datos/registro_descargas.md): la matrícula 2026 de Mineduc, el buscador de empleabilidad del SIES y la oferta definitiva del DEMRE. Guardarlos en `datos/crudos/` e instalar las dependencias con `python -m pip install -r scripts/requirements.txt`. Luego, en este orden:
+
+1. `datos/cargar_oferta.py` crea `oferta.csv`. Va primero porque los dos siguientes la leen. El comando completo, con el valor de la UF y su fecha, está al inicio del script. En Windows, ejecutarlo en `cmd` y en una sola línea: PowerShell 5.1 altera los datos que pasan por `|`.
+2. Los otros tres:
+
+```bash
+python datos/cargar_empleabilidad.py datos/crudos/Buscador_Empleabilidad_Ingresos_2026_2027_SIES.xlsx --oferta datos/procesados/oferta.csv --fecha-descarga AAAA-MM-DD
+python datos/cargar_demre.py datos/crudos/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf --oferta datos/procesados/oferta.csv --fecha-descarga AAAA-MM-DD
+python datos/preparar_carga.py
+```
+
+`--fecha-descarga` es el día en que se bajó cada archivo. Sin `--oferta`, los cargadores no escriben los cruces que necesita `preparar_carga.py`.
+
 Comprobar que tiene 11.364 filas de datos:
 
 ```bash
