@@ -2,6 +2,22 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-21 (puesta al día del repo)
+
+**Hecho**:
+- **Prueba del manual de Ale (issue 421, 17-dic)**: llegó hasta la sección 3 y se detuvo porque la guía de carga partía de `carga.csv` sin decir cómo producirlo. Se agregó la cadena a `docs/datos/carga-lotes.md` (oferta, empleabilidad, DEMRE, `preparar_carga.py`), y al manual, el aviso, el error en «Problemas frecuentes» y el registro de la prueba. Se corrieron los tres últimos pasos con los archivos oficiales: los cinco CSV salen idénticos a los de la carga vigente. El primero no se volvió a correr, porque el RAR de matrícula no está en `datos/crudos/`.
+- **Casos de prueba de Ale (issue 421, 16-dic)**: informó CP-13, CP-15, CP-22 y CP-61 sobre `c92049a`, con las pruebas automáticas aprobadas (10, 19, 11 y 18).
+- **Entregables (17 y 18-dic)**: el portafolio final y la presentación quedaron armados en el equipo del líder, fuera de git (PR 500).
+- **Sitio publicado, 21-dic**: portada, carreras, beneficios y transparencia responden 200, y el explorador muestra 8.662 carreras. Es el día desde el que Supabase podía restringir por la cuota; a esta hora no hay señal de corte.
+
+**Pendiente**:
+- **Forks desligados**: el repositorio principal figura privado al 21-dic, y GitHub ya no reconoce `rafajaque/Agencia-fork` como su fork (sigue público). No se puede abrir un PR nuevo desde ahí, como se hizo hasta el PR 509. Falta decidir cómo se proponen los cambios desde ahora y ajustar `AGENTS.md`, sección 4.
+- **Copia semanal de la base**: tocaba el 19-dic y no está hecha; la última es del 13-dic. Comando: `python scripts/copia_base.py --bin <carpeta de PostgreSQL 17>/bin`.
+- **Cuota de Supabase**: mirar el consumo del ciclo en el panel; que el sitio responda hoy no descarta una restricción posterior.
+- **PR de Cris**: el 385 (gratuidad con título técnico) y el 409 (borrador) siguen abiertos sin commits desde el 8-dic; su plazo venció el 17-dic a las 18:00. El 409 se cierra si no trae el arreglo.
+- **Manual**: repetir desde la sección 3 hasta el despliegue, sin ayuda, con la guía corregida.
+- **Derecho, «Ingreso al 4.º año»**: sigue pendiente (entrada del 17-dic).
+
 ## 2026-12-17 (rótulo del corte en el simulador)
 
 **Hecho**:
