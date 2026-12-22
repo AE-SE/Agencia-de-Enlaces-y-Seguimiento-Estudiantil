@@ -2,6 +2,13 @@
 
 Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 
+## 2026-12-22 (el repositorio vuelve a público)
+
+**Hecho**: por decisión del líder, el repositorio principal vuelve a ser público (05:33). Estuvo privado unos días y, en el plan gratuito, eso dejó `main` sin reglas; los PR 510 y 511 se fusionaron así, con la CI aprobada. Antes de abrirlo se buscaron claves en `main` y en el historial de sus ramas: solo aparecen cadenas inventadas de `tests/datos/test_copia_base.py`. La regla «Proteger main» volvió activa, con una aprobación y las siete comprobaciones obligatorias.
+
+**Pendiente**:
+- **Forks desligados**: `rafajaque/Agencia-fork` sigue sin ser fork del repositorio principal, y los de Cris y Ale cuelgan de él. No se puede abrir un PR nuevo desde ahí. Falta decidir si cada integrante crea un fork nuevo de AE-SE. Los PR 385 y 409 de Cris siguen abiertos.
+
 ## 2026-12-21 (puesta al día del repo)
 
 **Hecho**:
@@ -12,8 +19,6 @@ Memoria de trabajo entre sesiones. Lo más reciente, arriba.
 - **Copia semanal de la base** (19:59, tocaba el 19-dic): `base-2026-12-21_225924.dump`, 4.071.094 bytes, 25 tablas, 11.364 variantes, SHA-256 `8379fff6b46cc3bc9481ffb9161f28348250a72c8261acb49fcb31c8c313bb14`. Se guardó directo en `~/copias-agencia/semanales/` con `--destino`, para que la rotación no borrara una copia previa a una carga. Huella comprobada; frente a la copia del 13-dic a las 14:00 solo cambian las filas de las cargas de ese día (acreditación y SIES 2026-2027). No se ensayó restaurarla. Ojo: con `--destino` en `semanales/`, el script conserva 4 también ahí; desde la quinta, usar un `--conservar` mayor.
 
 **Pendiente**:
-- **Forks desligados**: el repositorio principal figura privado al 21-dic, y GitHub ya no reconoce `rafajaque/Agencia-fork` como su fork (sigue público). No se puede abrir un PR nuevo desde ahí, como se hizo hasta el PR 509. Falta decidir cómo se proponen los cambios desde ahora y ajustar `AGENTS.md`, sección 4.
-- **Protección de `main`**: con el repositorio privado en el plan gratuito, GitHub no aplica las reglas de rama. Decidir si vuelve a público o si se sigue sin ellas.
 - **Próxima copia semanal**: 28-dic.
 - **Cuota de Supabase**: mirar el consumo del ciclo en el panel; que el sitio responda hoy no descarta una restricción posterior.
 - **PR de Cris**: el 385 (gratuidad con título técnico) y el 409 (borrador) siguen abiertos sin commits desde el 8-dic; su plazo venció el 17-dic a las 18:00. El 409 se cierra si no trae el arreglo.
