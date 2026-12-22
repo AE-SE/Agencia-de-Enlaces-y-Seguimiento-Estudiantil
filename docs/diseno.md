@@ -336,6 +336,9 @@ sede y jornada. La medida, el período, la fuente y la fecha acompañan su valor
 
 ### Espera accesible del explorador
 
+Al llegar desde otra página, Next.js muestra estas tarjetas mientras carga el
+explorador. El aviso de carga se anuncia sin mover el foco ni bloquear la navegación.
+
 Al enviar un formulario válido se anuncia «Buscando carreras…». Las tres tarjetas
 son decorativas: no representan la cantidad de resultados y quedan ocultas para
 lectores de pantalla. El ciclo usa `--mov-carga` y solo se anima si la persona
